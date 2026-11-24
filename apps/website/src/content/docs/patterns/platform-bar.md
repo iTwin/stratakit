@@ -1,92 +1,65 @@
 ---
-title: Platform Bar
-description: Cross‑product navigation across a shared product ecosystem
+title: Platform bar
+description: Cross-product navigation across a shared product ecosystem
 ---
 
-The **Platform Bar** pattern uses the [**Navigation Rail**](/components/navigationrail) component for consistent global navigation. It supports navigation within the current application and between applications in the same ecosystem.
+The **platform bar** pattern is an opinionated configuration of the [**NavigationRail**](/components/navigationrail) component for consistent global navigation within and across products. It is the primary and persistent navigation surface fixed to the left edge of every screen.
 
-The **Platform Bar** enables predictable navigation patterns that help users remain oriented and move efficiently between primary workflows across products.
-
-![A screen with the Platform Bar positioned on the left-hand side](../../../assets/images/platform_bar_screen.jpeg)
-
-## Use cases
-
-Make sure the **Platform Bar** pattern is suitable for your use cases. There may be more appropriate components available.
-
-The Platform Bar helps users to:
-
-- Maintain context while navigating between product's areas
-- Build a consistent mental model across products
-- Access primary sections and frequently used actions quickly
-
-| Use case                                             | Platform Bar ([Navigation Rail](/components/navigationrail)) | [Breadcrumbs](/components/breadcrumbs/) | [Tabs](/components/tabs) | [Pagination](/components/pagination/) | [Stepper](/components/stepper) | [Toolbar](/components/toolbar) | [Menu](/components/menu) |
-| ---------------------------------------------------- | ------------------------------------------------------------ | --------------------------------------- | ------------------------ | ------------------------------------- | ------------------------------ | ------------------------------ | ------------------------ |
-| Top‑level application, product, or portal navigation | ✅                                                           | ❌                                      | ❌                       | ❌                                    | ❌                             | ❌                             | ❌                       |
-| Switching between major product areas or workflows   | ✅                                                           | ❌                                      | ❌                       | ❌                                    | ❌                             | ❌                             | ❌                       |
-| Task‑level or contextual actions                     | ❌                                                           | ❌                                      | ❌                       | ❌                                    | ❌                             | ✅                             | ✅                       |
-| Deep navigation within a specific workflow           | ❌                                                           | ❌                                      | ❌                       | ✅                                    | ✅                             | ❌                             | ❌                       |
-| In‑context navigation                                | ❌                                                           | ✅                                      | ✅                       | ❌                                    | ❌                             | ❌                             | ❌                       |
+The **platform bar** enables predictable navigation patterns that help users remain oriented and move efficiently between primary workflows. It consists of product-defined primary destinations and frequently used actions.
 
 ## Anatomy
 
-The **Platform Bar** is structured as follows.
+The **platform bar** is structured as follows.
 
 | Section                      | Purpose                                                                                                                                                                                                          | Component                |
 | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
-| 1. **Project home**          | Available only when a project is selected in the header, the project home provides access to project‑specific content.                                                                                           | `NavigationRail.Header`  |
-| 2. **Project Overview Tray** | The **Project Overview Tray** serves as a central hub for project‑level information and actions. This tray helps users quickly understand the current state of the project and identify what requires attention. | `NavigationRail.Content` |
+| 1. **Project home**          | Available only when a project is selected in the header, the project home provides access to project-specific content.                                                                                           | `NavigationRail.Header`  |
+| 2. **Project Overview Tray** | The **Project Overview Tray** serves as a central hub for project-level information and actions. This tray helps users quickly understand the current state of the project and identify what requires attention. | `NavigationRail.Content` |
 | 3. **Capabilities Tray**     | The **Capabilities Tray** provides entry points to the core features, tools, and workflows available to the user.                                                                                                | `NavigationRail.Content` |
 | 4. **Utilities**             | Supporting tools and system functions, including notifications, help, application settings, and user profile access.                                                                                             | `NavigationRail.Footer`  |
 
-![Diagram numbering the different sections from 1 (at the top) to 4 (at the bottom)](../../../assets/images/platform_bar_anatomy.jpeg)
-
 ## Interaction
 
-The **Platform Bar** must conform to certain rules of interaction:
+The **platform bar** must conform to certain rules of interaction:
 
-- The **Platform Bar** remains fixed on screen and can be expanded or collapsed to support different workflows.
-- The **Platform Bar** remains visible across all core product views.
-- The active navigation item—marked using the [`active` prop](https://stratakit.bentley.com/docs/reference/structures/NavigationRail/#NavigationRail.Anchor.active)—always reflects the user’s current location.
-- Users can navigate between locations without losing data or interrupting in‑progress work.
-- Each navigation item has a suitable [`label`](https://stratakit.bentley.com/docs/reference/structures/NavigationRail/#NavigationRail.Anchor.label), appearing as a tooltip on hover or focus.
-- Selecting a navigation item opens a second‑level flyout that adapts to the content height.
-- Users can pin capabilities to appear always first (see BIC's prototype).
+- The **platform bar** remains fixed on screen and can be expanded or collapsed to support different workflows.
+- The **platform bar** remains visible across all core product views.
+- The active navigation item—marked using the [`active` prop](/reference/structures/NavigationRail/#NavigationRail.Link.active)—always reflects the user’s current location.
+- Users can navigate between locations without losing data or interrupting in-progress work.
+- Each navigation item has a suitable [`label`](/reference/structures/NavigationRail/#NavigationRail.Link.label), appearing as a tooltip on hover or focus.
 
 ## Navigation behavior
 
-When a user activates a navigation item belonging to the **Platform Bar**, certain behaviors are expected. Some of these behaviors must be implemented in-product, since [**Navigation Rail**](/components/navigationrail) cannot anticipate differing routing architectures.
+When a user activates a navigation item belonging to the **platform bar**, certain behaviors are expected. Some of these behaviors must be implemented in-product, since [**NavigationRail**](/components/navigationrail) cannot anticipate differing routing architectures.
 
-### Navigating screens
+In most cases, activating a **platform bar** link ([`NavigationRail.Link`](/reference/structures/NavigationRail#NavigationRail.Link)) will load a new screen. Set each link's `href` to the real URL of that screen, so the link works in a new tab and after a reload and respects browser history.
 
-In most cases, activating a **Platform Bar** link ([`NavigationRail.Anchor`](/reference/structures/NavigationRail#NavigationRail.Anchor)) will load a new screen. When using a SPA (single-page application) architecture, follow these steps to make the rerouting behavior accessible:
+When using a SPA (single-page application) architecture, use a routing library that keeps the URL in sync with the current screen. Don't switch screens with an `onClick` handler and component state. With routing configured properly, follow these steps to make the navigation behavior accessible:
 
-1. Remove the `active` prop from the [`NavigationRail.Anchor`](/reference/structures/NavigationRail#NavigationRail.Anchor) that currently has it.
-2. Apply the `active` prop to the newly clicked [`NavigationRail.Anchor`](/reference/structures/NavigationRail#NavigationRail.Anchor).
-3. Change the `<title>` text to represent the new screen. See the [advice on `title`](/guides/language-and-labels/#the-page-title) from the **Language & Labels** guide.
-4. If the new content cannot be rendered immediately, display a [**Progress**](/components/progress) component.
-5. Send focus to the **Progress** element, identifying it to screen readers.
-6. Remove the **Progress** element and reveal the content.
-7. Send focus to the main/introductory heading inside the content. This should be an `<h1>`. See the [headings advice](/guides/structure/#headings) from the **Structure** guide.
+1. Move the `active` prop to the newly clicked [`NavigationRail.Link`](/reference/structures/NavigationRail#NavigationRail.Link). This change should happen immediately upon user interaction; do _not_ wait for the new content to load or render.
+2. Change the [`<title>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/title) text to represent the new screen. See the [advice on `title`](/guides/language-and-labels/#the-page-title) from the **Language & Labels** guide.
+3. If the new content cannot be rendered immediately, display a [**LinearProgress**](/components/linearprogress) component and programmatically move focus to it.
+4. Once the content is ready, remove the progress element and reveal the content. Make sure the content has a clear introductory heading. This should be an `<h1>`. See the [headings advice](/guides/structure/#headings) from the **Structure** guide.
+5. Programmatically move focus to the main/introductory heading inside the content.
 
 :::note[Focus targets]
 
 When sending focus to a non-interactive element, such as a `<div>`, ensure it has:
 
-1. A semantic role (`<h1>` has a heading role; the **Progress** component has `role="progressbar"`).
+1. A semantic role (`<h1>` has a heading role; the **LinearProgress** component has `role="progressbar"`).
 2. The element has `tabindex="-1"`. This ensures the target element receives focus as intended.
 
 :::
 
-### Opening dialogs
+## Non-navigational actions
 
-Occasionally, a navigation action does not load another screen. Instead, it opens a [**Dialog**](/components/dialog/); a kind of screen-within-a-screen. This behavior is acceptable for things like account and app settings. However, you must ensure the following is in place:
+Occasionally, an item in the **platform bar** does not load another screen. Instead, it might open a [**Dialog**](/components/dialog/), a [**Popover**](/components/popover/), or even a [**Menu**](/components/menu/) when clicked. This behavior is acceptable for things like notifications, help links, app settings, and user avatar.
 
-1. The navigation item opening the dialog must be a [`NavigationRail.Button`](/reference/structures/NavigationRail#NavigationRail.Button). [`NavigationRail.Anchor`](/reference/structures/NavigationRail#NavigationRail.Anchor) (and the `active` prop) are not applicable.
-2. The [**Dialog**](/components/dialog/) must behave as [a modal](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/). This is the default behavior of the [**Dialog**](/components/dialog/) component.
-3. The [**Dialog**](/components/dialog/) must have a descriptive `<DialogTitle>`.
-4. The [**Dialog**](/components/dialog/), or an interactive element inside the dialog, must receive keyboard focus when the dialog is opened. By default, the outer [**Dialog**](/components/dialog/) is focused.
-5. When the [**Dialog**](/components/dialog/) is closed, keyboard focus must be returned to the [`NavigationRail.Button`](/reference/structures/NavigationRail#NavigationRail.Button) that invoked it.
+For non-navigational items, you must ensure the following is in place:
 
-## Examples
+1. The navigation item opening the dialog (or popover or menu) must be a [`NavigationRail.Button`](/reference/structures/NavigationRail#NavigationRail.Button). This component intentionally does not support an `active` prop.
+2. If using a [**Dialog**](/components/dialog/) or [**Popover**](/components/popover/), it must open on click (not hover) and be properly labeled by a descriptive [heading](/guides/structure/#headings) inside the component.
+3. The heading inside the dialog or popover, or an interactive element inside it, should receive keyboard focus when opened (see _"Focus targets"_ guidance in the previous section). By default, the outer dialog element is focused, as fallback.
+4. The user must remain on the same screen when the dialog or popover is opened and closed. The `active` prop should not change if a navigation has not happened.
 
-![Set of three example implementations from 3 Bentley products. From left to right, it’s Open X, ITS, and BIC.](../../../assets/images/platform_bar_examples.jpeg)
+Avoid mixing navigational links and non-navigational buttons in a way that confuses the user. As a general rule, non-navigational items should only be placed in the [`NavigationRail.Footer`](/reference/structures/NavigationRail#NavigationRail.Footer) to clearly separate them from primary navigation links in the [`NavigationRail.Content`](/reference/structures/NavigationRail#NavigationRail.Content).

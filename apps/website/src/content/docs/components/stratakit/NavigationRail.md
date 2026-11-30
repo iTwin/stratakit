@@ -166,7 +166,7 @@ In the example below:
 
 ## 🚫 Don't
 
-- Don't insert [**Dividers**](/components/divider/) inside a [`NavigationRail.List`](/reference/structures/NavigationRail#NavigationRail.List) or between [`NavigationRail.ListItem`s](/reference/structures/NavigationRail#NavigationRail.ListItem).
+- Don't insert [**Dividers**](/components/divider/) inside a [`NavigationRail.List`](/reference/structures/NavigationRail#NavigationRail.List).
 - Don't place important navigation items in [`NavigationRail.Footer`](/reference/structures/NavigationRail#NavigationRail.Footer).
 - Don't make multiple [`NavigationRail.Link`](/reference/structures/NavigationRail#NavigationRail.Link)s `active` at the same time.
 

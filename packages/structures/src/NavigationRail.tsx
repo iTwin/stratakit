@@ -378,7 +378,7 @@ const NavigationRailList = forwardRef<"div", NavigationRailListProps>(
 			>
 				{children ??
 					React.Children.map(items, (item) => {
-						if (!item) return null;
+						if (item == null) return null;
 						return <NavigationRailListItem>{item}</NavigationRailListItem>;
 					})}
 			</Role>

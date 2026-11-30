@@ -1,1 +1,0 @@
-import{t as e}from"./IconButton.CMThEtqh.js";import{t}from"./notifications.B0mqPYNT.js";import{fr as n}from"./chevron-down.D5wkjsyd.js";var r=n(),i=()=>(0,r.jsx)(e,{label:`Notifications`,dot:`You have unread notifications`,icon:t});export{i as default};

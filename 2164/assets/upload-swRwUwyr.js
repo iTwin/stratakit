@@ -1,0 +1,1 @@
+import{t as e}from"./upload-D_j-oumA.js";var t=`${e}#icon`;`${e}`;export{t};

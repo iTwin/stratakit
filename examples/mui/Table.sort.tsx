@@ -4,7 +4,6 @@
  *--------------------------------------------------------------------------------------------*/
 
 import * as React from "react";
-import Paper from "@mui/material/Paper";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -64,7 +63,7 @@ export default () => {
 	);
 
 	return (
-		<TableContainer render={<Paper elevation={0} />}>
+		<TableContainer>
 			<span hidden id={sortButtonDescriptionId}>
 				change sort
 			</span>

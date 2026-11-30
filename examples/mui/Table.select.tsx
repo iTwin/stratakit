@@ -5,7 +5,6 @@
 
 import * as React from "react";
 import Checkbox from "@mui/material/Checkbox";
-import Paper from "@mui/material/Paper";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -59,7 +58,7 @@ export default () => {
 	const rowCount = rows.length;
 
 	return (
-		<TableContainer render={<Paper elevation={0} />}>
+		<TableContainer>
 			<Table className={styles.table}>
 				<caption style={visuallyHidden}>
 					Selectable dessert nutrition table, {numSelected} of {rowCount} rows

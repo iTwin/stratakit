@@ -1,0 +1,1 @@
+import{t as e}from"./upload-CgafGPf5.js";var t=`${e}#icon`;`${e}`;export{t};

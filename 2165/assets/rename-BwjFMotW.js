@@ -1,0 +1,1 @@
+import{t as e}from"./rename-DdSSJ3gM.js";var t=`${e}#icon`;`${e}`;export{t};

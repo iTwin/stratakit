@@ -6,6 +6,7 @@
 :where(.MuiPaper-root) {
 	--Paper-overlay: unset !important; /* Remove background-image overlay that MUI adds in dark mode */
 	background-color: transparent;
+	transition: none; /* Remove `box-shadow` transition added by MUI */
 
 	&:where(.MuiPaper-rounded) {
 		border-radius: var(--stratakit-radius-md);

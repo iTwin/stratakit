@@ -1,1 +1,0 @@
-import{s as e}from"./disclosure-store.D_abDTF2.js";import{a as t}from"./DpKu70iZ.D0aeBj29.js";import{fr as n}from"./chevron-down.CDtYGZfN.js";var r=n();function i(n={}){let i=t(n);return(0,r.jsx)(e,{value:i,children:n.children})}export{i as t};

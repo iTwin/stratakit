@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 .MuiCard-root {
-	background-color: var(--stratakit-color-bg-elevation-base);
+	--_MuiPaper-background-color: var(--stratakit-color-bg-elevation-base);
 
 	&:where([data-_sk-actionable]) {
 		cursor: pointer;
@@ -14,7 +14,7 @@
 			&:where(:hover) {
 				background-color: color-mix(
 					in oklch,
-					var(--stratakit-color-bg-elevation-base) 100%,
+					var(--_MuiPaper-background-color) 100%,
 					var(--stratakit-color-glow-hue) var(--stratakit-color-bg-glow-base-hover-\%)
 				);
 			}

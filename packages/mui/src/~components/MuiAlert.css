@@ -9,11 +9,11 @@
 	padding-block-end: var(--stratakit-space-300);
 
 	&:where(.MuiAlert-outlined) {
-		background-color: var(--stratakit-color-bg-elevation-base);
+		--_MuiPaper-background-color: var(--stratakit-color-bg-elevation-base);
 	}
 
 	&:where(.MuiAlert-filled) {
-		background-color: var(--_MuiAlert-filled-background, revert-layer);
+		--_MuiPaper-background-color: var(--_MuiAlert-filled-background);
 	}
 
 	&:where(.MuiAlert-colorSuccess) {
@@ -30,7 +30,7 @@
 	}
 	&:where(.MuiAlert-colorError) {
 		border-color: var(--stratakit-color-border-critical-base);
-		---_MuiAlert-filled-background: var(--stratakit-color-bg-critical-transparent);
+		--_MuiAlert-filled-background: var(--stratakit-color-bg-critical-transparent);
 	}
 }
 

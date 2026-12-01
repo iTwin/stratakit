@@ -2,8 +2,6 @@
 
 ## 0.6.6
 
-### Patch Changes
-
 - [#2116](https://github.com/iTwin/stratakit/pull/2116): Renamed `NavigationRail.Anchor` to `NavigationRail.Link`. The old `NavigationRail.Anchor` has been deprecated.
 - Updated dependencies:
   - @stratakit/foundations@1.2.1

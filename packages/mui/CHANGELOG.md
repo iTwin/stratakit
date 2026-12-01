@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.4.1
+
+### Patch Changes
+
+- [#2159](https://github.com/iTwin/stratakit/pull/2159): Fixed a styling issue with the border-color of first/last selected rows in `DataGrid`.
+- [#2106](https://github.com/iTwin/stratakit/pull/2106): Updated `Autocomplete` so it forwards `size="medium"` to its input.
+- Updated dependencies:
+  - @stratakit/icons@1.1.0
+  - @stratakit/foundations@1.2.1
+
 ## 1.4.0
 
 ### Minor Changes

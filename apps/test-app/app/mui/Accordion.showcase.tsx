@@ -3,6 +3,7 @@
  * See LICENSE.md in the project root for license terms and full copyright notice.
  *--------------------------------------------------------------------------------------------*/
 import Stack from "@mui/material/Stack";
+import AccordionElevations_ from "examples/mui/Accordion._elevations.tsx";
 import AccordionMultipleOutlined_ from "examples/mui/Accordion._multiple-outlined.tsx";
 import AccordionActions from "examples/mui/Accordion.actions.tsx";
 import AccordionDecoration from "examples/mui/Accordion.decoration.tsx";
@@ -41,6 +42,7 @@ export default function AccordionExamples({
 				<AccordionMultiple />
 				<AccordionMultipleOutlined_ />
 				<AccordionVariants />
+				<AccordionElevations_ />
 			</Stack>
 		</DefaultPropsProvider>
 	);

@@ -1,0 +1,1 @@
+import{t as e}from"./chat-BGJAf_Zf.js";var t=`${e}#icon`;`${e}`;export{t};

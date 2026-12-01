@@ -1,0 +1,1 @@
+import{t as e}from"./delete-DNjk9ftT.js";var t=`${e}#icon`,n=`${e}#icon-large`;export{n,t};

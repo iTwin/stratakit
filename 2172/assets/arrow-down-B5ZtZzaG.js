@@ -1,0 +1,1 @@
+import{t as e}from"./arrow-down-AY32AXK3.js";var t=`${e}#icon`;`${e}`;export{t};

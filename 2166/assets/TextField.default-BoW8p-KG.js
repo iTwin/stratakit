@@ -1,1 +1,0 @@
-import{t as e}from"./TextField-NQKwQELA.js";import{t}from"./jsx-runtime-BjM1rHnr.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Name`});export{r as default};

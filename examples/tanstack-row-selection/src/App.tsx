@@ -6,7 +6,6 @@ import TableContainer from "@mui/material/TableContainer";
 import TableFooter from "@mui/material/TableFooter";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
-import visuallyHidden from "@mui/utils/visuallyHidden";
 import { useCreateAtom } from "@tanstack/react-store";
 import {
 	createColumnHelper,
@@ -18,9 +17,8 @@ import {
 import { makeData } from "./makeData";
 
 import type { RowSelectionState } from "@tanstack/react-table";
+import type * as React from "react";
 import type { Person } from "./makeData";
-
-import style from "./App.module.css";
 
 const features = tableFeatures({
 	rowSelectionFeature,
@@ -34,28 +32,29 @@ const columns = columnHelper.columns([
 	columnHelper.display({
 		id: "select",
 		cell: ({ row }) => {
-			const first = row.getValue("firstName") as string;
-			const last = row.getValue("lastName") as string;
+			const name = row.getValue("name") as string;
+			const inputProps = {
+				"aria-label": `Select  ${name}`,
+				"data-row-selection-checkbox": "",
+			};
 			return (
-				<label className={style.label}>
-					<span style={visuallyHidden}>
-						Select {first} {last}
-					</span>
-					<Checkbox
-						checked={row.getIsSelected()}
-						disabled={!row.getCanSelect()}
-						onChange={row.getToggleSelectedHandler({})}
-					/>
-				</label>
+				<Checkbox
+					checked={row.getIsSelected()}
+					disabled={!row.getCanSelect()}
+					onChange={row.getToggleSelectedHandler()}
+					slotProps={{ input: inputProps }}
+				/>
 			);
 		},
 	}),
-	columnHelper.accessor("firstName", {
-		header: "First Name",
-	}),
-	columnHelper.accessor((row) => row.lastName, {
-		id: "lastName",
-		header: "Last Name",
+	columnHelper.accessor((row) => `${row.firstName} ${row.lastName}`, {
+		id: "name",
+		header: "Name",
+		cell: ({ row }) => (
+			<a href="#" data-ignore-for-row-selection>
+				{row.getValue("name")}
+			</a>
+		),
 	}),
 	columnHelper.accessor("age", {
 		header: "Age",
@@ -67,12 +66,11 @@ const columns = columnHelper.columns([
 		header: "Status",
 	}),
 	columnHelper.accessor("progress", {
-		header: "Profile Progress",
+		header: "Profile",
 	}),
 ]);
 
 export default function App() {
-	// optionally, raise the selection state to your own atom
 	const rowSelectionAtom = useCreateAtom<RowSelectionState>({});
 
 	const table = useTable({
@@ -116,7 +114,10 @@ export default function App() {
 							<TableRow
 								key={row.id}
 								selected={row.getIsSelected()}
-								className={style.row}
+								// Row clicks alone aren't keyboard-accessible, but the checkbox
+								// already covers keyboard users; the click handler just makes the
+								// whole row a convenient pointer target.
+								onClick={rowSelectionClickHandler}
 							>
 								{row.getAllCells().map((cell) => {
 									return (
@@ -144,4 +145,46 @@ export default function App() {
 			</Table>
 		</TableContainer>
 	);
+}
+
+/**
+ * Treat clicking on a non-interactive area of the row the same as clicking on the selection checkbox.
+ *
+ * Areas of the row that are interactive (such as links, buttons, etc.) should be identified with
+ * the data-row-selection-ignore attribute.
+ */
+function rowSelectionClickHandler(
+	event: React.MouseEvent<HTMLTableRowElement>,
+) {
+	if ((event.target as HTMLElement).closest("[data-row-selection-ignore]")) {
+		return;
+	}
+	if (isSelectionInSingleRow()) {
+		return;
+	}
+	const checkbox = event.currentTarget.querySelector(
+		"input[data-row-selection-checkbox]",
+	);
+	if (checkbox === event.target) {
+		return;
+	}
+	const checkboxClickEvent = new MouseEvent("click", event.nativeEvent);
+	checkbox?.dispatchEvent(checkboxClickEvent);
+}
+
+/**
+ * @returns false if selection spans multiple rows, or there is no selection in the table.
+ */
+function isSelectionInSingleRow() {
+	const selection = window.getSelection();
+	if (!selection || selection.isCollapsed || selection.rangeCount === 0) {
+		return false;
+	}
+	if (selection.rangeCount > 1) {
+		return true;
+	}
+	const range = selection.getRangeAt(0);
+	const node = range.commonAncestorContainer;
+	const el = node instanceof Element ? node : node.parentElement;
+	return Boolean(el?.closest("tr"));
 }

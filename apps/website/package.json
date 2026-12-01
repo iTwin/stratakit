@@ -63,35 +63,35 @@
 		}
 	},
 	"dependencies": {
-		"@astrojs/markdown-remark": "^7.3.2",
-		"@astrojs/starlight": "^0.42.6",
+		"@astrojs/markdown-remark": "^7.3.10",
+		"@astrojs/starlight": "^0.43.2",
 		"@mui/material": "catalog:",
 		"@stratakit/bricks": "workspace:*",
 		"@stratakit/foundations": "workspace:*",
 		"@stratakit/icons": "workspace:*",
 		"@stratakit/mui": "workspace:*",
 		"@stratakit/structures": "workspace:*",
-		"astro": "^7.4.12",
+		"astro": "^7.4.13",
 		"examples": "workspace:*",
 		"react": "catalog:",
 		"react-dom": "catalog:",
 		"sharp": "^0.35.5"
 	},
 	"devDependencies": {
-		"@axe-core/playwright": "^4.13.0",
+		"@axe-core/playwright": "^4.14.1",
 		"@playwright/test": "catalog:",
 		"@types/node": "catalog:",
 		"@types/react": "catalog:",
 		"@types/react-dom": "catalog:",
 		"@types/xml2js": "^0.4.14",
-		"axe-core": "^4.14.0",
+		"axe-core": "^4.14.1",
 		"esbuild": "catalog:",
 		"github-slugger": "^2.0.0",
 		"remark-directive": "^4.0.0",
 		"ts-morph": "^28.0.0",
 		"typescript": "catalog:",
 		"unist-util-visit": "^5.1.0",
-		"wireit": "^0.14.13",
+		"wireit": "^0.15.0",
 		"xml2js": "^0.6.2"
 	}
 }

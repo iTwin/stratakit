@@ -143,6 +143,7 @@ function useNormalizedHrefBase(rawHref: string | undefined) {
 	const generatedId = React.useId();
 	const rootNode = useRootNode();
 	const inlineHref = React.useRef<string | undefined>(undefined);
+	const fetchCount = React.useRef(0);
 
 	const getClientSnapshot = () => {
 		const ownerDocument = getOwnerDocument(rootNode);
@@ -168,7 +169,7 @@ function useNormalizedHrefBase(rawHref: string | undefined) {
 			if (!cache) return () => {};
 
 			// Prefix for the inlined sprite ids. The rest is handled in `toIconHref`.
-			const prefix = `🥝${generatedId}`;
+			const prefix = `🥝${generatedId}-${fetchCount.current++}`;
 
 			// Short-circuit if the symbol is already cached.
 			if (cache.has(rawHref)) {

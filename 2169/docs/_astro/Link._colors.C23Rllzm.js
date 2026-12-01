@@ -1,0 +1,1 @@
+import{t as e}from"./Link.TI0K7sMU.js";import{t}from"./Stack.NL8fKZk0.js";import{fr as n}from"./chevron-down.ByWrgaVj.js";var r=n(),i=[`primary`,`error`,`info`,`success`,`warning`],a=()=>(0,r.jsx)(t,{direction:`row`,spacing:2,sx:{flexWrap:`wrap`},children:i.map(t=>(0,r.jsxs)(e,{color:t,href:`#${t}`,children:[t.charAt(0).toUpperCase(),t.slice(1)]},t))});export{a as default};

@@ -48,11 +48,7 @@ const columns = columnHelper.columns([
 	columnHelper.accessor((row) => `${row.firstName} ${row.lastName}`, {
 		id: "name",
 		header: "Name",
-		cell: ({ row }) => (
-			<Link href="#" data-row-selection-ignore>
-				{row.getValue("name")}
-			</Link>
-		),
+		cell: ({ row }) => <Link href="#">{row.getValue("name")}</Link>,
 	}),
 	columnHelper.accessor("age", {
 		header: "Age",

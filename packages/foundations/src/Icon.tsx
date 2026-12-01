@@ -168,9 +168,6 @@ function useNormalizedHrefBase(rawHref: string | undefined) {
 			const cache = spriteSheet[Symbol.for("🥝")]?.icons as Map<string, string>;
 			if (!cache) return () => {};
 
-			// Prefix for the inlined sprite ids. The rest is handled in `toIconHref`.
-			const prefix = `🥝${generatedId}-${fetchCount.current++}`;
-
 			// Short-circuit if the symbol is already cached.
 			if (cache.has(rawHref)) {
 				inlineHref.current = cache.get(rawHref);
@@ -200,6 +197,9 @@ function useNormalizedHrefBase(rawHref: string | undefined) {
 					if (!response.ok) {
 						throw new Error(`Failed to fetch ${resourceUrl.href}`);
 					}
+
+					// Prefix for the inlined sprite ids. The rest is handled in `toIconHref`.
+					const prefix = `🥝${generatedId}-${fetchCount.current++}`;
 
 					// Find all `<symbol>` elements from the response.
 					const svgContent = parseSvg(await response.text(), { ownerDocument });

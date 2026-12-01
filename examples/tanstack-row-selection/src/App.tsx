@@ -51,7 +51,7 @@ const columns = columnHelper.columns([
 		id: "name",
 		header: "Name",
 		cell: ({ row }) => (
-			<a href="#" data-ignore-for-row-selection>
+			<a href="#" data-row-selection-ignore>
 				{row.getValue("name")}
 			</a>
 		),

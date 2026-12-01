@@ -1,1 +1,0 @@
-import{t as e}from"./rename-DF_k9-5w.js";var t=`${e}#icon`;`${e}`;export{t};

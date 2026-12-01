@@ -1,0 +1,1 @@
+import{m as e,t}from"./disclosure-store-Bbms2DmK.js";import{t as n}from"./jsx-runtime-Bh_K4F0w.js";var r=n();function i(n={}){let i=t(n);return(0,r.jsx)(e,{value:i,children:n.children})}export{i as t};

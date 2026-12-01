@@ -1,0 +1,1 @@
+import{t as e}from"./chevron-up-CdfRu-fo.js";var t=`${e}#icon`;`${e}`;export{t};

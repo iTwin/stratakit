@@ -1,0 +1,1 @@
+import{t as e}from"./dismiss-8x3_XocS.js";var t=`${e}#icon`;`${e}`;export{t};

@@ -5,7 +5,7 @@
 
 :where(.MuiPaper-root) {
 	--Paper-overlay: unset !important; /* Remove background-image overlay that MUI adds in dark mode */
-	background-color: transparent;
+	background-color: var(--_MuiPaper-background-color, transparent);
 	transition: none; /* Remove `box-shadow` transition added by MUI */
 
 	&:where(.MuiPaper-rounded) {
@@ -18,12 +18,12 @@
 	}
 
 	&:where(.MuiPaper-elevation1, .MuiPaper-elevation2, .MuiPaper-elevation3) {
-		background-color: var(--stratakit-color-bg-page-base);
+		--_MuiPaper-background-color: var(--stratakit-color-bg-page-base);
 		box-shadow: var(--stratakit-shadow-surface-xs);
 	}
 
 	&:where(.MuiPaper-elevation4, .MuiPaper-elevation5, .MuiPaper-elevation6) {
-		background-color: var(--stratakit-color-bg-page-base);
+		--_MuiPaper-background-color: var(--stratakit-color-bg-page-base);
 		box-shadow: var(--stratakit-shadow-surface-sm);
 	}
 
@@ -35,7 +35,7 @@
 			.MuiPaper-elevation11,
 			.MuiPaper-elevation12
 		) {
-		background-color: var(--stratakit-color-bg-elevation-base);
+		--_MuiPaper-background-color: var(--stratakit-color-bg-elevation-base);
 		box-shadow: var(--stratakit-shadow-surface-md);
 	}
 
@@ -48,7 +48,7 @@
 			.MuiPaper-elevation18,
 			.MuiPaper-elevation19
 		) {
-		background-color: var(--stratakit-color-bg-elevation-level-1);
+		--_MuiPaper-background-color: var(--stratakit-color-bg-elevation-level-1);
 		box-shadow: var(--stratakit-shadow-surface-lg);
 	}
 
@@ -59,7 +59,7 @@
 			.MuiPaper-elevation23,
 			.MuiPaper-elevation24
 		) {
-		background-color: var(--stratakit-color-bg-elevation-level-2);
+		--_MuiPaper-background-color: var(--stratakit-color-bg-elevation-level-2);
 		box-shadow: var(--stratakit-shadow-surface-xl);
 	}
 	/* #endregion */

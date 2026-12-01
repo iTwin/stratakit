@@ -42,7 +42,11 @@ import { MuiDrawerPaper } from "./~components/MuiDrawer.js";
 import { MuiIconButton } from "./~components/MuiIconButton.js";
 import { MuiInputLabel } from "./~components/MuiInputLabel.js";
 import { MuiMenuList, MuiMenuListSlot } from "./~components/MuiMenu.js";
-import { MuiPopoverPaperSlot } from "./~components/MuiPopover.js";
+import {
+	MuiPopoverPaperSlot,
+	MuiPopoverRootSlot,
+	MuiPopoverTransition,
+} from "./~components/MuiPopover.js";
 import { MuiSelectInput } from "./~components/MuiSelect.js";
 import { MuiSnackbar } from "./~components/MuiSnackbar.js";
 import { MuiStepIcon } from "./~components/MuiStepper.js";
@@ -565,7 +569,9 @@ function createTheme() {
 					component: Role.div,
 					disableScrollLock: true,
 					slots: {
+						root: MuiPopoverRootSlot,
 						paper: MuiPopoverPaperSlot,
+						transition: MuiPopoverTransition,
 					},
 					slotProps: {
 						paper: { role: "dialog" },

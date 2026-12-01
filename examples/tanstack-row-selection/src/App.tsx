@@ -1,4 +1,5 @@
 import Checkbox from "@mui/material/Checkbox";
+import Link from "@mui/material/Link";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -31,29 +32,26 @@ const data = makeData(12);
 const columns = columnHelper.columns([
 	columnHelper.display({
 		id: "select",
-		cell: ({ row }) => {
-			const name = row.getValue("name") as string;
-			const inputProps = {
-				"aria-label": `Select  ${name}`,
-				"data-row-selection-checkbox": "",
-			};
-			return (
-				<Checkbox
-					checked={row.getIsSelected()}
-					disabled={!row.getCanSelect()}
-					onChange={row.getToggleSelectedHandler()}
-					slotProps={{ input: inputProps }}
-				/>
-			);
-		},
+		cell: ({ row }) => (
+			<Checkbox
+				checked={row.getIsSelected()}
+				disabled={!row.getCanSelect()}
+				onChange={row.getToggleSelectedHandler()}
+				slotProps={{
+					input: {
+						"aria-label": `Select  ${row.getValue("name")}`,
+					},
+				}}
+			/>
+		),
 	}),
 	columnHelper.accessor((row) => `${row.firstName} ${row.lastName}`, {
 		id: "name",
 		header: "Name",
 		cell: ({ row }) => (
-			<a href="#" data-row-selection-ignore>
+			<Link href="#" data-row-selection-ignore>
 				{row.getValue("name")}
-			</a>
+			</Link>
 		),
 	}),
 	columnHelper.accessor("age", {
@@ -82,6 +80,7 @@ export default function App() {
 		data,
 		getRowId: (row) => String(row.id),
 		enableRowSelection: true,
+		enableRowRangeSelection: false,
 	});
 
 	const selectedRows = Object.keys(table.state.rowSelection).length;
@@ -147,44 +146,26 @@ export default function App() {
 	);
 }
 
-/**
- * Treat clicking on a non-interactive area of the row the same as clicking on the selection checkbox.
- *
- * Areas of the row that are interactive (such as links, buttons, etc.) should be identified with
- * the data-row-selection-ignore attribute.
- */
 function rowSelectionClickHandler(
 	event: React.MouseEvent<HTMLTableRowElement>,
 ) {
-	if ((event.target as HTMLElement).closest("[data-row-selection-ignore]")) {
+	// Ignore clicks on interactive elements.  Customize selector to meet your needs
+	if ((event.target as HTMLElement).closest("a, button, [role=button]")) {
 		return;
 	}
-	if (isSelectionInSingleRow()) {
+
+	// Ignore click if text selection is being made.
+	const selection = window.getSelection();
+	if (selection && !selection.isCollapsed) {
 		return;
 	}
-	const checkbox = event.currentTarget.querySelector(
-		"input[data-row-selection-checkbox]",
+
+	const checkbox = event.currentTarget.querySelector<HTMLInputElement>(
+		"input[type=checkbox]",
 	);
 	if (checkbox === event.target) {
 		return;
 	}
-	const checkboxClickEvent = new MouseEvent("click", event.nativeEvent);
-	checkbox?.dispatchEvent(checkboxClickEvent);
-}
 
-/**
- * @returns false if selection spans multiple rows, or there is no selection in the table.
- */
-function isSelectionInSingleRow() {
-	const selection = window.getSelection();
-	if (!selection || selection.isCollapsed || selection.rangeCount === 0) {
-		return false;
-	}
-	if (selection.rangeCount > 1) {
-		return true;
-	}
-	const range = selection.getRangeAt(0);
-	const node = range.commonAncestorContainer;
-	const el = node instanceof Element ? node : node.parentElement;
-	return Boolean(el?.closest("tr"));
+	checkbox?.click();
 }

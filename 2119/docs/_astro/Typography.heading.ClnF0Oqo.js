@@ -1,0 +1,1 @@
+import{t as e}from"./Typography.DayTTJVQ.js";import{fr as t}from"./chevron-down.CDgfILBP.js";var n=t(),r=()=>(0,n.jsx)(e,{variant:`headline-md`,render:(0,n.jsx)(`h2`,{}),children:`Heading text`});export{r as default};

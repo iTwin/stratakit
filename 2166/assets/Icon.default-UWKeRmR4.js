@@ -1,0 +1,1 @@
+import{t as e}from"./layers-B5Skl5X8.js";import{t}from"./Icon-rP0mrTw-.js";import{t as n}from"./jsx-runtime-BjM1rHnr.js";var r=`${e}#icon`;`${e}`;var i=n(),a=()=>(0,i.jsx)(t,{href:r,alt:`Layers`});export{a as default};

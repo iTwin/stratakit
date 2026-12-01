@@ -1,0 +1,1 @@
+import{t as e}from"./Kbd-DB8bhHpQ.js";import{t}from"./jsx-runtime-BjM1rHnr.js";var n=t(),r=()=>(0,n.jsx)(e,{children:`A`});export{r as default};

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.1
+
+### Patch Changes
+
+- [#2169](https://github.com/iTwin/stratakit/pull/2169): Fixed an issue where `Icon` would not update when its `href` was changed to a non-HTTP URL.
+
 ## 1.2.0
 
 ### Minor Changes

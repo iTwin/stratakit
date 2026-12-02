@@ -1,0 +1,1 @@
+import{t as e}from"./upload-CACNw1hN.js";var t=`${e}#icon`;`${e}`;export{t};

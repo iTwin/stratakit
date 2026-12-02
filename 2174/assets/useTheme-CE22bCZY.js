@@ -1,0 +1,1 @@
+import"./rolldown-runtime-XKyaHtl9.js";import{st as e}from"./jsx-runtime-Bh_K4F0w.js";import{t}from"./useTheme-BgxU4eSq.js";import{o as n}from"./DefaultPropsProvider-BPIY14bv.js";e();function r(){let e=t(n);return e.$$material||e}export{r as t};

@@ -1,0 +1,1 @@
+import{t as e}from"./IconButton-DNQw63Er.js";import{t}from"./placeholder-Dq0OfelS.js";import{t as n}from"./Icon-0Mez41m9.js";import{t as r}from"./jsx-runtime-Bh_K4F0w.js";var i=r(),a=[`left`,`top`,`bottom`,`right`],o=()=>a.map(r=>(0,i.jsx)(e,{label:`${r.charAt(0).toUpperCase()}${r.slice(1)}`,labelPlacement:r,children:(0,i.jsx)(n,{href:t})},r));export{o as default};

@@ -3,7 +3,7 @@
  * See LICENSE.md in the project root for license terms and full copyright notice.
  *--------------------------------------------------------------------------------------------*/
 
-.MuiAlert-root {
+.MuiAlert-root:is(.MuiPaper-root) {
 	--_MuiPaper-border-color: var(--stratakit-color-border-neutral-base);
 	border-style: solid;
 	border-width: 1px;

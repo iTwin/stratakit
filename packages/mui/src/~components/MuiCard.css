@@ -3,7 +3,7 @@
  * See LICENSE.md in the project root for license terms and full copyright notice.
  *--------------------------------------------------------------------------------------------*/
 
-.MuiCard-root {
+.MuiCard-root:is(.MuiPaper-root) {
 	--_MuiPaper-background-color: var(--stratakit-color-bg-elevation-base);
 
 	&:where([data-_sk-actionable]) {

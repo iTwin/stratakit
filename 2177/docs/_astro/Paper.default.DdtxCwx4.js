@@ -1,1 +1,0 @@
-import{t as e}from"./Paper.AqefDzWN.js";import{xn as t}from"./chevron-down.Bh27qT-V.js";var n={paper:`_paper_1mq3b_6`},r=t(),i=()=>(0,r.jsx)(e,{className:n.paper,elevation:4});export{i as default};

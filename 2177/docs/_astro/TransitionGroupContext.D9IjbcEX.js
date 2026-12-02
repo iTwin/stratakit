@@ -1,1 +1,0 @@
-import{a as e,d as t}from"./chevron-down.Bh27qT-V.js";import{t as n}from"./react.HfYlgTZF.js";import{n as r}from"./example-embed.astro_astro_type_script_index_0_lang.Cp55b7YO.js";function i(n){let r=e(()=>a(n)).current;return r.next=n,t(r.effect),r}function a(e){let t={current:e,next:e,effect:()=>{t.current=t.next}};return t}var o=r(n()).createContext(null);export{i as n,o as t};

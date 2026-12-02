@@ -1,1 +1,0 @@
-import{g as e}from"./DefaultPropsProvider.BXXXDGf_.js";var t=e();export{t};

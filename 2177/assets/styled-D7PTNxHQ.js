@@ -1,0 +1,1 @@
+import{v as e}from"./DefaultPropsProvider-Brvhzddf.js";var t=e();export{t};

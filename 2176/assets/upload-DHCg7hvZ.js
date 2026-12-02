@@ -1,0 +1,1 @@
+import{t as e}from"./upload-Ckp-aC8d.js";var t=`${e}#icon`;`${e}`;export{t};

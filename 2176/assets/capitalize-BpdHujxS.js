@@ -1,0 +1,1 @@
+import{j as e}from"./DefaultPropsProvider-BPIY14bv.js";var t=e;export{t};

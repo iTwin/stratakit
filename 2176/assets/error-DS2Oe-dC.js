@@ -1,0 +1,1 @@
+import{t as e}from"./error-Cx74rGFh.js";var t=`${e}#icon`;`${e}`;export{t};

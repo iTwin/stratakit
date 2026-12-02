@@ -6,17 +6,19 @@
 :where(.MuiPaper-root) {
 	--Paper-overlay: unset !important; /* Remove background-image overlay that MUI adds in dark mode */
 	background-color: var(--_MuiPaper-background-color, transparent);
+	border-color: var(--_MuiPaper-border-color, var(--stratakit-color-border-page-base));
 	transition: none; /* Remove `box-shadow` transition added by MUI */
 
 	&:where(.MuiPaper-rounded) {
 		border-radius: var(--stratakit-radius-md);
 	}
 
-	/* #region Elevations */
-	&:where(.MuiPaper-elevation:not(.MuiPaper-elevation0)) {
-		border: 1px solid var(--stratakit-color-border-page-base);
+	&:where(.MuiPaper-elevation:not(.MuiPaper-elevation0), .MuiPaper-outlined) {
+		border-style: solid;
+		border-width: 1px;
 	}
 
+	/* #region Elevations */
 	&:where(.MuiPaper-elevation1, .MuiPaper-elevation2, .MuiPaper-elevation3) {
 		--_MuiPaper-background-color: var(--stratakit-color-bg-page-base);
 		box-shadow: var(--stratakit-shadow-surface-xs);
@@ -63,8 +65,4 @@
 		box-shadow: var(--stratakit-shadow-surface-xl);
 	}
 	/* #endregion */
-
-	&:where(.MuiPaper-outlined) {
-		border: 1px solid var(--stratakit-color-border-page-base);
-	}
 }

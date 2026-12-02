@@ -4,7 +4,10 @@
  *--------------------------------------------------------------------------------------------*/
 
 .MuiAlert-root {
-	border: 1px solid var(--stratakit-color-border-neutral-base);
+	--_MuiPaper-border-color: var(--stratakit-color-border-neutral-base);
+	border-style: solid;
+	border-width: 1px;
+
 	padding-block-start: var(--stratakit-space-300);
 	padding-block-end: var(--stratakit-space-300);
 
@@ -17,19 +20,19 @@
 	}
 
 	&:where(.MuiAlert-colorSuccess) {
-		border-color: var(--stratakit-color-border-positive-base);
+		--_MuiPaper-border-color: var(--stratakit-color-border-positive-base);
 		--_MuiAlert-filled-background: var(--stratakit-color-bg-positive-transparent);
 	}
 	&:where(.MuiAlert-colorInfo) {
-		border-color: var(--stratakit-color-border-info-base);
+		--_MuiPaper-border-color: var(--stratakit-color-border-info-base);
 		--_MuiAlert-filled-background: var(--stratakit-color-bg-info-transparent);
 	}
 	&:where(.MuiAlert-colorWarning) {
-		border-color: var(--stratakit-color-border-attention-base);
+		--_MuiPaper-border-color: var(--stratakit-color-border-attention-base);
 		--_MuiAlert-filled-background: var(--stratakit-color-bg-attention-transparent);
 	}
 	&:where(.MuiAlert-colorError) {
-		border-color: var(--stratakit-color-border-critical-base);
+		--_MuiPaper-border-color: var(--stratakit-color-border-critical-base);
 		--_MuiAlert-filled-background: var(--stratakit-color-bg-critical-transparent);
 	}
 }

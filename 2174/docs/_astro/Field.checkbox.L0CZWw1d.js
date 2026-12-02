@@ -1,0 +1,1 @@
+import{t as e}from"./Checkbox.ey8QmwVT.js";import{a as t,i as n,t as r}from"./Field.Bx3u2Bwl.js";import{fr as i}from"./chevron-down.C6e6Frz3.js";var a=i(),o=()=>(0,a.jsxs)(t,{children:[(0,a.jsx)(r,{render:(0,a.jsx)(e,{})}),(0,a.jsx)(n,{children:`Enable experimental features`})]});export{o as default};

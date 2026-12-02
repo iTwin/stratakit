@@ -99,7 +99,7 @@
 			"service": true
 		},
 		"test": {
-			"command": "tsx ./scripts/run-tests.ts pnpm exec playwright test",
+			"command": "node ./scripts/run-tests.ts pnpm exec playwright test",
 			"dependencies": [
 				"build",
 				"typecheck"

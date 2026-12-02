@@ -143,6 +143,7 @@ function useNormalizedHrefBase(rawHref: string | undefined) {
 	const generatedId = React.useId();
 	const rootNode = useRootNode();
 	const inlineHref = React.useRef<string | undefined>(undefined);
+	const fetchCount = React.useRef(0);
 
 	const getClientSnapshot = () => {
 		const ownerDocument = getOwnerDocument(rootNode);
@@ -166,9 +167,6 @@ function useNormalizedHrefBase(rawHref: string | undefined) {
 			// @ts-expect-error -- This is initialized in `<InlineSpriteSheet>`.
 			const cache = spriteSheet[Symbol.for("🥝")]?.icons as Map<string, string>;
 			if (!cache) return () => {};
-
-			// Prefix for the inlined sprite ids. The rest is handled in `toIconHref`.
-			const prefix = `🥝${generatedId}`;
 
 			// Short-circuit if the symbol is already cached.
 			if (cache.has(rawHref)) {
@@ -199,6 +197,9 @@ function useNormalizedHrefBase(rawHref: string | undefined) {
 					if (!response.ok) {
 						throw new Error(`Failed to fetch ${resourceUrl.href}`);
 					}
+
+					// Prefix for the inlined sprite ids. The rest is handled in `toIconHref`.
+					const prefix = `🥝${generatedId}-${fetchCount.current++}`;
 
 					// Find all `<symbol>` elements from the response.
 					const svgContent = parseSvg(await response.text(), { ownerDocument });

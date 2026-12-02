@@ -3230,6 +3230,38 @@
 		],
 		"symbols": ["icon", "icon-large"]
 	},
+	"image-size-medium": {
+		"aliases": [
+			"image",
+			"picture",
+			"photo",
+			"photograph",
+			"media",
+			"image size",
+			"resize",
+			"dimensions",
+			"medium",
+			"preview",
+			"standard"
+		],
+		"symbols": ["icon", "icon-large"]
+	},
+	"image-size-small": {
+		"aliases": [
+			"image",
+			"picture",
+			"photo",
+			"photograph",
+			"media",
+			"image size",
+			"resize",
+			"dimensions",
+			"small",
+			"thumbnail",
+			"compact"
+		],
+		"symbols": ["icon", "icon-large"]
+	},
 	"image": {
 		"aliases": [
 			"display",
@@ -5158,6 +5190,54 @@
 			"document",
 			"verify",
 			"input"
+		],
+		"symbols": ["icon", "icon-large"]
+	},
+	"skill-add": {
+		"aliases": [
+			"skill",
+			"skills",
+			"learning",
+			"learn",
+			"education",
+			"teaching",
+			"teach",
+			"training",
+			"course",
+			"lesson",
+			"study",
+			"knowledge",
+			"expertise",
+			"graduation",
+			"graduation cap",
+			"mortarboard",
+			"academy",
+			"mentoring",
+			"onboarding"
+		],
+		"symbols": ["icon", "icon-large"]
+	},
+	"skill": {
+		"aliases": [
+			"skill",
+			"skills",
+			"learning",
+			"learn",
+			"education",
+			"teaching",
+			"teach",
+			"training",
+			"course",
+			"lesson",
+			"study",
+			"knowledge",
+			"expertise",
+			"graduation",
+			"graduation cap",
+			"mortarboard",
+			"academy",
+			"mentoring",
+			"onboarding"
 		],
 		"symbols": ["icon", "icon-large"]
 	},

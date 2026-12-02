@@ -14,7 +14,7 @@
 		"lint:copyright": "tsx internal/copyright-linter.ts",
 		"prettier": "prettier . '!**/*.{js,jsx,ts,tsx,cjs,cts,mjs,mts,css,json,jsonc}' --check",
 		"test": "pnpm --filter=@stratakit/test-app --filter=@stratakit/icons --filter=internal test",
-		"changeset": "pnpx @changesets/cli@3.0.3",
+		"changeset": "pnpx @changesets/cli@3.1.0",
 		"changeset:version": "pnpm run changeset version && pnpm format",
 		"changeset:release": "pnpm run build && pnpm run changeset pack --out-dir dist/release && pnpm run changeset git-tag"
 	},

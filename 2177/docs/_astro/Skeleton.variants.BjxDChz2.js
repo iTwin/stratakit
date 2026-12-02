@@ -1,0 +1,1 @@
+import{t as e}from"./Skeleton.p3baWONO.js";import{t}from"./VisuallyHidden.BER9KWtD.js";import{xn as n}from"./chevron-down.Bh27qT-V.js";var r=n(),i=()=>(0,r.jsxs)(`div`,{style:{display:`flex`,gap:8,alignItems:`center`},children:[(0,r.jsx)(e,{variant:`object`}),(0,r.jsx)(e,{variant:`text`}),(0,r.jsx)(t,{children:`Loading…`})]});export{i as default};

@@ -1,0 +1,1 @@
+import{n as e}from"./ExampleEmbed.CiC2ll2B.js";import{t}from"./download.BVhzDGW_.js";import{N as n,xn as r}from"./chevron-down.Bh27qT-V.js";var i=`${t}#icon`;`${t}`;var a=r(),o=()=>(0,a.jsx)(e,{label:`Download`,children:(0,a.jsx)(n,{href:i})});export{o as default};

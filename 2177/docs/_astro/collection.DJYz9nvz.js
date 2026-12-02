@@ -1,0 +1,1 @@
+import{a as e,s as t}from"./collection-store._rfjRBcG.js";import{J as n,Y as r,Z as i,ht as a,xn as o}from"./chevron-down.Bh27qT-V.js";var s=o(),c=`div`,l=r(function({store:n,...r}){let i=t();return n||=i,r=a(r,t=>(0,s.jsx)(e,{value:n,children:t}),[n]),r}),u=i(function(e){let t=l(e);return n(c,t)});export{u as t};

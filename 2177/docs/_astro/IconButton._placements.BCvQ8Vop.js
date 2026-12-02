@@ -1,0 +1,1 @@
+import{n as e}from"./ExampleEmbed.CiC2ll2B.js";import{t}from"./placeholder.BxbYe9A-.js";import{N as n,xn as r}from"./chevron-down.Bh27qT-V.js";var i=r(),a=[`left`,`top`,`bottom`,`right`],o=()=>a.map(r=>(0,i.jsx)(e,{label:`${r.charAt(0).toUpperCase()}${r.slice(1)}`,labelPlacement:r,children:(0,i.jsx)(n,{href:t})},r));export{o as default};

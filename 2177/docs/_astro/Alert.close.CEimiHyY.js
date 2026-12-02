@@ -1,0 +1,1 @@
+import{t as e}from"./Alert.Dn7h7GDT.js";import{xn as t}from"./chevron-down.Bh27qT-V.js";var n=t(),r=()=>(0,n.jsx)(e,{severity:`error`,onClose:()=>{},children:`The request was not approved.`});export{r as default};

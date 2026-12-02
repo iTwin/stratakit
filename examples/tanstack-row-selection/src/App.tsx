@@ -146,7 +146,9 @@ function rowSelectionClickHandler(
 	event: React.MouseEvent<HTMLTableRowElement>,
 ) {
 	// Ignore clicks on interactive elements.  Customize selector to meet your needs
-	if ((event.target as HTMLElement).closest("a, button, [role=button]")) {
+	if (
+		(event.target as HTMLElement).closest("a, button, [role=button], input")
+	) {
 		return;
 	}
 
@@ -159,9 +161,5 @@ function rowSelectionClickHandler(
 	const checkbox = event.currentTarget.querySelector<HTMLInputElement>(
 		"input[type=checkbox]",
 	);
-	if (checkbox === event.target) {
-		return;
-	}
-
 	checkbox?.click();
 }

@@ -1,1 +1,0 @@
-import{r as e}from"./rolldown-runtime-XKyaHtl9.js";import{G as t,b as n}from"./DefaultPropsProvider-Brvhzddf.js";import{st as r}from"./jsx-runtime-Bh_K4F0w.js";var i=e(r(),1);function a(e){return Object.keys(e).length===0}function o(e=null){let n=i.useContext(t);return!n||a(n)?e:n}var s=n();function c(e=s){return o(e)}export{o as n,c as t};

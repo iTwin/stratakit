@@ -28,38 +28,25 @@ The **platform bar** must conform to certain rules of interaction:
 - Users can navigate between locations without losing data or interrupting in-progress work.
 - Each navigation item has a suitable [`label`](/reference/structures/NavigationRail/#NavigationRail.Link.label), appearing as a tooltip on hover or focus.
 
-## Navigation behavior
-
-When a user activates a navigation item belonging to the **platform bar**, certain behaviors are expected. Some of these behaviors must be implemented in-product, since [**NavigationRail**](/components/navigationrail) cannot anticipate differing routing architectures.
+## Routing
 
 In most cases, activating a **platform bar** link ([`NavigationRail.Link`](/reference/structures/NavigationRail#NavigationRail.Link)) will load a new screen. Set each link's `href` to the real URL of that screen, so the link works in a new tab and after a reload and respects browser history.
 
 When using a SPA (single-page application) architecture, use a routing library that keeps the URL in sync with the current screen. Don't switch screens with an `onClick` handler and component state. With routing configured properly, follow these steps to make the navigation behavior accessible:
 
-1. Move the `active` prop to the newly clicked [`NavigationRail.Link`](/reference/structures/NavigationRail#NavigationRail.Link). This change should happen immediately upon user interaction; do _not_ wait for the new content to load or render.
-2. Change the [`<title>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/title) text to represent the new screen. See the [advice on `title`](/guides/language-and-labels/#the-page-title) from the **Language & Labels** guide.
-3. If the new content cannot be rendered immediately, display a [**LinearProgress**](/components/linearprogress) component and programmatically move focus to it.
-4. Once the content is ready, remove the progress element and reveal the content. Make sure the content has a clear introductory heading. This should be an `<h1>`. See the [headings advice](/guides/structure/#headings) from the **Structure** guide.
+1. Move the `active` prop to the new link immediately upon user interaction; do _not_ wait for the new content to load or render.
+2. Change the [`<title>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/title) to represent the new screen. See the [advice on `title`](/guides/language-and-labels/#the-page-title) from the **Language & Labels** guide.
+3. If the new content is still loading after a short delay, show a [**LinearProgress**](/components/linearprogress) and programmatically move focus to it. Don't show progress for a navigation that finishes quickly.
+4. When the content is ready, remove the progress indicator and show the content. Start the content with an `<h1>`. See [headings](/guides/structure/#headings) in the **Structure** guide.
 5. Programmatically move focus to the main/introductory heading inside the content.
+
+Don't move focus for the very first page load. Focus naturally starts at the top of the document, so that the skip link comes first.
 
 :::note[Focus targets]
 
 When sending focus to a non-interactive element, such as a `<div>`, ensure it has:
 
 1. A semantic role (`<h1>` has a heading role; the **LinearProgress** component has `role="progressbar"`).
-2. The element has `tabindex="-1"`. This ensures the target element receives focus as intended.
+2. `tabindex="-1"`, so that it can be programmatically focused.
 
 :::
-
-## Non-navigational actions
-
-Occasionally, an item in the **platform bar** does not load another screen. Instead, it might open a [**Dialog**](/components/dialog/), a [**Popover**](/components/popover/), or even a [**Menu**](/components/menu/) when clicked. This behavior is acceptable for things like notifications, help links, app settings, and user avatar.
-
-For non-navigational items, you must ensure the following is in place:
-
-1. The navigation item opening the dialog (or popover or menu) must be a [`NavigationRail.Button`](/reference/structures/NavigationRail#NavigationRail.Button). This component intentionally does not support an `active` prop.
-2. If using a [**Dialog**](/components/dialog/) or [**Popover**](/components/popover/), it must open on click (not hover) and be properly labeled by a descriptive [heading](/guides/structure/#headings) inside the component.
-3. The heading inside the dialog or popover, or an interactive element inside it, should receive keyboard focus when opened (see _"Focus targets"_ guidance in the previous section). By default, the outer dialog element is focused, as fallback.
-4. The user must remain on the same screen when the dialog or popover is opened and closed. The `active` prop should not change if a navigation has not happened.
-
-Avoid mixing navigational links and non-navigational buttons in a way that confuses the user. As a general rule, non-navigational items should only be placed in the [`NavigationRail.Footer`](/reference/structures/NavigationRail#NavigationRail.Footer) to clearly separate them from primary navigation links in the [`NavigationRail.Content`](/reference/structures/NavigationRail#NavigationRail.Content).

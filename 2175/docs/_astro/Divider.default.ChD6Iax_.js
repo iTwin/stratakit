@@ -1,0 +1,1 @@
+import{t as e}from"./Divider.B42FORM7.js";import{fr as t}from"./chevron-down.DB-7hgUV.js";var n=t(),r=()=>(0,n.jsx)(e,{});export{r as default};

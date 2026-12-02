@@ -1,0 +1,1 @@
+import{t as e}from"./placeholder.Bc5PSGp4.js";var t=`${e}#icon`;`${e}`;export{t};

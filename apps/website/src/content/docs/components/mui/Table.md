@@ -38,7 +38,7 @@ Use a [**Checkbox**](/components/checkbox) within the **Table**'s first column t
 Placing a "select all" checkbox within the column header is not recommended.
 :::
 
-This is also an example of [row selection using Tanstack](https://stackblitz.com/github/itwin/stratakit/tree/examples/examples/tanstack-row-selection).
+This is also an example of [row selection using TanStack Table](#tanstack-table).
 
 ### Sorting
 
@@ -50,7 +50,7 @@ This example is adapted from the [MUI Table Sorting example](https://mui.com/mat
 
 ::example{src="mui/Table.sort" min-height="425px"}
 
-There is also an example of [sorting using Tanstack](https://stackblitz.com/github/itwin/stratakit/tree/examples/examples/tanstack-sorting).
+There is also an example of [sorting using TanStack Table](#tanstack-table).
 
 ### Number Alignment
 
@@ -62,15 +62,13 @@ When creating a table that has number values it is often desirable for the user 
 
 ::example{src="mui/Table.numberAlignment" min-height="500px"}
 
-### Tanstack
+### TanStack Table
 
-The **Table** component can also be integrated with the [Tanstack Table](https://tanstack.com/table/latest) library to build highly customizable and feature rich tables. This allows you to leverage the power data management capability of Tanstack Table while retaining the visual appearance of StrataKit.
+The **Table** component can also be integrated with the [TanStack Table](https://tanstack.com/table/latest) library to build highly customizable and feature rich tables. This allows you to leverage the power data management capability of Tantack Table while retaining the visual appearance of StrataKit.
 
-Examples
-
-- [Row Selection](https://stackblitz.com/github/itwin/stratakit/tree/examples/examples/tanstack-row-selection)
-- [Sorting](https://stackblitz.com/github/itwin/stratakit/tree/examples/examples/tanstack-sorting)
-- [Virtualization](https://stackblitz.com/github/itwin/stratakit/tree/examples/examples/tanstack-virtualization)
+- [Row Selection](https://stackblitz.com/github/itwin/stratakit/tree/examples/examples/tanstack-row-selection?file=src%2FApp.tsx)
+- [Sorting](https://stackblitz.com/github/itwin/stratakit/tree/examples/examples/tanstack-sorting?file=src%2FApp.tsx)
+- [Virtualization](https://stackblitz.com/github/itwin/stratakit/tree/examples/examples/tanstack-virtualization?file=src%2FApp.tsx)
 
 ## API reference
 

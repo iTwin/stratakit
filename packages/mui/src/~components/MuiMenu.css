@@ -56,6 +56,10 @@
 	--_MuiMenuItem-color: var(--✨color-text--default);
 	--_MuiMenuItem-height: var(--✨size--medium);
 
+	&:where(button) {
+		inline-size: 100%;
+	}
+
 	:where(.MuiMenu-list.MuiList-dense) &,
 	&:where([data-_sk-dense]) {
 		font-size: var(--stratakit-font-size-body-sm);

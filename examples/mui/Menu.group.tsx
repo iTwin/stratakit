@@ -29,64 +29,15 @@ export default () => {
 			>
 				Group menu
 			</Button>
-			<Menu
-				anchorEl={anchorEl}
-				open={open}
-				onClose={handleClose}
-				slotProps={{
-					list: {
-						render: <div />,
-					},
-				}}
-			>
+			<Menu anchorEl={anchorEl} open={open} onClose={handleClose}>
 				<MenuGroup label="Group 1">
-					<MenuItem
-						onClick={handleClose}
-						role="menuitem"
-						render={<button />}
-						nativeButton
-						style={{ inlineSize: "100%" }}
-					>
-						Item 1
-					</MenuItem>
-					<MenuItem
-						onClick={handleClose}
-						role="menuitem"
-						render={<button />}
-						nativeButton
-						style={{ inlineSize: "100%" }}
-					>
-						Item 2
-					</MenuItem>
-					<MenuItem
-						onClick={handleClose}
-						role="menuitem"
-						render={<button />}
-						nativeButton
-						style={{ inlineSize: "100%" }}
-					>
-						Item 3
-					</MenuItem>
+					<MenuItem onClick={handleClose}>Item 1</MenuItem>
+					<MenuItem onClick={handleClose}>Item 2</MenuItem>
+					<MenuItem onClick={handleClose}>Item 3</MenuItem>
 				</MenuGroup>
 				<MenuGroup label="Group 2">
-					<MenuItem
-						onClick={handleClose}
-						role="menuitem"
-						render={<button />}
-						nativeButton
-						style={{ inlineSize: "100%" }}
-					>
-						Item 4
-					</MenuItem>
-					<MenuItem
-						onClick={handleClose}
-						role="menuitem"
-						render={<button />}
-						nativeButton
-						style={{ inlineSize: "100%" }}
-					>
-						Item 5
-					</MenuItem>
+					<MenuItem onClick={handleClose}>Item 4</MenuItem>
+					<MenuItem onClick={handleClose}>Item 5</MenuItem>
 				</MenuGroup>
 			</Menu>
 		</>

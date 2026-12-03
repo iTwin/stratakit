@@ -1,0 +1,1 @@
+import{t as e}from"./chat-DmNOVO_b.js";var t=`${e}#icon`;`${e}`;export{t};

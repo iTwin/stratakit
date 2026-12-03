@@ -1,0 +1,1 @@
+import{a as e,i as t,n,t as r}from"./Field.BQkCixs6.js";import{n as i}from"./TextBox.teUCF6IL.js";import{fr as a}from"./chevron-down.LaaS6Lne.js";var o=a(),s=()=>(0,o.jsxs)(e,{children:[(0,o.jsx)(t,{children:`Bio`}),(0,o.jsx)(n,{children:`Tell us a little about yourself.`}),(0,o.jsx)(r,{render:(0,o.jsx)(i,{})})]});export{s as default};

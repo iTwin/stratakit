@@ -10,11 +10,7 @@ import styles from "./Paper.elevation.module.css";
 
 export default () => {
 	return (
-		<Stack
-			spacing={2}
-			direction="row"
-			sx={{ alignItems: "center", inlineSize: "100%" }}
-		>
+		<Stack spacing={2} direction="row" className={styles.stack}>
 			{/* One elevation per shadow/surface token range: xs, sm, md, lg, xl */}
 			{[0, 1, 4, 8, 16, 24].map((elevation) => (
 				<Paper key={elevation} className={styles.paper} elevation={elevation}>

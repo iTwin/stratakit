@@ -3,6 +3,11 @@
  * See LICENSE.md in the project root for license terms and full copyright notice.
  *--------------------------------------------------------------------------------------------*/
 
+.stack {
+	align-items: center;
+	inline-size: 100%;
+}
+
 .paper {
 	text-align: center;
 	align-content: center;

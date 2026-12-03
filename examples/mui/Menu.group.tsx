@@ -39,10 +39,7 @@ export default () => {
 					},
 				}}
 			>
-				<div role="group" aria-label="Group 1">
-					<ListItem aria-hidden="true" render={<div />}>
-						Group 1
-					</ListItem>
+				<MenuGroup label="Group 1">
 					<MenuItem
 						onClick={handleClose}
 						role="menuitem"
@@ -70,11 +67,8 @@ export default () => {
 					>
 						Item 3
 					</MenuItem>
-				</div>
-				<div role="group" aria-label="Group 2">
-					<ListItem aria-hidden="true" render={<div />}>
-						Group 2
-					</ListItem>
+				</MenuGroup>
+				<MenuGroup label="Group 2">
 					<MenuItem
 						onClick={handleClose}
 						role="menuitem"
@@ -93,8 +87,25 @@ export default () => {
 					>
 						Item 5
 					</MenuItem>
-				</div>
+				</MenuGroup>
 			</Menu>
 		</>
 	);
 };
+
+interface MenuGroupProps {
+	label: string;
+	children?: React.ReactNode;
+}
+
+function MenuGroup(props: MenuGroupProps) {
+	const id = React.useId();
+	return (
+		<div role="group" aria-labelledby={id}>
+			<ListItem id={id} aria-hidden="true" render={<div />}>
+				{props.label}
+			</ListItem>
+			{props.children}
+		</div>
+	);
+}

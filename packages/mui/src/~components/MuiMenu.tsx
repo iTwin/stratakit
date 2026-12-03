@@ -34,27 +34,30 @@ const MuiMenuListSlot = forwardRef<"div", MuiMenuListSlotProps>(
 
 		return (
 			<ThemeProvider<Theme>
-				theme={(outerTheme) => ({
-					...outerTheme,
-					components: {
-						...outerTheme.components,
-						MuiMenuList: {
-							...outerTheme.components?.MuiMenuList,
-							defaultProps: {
-								...outerTheme.components?.MuiMenuList?.defaultProps,
-								component: Role.div,
+				theme={(outerTheme) => {
+					if (props.role !== "menu") return outerTheme;
+					return {
+						...outerTheme,
+						components: {
+							...outerTheme.components,
+							MuiMenuList: {
+								...outerTheme.components?.MuiMenuList,
+								defaultProps: {
+									...outerTheme.components?.MuiMenuList?.defaultProps,
+									component: Role.div,
+								},
+							},
+							MuiMenuItem: {
+								...outerTheme.components?.MuiMenuItem,
+								defaultProps: {
+									...outerTheme.components?.MuiMenuItem?.defaultProps,
+									component: Role.button,
+									nativeButton: true,
+								},
 							},
 						},
-						MuiMenuItem: {
-							...outerTheme.components?.MuiMenuItem,
-							defaultProps: {
-								...outerTheme.components?.MuiMenuItem?.defaultProps,
-								component: Role.button,
-								nativeButton: true,
-							},
-						},
-					},
-				})}
+					};
+				}}
 			>
 				<MenuList
 					{...props}

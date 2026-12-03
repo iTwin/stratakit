@@ -1,0 +1,41 @@
+/*---------------------------------------------------------------------------------------------
+ * Copyright (c) Bentley Systems, Incorporated. All rights reserved.
+ * See LICENSE.md in the project root for license terms and full copyright notice.
+ *--------------------------------------------------------------------------------------------*/
+
+.menuGroup {
+	/* Full-bleed dividers before and after each group */
+	&::before,
+	&::after {
+		content: "";
+		display: block;
+		color: var(--stratakit-color-border-page-base);
+		block-size: 1px;
+		border-image: linear-gradient(currentColor 0 0) fill 0 / 1 / 0 100cqi;
+		margin-block-start: var(--stratakit-space-100);
+		margin-block-end: var(--stratakit-space-100);
+	}
+
+	/* Removes redundant dividers from the very first/last group and between adjacent groups */
+	&:where(:nth-child(1 of :is(.menuGroup, [role="menuitem"])))::before,
+	&:where(:not(:has(+ [role="menuitem"])))::after {
+		content: unset;
+	}
+
+	@supports not selector(:has(+ *)) {
+		/* Remove dividers between adjacent groups for browsers that do not support :has() */
+		&:where(& + .menuGroup) {
+			&::before {
+				content: unset;
+			}
+		}
+	}
+}
+
+.menuGroupLabel {
+	min-block-size: 2rem;
+	padding-inline: var(--stratakit-space-200);
+
+	color: var(--stratakit-color-text-neutral-secondary);
+	font-weight: 500;
+}

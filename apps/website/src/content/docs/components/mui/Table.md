@@ -38,7 +38,7 @@ Use a [**Checkbox**](/components/checkbox) within the **Table**'s first column t
 Placing a "select all" checkbox within the column header is not recommended.
 :::
 
-This is also an example of [row selection using TanStack Table](#tanstack-table).
+There is also an example of [row selection using TanStack Table](#tanstack-table).
 
 ### Sorting
 
@@ -64,7 +64,7 @@ When creating a table that has number values it is often desirable for the user 
 
 ### TanStack Table
 
-The **Table** component can also be integrated with the [TanStack Table](https://tanstack.com/table/latest) library to build highly customizable and feature rich tables. This allows you to leverage the power data management capability of Tantack Table while retaining the visual appearance of StrataKit.
+The **Table** component can also be integrated with the [TanStack Table](https://tanstack.com/table/latest) library to build highly customizable and feature rich tables. This allows you to leverage the power data management capability of TanStack Table while retaining the visual appearance of StrataKit.
 
 - [Row Selection](https://stackblitz.com/github/itwin/stratakit/tree/examples/examples/tanstack-row-selection?file=src%2FApp.tsx)
 - [Sorting](https://stackblitz.com/github/itwin/stratakit/tree/examples/examples/tanstack-sorting?file=src%2FApp.tsx)

@@ -59,7 +59,7 @@ body:
         Please provide version information and environment details.
         This helps us reproduce the issue.
       placeholder: |
-        - @stratakit/mui 1.4.0
+        - @stratakit/mui 1.4.1
         - @mui/material 9.6.0
         - react 19.3.0
         - Browsers: Chrome 156, Safari 27

@@ -1,0 +1,1 @@
+import{t as e}from"./error.1swnUl8J.js";import{fr as t,wt as n}from"./chevron-down.D47wws3A.js";var r={icon:`_icon_18p5z_6`},i=t(),a=()=>(0,i.jsx)(n,{className:r.icon,href:e});export{a as default};

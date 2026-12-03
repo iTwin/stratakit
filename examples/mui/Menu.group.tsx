@@ -29,18 +29,17 @@ export default () => {
 				endIcon={<Icon href={open ? svgChevronUp : svgChevronDown} />}
 				onClick={(event) => setAnchorEl(event.currentTarget)}
 			>
-				Group menu
+				User actions
 			</Button>
 			<Menu anchorEl={anchorEl} open={open} onClose={handleClose}>
-				<MenuGroup label="Group 1">
-					<MenuItem onClick={handleClose}>Item 1</MenuItem>
-					<MenuItem onClick={handleClose}>Item 2</MenuItem>
-					<MenuItem onClick={handleClose}>Item 3</MenuItem>
+				<MenuItem onClick={handleClose}>Profile</MenuItem>
+				<MenuItem onClick={handleClose}>My account</MenuItem>
+				<MenuGroup label="Help">
+					<MenuItem onClick={handleClose}>Documentation</MenuItem>
+					<MenuItem onClick={handleClose}>Support</MenuItem>
+					<MenuItem onClick={handleClose}>AI chat</MenuItem>
 				</MenuGroup>
-				<MenuGroup label="Group 2">
-					<MenuItem onClick={handleClose}>Item 4</MenuItem>
-					<MenuItem onClick={handleClose}>Item 5</MenuItem>
-				</MenuGroup>
+				<MenuItem onClick={handleClose}>Logout</MenuItem>
 			</Menu>
 		</>
 	);

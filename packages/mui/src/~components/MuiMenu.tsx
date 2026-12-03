@@ -35,7 +35,8 @@ const MuiMenuListSlot = forwardRef<"div", MuiMenuListSlotProps>(
 		return (
 			<ThemeProvider<Theme>
 				theme={(outerTheme) => {
-					if (props.role !== "menu") return outerTheme;
+					// Change default elements only for `role="menu"` and `role="menuitem"`.
+					if ((props.role ?? "menu") !== "menu") return outerTheme;
 					return {
 						...outerTheme,
 						components: {

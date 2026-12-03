@@ -1,1 +1,0 @@
-import{t as e}from"./Checkbox.CH20pVfa.js";import{a as t,i as n,t as r}from"./Field.BMU40cl7.js";import{fr as i}from"./chevron-down.Cbb1Zzyf.js";var a=i(),o=()=>(0,a.jsxs)(t,{children:[(0,a.jsx)(r,{render:(0,a.jsx)(e,{})}),(0,a.jsx)(n,{children:`Don’t show again`})]});export{o as default};

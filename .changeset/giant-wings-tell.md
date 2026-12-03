@@ -2,4 +2,4 @@
 "@stratakit/mui": minor
 ---
 
-Style `role="group"` elements within the [`Menu`](https://mui.com/material-ui/api/menu/) component to support grouping of items.
+Add support for `divider` prop of [`MenuItem`](https://mui.com/material-ui/api/menu-item/) component. This is useful for visually separating groups of menu items.

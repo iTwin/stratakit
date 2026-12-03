@@ -33,11 +33,15 @@ export default () => {
 			</Button>
 			<Menu anchorEl={anchorEl} open={open} onClose={handleClose}>
 				<MenuItem onClick={handleClose}>Profile</MenuItem>
-				<MenuItem onClick={handleClose}>My account</MenuItem>
+				<MenuItem onClick={handleClose} divider>
+					My account
+				</MenuItem>
 				<MenuGroup label="Help">
 					<MenuItem onClick={handleClose}>Documentation</MenuItem>
 					<MenuItem onClick={handleClose}>Support</MenuItem>
-					<MenuItem onClick={handleClose}>AI chat</MenuItem>
+					<MenuItem onClick={handleClose} divider>
+						AI chat
+					</MenuItem>
 				</MenuGroup>
 				<MenuItem onClick={handleClose}>Logout</MenuItem>
 			</Menu>

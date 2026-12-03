@@ -1,1 +1,0 @@
-import{t as e}from"./Spinner.DknGzaaK.js";import{fr as t}from"./chevron-down.pw9CDAH5.js";var n=t(),r=()=>(0,n.jsx)(e,{});export{r as default};

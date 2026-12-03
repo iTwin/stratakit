@@ -8,8 +8,6 @@ import Button from "@mui/material/Button";
 import ListItem from "@mui/material/ListItem";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
-import Typography from "@mui/material/Typography";
-import { visuallyHidden } from "@mui/utils";
 import { svgChevronDown } from "@stratakit/icons/chevron-down";
 import { svgChevronUp } from "@stratakit/icons/chevron-up";
 import { Icon } from "@stratakit/mui";
@@ -62,15 +60,6 @@ export default () => {
 						style={{ inlineSize: "100%" }}
 					>
 						Item 2
-						<Typography
-							render={<kbd />}
-							style={{
-								marginLeft: "auto",
-							}}
-						>
-							<span aria-hidden="true">⌘+X</span>
-							<span style={visuallyHidden}>Command+X</span>
-						</Typography>
 					</MenuItem>
 					<MenuItem
 						onClick={handleClose}

@@ -47,6 +47,12 @@ Make sure the triggering button starts with a predictable label that stays consi
 
 :::
 
+### Groups
+
+To group related menu items together, wrap them in an element with `role="group"` attribute. Each group should be labelled to help users understand the purpose or category of items within it.
+
+::example{src="mui/Menu.group"}
+
 ## ✅ Do
 
 - Consider adding a chevron icon to the element that triggers a **Menu**. This helps indicate to users that the element reveals additional actions, rather than performing an immediate action itself.

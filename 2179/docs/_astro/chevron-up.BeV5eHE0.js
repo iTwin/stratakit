@@ -1,0 +1,1 @@
+var e=`/2179/docs/_astro/chevron-up.BlPTbJpD.svg`,t=`${e}#icon`;`${e}`;export{t};

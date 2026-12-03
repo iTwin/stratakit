@@ -1,1 +1,0 @@
-import{y as e}from"./DefaultPropsProvider-BbVPKyEs.js";var t=e();export{t};

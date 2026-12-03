@@ -1,1 +1,0 @@
-import{S as e,x as t}from"./DefaultPropsProvider-BbVPKyEs.js";function n(t){return e(`MuiListItemText`,t)}var r=t(`MuiListItemText`,[`root`,`multiline`,`dense`,`inset`,`primary`,`secondary`]);export{r as n,n as t};

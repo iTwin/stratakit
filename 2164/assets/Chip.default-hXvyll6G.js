@@ -1,1 +1,0 @@
-import{t as e}from"./Chip-CpTpnrOn.js";import{t}from"./jsx-runtime-znEIPLWF.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Default Chip`});export{r as default};

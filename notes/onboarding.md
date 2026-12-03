@@ -7,10 +7,10 @@ Welcome to StrataKit! Before starting work, new team members and contractors sho
 
 ## Required reading
 
-Read these documents in order:
+Read these resources in order:
 
 1. [README](../README.md): what StrataKit is and how the monorepo is organized.
-2. [Documentation site](https://stratakit.bentley.com/): the public-facing documentation site. Familiarize yourself with StrataKit from a consumer's perspective.
+2. [Documentation site](https://stratakit.bentley.com/): the public-facing docs. Familiarize yourself with StrataKit from a consumer's perspective.
 3. [Engineering principles](./principles.md): the values that guide every decision.
 4. [Contributing guide](../CONTRIBUTING.md): environment setup, commands, and workflow.
 5. [Style guide](./STYLEGUIDE.md): project coding conventions and best practices.
@@ -21,7 +21,7 @@ Read these documents in order:
 ## Access and accounts
 
 - A GitHub account with access to the [iTwin org](https://github.com/iTwin/). If you don't have org access yet, ask a [core team member](../README.md#core-team) for instructions.
-- Ask a [core team member](../README.md#core-team) to add you to the [StrataKit GitHub team](https://github.com/orgs/iTwin/teams/stratakit) and [StrataKit developers subteam](https://github.com/orgs/iTwin/teams/stratakit-developers). This will grant you the correct permissions and will auto-assign PR reviews.
+- Ask a [core team member](../README.md#core-team) to add you to the [StrataKit GitHub team](https://github.com/orgs/iTwin/teams/stratakit) and [StrataKit developers subteam](https://github.com/orgs/iTwin/teams/stratakit-developers). This grants you the correct permissions and enables auto-assignment of PR reviews.
 - Familiarize yourself with the [issues](https://github.com/iTwin/stratakit/issues), [project board](https://github.com/orgs/iTwin/projects/52), and [discussions](https://github.com/iTwin/stratakit/discussions).
 
 ## Set up your development environment

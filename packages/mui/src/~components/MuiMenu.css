@@ -122,3 +122,39 @@
 		opacity: 1;
 	}
 }
+
+[role="group"] {
+	--✨divider-thickness: 1px;
+	--✨divider-spacing: var(--stratakit-space-100);
+	--✨divider-color: var(--stratakit-color-border-page-base);
+	--✨divider-border-image: linear-gradient(currentColor 0 0) fill 0 / 1 / 0 100cqi;
+
+	:where(.MuiMenu-list) & {
+		/* Full-bleed dividers before and after each group */
+		&::before,
+		&::after {
+			display: block;
+			content: "";
+			color: var(--✨divider-color);
+			block-size: var(--✨divider-thickness);
+			border-image: var(--✨divider-border-image);
+			margin-block-start: var(--✨divider-spacing);
+			margin-block-end: var(--✨divider-spacing);
+		}
+
+		/* Removes redundant dividers from the very first/last group and between adjacent groups */
+		&:where(:nth-child(1 of :is([role="group"], .MuiMenuItem-root)))::before,
+		&:where(:not(:has(+ .MuiMenuItem-root)))::after {
+			content: unset;
+		}
+
+		@supports not selector(:has(+ *)) {
+			/* Remove dividers between adjacent groups for browsers that do not support :has() */
+			&:where(& + [role="group"]) {
+				&::before {
+					content: unset;
+				}
+			}
+		}
+	}
+}

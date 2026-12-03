@@ -54,7 +54,7 @@ interface MenuGroupProps {
 function MenuGroup(props: MenuGroupProps) {
 	const id = React.useId();
 	return (
-		<div className={styles.menuGroup} role="group" aria-labelledby={id}>
+		<div role="group" aria-labelledby={id}>
 			<ListItem
 				className={styles.menuGroupLabel}
 				id={id}

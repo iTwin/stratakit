@@ -1,0 +1,1 @@
+import{t as e}from"./info-CPR2Nuiy.js";var t=`${e}#icon`;`${e}`;export{t};

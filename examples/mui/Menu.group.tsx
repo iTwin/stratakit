@@ -31,11 +31,36 @@ export default () => {
 			>
 				Group menu
 			</Button>
-			<Menu anchorEl={anchorEl} open={open} onClose={handleClose}>
+			<Menu
+				anchorEl={anchorEl}
+				open={open}
+				onClose={handleClose}
+				slotProps={{
+					list: {
+						render: <div />,
+					},
+				}}
+			>
 				<div role="group" aria-label="Group 1">
-					<ListItem aria-hidden="true">Group 1</ListItem>
-					<MenuItem onClick={handleClose}>Item 1</MenuItem>
-					<MenuItem onClick={handleClose}>
+					<ListItem aria-hidden="true" render={<div />}>
+						Group 1
+					</ListItem>
+					<MenuItem
+						onClick={handleClose}
+						role="menuitem"
+						render={<button />}
+						nativeButton
+						style={{ inlineSize: "100%" }}
+					>
+						Item 1
+					</MenuItem>
+					<MenuItem
+						onClick={handleClose}
+						role="menuitem"
+						render={<button />}
+						nativeButton
+						style={{ inlineSize: "100%" }}
+					>
 						Item 2
 						<Typography
 							render={<kbd />}
@@ -47,12 +72,38 @@ export default () => {
 							<span style={visuallyHidden}>Command+X</span>
 						</Typography>
 					</MenuItem>
-					<MenuItem onClick={handleClose}>Item 3</MenuItem>
+					<MenuItem
+						onClick={handleClose}
+						role="menuitem"
+						render={<button />}
+						nativeButton
+						style={{ inlineSize: "100%" }}
+					>
+						Item 3
+					</MenuItem>
 				</div>
 				<div role="group" aria-label="Group 2">
-					<ListItem aria-hidden="true">Group 2</ListItem>
-					<MenuItem onClick={handleClose}>Item 4</MenuItem>
-					<MenuItem onClick={handleClose}>Item 5</MenuItem>
+					<ListItem aria-hidden="true" render={<div />}>
+						Group 2
+					</ListItem>
+					<MenuItem
+						onClick={handleClose}
+						role="menuitem"
+						render={<button />}
+						nativeButton
+						style={{ inlineSize: "100%" }}
+					>
+						Item 4
+					</MenuItem>
+					<MenuItem
+						onClick={handleClose}
+						role="menuitem"
+						render={<button />}
+						nativeButton
+						style={{ inlineSize: "100%" }}
+					>
+						Item 5
+					</MenuItem>
 				</div>
 			</Menu>
 		</>

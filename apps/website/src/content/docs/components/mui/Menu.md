@@ -12,6 +12,8 @@ links:
 
 - Restyled using StrataKit's visual language.
 - Removed [`role="dialog"`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/dialog_role) semantics from the [`paper`](https://mui.com/material-ui/api/menu/#Menu-css-MuiMenu-paper) slot.
+- Changed underlying element of [`list`](https://mui.com/material-ui/api/menu/#Menu-css-MuiMenu-list) slot from `<ul>` to `<div>` to properly support menu item grouping.
+- Changed underlying element of [`MenuItem`](https://mui.com/material-ui/api/menu-item/) from `<li>` to `<button>` to properly support menu item grouping.
 - Added fallback mechanism for automatically labelling the [`list`](https://mui.com/material-ui/api/menu/#Menu-css-MuiMenu-list) slot using the trigger element (`anchorEl`).
 - Includes full `forced-colors` support.
 - `disableScrollLock` is used to prevent scroll locking when the menu is open.

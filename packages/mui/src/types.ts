@@ -155,6 +155,9 @@ declare module "@mui/material/Alert" {
 		 * @deprecated Color is determined by severity
 		 */
 		color?: AlertProps["color"];
+
+		/** @deprecated StrataKit does not support this prop. */
+		elevation?: PaperOwnProps["elevation"];
 	}
 }
 
@@ -964,6 +967,13 @@ interface OutlinedInputDeprecatedProps extends InputBaseDeprecatedProps {
 	notched?: OutlinedInputProps["notched"];
 }
 
+declare module "@mui/material/MobileStepper" {
+	interface MobileStepperProps {
+		/** @deprecated StrataKit does not support this prop. */
+		elevation?: PaperOwnProps["elevation"];
+	}
+}
+
 declare module "@mui/material/Pagination" {
 	interface PaginationPropsColorOverrides {
 		primary: false;
@@ -1154,6 +1164,13 @@ declare module "@mui/material/SwipeableDrawer" {
 
 		/** @deprecated StrataKit does not support this prop. */
 		hideBackdrop?: boolean;
+	}
+}
+
+declare module "@mui/material/SnackbarContent" {
+	interface SnackbarContentProps {
+		/** @deprecated StrataKit does not support this prop. */
+		elevation?: PaperOwnProps["elevation"];
 	}
 }
 

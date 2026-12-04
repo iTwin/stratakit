@@ -212,7 +212,7 @@ export default definePage(
 	{
 		actions: ActionsTest,
 		_expansion: ExpansionTest,
-		"_non-tree-item": NonTreeItemTest,
+		_invalidTreeTest: InvalidTreeTest,
 	},
 );
 interface ItemActionProps extends React.ComponentProps<typeof Tree.ItemAction> {
@@ -326,23 +326,31 @@ function ExpansionTest({ selectable }: VariantProps) {
 	);
 }
 
-function NonTreeItemTest() {
+function InvalidTreeTest() {
+	// Intentionally invalid tree that has incorrect level, expanded value, and non-tree items to test robustness of navigation
+	const [expanded, setExpanded] = React.useState(true);
 	return (
 		<Tree.Root>
 			<Tree.Item
 				label="Parent Item"
-				aria-level={1}
-				aria-posinset={1}
-				aria-setsize={1}
-				expanded={true}
-			/>
-			<hr />
-			<Tree.Item
-				label="Child Item"
 				aria-level={2}
 				aria-posinset={1}
-				aria-setsize={1}
+				aria-setsize={2}
+				expanded={expanded}
+				onExpandedChange={setExpanded}
 			/>
+			{expanded && (
+				<>
+					<hr />
+					<Tree.Item
+						label="Child Item"
+						aria-level={3}
+						aria-posinset={1}
+						aria-setsize={1}
+						expanded={true}
+					/>
+				</>
+			)}
 		</Tree.Root>
 	);
 }

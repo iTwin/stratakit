@@ -239,6 +239,10 @@ const TreeItem = React.memo(
 			event.preventDefault(); // Prevent scrolling
 
 			if (event.key === "ArrowRight") {
+				if (expanded === undefined) {
+					return;
+				}
+
 				if (expanded === false) {
 					onExpandedChange?.(true);
 					return;
@@ -828,16 +832,11 @@ DEV: TreeItemExpander.displayName = "TreeItemExpander";
 
 export { TreeItem as Root, TreeItemAction as Action };
 
-let hasWarnedForNonTreeItem = false;
-function oneTimeWarningForNonTreeItem() {
-	if (hasWarnedForNonTreeItem) {
-		return;
-	}
-
+function nonTreeItemWarning(element: Element) {
 	console.warn(
-		"Found a child of tree that is not a tree item.  This warning will be shown only once even if there are multiple incorrect children",
+		"Found a non tree item while traversing the tree.  Only role=treeitem are allowed as children of role=tree.",
+		element,
 	);
-	hasWarnedForNonTreeItem = true;
 }
 
 /**
@@ -852,7 +851,7 @@ function findParentId(child: Element, level: number) {
 	while (current.previousElementSibling) {
 		current = current.previousElementSibling;
 		if (current.role !== "treeitem") {
-			DEV: oneTimeWarningForNonTreeItem();
+			DEV: nonTreeItemWarning(current);
 			continue;
 		}
 		if (current.getAttribute("aria-level") === parentLevel) {
@@ -860,8 +859,10 @@ function findParentId(child: Element, level: number) {
 		}
 	}
 
-	// At this point there should be a parent if all the tree items are present in the DOM, however if
-	// the tree is virtualized it is possible that the parent is not in the DOM
+	DEV: console.warn(
+		`Parent for tree item was not found in the DOM. The tree is either invalid or virtualized. See https://stratakit.bentley.com/docs/components/tree/#virtualization.`,
+		child,
+	);
 	return null;
 }
 
@@ -873,12 +874,19 @@ function findFirstChildId(parent: Element, level: number) {
 	// All tree items are siblings, so the first child of this tree item should always be the next
 	// treeitem after the parent.  Iterating until we found a matching level would  possibly return
 	// children from other parents
-	let possibleChild = parent.nextElementSibling;
-	while (possibleChild && possibleChild.role !== "treeitem") {
-		DEV: oneTimeWarningForNonTreeItem();
-		possibleChild = possibleChild.nextElementSibling;
+	let child = parent.nextElementSibling;
+	while (child && child.role !== "treeitem") {
+		DEV: nonTreeItemWarning(child);
+		child = child.nextElementSibling;
 	}
-	return possibleChild?.getAttribute("aria-level") === childLevel
-		? possibleChild.id
-		: null;
+
+	if (child?.getAttribute("aria-level") === childLevel) {
+		return child.id;
+	}
+
+	DEV: console.warn(
+		`Child for expanded tree item was not found in the DOM. The tree is either invalid or virtualized. See https://stratakit.bentley.com/docs/components/tree/#virtualization.`,
+		parent,
+	);
+	return null;
 }

@@ -283,7 +283,7 @@ test.describe("keyboard", () => {
 	});
 
 	test("keyboard navigation ignores non-tree items", async ({ page }) => {
-		await page.goto("/tests/tree?_non-tree-item");
+		await page.goto("/tests/tree?_invalidTreeTest");
 		const parent = page.getByRole("treeitem", { name: "Parent" });
 		const child = page.getByRole("treeitem", { name: "Child" });
 

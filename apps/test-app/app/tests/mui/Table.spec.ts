@@ -6,12 +6,7 @@ import { expect, test } from "#playwright";
 
 test.use({ baseURL: "http://localhost:1800/standalone" });
 
-test("showcase", { tag: "@visual-2" }, async ({ page, mount }, { project }) => {
-	test.fixme(
-		project.name === "chromium-forced-colors",
-		"https://github.com/microsoft/playwright/issues/44041",
-	);
-
+test("showcase", { tag: "@visual-2" }, async ({ page, mount }) => {
 	await mount("mui/Table.showcase");
 	await expect(page).toHaveScreenshot({ fullPage: true });
 });

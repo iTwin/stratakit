@@ -116,6 +116,9 @@ function createTheme() {
 		focusVisible: {
 			outline: "var(--🥝focus-outline)",
 			outlineOffset: "var(--🥝focus-outline-offset)",
+			insetOverrides: {
+				outlineOffset: "calc(var(--🥝focus-outline-offset) * -1)",
+			},
 		},
 		cssVariables: {
 			nativeColor: true,
@@ -223,9 +226,10 @@ function createTheme() {
 						</li>
 					),
 					slotProps: {
-						root: {
+						root: ({ size }) => ({
 							component: MuiAutocomplete,
-						},
+							size,
+						}),
 						paper: {
 							elevation: 8, // match Menu elevation
 						},
@@ -403,11 +407,6 @@ function createTheme() {
 						quickFilterIcon: SearchIcon,
 						quickFilterClearIcon: DismissIcon,
 						openFilterButtonIcon: FilterIcon,
-					},
-					slotProps: {
-						basePopper: {
-							role: undefined, // Work around https://github.com/mui/mui-x/issues/23848
-						},
 					},
 				},
 			},

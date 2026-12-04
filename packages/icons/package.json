@@ -1,7 +1,7 @@
 {
 	"name": "@stratakit/icons",
 	"type": "module",
-	"version": "1.0.0",
+	"version": "1.1.0",
 	"license": "MIT",
 	"sideEffects": false,
 	"exports": {
@@ -78,7 +78,7 @@
 			]
 		},
 		"build:icons-list": {
-			"command": "tsx scripts/icons-list.ts",
+			"command": "node scripts/icons-list.ts",
 			"files": [
 				"icons",
 				"scripts/icons-list.ts"

@@ -20,7 +20,7 @@
 		"@mui/material": "catalog:",
 		"@mui/utils": "catalog:",
 		"@mui/x-date-pickers": "catalog:",
-		"@react-router/node": "^8.4.0",
+		"@react-router/node": "^8.5.3",
 		"@stratakit/bricks": "workspace:*",
 		"@stratakit/foundations": "workspace:*",
 		"@stratakit/icons": "workspace:*",
@@ -36,13 +36,13 @@
 		"react-compiler-runtime": "^1.0.0",
 		"react-dom": "catalog:",
 		"react-resizable-panels": "^3.0.6",
-		"react-router": "^8.4.0",
+		"react-router": "^8.5.3",
 		"zustand": "^5.0.15"
 	},
 	"devDependencies": {
 		"@axe-core/playwright": "^4.13.0",
 		"@playwright/test": "catalog:",
-		"@react-router/dev": "^8.4.0",
+		"@react-router/dev": "^8.5.3",
 		"@rolldown/plugin-babel": "^0.2.4",
 		"@types/node": "catalog:",
 		"@types/react": "catalog:",
@@ -99,7 +99,7 @@
 			"service": true
 		},
 		"test": {
-			"command": "tsx ./scripts/run-tests.ts pnpm exec playwright test",
+			"command": "node ./scripts/run-tests.ts pnpm exec playwright test",
 			"dependencies": [
 				"build",
 				"typecheck"

@@ -1,0 +1,1 @@
+import{t as e}from"./getThemeProps.D2O8qhZP.js";import{Z as t}from"./chevron-down.1Y_PNzvl.js";function n(n){let{props:r,name:i,defaultTheme:a,themeId:o}=n,s=t(a);return o&&(s=s[o]||s),e({theme:s,name:i,props:r})}export{n as t};

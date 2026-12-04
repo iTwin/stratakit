@@ -1,1 +1,0 @@
-import{t as e}from"./Spinner.Df-BG9Ru.js";import{fr as t}from"./chevron-down.DaxmxTTP.js";var n=t(),r=()=>(0,n.jsx)(e,{});export{r as default};

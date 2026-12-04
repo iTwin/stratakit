@@ -118,10 +118,6 @@
 		margin-inline-end: var(--_MuiTabs-indicator-gap);
 		--_MuiTab-tap-target-inset-inline: var(--✨inset);
 	}
-
-	&:where(:focus-visible) {
-		outline-offset: -2px;
-	}
 	/* #endregion */
 
 	/* #region Visual styles */

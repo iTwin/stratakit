@@ -160,7 +160,10 @@
 		padding-inline: var(--stratakit-space-200);
 		padding-block: 0;
 		border: 1px solid transparent;
-		background-color: var(--stratakit-color-bg-elevation-level-1);
+
+		&:where(.MuiListSubheader-sticky) {
+			background-color: var(--stratakit-color-bg-elevation-level-1);
+		}
 	}
 
 	:where(.MuiMenu-list.MuiList-dense) & {

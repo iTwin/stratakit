@@ -62,7 +62,6 @@ function MenuGroup(props: MenuGroupProps) {
 				className={styles.menuGroupLabel}
 				id={id}
 				aria-hidden="true"
-				render={<div />}
 			>
 				{props.label}
 			</ListSubheader>

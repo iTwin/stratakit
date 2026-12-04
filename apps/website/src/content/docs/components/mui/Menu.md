@@ -51,7 +51,7 @@ Make sure the triggering button starts with a predictable label that stays consi
 
 ### Groups
 
-To group related menu items together, wrap them in an element with [`role="group"`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/group_role) semantics. Each group should be labelled to help users understand the purpose or category of items within it. Additionally, use the [`divider`](https://mui.com/material-ui/api/menu-item/#menu-item-prop-divider) prop to visually separate the groups.
+To group related menu items together, wrap them in an element with [`role="group"`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/group_role) semantics. Each group should be labelled by a [`ListSubheader`](https://mui.com/material-ui/api/list-subheader/) to help users understand the purpose or category of items within it. Additionally, use the [`divider`](https://mui.com/material-ui/api/menu-item/#menu-item-prop-divider) prop to visually separate the groups.
 
 ::example{src="mui/Menu.group"}
 

@@ -12,8 +12,6 @@ import { svgChevronDown } from "@stratakit/icons/chevron-down";
 import { svgChevronUp } from "@stratakit/icons/chevron-up";
 import { Icon } from "@stratakit/mui";
 
-import styles from "./Menu.group.module.css";
-
 export default () => {
 	const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
 	const open = Boolean(anchorEl);
@@ -58,11 +56,7 @@ function MenuGroup(props: MenuGroupProps) {
 	const id = React.useId();
 	return (
 		<div role="group" aria-labelledby={id}>
-			<ListSubheader
-				className={styles.menuGroupLabel}
-				id={id}
-				aria-hidden="true"
-			>
+			<ListSubheader id={id} aria-hidden="true">
 				{props.label}
 			</ListSubheader>
 			{props.children}

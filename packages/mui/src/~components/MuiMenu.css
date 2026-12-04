@@ -146,3 +146,26 @@
 		opacity: 1;
 	}
 }
+
+/* Style menu group header. */
+.MuiListSubheader-root {
+	--✨size--small: var(--stratakit-size-control-listitem-height-small);
+	--✨size--medium: 2rem;
+
+	:where(.MuiMenu-list) & {
+		min-block-size: var(--✨size--medium);
+		font-size: var(--stratakit-font-size-body-md);
+		line-height: var(--stratakit-line-height-body-md);
+
+		padding-inline: var(--stratakit-space-200);
+		padding-block: 0;
+		border: 1px solid transparent;
+		background-color: var(--stratakit-color-bg-elevation-level-1);
+	}
+
+	:where(.MuiMenu-list.MuiList-dense) & {
+		min-block-size: var(--✨size--small);
+		font-size: var(--stratakit-font-size-body-sm);
+		line-height: var(--stratakit-line-height-body-sm);
+	}
+}

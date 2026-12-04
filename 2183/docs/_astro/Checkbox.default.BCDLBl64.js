@@ -1,1 +1,0 @@
-import{t as e}from"./Checkbox.DyOMRt70.js";import{t}from"./FormControlLabel.Bs8t9k3-.js";import{fr as n}from"./chevron-down.1Y_PNzvl.js";var r=n(),i=()=>(0,r.jsx)(t,{control:(0,r.jsx)(e,{}),label:`Don't show again`});export{i as default};

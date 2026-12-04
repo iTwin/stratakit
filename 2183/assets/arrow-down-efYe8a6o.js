@@ -1,1 +1,0 @@
-import{t as e}from"./arrow-down-B1xJPBPM.js";var t=`${e}#icon`;`${e}`;export{t};

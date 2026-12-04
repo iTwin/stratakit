@@ -1,1 +1,0 @@
-import{t as e}from"./placeholder.DR7a2TDK.js";var t=`${e}#icon`;`${e}`;export{t};

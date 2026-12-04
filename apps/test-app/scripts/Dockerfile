@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/playwright:v1.64.0-noble
+FROM mcr.microsoft.com/playwright:v1.65.1-noble
 RUN --mount=type=cache,target=/root/.npm \
     npm install -g pnpm@12.26.0
 

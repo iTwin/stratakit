@@ -18,7 +18,7 @@ jobs:
 
       - uses: pnpm/action-setup@v6
         with:
-          version: 11.18.0
+          version: 12.26.0
 
       - name: Use Node 26.x
         uses: actions/setup-node@v7
@@ -38,7 +38,7 @@ jobs:
 
       - uses: pnpm/action-setup@v6
         with:
-          version: 11.18.0
+          version: 12.26.0
 
       - name: Use Node 26.x
         uses: actions/setup-node@v7
@@ -59,7 +59,7 @@ jobs:
 
       - uses: pnpm/action-setup@v6
         with:
-          version: 11.18.0
+          version: 12.26.0
 
       - uses: biomejs/setup-biome@v2
 
@@ -96,7 +96,7 @@ jobs:
 
       - uses: pnpm/action-setup@v6
         with:
-          version: 11.18.0
+          version: 12.26.0
 
       - name: Use Node 26.x
         uses: actions/setup-node@v7
@@ -129,7 +129,7 @@ jobs:
 
       - uses: pnpm/action-setup@v6
         with:
-          version: 11.18.0
+          version: 12.26.0
 
       - run: pnpm install
       - run: pnpm run build
@@ -155,7 +155,7 @@ jobs:
 
       - uses: pnpm/action-setup@v6
         with:
-          version: 11.18.0
+          version: 12.26.0
 
       - run: pnpm install
       - run: pnpm run build
@@ -173,7 +173,7 @@ jobs:
 
       - uses: pnpm/action-setup@v6
         with:
-          version: 11.18.0
+          version: 12.26.0
 
       - name: Use Node 26.x
         uses: actions/setup-node@v7

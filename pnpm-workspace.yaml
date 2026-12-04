@@ -36,3 +36,4 @@ allowBuilds:
 
 shellEmulator: true
 linkWorkspacePackages: true
+autoDedupe: true

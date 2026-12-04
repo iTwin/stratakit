@@ -73,7 +73,8 @@
 				"noUnusedVariables": {
 					"level": "warn",
 					"options": { "ignoreRestSiblings": false }
-				}
+				},
+				"useImportExtensions": "warn"
 			},
 			"suspicious": {
 				"noDuplicateCustomProperties": "off",
@@ -136,6 +137,21 @@
 										"message": "Import React as a namespace: `import * as React from \"react\"`."
 									}
 								}
+							}
+						}
+					}
+				}
+			}
+		},
+		{
+			"includes": ["packages/**"],
+			"linter": {
+				"rules": {
+					"correctness": {
+						"useImportExtensions": {
+							"level": "warn",
+							"options": {
+								"extensionMappings": { "ts": "js", "tsx": "js" }
 							}
 						}
 					}

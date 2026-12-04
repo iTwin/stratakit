@@ -1,1 +1,0 @@
-import{t as e}from"./Chip.BK4HMmFS.js";import{fr as t}from"./chevron-down.DBxsLk1x.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Default Chip`});export{r as default};

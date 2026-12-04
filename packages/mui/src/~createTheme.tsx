@@ -116,6 +116,9 @@ function createTheme() {
 		focusVisible: {
 			outline: "var(--🥝focus-outline)",
 			outlineOffset: "var(--🥝focus-outline-offset)",
+			insetOverrides: {
+				outlineOffset: "calc(var(--🥝focus-outline-offset) * -1)",
+			},
 		},
 		cssVariables: {
 			nativeColor: true,

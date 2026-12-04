@@ -118,10 +118,6 @@
 		--_MuiMenuItem-background-color: var(--✨color-bg--pressed);
 	}
 
-	&:where(.Mui-focusVisible) {
-		outline-offset: calc(var(--🥝focus-outline-offset) * -1);
-	}
-
 	&:where(.Mui-selected, [aria-selected="true"], [aria-checked="true"]) {
 		--🥝Icon-color: var(--✨color-icon--selected);
 		--_MuiMenuItem-background-color: var(--✨color-bg--selected);

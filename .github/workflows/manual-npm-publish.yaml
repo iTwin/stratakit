@@ -49,12 +49,12 @@ jobs:
 
       - uses: pnpm/action-setup@v6
         with:
-          version: 11.18.0
+          version: 12.26.0
 
-      - name: Use Node 22.x
+      - name: Use Node 26.x
         uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: 26.x
           cache: "pnpm"
 
       - run: pnpm install

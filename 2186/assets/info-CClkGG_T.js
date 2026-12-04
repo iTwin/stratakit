@@ -1,0 +1,1 @@
+import{t as e}from"./info-CVV4EGgF.js";var t=`${e}#icon`;`${e}`;export{t};

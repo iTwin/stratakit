@@ -1,0 +1,1 @@
+import{t as e}from"./upload-Cy8_s2j_.js";var t=`${e}#icon`;`${e}`;export{t};

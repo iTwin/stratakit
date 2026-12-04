@@ -1,0 +1,16 @@
+.logoLink {
+	margin-inline-start: -4px; /* TODO: remove */
+}
+
+.logo {
+	filter: var(--stratakit-shadow-brand-logo-base);
+}
+
+.externalIcon {
+	margin-inline-start: auto;
+}
+
+.avatar {
+	inline-size: 100%;
+	block-size: 100%;
+}

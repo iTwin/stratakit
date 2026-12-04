@@ -3,7 +3,6 @@
  * See LICENSE.md in the project root for license terms and full copyright notice.
  *--------------------------------------------------------------------------------------------*/
 
-import Paper from "@mui/material/Paper";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -32,7 +31,7 @@ export default () => {
 	});
 
 	return (
-		<TableContainer render={<Paper />}>
+		<TableContainer>
 			<Table>
 				<caption style={visuallyHidden}>System metrics</caption>
 				<TableHead>

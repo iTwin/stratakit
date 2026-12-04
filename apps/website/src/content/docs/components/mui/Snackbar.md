@@ -11,6 +11,7 @@ links:
 ## StrataKit MUI modifications
 
 - `Snackbar` is rendered using a [portal](https://react.dev/reference/react-dom/createPortal).
+- The `elevation` prop of `SnackbarContent` is not supported.
 
 ## Examples
 

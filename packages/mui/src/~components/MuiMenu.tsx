@@ -23,7 +23,7 @@ interface MuiMenuListSlotProps extends MenuListProps {
 	ownerState?: Pick<MenuOwnerState, "anchorEl">;
 }
 
-const MuiMenuListSlot = forwardRef<"div", MuiMenuListSlotProps>(
+const MuiMenuListSlot = forwardRef<"ul", MuiMenuListSlotProps>(
 	(props, forwardedRef) => {
 		const selectSize = React.useContext(MuiSelectSizeContext);
 

@@ -66,6 +66,13 @@ const MuiMenuList = forwardRef<"ul", BaseProps<"ul">>((props, forwardedRef) => {
 									nativeButton: true,
 								},
 							},
+							MuiListSubheader: {
+								...outerTheme.components?.MuiListSubheader,
+								defaultProps: {
+									...outerTheme.components?.MuiListSubheader?.defaultProps,
+									disableSticky: true,
+								},
+							},
 						},
 					};
 				}

@@ -302,23 +302,29 @@ DEV: NavigationRailContent.displayName = "NavigationRail.Content";
 
 // ----------------------------------------------------------------------------
 
-interface NavigationRailListProps extends BaseProps<"div"> {
-	/**
-	 * List of the navigation items. Each item should be a `NavigationRail.Link` or `NavigationRail.Button`,
-	 * and will be automatically wrapped in a `NavigationRail.ListItem`.
-	 *
-	 * This is the recommended alternative to the `children` prop.
-	 */
-	items?: React.ReactNode[];
-
-	/**
-	 * The navigation items as `children`. Each child should be a `NavigationRail.ListItem`,
-	 * containing a `NavigationRail.Link` or `NavigationRail.Button`.
-	 *
-	 * This is an alternative to the `items` prop.
-	 */
-	children?: React.ReactNode;
-}
+type NavigationRailListProps = Omit<BaseProps<"div">, "children"> &
+	(
+		| {
+				/**
+				 * List of the navigation items. Each item should be a `NavigationRail.Link` or `NavigationRail.Button`,
+				 * and will be automatically wrapped in a `NavigationRail.ListItem`.
+				 *
+				 * This is the recommended alternative to the `children` prop.
+				 */
+				items?: React.ReactNode[];
+				children?: never;
+		  }
+		| {
+				/**
+				 * The navigation items as `children`. Each child should be a `NavigationRail.ListItem`,
+				 * containing a `NavigationRail.Link` or `NavigationRail.Button`.
+				 *
+				 * This is an alternative to the `items` prop.
+				 */
+				children?: React.ReactNode;
+				items?: never;
+		  }
+	);
 
 /**
  * The `NavigationRail.List` represents a list of top-level navigation items.

@@ -15,6 +15,7 @@ import { MuiSelectSizeContext } from "./MuiSelect.js";
 import type { MenuOwnerState } from "@mui/material/Menu";
 import type { MenuListProps } from "@mui/material/MenuList";
 import type { Theme } from "@mui/material/styles";
+import type { BaseProps } from "@stratakit/internal-utils/props";
 
 // ----------------------------------------------------------------------------
 
@@ -33,39 +34,11 @@ const MuiMenuListSlot = forwardRef<"div", MuiMenuListSlotProps>(
 		})();
 
 		return (
-			<ThemeProvider<Theme>
-				theme={(outerTheme) => {
-					// Change default elements only for `role="menu"` and `role="menuitem"`.
-					if ((props.role ?? "menu") !== "menu") return outerTheme;
-					return {
-						...outerTheme,
-						components: {
-							...outerTheme.components,
-							MuiMenuList: {
-								...outerTheme.components?.MuiMenuList,
-								defaultProps: {
-									...outerTheme.components?.MuiMenuList?.defaultProps,
-									component: Role.div,
-								},
-							},
-							MuiMenuItem: {
-								...outerTheme.components?.MuiMenuItem,
-								defaultProps: {
-									...outerTheme.components?.MuiMenuItem?.defaultProps,
-									component: Role.button,
-									nativeButton: true,
-								},
-							},
-						},
-					};
-				}}
-			>
-				<MenuList
-					{...props}
-					dense={dense}
-					ref={useMergedRefs(forwardedRef, useFallbackLabel(props))}
-				/>
-			</ThemeProvider>
+			<MenuList
+				{...props}
+				dense={dense}
+				ref={useMergedRefs(forwardedRef, useFallbackLabel(props))}
+			/>
 		);
 	},
 );
@@ -73,4 +46,42 @@ DEV: MuiMenuListSlot.displayName = "MuiMenuListSlot";
 
 // ----------------------------------------------------------------------------
 
-export { MuiMenuListSlot };
+const MuiMenuList = forwardRef<"ul", BaseProps<"ul">>((props, forwardedRef) => {
+	// Change default elements only for `role="menu"`.
+	const isMenu = (props.role ?? "menu") === "menu";
+
+	return (
+		<ThemeProvider<Theme>
+			theme={(outerTheme) => {
+				if (isMenu) {
+					return {
+						...outerTheme,
+						components: {
+							...outerTheme.components,
+							MuiMenuItem: {
+								...outerTheme.components?.MuiMenuItem,
+								defaultProps: {
+									...outerTheme.components?.MuiMenuItem?.defaultProps,
+									render: <Role.button />,
+									nativeButton: true,
+								},
+							},
+						},
+					};
+				}
+
+				return outerTheme;
+			}}
+		>
+			<Role.ul
+				render={isMenu ? <Role.div /> : undefined}
+				{...props}
+				ref={forwardedRef}
+			/>
+		</ThemeProvider>
+	);
+});
+
+// ----------------------------------------------------------------------------
+
+export { MuiMenuList, MuiMenuListSlot };

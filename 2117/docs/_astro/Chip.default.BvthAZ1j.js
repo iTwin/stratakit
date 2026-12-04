@@ -1,1 +1,0 @@
-import{t as e}from"./Chip.5QBC3A7R.js";import{fr as t}from"./chevron-down.DLVz1ATN.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Default Chip`});export{r as default};

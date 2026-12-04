@@ -1,0 +1,1 @@
+import{t as e}from"./error-UMJkc7Oc.js";import{t}from"./Icon-0Mez41m9.js";import{t as n}from"./jsx-runtime-Bh_K4F0w.js";var r={icon:`_icon_18p5z_6`},i=n(),a=()=>(0,i.jsx)(t,{className:r.icon,href:e});export{a as default};

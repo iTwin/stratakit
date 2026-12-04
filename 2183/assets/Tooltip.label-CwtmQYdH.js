@@ -1,0 +1,1 @@
+import{t as e}from"./Avatar-jQyFDFlt.js";import{t}from"./Tooltip-DhwsLq8A.js";import{t as n}from"./user-BmxHF4m-.js";import{t as r}from"./Icon-0Mez41m9.js";import{t as i}from"./jsx-runtime-Bh_K4F0w.js";var a=i(),o=()=>(0,a.jsx)(t,{title:`User profile`,describeChild:!1,children:(0,a.jsx)(`button`,{children:(0,a.jsx)(e,{children:(0,a.jsx)(r,{href:n})})})});export{o as default};

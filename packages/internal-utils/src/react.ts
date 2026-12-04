@@ -45,6 +45,7 @@ type ForwardRefHelper = <
  * **Note**: The first type parameter is the default element type, which is slightly different
  * from what `React.forwardRef` expects. e.g. This utility expects `"div"` instead of `ComponentRef<"div">`.
  */
+// biome-ignore lint/plugin/no-react-forward-ref: This is the wrapper utility itself.
 const forwardRef = React.forwardRef as ForwardRefHelper;
 
 // ----------------------------------------------------------------------------

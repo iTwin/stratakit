@@ -404,11 +404,6 @@ function createTheme() {
 						quickFilterClearIcon: DismissIcon,
 						openFilterButtonIcon: FilterIcon,
 					},
-					slotProps: {
-						basePopper: {
-							role: undefined, // Work around https://github.com/mui/mui-x/issues/23848
-						},
-					},
 				},
 			},
 			MuiDatePicker: {

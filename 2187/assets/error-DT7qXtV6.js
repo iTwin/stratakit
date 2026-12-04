@@ -1,0 +1,1 @@
+import{t as e}from"./error-9R6oRLoO.js";var t=`${e}#icon`;`${e}`;export{t};

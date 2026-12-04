@@ -109,6 +109,12 @@
 			"react": "recommended"
 		}
 	},
+	"plugins": [
+		{
+			"path": "./internal/biome-plugins/no-react-forward-ref.grit",
+			"includes": ["packages/**"]
+		}
+	],
 	"overrides": [
 		{
 			"includes": ["apps/test-app/**"],

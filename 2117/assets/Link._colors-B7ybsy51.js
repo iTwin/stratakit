@@ -1,0 +1,1 @@
+import{t as e}from"./Link-B1L5rjUO.js";import{t}from"./Stack-CYH0b0dO.js";import{t as n}from"./jsx-runtime-Bh_K4F0w.js";var r=n(),i=[`primary`,`error`,`info`,`success`,`warning`],a=()=>(0,r.jsx)(t,{direction:`row`,spacing:2,sx:{flexWrap:`wrap`},children:i.map(t=>(0,r.jsxs)(e,{color:t,href:`#${t}`,children:[t.charAt(0).toUpperCase(),t.slice(1)]},t))});export{a as default};

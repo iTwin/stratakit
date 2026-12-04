@@ -74,7 +74,12 @@ test.describe("@visual", () => {
 		await expect(page.locator("body")).toHaveScreenshot();
 	});
 
-	test("forced-colors", async ({ page }) => {
+	test("forced-colors", async ({ page, browserName }) => {
+		test.fixme(
+			browserName === "chromium",
+			"https://github.com/microsoft/playwright/issues/44041",
+		);
+
 		await page.goto("/tests/banner?visual=true");
 		await page.emulateMedia({ forcedColors: "active" });
 		await expect(page.locator("body")).toHaveScreenshot();

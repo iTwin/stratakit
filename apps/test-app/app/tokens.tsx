@@ -224,9 +224,17 @@ function Swatch({
 	variable: string;
 	kind: "color" | "shadow";
 }) {
+	// --stratakit-shadow-brand-logo uses filter instead of box-shadow
+	const isFilter = kind === "shadow" && variable.includes("brand-logo");
+	const isBoxShadow = kind === "shadow" && !isFilter;
+
 	const style = {
 		...(kind === "color" && { "--_swatch-color": `var(${variable})` }),
-		...(kind === "shadow" && { "--_swatch-shadow": `var(${variable})` }),
+		...(isBoxShadow && { "--_swatch-shadow": `var(${variable})` }),
+		...(isFilter && {
+			"--_swatch-filter": `var(${variable})`,
+			"--_swatch-shadow": "none",
+		}),
 	};
 
 	return <div className={styles.swatch} style={style as React.CSSProperties} />;

@@ -71,7 +71,6 @@
 		}
 	}
 
-	/* biome-ignore lint/correctness/noUnknownTypeSelector: See https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/selectedcontent*/
 	.MuiNativeSelect-select > button > selectedcontent {
 		display: flex;
 		gap: var(--_NativeSelect-icon-spacing);

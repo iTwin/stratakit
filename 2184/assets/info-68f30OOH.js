@@ -1,0 +1,1 @@
+import{t as e}from"./info-Cta2Rh9C.js";var t=`${e}#icon`;`${e}`;export{t};

@@ -1,0 +1,1 @@
+import{t as e}from"./more-vertical-CMP4mMUl.js";var t=`${e}#icon`;`${e}`;export{t};

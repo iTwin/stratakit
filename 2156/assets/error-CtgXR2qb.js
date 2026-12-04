@@ -1,1 +1,0 @@
-import{t as e}from"./error-qnSfvDTx.js";var t=`${e}#icon`;`${e}`;export{t};

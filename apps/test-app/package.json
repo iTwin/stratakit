@@ -16,7 +16,7 @@
 		"#playwright": "./playwright.config.ts"
 	},
 	"dependencies": {
-		"@ariakit/react": "^0.4.41",
+		"@ariakit/react": "^0.4.44",
 		"@mui/material": "catalog:",
 		"@mui/utils": "catalog:",
 		"@mui/x-date-pickers": "catalog:",
@@ -26,33 +26,33 @@
 		"@stratakit/icons": "workspace:*",
 		"@stratakit/mui": "workspace:*",
 		"@stratakit/structures": "workspace:*",
-		"@tanstack/react-query": "^5.104.1",
+		"@tanstack/react-query": "^5.108.4",
 		"classnames": "^2.5.1",
 		"date-fns": "^4.4.0",
 		"examples": "workspace:*",
-		"immer": "^11.1.21",
-		"isbot": "^5.2.2",
+		"immer": "^11.2.14",
+		"isbot": "^5.2.5",
 		"react": "catalog:",
 		"react-compiler-runtime": "^1.0.0",
 		"react-dom": "catalog:",
 		"react-resizable-panels": "^3.0.6",
 		"react-router": "^8.5.3",
-		"zustand": "^5.0.15"
+		"zustand": "^5.1.0"
 	},
 	"devDependencies": {
-		"@axe-core/playwright": "^4.13.0",
+		"@axe-core/playwright": "^4.14.1",
 		"@playwright/test": "catalog:",
 		"@react-router/dev": "^8.5.3",
-		"@rolldown/plugin-babel": "^0.2.4",
+		"@rolldown/plugin-babel": "^0.3.2",
 		"@types/node": "catalog:",
 		"@types/react": "catalog:",
 		"@types/react-dom": "catalog:",
-		"@vitejs/plugin-react": "^6.1.2",
+		"@vitejs/plugin-react": "^6.3.0",
 		"esbuild": "catalog:",
 		"lightningcss": "catalog:",
 		"typescript": "catalog:",
-		"vite": "^8.3.4",
-		"vite-plugin-devtools-json": "^1.1.1"
+		"vite": "^8.4.0",
+		"vite-plugin-devtools-json": "^1.1.2"
 	},
 	"wireit": {
 		"build": {

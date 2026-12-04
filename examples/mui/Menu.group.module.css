@@ -9,4 +9,6 @@
 
 	color: var(--stratakit-color-text-neutral-secondary);
 	font-weight: 500;
+	background-color: var(--stratakit-color-bg-elevation-level-1);
+	border-block-end: 0;
 }

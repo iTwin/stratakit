@@ -5,7 +5,7 @@
 
 import * as React from "react";
 import Button from "@mui/material/Button";
-import ListItem from "@mui/material/ListItem";
+import ListSubheader from "@mui/material/ListSubheader";
 import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import { svgChevronDown } from "@stratakit/icons/chevron-down";
@@ -58,14 +58,14 @@ function MenuGroup(props: MenuGroupProps) {
 	const id = React.useId();
 	return (
 		<div role="group" aria-labelledby={id}>
-			<ListItem
+			<ListSubheader
 				className={styles.menuGroupLabel}
 				id={id}
 				aria-hidden="true"
 				render={<div />}
 			>
 				{props.label}
-			</ListItem>
+			</ListSubheader>
 			{props.children}
 		</div>
 	);

@@ -5,10 +5,10 @@ packages:
   - examples
 
 catalog:
-  "@mui/material": ^9.5.0
-  "@mui/utils": ^9.5.0
-  "@mui/x-data-grid": ^9.15.0
-  "@mui/x-date-pickers": ^9.15.0
+  "@mui/material": ^9.6.0
+  "@mui/utils": ^9.6.0
+  "@mui/x-data-grid": ^9.18.0
+  "@mui/x-date-pickers": ^9.18.0
   "@playwright/test": ~1.64.0
   "@types/node": ^26.6.11
   "@types/react": ^19.3.0
@@ -36,3 +36,4 @@ allowBuilds:
 
 shellEmulator: true
 linkWorkspacePackages: true
+autoDedupe: true

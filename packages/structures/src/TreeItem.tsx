@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import * as React from "react";
-import { CompositeItem } from "@ariakit/react/composite";
+import { CompositeItem, useCompositeContext } from "@ariakit/react/composite";
 import { Role } from "@ariakit/react/role";
 import { Toolbar, ToolbarItem } from "@ariakit/react/toolbar";
 import { IconButton } from "@stratakit/bricks";
@@ -207,6 +207,8 @@ const TreeItem = React.memo(
 			...rest
 		} = props;
 
+		const compositeContext = useCompositeContext();
+
 		const onExpanderClick = useEventHandlers(() => {
 			if (expanded === undefined) return;
 			onExpandedChange?.(!expanded);
@@ -230,12 +232,37 @@ const TreeItem = React.memo(
 				return;
 			}
 
-			if (expanded === undefined) return;
+			if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") {
+				return;
+			}
 
-			if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-				event.preventDefault(); // Prevent scrolling
+			event.preventDefault(); // Prevent scrolling
 
-				onExpandedChange?.(event.key === "ArrowRight");
+			if (event.key === "ArrowRight") {
+				if (expanded === false) {
+					onExpandedChange?.(true);
+					return;
+				}
+
+				const firstChild = findFirstChildId(
+					event.currentTarget,
+					rest["aria-level"],
+				);
+				if (firstChild) {
+					compositeContext?.move(firstChild);
+				}
+			}
+
+			if (event.key === "ArrowLeft") {
+				if (expanded) {
+					onExpandedChange?.(false);
+					return;
+				}
+
+				const parentId = findParentId(event.currentTarget, rest["aria-level"]);
+				if (parentId) {
+					compositeContext?.move(parentId);
+				}
 			}
 		};
 
@@ -800,3 +827,58 @@ DEV: TreeItemExpander.displayName = "TreeItemExpander";
 // ----------------------------------------------------------------------------
 
 export { TreeItem as Root, TreeItemAction as Action };
+
+let hasWarnedForNonTreeItem = false;
+function oneTimeWarningForNonTreeItem() {
+	if (hasWarnedForNonTreeItem) {
+		return;
+	}
+
+	console.warn(
+		"Found a child of tree that is not a tree item.  This warning will be shown only once even if there are multiple incorrect children",
+	);
+	hasWarnedForNonTreeItem = true;
+}
+
+/**
+ * Get the id of the parent of this tree node if it exists.
+ */
+function findParentId(child: Element, level: number) {
+	if (level === 1) {
+		return null;
+	}
+	const parentLevel = String(level - 1);
+	let current = child;
+	while (current.previousElementSibling) {
+		current = current.previousElementSibling;
+		if (current.role !== "treeitem") {
+			DEV: oneTimeWarningForNonTreeItem();
+			continue;
+		}
+		if (current.getAttribute("aria-level") === parentLevel) {
+			return current.id;
+		}
+	}
+
+	// At this point there should be a parent if all the tree items are present in the DOM, however if
+	// the tree is virtualized it is possible that the parent is not in the DOM
+	return null;
+}
+
+/**
+ * Get the id of the tree node that is the first child of this tree node if it exists.
+ */
+function findFirstChildId(parent: Element, level: number) {
+	const childLevel = String(level + 1);
+	// All tree items are siblings, so the first child of this tree item should always be the next
+	// treeitem after the parent.  Iterating until we found a matching level would  possibly return
+	// children from other parents
+	let possibleChild = parent.nextElementSibling;
+	while (possibleChild && possibleChild.role !== "treeitem") {
+		DEV: oneTimeWarningForNonTreeItem();
+		possibleChild = possibleChild.nextElementSibling;
+	}
+	return possibleChild?.getAttribute("aria-level") === childLevel
+		? possibleChild.id
+		: null;
+}

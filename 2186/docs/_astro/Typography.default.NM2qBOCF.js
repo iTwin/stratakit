@@ -1,1 +1,0 @@
-import{t as e}from"./Typography.D9wg2bng.js";import{pr as t}from"./chevron-down.FJV_vVyH.js";var n=t(),r=()=>(0,n.jsx)(e,{children:`Basic text`});export{r as default};

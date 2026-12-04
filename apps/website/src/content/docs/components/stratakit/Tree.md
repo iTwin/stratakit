@@ -97,7 +97,7 @@ A button to the left of each item is reserved for expanding and collapsing it, w
 
 :::note[Keyboard behavior]
 
-To support full keyboard interaction, the left and right arrow keys are reserved for collapsing and expanding items respectively. The up and down arrow keys enable moving _between_ items.
+To support full keyboard interaction, the left and right arrow keys are be used for for collapsing and expanding items, and moving between levels in the **Tree**. The up and down arrow keys enable moving _between_ items.
 
 :::
 
@@ -130,6 +130,17 @@ Selecting an item applies `aria-selected="true"`. Where it's possible to select 
 ```
 
 :::
+
+## Virtualization
+
+For keyboard navigation in a virtualized **Tree** to work the same as a non-virtualized **Tree**, consumers will need to insure some items remain in the DOM even when outside the viewport.
+
+The **Tree** does not provide virtualization, but instead relies on third party virtualization libraries, like [TanStack Virtual](https://tanstack.com/virtual/latest). When implementing virtualization, there are several cases where **Tree** requires items outside the viewport to be in the DOM. These occur when keyboard navigation is used to move focus. The item to be focused must be in the DOM at the time of the keypress for the **Tree** to move focus to it.
+
+1. The left arrow key may move focus from a child tree item back to its parent.
+   Continue to render the direct parent item of any item in the viewport. Only the parent needs to be rendered outside the viewport, siblings before the item my be virtualized. The [rangeExtractor](https://tanstack.com/virtual/latest/docs/api/virtualizer#rangeextractor) callback in TanStack Virtual can be used to determine the indices of the visible items. Consumers will need to determine what are the parent item indices and include them in the return value along with the visible items.
+2. The right arrow key may move focus from a parent item to its first child. Render at least one item beyond the viewport. TanStack Virtual sets the [`overscan` option](https://tanstack.com/virtual/latest/docs/api/virtualizer#overscan) to 1 by default so this should work without any additional customization.
+3. The up arrow key will move focus to the previous tree item. Render at least one item before the viewport. TanStack Virtual sets the [`overscan` option](https://tanstack.com/virtual/latest/docs/api/virtualizer#overscan) to 1 by default so this should work without any additional customization.
 
 ## ✅ Do
 

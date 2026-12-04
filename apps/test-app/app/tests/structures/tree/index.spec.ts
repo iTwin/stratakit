@@ -181,63 +181,119 @@ test("description and decoration as description", async ({ page }) => {
 
 test.describe("keyboard", () => {
 	test("navigation and expansion", async ({ page }) => {
-		await page.goto("/tests/tree");
+		await page.goto("/tests/tree?_expansion");
 
-		const tree = page.getByRole("tree");
-		const items = tree.getByRole("treeitem");
+		const item_1_leaf = page.getByRole("treeitem", {
+			name: "First Item",
+		});
+		const item_2_parent = page.getByRole("treeitem", {
+			name: "Parent Item",
+		});
+		const item_2_1_leaf = page.getByRole("treeitem", {
+			name: "Child Item 1",
+		});
+		const item_2_2_parent = page.getByRole("treeitem", {
+			name: "Child Item 2",
+		});
+		const item_2_2_1_leaf = page.getByRole("treeitem", {
+			name: "Deeply Nested Child",
+		});
+		const item_3_leaf = page.getByRole("treeitem", {
+			name: "Last Item",
+		});
 
-		const item1 = items.filter({
-			has: page.getByText("Item 1", { exact: true }),
-		});
-		const item1_1 = items.filter({
-			has: page.getByText("Item 1.1"),
-		});
-		const item2 = items.filter({
-			has: page.getByText("Item 2", { exact: true }),
-		});
-		const item3 = items.filter({
-			has: page.getByText("Item 3", { exact: true }),
-		});
-
-		await expect(tree).toBeVisible();
-
-		// Initial: Item 1
+		await expect(page.getByRole("tree")).toBeVisible();
 		await page.keyboard.press("Tab");
-		await expect(item1).toBeFocused();
-		await expect(item1).toHaveAttribute("aria-expanded", "true");
 
-		// ⬇️ Item 1.1
-		await page.keyboard.press("ArrowDown");
-		await expect(item1_1).toBeFocused();
+		await test.step("ArrowRight and ArrowLeft do nothing for a leaf", async () => {
+			await expect(item_1_leaf).toBeFocused();
+			await expect(item_1_leaf).not.toHaveAttribute("aria-expanded");
+			await page.keyboard.press("ArrowRight");
+			await expect(item_1_leaf).toBeFocused();
+			await expect(item_1_leaf).not.toHaveAttribute("aria-expanded");
+			await page.keyboard.press("ArrowLeft");
+			await expect(item_1_leaf).toBeFocused();
+			await expect(item_1_leaf).not.toHaveAttribute("aria-expanded");
+		});
 
-		// ⬆️ Item 1
-		await page.keyboard.press("ArrowUp");
-		await expect(item1).toBeFocused();
+		await test.step("ArrowDown moves to next sibling without expanding next sibling", async () => {
+			await page.keyboard.press("ArrowDown");
+			await expect(item_2_parent).toBeFocused();
+			await expect(item_2_parent).toHaveAttribute("aria-expanded", "false");
+			expect(item_2_1_leaf).not.toBeVisible();
+			expect(item_2_2_parent).not.toBeVisible();
+		});
 
-		// ⬅️ Collapse
-		await page.keyboard.press("ArrowLeft");
-		await expect(item1).toHaveAttribute("aria-expanded", "false");
+		await test.step("ArrowRight on collapsed item expands it but does not move focus", async () => {
+			await page.keyboard.press("ArrowRight");
+			await expect(item_2_parent).toBeFocused();
+			await expect(item_2_parent).toHaveAttribute("aria-expanded", "true");
+			expect(item_2_1_leaf).toBeVisible();
+			expect(item_2_2_parent).toBeVisible();
+		});
 
-		// ⬇️ Item 2
-		await page.keyboard.press("ArrowDown");
-		await expect(item2).toBeFocused();
-		await expect(item2).toHaveAttribute("aria-expanded", "true");
+		await test.step("ArrowRight on expanded item moves focus to first child", async () => {
+			await page.keyboard.press("ArrowRight");
+			await expect(item_2_1_leaf).toBeFocused();
+		});
 
-		// ⬅️ Collapse
-		await page.keyboard.press("ArrowLeft");
-		await expect(item2).toHaveAttribute("aria-expanded", "false");
+		await test.step("ArrowLeft on leaf item moves focus to parent", async () => {
+			await page.keyboard.press("ArrowLeft");
+			await expect(item_2_parent).toBeFocused();
+		});
 
-		// ➡️ Expand
+		await test.step("ArrowLeft on expanded item collapses but does not move focus", async () => {
+			await item_2_2_parent.click();
+			await expect(item_2_2_parent).toBeFocused();
+			await expect(item_2_2_parent).toHaveAttribute("aria-expanded", "true");
+			await expect(item_2_2_1_leaf).toBeVisible();
+
+			await page.keyboard.press("ArrowLeft");
+
+			await expect(item_2_2_parent).toBeFocused();
+			await expect(item_2_2_parent).toHaveAttribute("aria-expanded", "false");
+			await expect(item_2_2_1_leaf).not.toBeVisible();
+		});
+
+		await test.step("ArrowLeft on collapsed item moves focus to parent", async () => {
+			await expect(item_2_parent).toHaveAttribute("aria-expanded", "true");
+			await expect(item_2_2_parent).toHaveAttribute("aria-expanded", "false");
+
+			await page.keyboard.press("ArrowLeft");
+
+			await expect(item_2_parent).toBeFocused();
+			await expect(item_2_parent).toHaveAttribute("aria-expanded", "true");
+			await expect(item_2_2_parent).toHaveAttribute("aria-expanded", "false");
+		});
+
+		await test.step("ArrowUp moves to previous item", async () => {
+			await page.keyboard.press("ArrowUp");
+			await expect(item_1_leaf).toBeFocused();
+		});
+
+		await test.step("End moves focus to last item", async () => {
+			await page.keyboard.press("End");
+			await expect(item_3_leaf).toBeFocused();
+		});
+
+		await test.step("Home moves focus to first item", async () => {
+			await page.keyboard.press("Home");
+			await expect(item_1_leaf).toBeFocused();
+		});
+	});
+
+	test("keyboard navigation ignores non-tree items", async ({ page }) => {
+		await page.goto("/tests/tree?_invalidTreeTest");
+		const parent = page.getByRole("treeitem", { name: "Parent" });
+		const child = page.getByRole("treeitem", { name: "Child" });
+
+		await parent.focus();
 		await page.keyboard.press("ArrowRight");
-		await expect(item2).toHaveAttribute("aria-expanded", "true");
-
-		// End: Item 3
-		await page.keyboard.press("End");
-		await expect(item3).toBeFocused();
-
-		// End: Item 1
-		await page.keyboard.press("Home");
-		await expect(item1).toBeFocused();
+		await expect(child).toBeFocused();
+		await page.keyboard.press("ArrowLeft");
+		await expect(parent).toBeFocused();
+		await page.keyboard.press("ArrowDown");
+		await expect(child).toBeFocused();
 	});
 
 	test("selection", async ({ page }) => {

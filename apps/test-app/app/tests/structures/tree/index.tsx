@@ -212,6 +212,7 @@ export default definePage(
 	{
 		actions: ActionsTest,
 		_expansion: ExpansionTest,
+		_invalidTreeTest: InvalidTreeTest,
 	},
 );
 interface ItemActionProps extends React.ComponentProps<typeof Tree.ItemAction> {
@@ -270,14 +271,21 @@ function ActionsTest({
 
 function ExpansionTest({ selectable }: VariantProps) {
 	const [expanded, setExpanded] = React.useState(false);
+	const [nestedExpanded, setNestedExpanded] = React.useState(false);
 
 	return (
 		<Tree.Root>
 			<Tree.Item
-				label="Parent Item"
+				label="First Item"
 				aria-level={1}
 				aria-posinset={1}
-				aria-setsize={1}
+				aria-setsize={3}
+			/>
+			<Tree.Item
+				label="Parent Item"
+				aria-level={1}
+				aria-posinset={2}
+				aria-setsize={3}
 				expanded={expanded}
 				onExpandedChange={setExpanded}
 				selected={selectable ? false : undefined}
@@ -295,6 +303,51 @@ function ExpansionTest({ selectable }: VariantProps) {
 						aria-level={2}
 						aria-posinset={2}
 						aria-setsize={2}
+						expanded={nestedExpanded}
+						onExpandedChange={setNestedExpanded}
+					/>
+					{nestedExpanded && (
+						<Tree.Item
+							label="Deeply Nested Child"
+							aria-level={3}
+							aria-posinset={1}
+							aria-setsize={1}
+						/>
+					)}
+				</>
+			)}
+			<Tree.Item
+				label="Last Item"
+				aria-level={1}
+				aria-posinset={1}
+				aria-setsize={3}
+			/>
+		</Tree.Root>
+	);
+}
+
+function InvalidTreeTest() {
+	// Intentionally invalid tree that has incorrect level, expanded value, and non-tree items to test robustness of navigation
+	const [expanded, setExpanded] = React.useState(true);
+	return (
+		<Tree.Root>
+			<Tree.Item
+				label="Parent Item"
+				aria-level={2}
+				aria-posinset={1}
+				aria-setsize={2}
+				expanded={expanded}
+				onExpandedChange={setExpanded}
+			/>
+			{expanded && (
+				<>
+					<hr />
+					<Tree.Item
+						label="Child Item"
+						aria-level={3}
+						aria-posinset={1}
+						aria-setsize={1}
+						expanded={true}
 					/>
 				</>
 			)}

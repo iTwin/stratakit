@@ -140,6 +140,7 @@ Mark a [`NavigationRail.Link`](/reference/structures/NavigationRail#NavigationRa
 
 - The `active` prop should use the current URL as the source of truth. Use of a routing library is recommended.
 - Links in the **NavigationRail** are expected to also remain active for all _sub_-screens that fall under the main path.
+- Provide feedback as soon as the user activates the new link. Don't wait for the new screen to load.
 
 ```jsx "active"
 const { pathname } = useLocation(); // from your routing library
@@ -154,9 +155,9 @@ const { pathname } = useLocation(); // from your routing library
 
 ### Routing
 
-Each [`NavigationRail.Link`](/reference/structures/NavigationRail#NavigationRail.Link) must take the user to a separate screen. Set each link's `href` to the real URL of that screen, so the link works in a new tab and after a reload, and respects browser history.
+Each [`NavigationRail.Link`](/reference/structures/NavigationRail#NavigationRail.Link) must take the user to a separate screen. Set each link's `href` to the real URL of that screen, so that the link works in a new tab and after a reload, and respects the browser's history. Don't switch screens with an `onClick` handler and component state.
 
-In a single-page application (SPA), use a routing library that keeps the URL in sync with the current screen. Don't switch screens with an `onClick` handler and component state.
+In a single-page application (SPA), the application must also update the page title and move focus after navigation. See [navigation behavior](/patterns/platform-bar#navigation-behavior) in the **platform bar** pattern.
 
 ### Non-navigational items
 
@@ -164,7 +165,7 @@ Use a [`NavigationRail.Button`](/reference/structures/NavigationRail#NavigationR
 
 - Open the menu, popover, dialog, or panel on click, _not_ on hover.
 - Label a dialog or popover with a [heading](/guides/structure/#headings) inside it.
-- When it opens, move focus to its heading or to its first interactive element. By default, focus goes to the outer dialog element..
+- When it opens, move focus to its heading or to its first interactive element. (Note: a heading needs `tabindex="-1"` to receive focus.)
 - Don't change the [`active`](#the-active-prop) prop when the user is interacting with a non-navigational item.
 
 Non-navigational items typically belong in the [`NavigationRail.Footer`](/reference/structures/NavigationRail#NavigationRail.Footer), away from the primary navigation links in the [`NavigationRail.Content`](/reference/structures/NavigationRail#NavigationRail.Content).

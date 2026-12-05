@@ -1,0 +1,31 @@
+{
+	"name": "stratakit-platform-bar-example",
+	"private": true,
+	"version": "0.0.0",
+	"type": "module",
+	"scripts": {
+		"dev": "vite",
+		"build": "tsc -b && vite build",
+		"preview": "vite preview"
+	},
+	"dependencies": {
+		"@mui/material": "^9.6.0",
+		"@mui/utils": "^9.6.0",
+		"@stratakit/foundations": "^1.2.1",
+		"@stratakit/icons": "^1.0.0",
+		"@stratakit/mui": "^1.4.1",
+		"@stratakit/structures": "^0.6.6",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"react-router": "^8.5.3"
+	},
+	"devDependencies": {
+		"@types/node": "^26.6.6",
+		"@types/react": "^19.3.3",
+		"@types/react-dom": "^19.3.0",
+		"@vitejs/plugin-react": "^6.3.0",
+		"oxc-transform-react": "*",
+		"typescript": "~7.0.2",
+		"vite": "^8.4.1"
+	}
+}

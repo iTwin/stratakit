@@ -18,7 +18,7 @@ Make sure the **NavigationRail** is suitable for your use case. There may be oth
 | ------------------------------------------------------------ | -------------------------------------------- | ---------------------------- | ------------------------------------------------ | ------------------------------------ | ------------------------ |
 | Persistent, application-wide navigation and functionality    | ✅                                           | ❌                           | ❌                                               | ❌                                   | ❌                       |
 | Information and actions about the current screen only        | ❌                                           | ✅                           | ❌                                               | ❌                                   | ❌                       |
-| Navigating between primary application views                 | ❌                                           | ❌                           | ✅                                               | ❌                                   | ❌                       |
+| Navigating between primary application views                 | ✅                                           | ❌                           | ✅                                               | ❌                                   | ❌                       |
 | Navigating queried data, such as the results of a search     | ❌                                           | ❌                           | ❌                                               | ✅                                   | ❌                       |
 | Grouping generic items of content and making them enumerable | ❌                                           | ❌                           | ❌                                               | ❌                                   | ✅                       |
 
@@ -33,12 +33,14 @@ Make sure the **NavigationRail** is suitable for your use case. There may be oth
 These are used to create the following basic structure.
 
 ```jsx
-<NavigationRail.Root>
+<NavigationRail.Root aria-label="Main">
 	<NavigationRail.Header>...</NavigationRail.Header>
 	<NavigationRail.Content>...</NavigationRail.Content>
 	<NavigationRail.Footer>...</NavigationRail.Footer>
 </NavigationRail.Root>
 ```
+
+The `NavigationRail.Root` itself renders a `<nav>` [landmark](/guides/structure/#landmarks) and should be labelled appropriately.
 
 ### [NavigationRail.Header](/reference/structures/NavigationRail#NavigationRail.Header)
 
@@ -53,9 +55,7 @@ This is for the application branding and [`NavigationRail.ToggleButton`](/refere
 
 ### [NavigationRail.Content](/reference/structures/NavigationRail#NavigationRail.Content)
 
-The `NavigationRail.Content` component houses a number of [interactive navigation components](#interaction). These can each be one of [`NavigationRail.Link`](/reference/structures/NavigationRail#NavigationRail.Link) or [`NavigationRail.Button`](/reference/structures/NavigationRail#NavigationRail.Button).
-
-You can group related navigation components using the [`NavigationRail.List`](/reference/structures/NavigationRail#NavigationRail.List) and [`NavigationRail.ListItem`](/reference/structures/NavigationRail#NavigationRail.ListItem) components. Place a [**Divider**](/components/divider/) between groups for clear visual demarcation.
+The `NavigationRail.Content` component houses a number of [navigation items](#items). These can be grouped using the [`NavigationRail.List`](/reference/structures/NavigationRail#NavigationRail.List) and [`NavigationRail.ListItem`](/reference/structures/NavigationRail#NavigationRail.ListItem) components. Place a [**Divider**](/components/divider/) between groups for clear visual demarcation.
 
 ```jsx
 <NavigationRail.Content>
@@ -95,13 +95,13 @@ Any supplementary items, such as settings or account preferences, should be plac
 			<NavigationRail.Button icon={svgSettingsLarge} label="Settings" />
 		</NavigationRail.ListItem>
 		<NavigationRail.ListItem>
-			<NavigationRail.Link icon={svgAccountLarge} label="Account" />
+			<NavigationRail.Button icon={svgUserLarge} label="Account" />
 		</NavigationRail.ListItem>
 	</NavigationRail.List>
 </NavigationRail.Footer>
 ```
 
-## Interaction
+### Items
 
 Choose a [`NavigationRail.Link`](/reference/structures/NavigationRail#NavigationRail.Link) or [`NavigationRail.Button`](/reference/structures/NavigationRail#NavigationRail.Button), depending on the type of interaction.
 
@@ -112,25 +112,63 @@ Choose a [`NavigationRail.Link`](/reference/structures/NavigationRail#Navigation
 
 [`NavigationRail.ListItem`](/reference/structures/NavigationRail#NavigationRail.ListItem) is not itself interactive. It houses either a [`NavigationRail.Link`](/reference/structures/NavigationRail#NavigationRail.Link) or a [`NavigationRail.Button`](/reference/structures/NavigationRail#NavigationRail.Button).
 
-### The `active` prop
+### Icons
 
-Mark a [`NavigationRail.Link`](/reference/structures/NavigationRail#NavigationRail.Link)’s current link destination with the [`active`](/reference/structures/NavigationRail#NavigationRail.Link.active) prop. This prop is not supported on [`NavigationRail.Button`](/reference/structures/NavigationRail#NavigationRail.Button).
+Icons passed to the [`icon`](/reference/structures/NavigationRail#NavigationRail.Link.icon) prop should render in the [large size](/components/icon/#sizes). For [StrataKit icons](/icons/), import the `Large` variation (the `#icon-large` symbol).
 
-:::caution[Routing]
+```jsx "icon"
+import { svgReportLarge } from "@stratakit/icons/report";
 
-Each [`NavigationRail.Link`](/reference/structures/NavigationRail#NavigationRail.Link) must take the user to a separate screen belonging to the application. Each screen/page must have a [unique title](/guides/language-and-labels/#the-page-title). If you are using a single-page application architecture, the `<title>` will have to be updated dynamically. When the new screen is rendered, keyboard focus must be relocated. Typically, this will be to the `<h1>` heading of the new screen, giving context to screen reader users.
-
-Your router component may implement some of these behaviors for you.
-
-:::
+<NavigationRail.Link icon={svgReportLarge} … />
+```
 
 ### The `suffix` prop
 
 Use the [`suffix`](/reference/structures/NavigationRail#NavigationRail.Link.suffix) prop to display additional information. For example, for items that open in a new tab, render an icon with the alternate text "(opens in a new tab)".
 
-```jsx
+```jsx "suffix"
 <NavigationRail.Link suffix="(opens in a new tab)">Help</NavigationRail.Link>
 ```
+
+It can also be used to display a [**Badge**](/components/badge), as seen in the [comprehensive example](#comprehensive) below.
+
+## Interaction
+
+### The `active` prop
+
+Mark a [`NavigationRail.Link`](/reference/structures/NavigationRail#NavigationRail.Link)’s current link destination with the [`active`](/reference/structures/NavigationRail#NavigationRail.Link.active) prop. This prop is intentionally not supported on [`NavigationRail.Button`](/reference/structures/NavigationRail#NavigationRail.Button).
+
+- The `active` prop should use the current URL as the source of truth. Use of a routing library is recommended.
+- Links in the **NavigationRail** are expected to also remain active for all _sub_-screens that fall under the main path.
+- Provide feedback as soon as the user activates the new link. Don't wait for the new screen to load.
+
+```jsx "active"
+const { pathname } = useLocation(); // from your routing library
+
+<NavigationRail.Link
+	icon={svgReportLarge}
+	label="Reports"
+	href="/reports"
+	active={`${pathname}/`.startsWith("/reports/")}
+/>;
+```
+
+### Routing
+
+Each [`NavigationRail.Link`](/reference/structures/NavigationRail#NavigationRail.Link) must take the user to a separate screen. Set each link's `href` to the real URL of that screen, so that the link works in a new tab and after a reload, and respects the browser's history. Don't switch screens with an `onClick` handler and component state.
+
+In a single-page application (SPA), the application must also update the page title and move focus after navigation. See [navigation behavior](/patterns/platform-bar#navigation-behavior) in the **platform bar** pattern.
+
+### Non-navigational items
+
+Use a [`NavigationRail.Button`](/reference/structures/NavigationRail#NavigationRail.Button) for an item that opens a [**Dialog**](/components/dialog/), a [**Popover**](/components/popover/), or a [**Menu**](/components/menu/) without leaving the current screen.
+
+- Open the menu, popover, dialog, or panel on click, _not_ on hover.
+- Label a dialog or popover with a [heading](/guides/structure/#headings) inside it.
+- When it opens, move focus to its heading or to its first interactive element. (Note: a heading needs `tabindex="-1"` to receive focus.)
+- Don't change the [`active`](#the-active-prop) prop when the user is interacting with a non-navigational item.
+
+Non-navigational items typically belong in the [`NavigationRail.Footer`](/reference/structures/NavigationRail#NavigationRail.Footer), away from the primary navigation links in the [`NavigationRail.Content`](/reference/structures/NavigationRail#NavigationRail.Content).
 
 ## Examples
 
@@ -153,14 +191,15 @@ In the example below:
 
 - Include a [`NavigationRail.Header`](/reference/structures/NavigationRail#NavigationRail.Header), [`NavigationRail.Content`](/reference/structures/NavigationRail#NavigationRail.Content), and [`NavigationRail.Footer`](/reference/structures/NavigationRail#NavigationRail.Footer), in that order.
 - Organize related items into [`NavigationRail.List`s](/reference/structures/NavigationRail#NavigationRail.List) separated by presentational [**Dividers**](/components/divider/).
-- Use the [`NavigationRail.Link`](/reference/structures/NavigationRail#NavigationRail.Link) and [`NavigationRail.Button`](/reference/structures/NavigationRail#NavigationRail.Button) components for navigational items.
+- Use [`NavigationRail.Link`](/reference/structures/NavigationRail#NavigationRail.Link) for primary navigational items.
 - Use [`NavigationRail.Button`](/reference/structures/NavigationRail#NavigationRail.Button) for any items that do not navigate the user away from the current screen.
 
 ## 🚫 Don't
 
 - Don't insert [**Dividers**](/components/divider/) between [`NavigationRail.ListItem`s](/reference/structures/NavigationRail#NavigationRail.ListItem).
-- Don't place important navigation items in [`NavigationRail.Footer`](/reference/structures/NavigationRail#NavigationRail.Footer).
+- Don't place primary navigation links inside [`NavigationRail.Footer`](/reference/structures/NavigationRail#NavigationRail.Footer).
 - Don't make multiple [`NavigationRail.Link`](/reference/structures/NavigationRail#NavigationRail.Link)s `active` at the same time.
+- Don't place interactive elements inside the [`suffix`](#the-suffix-prop).
 
 ## API reference
 

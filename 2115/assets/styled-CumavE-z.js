@@ -1,0 +1,1 @@
+import{y as e}from"./DefaultPropsProvider-DdeGHb-y.js";var t=e();export{t};

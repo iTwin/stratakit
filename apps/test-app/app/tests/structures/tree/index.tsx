@@ -334,7 +334,7 @@ function InvalidTreeTest() {
 			<Tree.Item
 				label="Parent Item"
 				aria-level={2}
-				aria-posinset={1}
+				aria-posinset={2}
 				aria-setsize={2}
 				expanded={expanded}
 				onExpandedChange={setExpanded}
@@ -347,10 +347,16 @@ function InvalidTreeTest() {
 						aria-level={3}
 						aria-posinset={1}
 						aria-setsize={1}
-						expanded={true}
 					/>
 				</>
 			)}
+			<Tree.Item
+				label="Incorrect Expansion"
+				aria-level={2}
+				aria-posinset={2}
+				aria-setsize={2}
+				expanded={true}
+			/>
 		</Tree.Root>
 	);
 }

@@ -4,7 +4,11 @@
  *--------------------------------------------------------------------------------------------*/
 
 import * as React from "react";
-import { CompositeItem, useCompositeContext } from "@ariakit/react/composite";
+import {
+	CompositeItem,
+	type CompositeStore,
+	useCompositeContext,
+} from "@ariakit/react/composite";
 import { Role } from "@ariakit/react/role";
 import { Toolbar, ToolbarItem } from "@ariakit/react/toolbar";
 import { IconButton } from "@stratakit/bricks";
@@ -162,6 +166,11 @@ interface TreeItemProps extends Omit<BaseProps, "content" | "children"> {
 	error?: boolean | string;
 }
 
+type TreeItemCompositeStoreItem = {
+	id: string;
+	level: number;
+};
+
 /**
  * A treeitem is a node in a tree structure that may be expanded or collapsed to reveal or hide its descendants.
  *
@@ -207,7 +216,8 @@ const TreeItem = React.memo(
 			...rest
 		} = props;
 
-		const compositeContext = useCompositeContext();
+		const compositeContext =
+			useCompositeContext() as CompositeStore<TreeItemCompositeStoreItem>;
 
 		const onExpanderClick = useEventHandlers(() => {
 			if (expanded === undefined) return;
@@ -239,33 +249,20 @@ const TreeItem = React.memo(
 			event.preventDefault(); // Prevent scrolling
 
 			if (event.key === "ArrowRight") {
-				if (expanded === undefined) {
-					return;
-				}
-
 				if (expanded === false) {
 					onExpandedChange?.(true);
-					return;
+				} else if (expanded === true) {
+					moveToFirstChild(event.currentTarget, compositeContext);
 				}
-
-				const firstChild = findFirstChildId(
-					event.currentTarget,
-					rest["aria-level"],
-				);
-				if (firstChild) {
-					compositeContext?.move(firstChild);
-				}
+				// Arrow right does nothing for leaf items
 			}
 
 			if (event.key === "ArrowLeft") {
-				if (expanded) {
+				if (expanded === true) {
 					onExpandedChange?.(false);
-					return;
-				}
-
-				const parentId = findParentId(event.currentTarget, rest["aria-level"]);
-				if (parentId) {
-					compositeContext?.move(parentId);
+				} else {
+					// leaf and internal nodes have same behavior
+					moveToParent(event.currentTarget, compositeContext);
 				}
 			}
 		};
@@ -296,6 +293,75 @@ const TreeItem = React.memo(
 	}),
 );
 DEV: TreeItem.displayName = "Tree.Item";
+
+function getItems(
+	child: Element,
+	context: CompositeStore<TreeItemCompositeStoreItem> | undefined,
+) {
+	const activeId = child.id;
+	if (!activeId) {
+		throw new Error(
+			"Tree.Item is missing a required id attribute.  This should have been automatically added if not provided",
+		);
+	}
+	if (!context) {
+		throw new Error(
+			"Missing context:  Tree.Item cannot be outside of Tree.Root",
+		);
+	}
+	const items = context.getState().renderedItems;
+	const activeIndex = items.findIndex((item) => item.id === activeId);
+	if (activeIndex === -1) {
+		throw new Error(`Cannot find id ${activeId} in TreeItems`);
+	}
+
+	return { activeItem: items[activeIndex], activeIndex, items };
+}
+
+function moveToFirstChild(
+	parent: Element,
+	context: CompositeStore<TreeItemCompositeStoreItem> | undefined,
+) {
+	const { activeItem, activeIndex, items } = getItems(parent, context);
+	const firstChild = items.at(activeIndex + 1);
+	if (!firstChild || activeItem.level + 1 !== firstChild.level) {
+		DEV: console.warn(
+			`Child for expanded tree item was not found in the DOM. The tree is either invalid or virtualized. See https://stratakit.bentley.com/docs/components/tree/#virtualization.`,
+			parent,
+		);
+		return;
+	}
+
+	context?.move(firstChild.id);
+}
+
+function moveToParent(
+	child: Element,
+	context: CompositeStore<TreeItemCompositeStoreItem> | undefined,
+) {
+	const { activeIndex, activeItem, items } = getItems(child, context);
+
+	if (activeItem.level === 1) {
+		return;
+	}
+
+	// Walk backwards past any siblings of this item to find the item that should be the parent
+	let parentIndex = activeIndex;
+	while (parentIndex >= 0 && items[parentIndex].level === activeItem.level) {
+		parentIndex--;
+	}
+
+	const possibleParent = parentIndex >= 0 ? items[parentIndex] : undefined;
+	if (possibleParent && possibleParent.level === activeItem.level - 1) {
+		context?.move(possibleParent.id);
+		return;
+	}
+
+	DEV: console.warn(
+		`Parent for tree item was not found in the DOM. The tree is either invalid or virtualized. See https://stratakit.bentley.com/docs/components/tree/#virtualization.`,
+		child,
+	);
+}
 
 // ----------------------------------------------------------------------------
 
@@ -398,6 +464,18 @@ const TreeItemRoot = React.memo(
 				}) as React.CSSProperties,
 			[styleProp, level],
 		);
+
+		const getItem = React.useCallback(
+			(item: {
+				id: string;
+				element?: HTMLElement | null;
+			}): TreeItemCompositeStoreItem => ({
+				...item,
+				level,
+			}),
+			[level],
+		);
+
 		return (
 			<CompositeItem
 				render={
@@ -414,6 +492,7 @@ const TreeItemRoot = React.memo(
 						ref={forwardedRef}
 					/>
 				}
+				getItem={getItem}
 			>
 				{props.children}
 			</CompositeItem>
@@ -831,62 +910,3 @@ DEV: TreeItemExpander.displayName = "TreeItemExpander";
 // ----------------------------------------------------------------------------
 
 export { TreeItem as Root, TreeItemAction as Action };
-
-function nonTreeItemWarning(element: Element) {
-	console.warn(
-		"Found a non tree item while traversing the tree.  Only role=treeitem are allowed as children of role=tree.",
-		element,
-	);
-}
-
-/**
- * Get the id of the parent of this tree node if it exists.
- */
-function findParentId(child: Element, level: number) {
-	if (level === 1) {
-		return null;
-	}
-	const parentLevel = String(level - 1);
-	let current = child;
-	while (current.previousElementSibling) {
-		current = current.previousElementSibling;
-		if (current.role !== "treeitem") {
-			DEV: nonTreeItemWarning(current);
-			continue;
-		}
-		if (current.getAttribute("aria-level") === parentLevel) {
-			return current.id;
-		}
-	}
-
-	DEV: console.warn(
-		`Parent for tree item was not found in the DOM. The tree is either invalid or virtualized. See https://stratakit.bentley.com/docs/components/tree/#virtualization.`,
-		child,
-	);
-	return null;
-}
-
-/**
- * Get the id of the tree node that is the first child of this tree node if it exists.
- */
-function findFirstChildId(parent: Element, level: number) {
-	const childLevel = String(level + 1);
-	// All tree items are siblings, so the first child of this tree item should always be the next
-	// treeitem after the parent.  Iterating until we found a matching level would  possibly return
-	// children from other parents
-	let child = parent.nextElementSibling;
-	while (child && child.role !== "treeitem") {
-		DEV: nonTreeItemWarning(child);
-		child = child.nextElementSibling;
-	}
-
-	if (child?.getAttribute("aria-level") === childLevel) {
-		return child.id;
-	}
-
-	DEV: console.warn(
-		`Child for expanded tree item was not found in the DOM. The tree is either invalid or virtualized. See https://stratakit.bentley.com/docs/components/tree/#virtualization.`,
-		parent,
-	);
-	return null;
-}

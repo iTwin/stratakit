@@ -14,6 +14,8 @@ import { svgChevronUp } from "@stratakit/icons/chevron-up";
 import { svgPlaceholder } from "@stratakit/icons/placeholder";
 import { Icon } from "@stratakit/mui";
 
+import styles from "./List.navigation.module.css";
+
 export default () => {
 	const [open, setOpen] = React.useState(false);
 
@@ -32,79 +34,46 @@ export default () => {
 				</ListItemButton>
 			</ListItem>
 
-			<ListItem disablePadding>
-				<div
-					style={{
-						display: "flex",
-						flexDirection: "column",
-						flexGrow: 1,
-					}}
+			<ListItem className={styles.disclosure} disablePadding>
+				<ListItemButton onClick={handleClick}>
+					<ListItemIcon>
+						<Icon href={svgPlaceholder} />
+					</ListItemIcon>
+					<ListItemText primary="Management" />
+					<Icon href={open ? svgChevronUp : svgChevronDown} />
+				</ListItemButton>
+				<List
+					className={styles.group}
+					disablePadding
+					hidden={open ? undefined : true}
 				>
-					<ListItemButton onClick={handleClick}>
-						<ListItemIcon>
-							<Icon href={svgPlaceholder} />
-						</ListItemIcon>
-						<ListItemText primary="Management" />
-						<Icon href={open ? svgChevronUp : svgChevronDown} />
-					</ListItemButton>
-					<List disablePadding hidden={open ? undefined : true}>
-						{/* Use ::before pseudo element */}
-						<div
-							role="presentation"
-							style={{
-								borderInlineStart:
-									"1px solid var(--stratakit-color-border-page-base)",
-								borderRadius: "var(--stratakit-radius-sm)",
-								position: "absolute",
-								insetBlock: 0,
-								insetInlineStart: "var(--stratakit-space-500)",
-							}}
-						/>
-						<ListItem disablePadding>
-							<ListItemButton render={<a />} nativeButton={false}>
-								{/* Use ::before pseudo element */}
-								<div
-									role="presentation"
-									style={{
-										inlineSize: "var(--stratakit-space-400)",
-									}}
-								/>
-								<ListItemIcon>
-									<Icon href={svgPlaceholder} />
-								</ListItemIcon>
-								<ListItemText primary="Users" />
-							</ListItemButton>
-						</ListItem>
-						<ListItem disablePadding>
-							<ListItemButton selected render={<a />} nativeButton={false}>
-								{/* Use ::before pseudo element */}
-								<div
-									role="presentation"
-									style={{
-										inlineSize: "var(--stratakit-space-400)",
-									}}
-								/>
-								<ListItemIcon>
-									<Icon href={svgPlaceholder} />
-								</ListItemIcon>
-								<ListItemText primary="Teams" />
-								{/* Use ::after pseudo element */}
-								<div
-									role="presentation"
-									style={{
-										position: "absolute",
-										inset: "unset",
-										blockSize: "1rem",
-										inlineSize: 2,
-										insetInlineStart: "var(--stratakit-space-500)",
-										transform: "translate(-.5px)",
-										backgroundColor: "currentColor",
-									}}
-								/>
-							</ListItemButton>
-						</ListItem>
-					</List>
-				</div>
+					<ListItem disablePadding>
+						<ListItemButton
+							className={styles.groupButton}
+							render={<a />}
+							nativeButton={false}
+						>
+							<ListItemIcon>
+								<Icon href={svgPlaceholder} />
+							</ListItemIcon>
+							<ListItemText primary="Users" />
+						</ListItemButton>
+					</ListItem>
+					<ListItem disablePadding>
+						<ListItemButton
+							className={styles.groupButton}
+							selected
+							data-selected="true"
+							render={<a />}
+							nativeButton={false}
+						>
+							<ListItemIcon>
+								<Icon href={svgPlaceholder} />
+							</ListItemIcon>
+							<ListItemText primary="Teams" />
+						</ListItemButton>
+					</ListItem>
+				</List>
 			</ListItem>
 			<ListItem disablePadding>
 				<ListItemButton render={<a />} nativeButton={false}>

@@ -55,14 +55,6 @@ type NavigationRailProviderProps = React.PropsWithChildren<
 function NavigationRailProvider(props: NavigationRailProviderProps) {
 	const { defaultExpanded, expanded, setExpanded: setExpandedProp } = props;
 
-	DEV: {
-		if (expanded !== undefined && !setExpandedProp) {
-			throw new Error(
-				"If you provide the `expanded` prop, you must also provide the `setExpanded` prop.",
-			);
-		}
-	}
-
 	const [store] = React.useState(() =>
 		createNavigationRailStore({ expanded: expanded ?? defaultExpanded }),
 	);

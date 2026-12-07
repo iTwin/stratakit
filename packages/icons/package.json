@@ -78,7 +78,7 @@
 			]
 		},
 		"build:icons-list": {
-			"command": "tsx scripts/icons-list.ts",
+			"command": "node scripts/icons-list.ts",
 			"files": [
 				"icons",
 				"scripts/icons-list.ts"

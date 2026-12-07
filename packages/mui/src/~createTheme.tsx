@@ -41,7 +41,7 @@ import { MuiDivider } from "./~components/MuiDivider.js";
 import { MuiDrawerPaper } from "./~components/MuiDrawer.js";
 import { MuiIconButton } from "./~components/MuiIconButton.js";
 import { MuiInputLabel } from "./~components/MuiInputLabel.js";
-import { MuiMenuListSlot } from "./~components/MuiMenu.js";
+import { MuiMenuList, MuiMenuListSlot } from "./~components/MuiMenu.js";
 import { MuiPopoverPaperSlot } from "./~components/MuiPopover.js";
 import { MuiSelectInput } from "./~components/MuiSelect.js";
 import { MuiSnackbar } from "./~components/MuiSnackbar.js";
@@ -116,6 +116,9 @@ function createTheme() {
 		focusVisible: {
 			outline: "var(--🥝focus-outline)",
 			outlineOffset: "var(--🥝focus-outline-offset)",
+			insetOverrides: {
+				outlineOffset: "calc(var(--🥝focus-outline-offset) * -1)",
+			},
 		},
 		cssVariables: {
 			nativeColor: true,
@@ -404,11 +407,6 @@ function createTheme() {
 						quickFilterClearIcon: DismissIcon,
 						openFilterButtonIcon: FilterIcon,
 					},
-					slotProps: {
-						basePopper: {
-							role: undefined, // Work around https://github.com/mui/mui-x/issues/23848
-						},
-					},
 				},
 			},
 			MuiDatePicker: {
@@ -532,7 +530,7 @@ function createTheme() {
 				},
 			},
 			MuiMenuItem: { defaultProps: { component: Role.li } },
-			MuiMenuList: { defaultProps: { component: Role.ul } },
+			MuiMenuList: { defaultProps: { component: MuiMenuList } },
 			MuiMobileStepper: { defaultProps: { component: Role.div } },
 			MuiModal: { defaultProps: { component: Role.div } },
 			MuiOutlinedInput: {

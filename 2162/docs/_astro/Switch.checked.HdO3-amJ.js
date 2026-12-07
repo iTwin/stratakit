@@ -1,1 +1,0 @@
-import{t as e}from"./FormControlLabel.DhYV8auU.js";import{t}from"./Switch.oy-S2qC7.js";import{fr as n}from"./chevron-down.CTON4YtK.js";var r=n(),i=()=>(0,r.jsx)(e,{control:(0,r.jsx)(t,{defaultChecked:!0}),label:`Default checked`});export{i as default};

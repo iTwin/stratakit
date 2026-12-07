@@ -1,0 +1,1 @@
+import{t as e}from"./arrow-down-BsS_d1nQ.js";var t=`${e}#icon`;`${e}`;export{t};

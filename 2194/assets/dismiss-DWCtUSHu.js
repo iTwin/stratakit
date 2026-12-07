@@ -1,0 +1,1 @@
+import{t as e}from"./dismiss-DskI1D2F.js";var t=`${e}#icon`;`${e}`;export{t};

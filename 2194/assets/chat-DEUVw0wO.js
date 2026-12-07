@@ -1,0 +1,1 @@
+import{t as e}from"./chat-DqtPGl02.js";var t=`${e}#icon`;`${e}`;export{t};

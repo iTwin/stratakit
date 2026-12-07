@@ -5,6 +5,7 @@
 
 import * as React from "react";
 import { Divider, IconButton } from "@stratakit/bricks";
+import { svgDismissLarge } from "@stratakit/icons/dismiss";
 import { svgPlaceholderLarge } from "@stratakit/icons/placeholder";
 import {
 	DropdownMenu,
@@ -24,10 +25,20 @@ export default definePage(
 					render={
 						<IconButton
 							icon={svgPlaceholderLarge}
-							label="Click me"
+							label="First"
 							variant="ghost"
 							active={active === "1"}
 							onClick={() => setActive("1")}
+						/>
+					}
+				/>
+				<Toolbar.Item
+					disabled
+					render={
+						<IconButton
+							icon={svgDismissLarge}
+							label="disabled"
+							variant="ghost"
 						/>
 					}
 				/>
@@ -38,7 +49,7 @@ export default definePage(
 								render={
 									<IconButton
 										icon={svgPlaceholderLarge}
-										label="Click me"
+										label="Third"
 										variant="ghost"
 										{...itemProps}
 									/>
@@ -56,7 +67,7 @@ export default definePage(
 					render={
 						<IconButton
 							icon={svgPlaceholderLarge}
-							label="Click me"
+							label="Fourth"
 							variant="ghost"
 							active={active === "3"}
 							onClick={() => setActive("3")}

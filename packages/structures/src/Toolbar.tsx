@@ -108,8 +108,12 @@ interface ToolbarItemProps
  */
 const ToolbarItem = forwardRef<"button", ToolbarItemProps>(
 	(props, forwardedRef) => {
+		const disabled = !!(props.disabled || props.inert);
 		return (
 			<Toolbar.ToolbarItem
+				disabled={disabled}
+				focusable={!disabled}
+				accessibleWhenDisabled={false}
 				{...props}
 				className={cx("🥝ToolbarItem", props.className)}
 				ref={forwardedRef}

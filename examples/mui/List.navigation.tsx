@@ -29,17 +29,10 @@ export default () => {
 					<ListItemIcon>
 						<Icon href={svgPlaceholder} />
 					</ListItemIcon>
-					<ListItemText primary="Item 1" />
+					<ListItemText primary="Dashboard" />
 				</ListItemButton>
 			</ListItem>
-			<ListItem disablePadding>
-				<ListItemButton render={<a />} nativeButton={false}>
-					<ListItemIcon>
-						<Icon href={svgPlaceholder} />
-					</ListItemIcon>
-					<ListItemText primary="Item 2" />
-				</ListItemButton>
-			</ListItem>
+
 			<ListItem disablePadding>
 				<div
 					style={{
@@ -52,7 +45,7 @@ export default () => {
 						<ListItemIcon>
 							<Icon href={svgPlaceholder} />
 						</ListItemIcon>
-						<ListItemText primary="Item 3" />
+						<ListItemText primary="Management" />
 						<Icon href={open ? svgChevronUp : svgChevronDown} />
 					</ListItemButton>
 					<Collapse in={open} timeout="auto" unmountOnExit>
@@ -81,7 +74,7 @@ export default () => {
 									<ListItemIcon>
 										<Icon href={svgPlaceholder} />
 									</ListItemIcon>
-									<ListItemText primary="Item 3.1" />
+									<ListItemText primary="Users" />
 								</ListItemButton>
 							</ListItem>
 							<ListItem disablePadding>
@@ -96,7 +89,7 @@ export default () => {
 									<ListItemIcon>
 										<Icon href={svgPlaceholder} />
 									</ListItemIcon>
-									<ListItemText primary="Item 3.2" />
+									<ListItemText primary="Teams" />
 									{/* Use ::after pseudo element */}
 									<div
 										role="presentation"
@@ -115,6 +108,14 @@ export default () => {
 						</List>
 					</Collapse>
 				</div>
+			</ListItem>
+			<ListItem disablePadding>
+				<ListItemButton render={<a />} nativeButton={false}>
+					<ListItemIcon>
+						<Icon href={svgPlaceholder} />
+					</ListItemIcon>
+					<ListItemText primary="Reports" />
+				</ListItemButton>
 			</ListItem>
 		</List>
 	);

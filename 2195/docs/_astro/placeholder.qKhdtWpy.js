@@ -1,0 +1,1 @@
+import{t as e}from"./placeholder.DMbsS8MY.js";var t=`${e}#icon`;`${e}`;export{t};

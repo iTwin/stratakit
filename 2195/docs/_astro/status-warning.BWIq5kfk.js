@@ -1,0 +1,1 @@
+var e=`/2195/docs/_astro/status-warning.D97TCUkI.svg`,t=`${e}#icon`;`${e}`;export{t};

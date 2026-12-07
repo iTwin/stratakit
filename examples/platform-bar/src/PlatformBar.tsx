@@ -15,6 +15,7 @@ import { svgWindowPopout } from "@stratakit/icons/window-popout";
 import { Icon } from "@stratakit/mui";
 import * as NavigationRail from "@stratakit/structures/unstable_NavigationRail";
 import { BentleyLogo } from "./BentleyLogo.tsx";
+import { useMediaQuery } from "./useMediaQuery.ts";
 
 import styles from "./PlatformBar.module.css";
 
@@ -248,21 +249,6 @@ function useExpanded() {
 	return isNarrow
 		? ([narrowExpanded, setNarrowExpanded] as const)
 		: ([storedExpanded, setStoredExpanded] as const);
-}
-
-function useMediaQuery(query: string) {
-	return React.useSyncExternalStore(
-		React.useCallback(
-			(notify) => {
-				const mediaQueryList = matchMedia(query);
-				mediaQueryList.addEventListener("change", notify);
-				return () => mediaQueryList.removeEventListener("change", notify);
-			},
-			[query],
-		),
-		() => matchMedia(query).matches,
-		() => false,
-	);
 }
 
 // ----------------------------------------------------------------------------

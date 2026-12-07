@@ -133,14 +133,12 @@ Selecting an item applies `aria-selected="true"`. Where it's possible to select 
 
 ## Virtualization
 
-For keyboard navigation in a virtualized **Tree** to work the same as a non-virtualized **Tree**, consumers will need to insure some items remain in the DOM even when outside the viewport.
+**Tree** does not provide virtualization. Instead, it works with third-party libraries like [TanStack Virtual](https://tanstack.com/virtual/v3).
 
-The **Tree** does not provide virtualization, but instead relies on third party virtualization libraries, like [TanStack Virtual](https://tanstack.com/virtual/latest). When implementing virtualization, there are several cases where **Tree** requires items outside the viewport to be in the DOM. These occur when keyboard navigation is used to move focus. The item to be focused must be in the DOM at the time of the keypress for the **Tree** to move focus to it.
+Keyboard navigation can move focus to an item outside the viewport, so that item must already be in the DOM. When virtualizing, always render:
 
-1. The left arrow key may move focus from a child tree item back to its parent.
-   Continue to render the direct parent item of any item in the viewport. Only the parent needs to be rendered outside the viewport, siblings before the item my be virtualized. The [rangeExtractor](https://tanstack.com/virtual/latest/docs/api/virtualizer#rangeextractor) callback in TanStack Virtual can be used to determine the indices of the visible items. Consumers will need to determine what are the parent item indices and include them in the return value along with the visible items.
-2. The right arrow key may move focus from a parent item to its first child. Render at least one item beyond the viewport. TanStack Virtual sets the [`overscan` option](https://tanstack.com/virtual/latest/docs/api/virtualizer#overscan) to 1 by default so this should work without any additional customization.
-3. The up arrow key will move focus to the previous tree item. Render at least one item before the viewport. TanStack Virtual sets the [`overscan` option](https://tanstack.com/virtual/latest/docs/api/virtualizer#overscan) to 1 by default so this should work without any additional customization.
+1. **The direct parent of every visible item** — the left arrow key moves focus to the parent. Use TanStack Virtual's [`rangeExtractor`](https://tanstack.com/virtual/v3/docs/api/virtualizer#rangeextractor) to add parent indices to the visible range. (Siblings between the parent and the visible items may stay virtualized.)
+2. **At least one item beyond each edge of the viewport** — the up, down, and right arrow keys move focus to adjacent items. TanStack Virtual's default [`overscan`](https://tanstack.com/virtual/v3/docs/api/virtualizer#overscan) of 1 handles this with no extra work.
 
 ## ✅ Do
 

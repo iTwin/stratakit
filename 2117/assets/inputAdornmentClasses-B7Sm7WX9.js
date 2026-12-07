@@ -1,1 +1,0 @@
-import{S as e,x as t}from"./DefaultPropsProvider-DdeGHb-y.js";function n(t){return e(`MuiInputAdornment`,t)}var r=t(`MuiInputAdornment`,[`root`,`filled`,`standard`,`outlined`,`positionStart`,`positionEnd`,`disablePointerEvents`,`hiddenLabel`,`sizeSmall`]);export{r as n,n as t};

@@ -1,1 +1,0 @@
-import{t as e}from"./dismiss-CdZ0ixRk.js";var t=`${e}#icon`;`${e}`;export{t};

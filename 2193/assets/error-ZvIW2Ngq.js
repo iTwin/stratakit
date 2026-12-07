@@ -1,0 +1,1 @@
+import{t as e}from"./error-BhDwI1Xm.js";var t=`${e}#icon`;`${e}`;export{t};

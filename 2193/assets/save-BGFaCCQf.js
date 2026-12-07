@@ -1,0 +1,1 @@
+import{t as e}from"./save-C5nm-WdZ.js";`${e}`;var t=`${e}#icon-large`;export{t};

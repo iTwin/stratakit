@@ -58,6 +58,7 @@
 		border-radius: inherit;
 		background-color: var(--_swatch-color, var(--stratakit-color-bg-neutral-base));
 		box-shadow: var(--_swatch-shadow, var(--stratakit-shadow-surface-xs));
+		filter: var(--_swatch-filter, none);
 	}
 }
 

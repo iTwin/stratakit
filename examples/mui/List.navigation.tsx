@@ -4,7 +4,6 @@
  *--------------------------------------------------------------------------------------------*/
 
 import * as React from "react";
-import Collapse from "@mui/material/Collapse";
 import List from "@mui/material/List";
 import ListItem from "@mui/material/ListItem";
 import ListItemButton from "@mui/material/ListItemButton";
@@ -48,65 +47,63 @@ export default () => {
 						<ListItemText primary="Management" />
 						<Icon href={open ? svgChevronUp : svgChevronDown} />
 					</ListItemButton>
-					<Collapse in={open} timeout="auto" unmountOnExit>
-						<List disablePadding>
-							{/* Use ::before pseudo element */}
-							<div
-								role="presentation"
-								style={{
-									borderInlineStart:
-										"1px solid var(--stratakit-color-border-page-base)",
-									borderRadius: "var(--stratakit-radius-sm)",
-									position: "absolute",
-									insetBlock: 0,
-									insetInlineStart: "var(--stratakit-space-500)",
-								}}
-							/>
-							<ListItem disablePadding>
-								<ListItemButton render={<a />} nativeButton={false}>
-									{/* Use ::before pseudo element */}
-									<div
-										role="presentation"
-										style={{
-											inlineSize: "var(--stratakit-space-400)",
-										}}
-									/>
-									<ListItemIcon>
-										<Icon href={svgPlaceholder} />
-									</ListItemIcon>
-									<ListItemText primary="Users" />
-								</ListItemButton>
-							</ListItem>
-							<ListItem disablePadding>
-								<ListItemButton selected render={<a />} nativeButton={false}>
-									{/* Use ::before pseudo element */}
-									<div
-										role="presentation"
-										style={{
-											inlineSize: "var(--stratakit-space-400)",
-										}}
-									/>
-									<ListItemIcon>
-										<Icon href={svgPlaceholder} />
-									</ListItemIcon>
-									<ListItemText primary="Teams" />
-									{/* Use ::after pseudo element */}
-									<div
-										role="presentation"
-										style={{
-											position: "absolute",
-											inset: "unset",
-											blockSize: "1rem",
-											inlineSize: 2,
-											insetInlineStart: "var(--stratakit-space-500)",
-											transform: "translate(-.5px)",
-											backgroundColor: "currentColor",
-										}}
-									/>
-								</ListItemButton>
-							</ListItem>
-						</List>
-					</Collapse>
+					<List disablePadding hidden={open ? undefined : true}>
+						{/* Use ::before pseudo element */}
+						<div
+							role="presentation"
+							style={{
+								borderInlineStart:
+									"1px solid var(--stratakit-color-border-page-base)",
+								borderRadius: "var(--stratakit-radius-sm)",
+								position: "absolute",
+								insetBlock: 0,
+								insetInlineStart: "var(--stratakit-space-500)",
+							}}
+						/>
+						<ListItem disablePadding>
+							<ListItemButton render={<a />} nativeButton={false}>
+								{/* Use ::before pseudo element */}
+								<div
+									role="presentation"
+									style={{
+										inlineSize: "var(--stratakit-space-400)",
+									}}
+								/>
+								<ListItemIcon>
+									<Icon href={svgPlaceholder} />
+								</ListItemIcon>
+								<ListItemText primary="Users" />
+							</ListItemButton>
+						</ListItem>
+						<ListItem disablePadding>
+							<ListItemButton selected render={<a />} nativeButton={false}>
+								{/* Use ::before pseudo element */}
+								<div
+									role="presentation"
+									style={{
+										inlineSize: "var(--stratakit-space-400)",
+									}}
+								/>
+								<ListItemIcon>
+									<Icon href={svgPlaceholder} />
+								</ListItemIcon>
+								<ListItemText primary="Teams" />
+								{/* Use ::after pseudo element */}
+								<div
+									role="presentation"
+									style={{
+										position: "absolute",
+										inset: "unset",
+										blockSize: "1rem",
+										inlineSize: 2,
+										insetInlineStart: "var(--stratakit-space-500)",
+										transform: "translate(-.5px)",
+										backgroundColor: "currentColor",
+									}}
+								/>
+							</ListItemButton>
+						</ListItem>
+					</List>
 				</div>
 			</ListItem>
 			<ListItem disablePadding>

@@ -1,0 +1,1 @@
+import{S as e,x as t}from"./DefaultPropsProvider-DdeGHb-y.js";function n(t){return e(`MuiInputLabel`,t)}var r=t(`MuiInputLabel`,[`root`,`focused`,`disabled`,`error`,`required`,`asterisk`,`formControl`,`sizeSmall`,`shrink`,`animated`,`standard`,`filled`,`outlined`]);export{r as n,n as t};

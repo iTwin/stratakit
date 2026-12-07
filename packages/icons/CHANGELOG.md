@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.0
+
+### Minor Changes
+
+- [#2168](https://github.com/iTwin/stratakit/pull/2168): Added new icons:
+
+  - `image-size-medium.svg`
+  - `image-size-small.svg`
+  - `skill-add.svg`
+  - `skill.svg`
+
+### Patch Changes
+
+- [#2168](https://github.com/iTwin/stratakit/pull/2168): Fixed blurry `viewport-capture.svg` icon.
+
 ## 1.0.0
 
 `@stratakit/icons@1.0.0` is the first stable 1.0 release of the package. This release includes a ⚠️ **breaking change**.

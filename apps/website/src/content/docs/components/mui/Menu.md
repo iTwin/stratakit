@@ -12,6 +12,8 @@ links:
 
 - Restyled using StrataKit's visual language.
 - Removed [`role="dialog"`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/dialog_role) semantics from the [`paper`](https://mui.com/material-ui/api/menu/#Menu-css-MuiMenu-paper) slot.
+- Changed underlying element of [`MenuList`](https://mui.com/material-ui/api/menu-list/) from `<ul>` to `<div>` when rendered with `role="menu"` to properly support [menu item groups](#groups).
+- Changed underlying element of [`MenuItem`](https://mui.com/material-ui/api/menu-item/) from `<li>` to `<button>` when rendered within a `MenuList` with `role="menu"`.
 - Added fallback mechanism for automatically labelling the [`list`](https://mui.com/material-ui/api/menu/#Menu-css-MuiMenu-list) slot using the trigger element (`anchorEl`).
 - Includes full `forced-colors` support.
 - `disableScrollLock` is used to prevent scroll locking when the menu is open.
@@ -46,6 +48,12 @@ With the appropriate role in place, use the [`selected`](https://mui.com/materia
 Make sure the triggering button starts with a predictable label that stays consistent regardless of the selected item. In the example above, the text "Sort by:" remains stable, while the text following it changes based on the selected item. This allows assistive technology users to easily find and operate the menu button.
 
 :::
+
+### Groups
+
+To group related menu items together, wrap them in an element with [`role="group"`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/group_role) semantics. Each group should be labelled by a [`ListSubheader`](https://mui.com/material-ui/api/list-subheader/) to help users understand the purpose or category of items within it. Additionally, use the [`divider`](https://mui.com/material-ui/api/menu-item/#menu-item-prop-divider) prop to visually separate the groups.
+
+::example{src="mui/Menu.group"}
 
 ## ✅ Do
 

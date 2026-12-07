@@ -1,0 +1,1 @@
+import{t as e}from"./rename-BK8HG_nF.js";var t=`${e}#icon`;`${e}`;export{t};

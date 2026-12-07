@@ -240,6 +240,15 @@ test.describe("keyboard", () => {
 		await expect(item1).toBeFocused();
 	});
 
+	test("skips hidden actions", async ({ page }) => {
+		await page.goto("/tests/tree?_hiddenAction");
+		await page.keyboard.press("Tab");
+		await page.keyboard.press("Tab");
+		expect(page.getByRole("button", { name: "First" })).toBeFocused();
+		await page.keyboard.press("ArrowRight");
+		expect(page.getByRole("button", { name: "More" })).toBeFocused();
+	});
+
 	test("selection", async ({ page }) => {
 		await page.goto("/tests/tree");
 

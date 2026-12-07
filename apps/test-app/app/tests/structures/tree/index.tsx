@@ -212,6 +212,7 @@ export default definePage(
 	{
 		actions: ActionsTest,
 		_expansion: ExpansionTest,
+		_hiddenAction: HiddenAction,
 	},
 );
 interface ItemActionProps extends React.ComponentProps<typeof Tree.ItemAction> {
@@ -298,6 +299,35 @@ function ExpansionTest({ selectable }: VariantProps) {
 					/>
 				</>
 			)}
+		</Tree.Root>
+	);
+}
+
+// ----------------------------------------------------------------------------
+
+function HiddenAction() {
+	return (
+		<Tree.Root>
+			<Tree.Item
+				label="Tree Node"
+				aria-level={1}
+				aria-posinset={1}
+				aria-setsize={1}
+				inlineActions={[
+					<Tree.ItemAction key="1" label="First" icon={svgPlaceholder} />,
+					// hidden, but keeps its slot so the menu button stays aligned
+					<Tree.ItemAction
+						key="placeholder"
+						label="Placeholder"
+						icon={svgPlaceholder}
+						visible={false}
+					/>,
+				]}
+				actions={[
+					<Tree.ItemAction key="rename" label="Rename" icon={svgPlaceholder} />,
+					<Tree.ItemAction key="delete" label="Delete" icon={svgPlaceholder} />,
+				]}
+			/>
 		</Tree.Root>
 	);
 }

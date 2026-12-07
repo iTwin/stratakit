@@ -1,0 +1,1 @@
+import{t as e}from"./Icon-0Mez41m9.js";import{t}from"./jsx-runtime-Bh_K4F0w.js";var n=`/2195/assets/Icon.custom-QzTIDwip.svg`,r=t(),i=()=>(0,r.jsx)(e,{href:`${n}#icon`,alt:`Filled Circle`});export{i as default};

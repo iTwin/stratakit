@@ -1,0 +1,1 @@
+import{t as e}from"./clock-Ch0Ppg2J.js";var t=`${e}#icon`,n=`${e}#icon-large`;export{n,t};

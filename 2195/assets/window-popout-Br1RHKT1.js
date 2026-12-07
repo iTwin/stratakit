@@ -1,0 +1,1 @@
+import{t as e}from"./window-popout-C_NLa3_-.js";var t=`${e}#icon`;`${e}`;export{t};

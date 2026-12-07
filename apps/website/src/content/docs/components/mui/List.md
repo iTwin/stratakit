@@ -39,6 +39,12 @@ Nested lists apply additional indentation by default. It is useful for creating 
 
 ::example{src="mui/List.indented" min-height="150px" min-width="300px"}
 
+### Navigation
+
+Nest multiple **Lists** to create hierarchical navigation structures. Use `ListItemButton` to disclose nested levels and use its `render` prop to render each navigation item as an [`<a>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a).
+
+::example{src="mui/List.navigation" min-height="150px"}
+
 ## API reference
 
 - [`List`](https://mui.com/material-ui/api/list/)

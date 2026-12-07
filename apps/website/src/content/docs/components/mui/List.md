@@ -41,9 +41,9 @@ Nested lists apply additional indentation by default. It is useful for creating 
 
 ### Navigation
 
-Nest multiple **Lists** to create hierarchical navigation structures. Use `ListItemButton` to disclose nested levels and use its `render` prop to render each navigation item as an [`<a>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a).
+Nest multiple **Lists** to create hierarchical navigation structures. Use `render` prop of `ListItemButton` to render each navigation item as an [`<a>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a). Apply [`aria-expanded`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-expanded) and [`aria-controls`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-controls) attributes to indicate the disclosure state of nested lists.
 
-::example{src="mui/List.navigation" min-height="150px"}
+::example{src="mui/List.navigation" min-height="150px" min-width="300px"}
 
 ## API reference
 

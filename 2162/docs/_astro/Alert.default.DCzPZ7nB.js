@@ -1,1 +1,0 @@
-import{t as e}from"./Alert.BT1ZnR1J.js";import{t}from"./AlertTitle.C3ueMv8M.js";import{fr as n}from"./chevron-down.ClMgk0IZ.js";var r=n(),i=()=>(0,r.jsxs)(e,{severity:`info`,children:[(0,r.jsx)(t,{children:`Connect billing required`}),`An organization administrator must connect a billing account if you want to continue using this feature.`]});export{i as default};

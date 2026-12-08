@@ -1,0 +1,1 @@
+import{t as e}from"./copy-B11-VP4P.js";`${e}`;var t=`${e}#icon-large`;export{t};

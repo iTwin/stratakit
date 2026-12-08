@@ -1,0 +1,1 @@
+import{t as e}from"./Stack.uF6fC3-y.js";import{t}from"./TextField.9VZ9i9-m.js";import{fr as n}from"./chevron-down.B1qmMfEz.js";var r=n(),i=()=>(0,r.jsxs)(e,{spacing:2,direction:`row`,sx:{alignItems:`center`,flexWrap:`wrap`},children:[(0,r.jsx)(t,{size:`small`,label:`Small`}),(0,r.jsx)(t,{size:`medium`,label:`Medium`})]});export{i as default};

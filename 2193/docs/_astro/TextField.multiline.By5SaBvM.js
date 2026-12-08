@@ -1,0 +1,1 @@
+import{t as e}from"./TextField.9VZ9i9-m.js";import{fr as t}from"./chevron-down.B1qmMfEz.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Description`,multiline:!0});export{r as default};

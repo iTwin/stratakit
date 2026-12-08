@@ -1,1 +1,0 @@
-import{T as e,lt as t}from"./useReduceAnimations.D6XMv5h-.js";import{t as n}from"./DateCalendar.uMgzTuow.js";import{fr as r}from"./chevron-down.Dr99JKiv.js";var i=r(),a=()=>(0,i.jsx)(e,{dateAdapter:t,children:(0,i.jsx)(n,{})});export{a as default};

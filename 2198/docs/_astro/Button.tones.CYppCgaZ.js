@@ -1,1 +1,0 @@
-import{t as e}from"./Button.CJoGLlDy.js";import{fr as t}from"./chevron-down.BGM00n3C.js";var n=t(),r=()=>(0,n.jsxs)(`div`,{style:{display:`flex`,gap:8},children:[(0,n.jsx)(e,{tone:`accent`,children:`Accent`}),(0,n.jsx)(e,{tone:`neutral`,children:`Neutral`})]});export{r as default};

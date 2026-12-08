@@ -1,1 +1,0 @@
-import{t as e}from"./Banner._rk-749r.js";import{fr as t}from"./chevron-down.BGM00n3C.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Update complete`,message:`Your settings have been saved successfully.`});export{r as default};

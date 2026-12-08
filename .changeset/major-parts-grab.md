@@ -2,4 +2,4 @@
 "@stratakit/mui": minor
 ---
 
-Apply `aria-pressed` attribute to selected `ListItemButton` when rendered as a [`<button>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button) element. `aria-current` is applied instead when rendered as an [`<a>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a) element.
+Apply `aria-current`, `aria-pressed` or `aria-selected` attribute to selected `ListItemButton` based on underlying [role](https://developer.mozilla.org/en-US/docs/Web/API/Element/role). Additionally, console warnings are emitted when required ARIA attributes are missing for selectable controls.

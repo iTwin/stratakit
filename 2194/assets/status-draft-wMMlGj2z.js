@@ -1,1 +1,0 @@
-import{t as e}from"./status-draft-p17wK5nk.js";var t=`${e}#icon`,n=`${e}#icon-large`;export{n,t};

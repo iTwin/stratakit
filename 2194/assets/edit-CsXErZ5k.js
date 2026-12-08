@@ -1,0 +1,1 @@
+import{t as e}from"./edit-Ch1_n5xJ.js";var t=`${e}#icon`,n=`${e}#icon-large`;export{n,t};

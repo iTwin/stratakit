@@ -1,1 +1,0 @@
-import{t as e}from"./rename-BkEmr9-C.js";var t=`${e}#icon`;`${e}`;export{t};

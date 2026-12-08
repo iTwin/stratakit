@@ -1,1 +1,0 @@
-import{t as e}from"./clock-C8D_3Kb9.js";var t=`${e}#icon`,n=`${e}#icon-large`;export{n,t};

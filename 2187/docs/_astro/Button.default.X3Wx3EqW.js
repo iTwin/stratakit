@@ -1,1 +1,0 @@
-import{t as e}from"./Button.D99o1bPJ.js";import{fr as t}from"./chevron-down.Dz7Lle6G.js";var n=t(),r=()=>(0,n.jsx)(e,{onClick:()=>{},children:`Create new`});export{r as default};

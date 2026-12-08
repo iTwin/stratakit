@@ -252,7 +252,14 @@ const TreeItem = React.memo(
 				if (expanded === false) {
 					onExpandedChange?.(true);
 				} else if (expanded === true) {
-					moveToFirstChild(event.currentTarget, compositeContext);
+					try {
+						moveToFirstChild(compositeContext);
+					} catch (error) {
+						console.error(
+							error instanceof Error ? error.message : String(error),
+							event.currentTarget,
+						);
+					}
 				}
 				// Arrow right does nothing for leaf items
 			}
@@ -262,7 +269,14 @@ const TreeItem = React.memo(
 					onExpandedChange?.(false);
 				} else {
 					// leaf and internal nodes have same behavior
-					moveToParent(event.currentTarget, compositeContext);
+					try {
+						moveToParent(compositeContext);
+					} catch (error) {
+						console.error(
+							error instanceof Error ? error.message : String(error),
+							event.currentTarget,
+						);
+					}
 				}
 			}
 		};
@@ -295,18 +309,19 @@ const TreeItem = React.memo(
 DEV: TreeItem.displayName = "Tree.Item";
 
 function getItems(
-	child: Element,
 	context: CompositeStore<TreeItemCompositeStoreItem> | undefined,
 ) {
-	const activeId = child.id;
-	if (!activeId) {
-		throw new Error(
-			"Tree.Item is missing a required id attribute.  This should have been automatically added if not provided",
-		);
-	}
 	if (!context) {
 		throw new Error(
 			"Missing context:  Tree.Item cannot be outside of Tree.Root",
+		);
+	}
+
+	const state = context.getState();
+	const activeId = state.activeId;
+	if (!activeId) {
+		throw new Error(
+			"Tree does not have an activeId, but Tree.Item got an key event",
 		);
 	}
 	const items = context.getState().renderedItems;
@@ -315,31 +330,31 @@ function getItems(
 		throw new Error(`Cannot find id ${activeId} in TreeItems`);
 	}
 
-	return { activeItem: items[activeIndex], activeIndex, items };
+	return {
+		activeItem: items[activeIndex],
+		activeIndex,
+		items,
+	};
 }
 
 function moveToFirstChild(
-	parent: Element,
 	context: CompositeStore<TreeItemCompositeStoreItem> | undefined,
 ) {
-	const { activeItem, activeIndex, items } = getItems(parent, context);
+	const { activeItem, activeIndex, items } = getItems(context);
 	const firstChild = items.at(activeIndex + 1);
 	if (!firstChild || activeItem.level + 1 !== firstChild.level) {
-		DEV: console.warn(
+		throw new Error(
 			`Child for expanded tree item was not found in the DOM. The tree is either invalid or virtualized. See https://stratakit.bentley.com/docs/components/tree/#virtualization.`,
-			parent,
 		);
-		return;
 	}
 
 	context?.move(firstChild.id);
 }
 
 function moveToParent(
-	child: Element,
 	context: CompositeStore<TreeItemCompositeStoreItem> | undefined,
 ) {
-	const { activeIndex, activeItem, items } = getItems(child, context);
+	const { activeIndex, activeItem, items } = getItems(context);
 
 	if (activeItem.level === 1) {
 		return;
@@ -352,15 +367,12 @@ function moveToParent(
 	}
 
 	const possibleParent = parentIndex >= 0 ? items[parentIndex] : undefined;
-	if (possibleParent && possibleParent.level === activeItem.level - 1) {
-		context?.move(possibleParent.id);
-		return;
+	if (!possibleParent || possibleParent.level !== activeItem.level - 1) {
+		throw new Error(
+			`Parent for tree item was not found in the DOM. The tree is either invalid or virtualized. See https://stratakit.bentley.com/docs/components/tree/#virtualization.`,
+		);
 	}
-
-	DEV: console.warn(
-		`Parent for tree item was not found in the DOM. The tree is either invalid or virtualized. See https://stratakit.bentley.com/docs/components/tree/#virtualization.`,
-		child,
-	);
+	context?.move(possibleParent.id);
 }
 
 // ----------------------------------------------------------------------------

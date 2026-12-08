@@ -47,6 +47,14 @@ interface ErrorRegionRootBaseProps extends Omit<BaseProps, "children"> {
 	 */
 	open?: boolean;
 	/**
+	 * Callback fired when the region is open.
+	 *
+	 * Should be used with the `open` prop.
+	 *
+	 * @deprecated Use `onOpenChange` instead.
+	 */
+	setOpen?: (open: boolean) => void;
+	/**
 	 * Callback fired when the open state of the region changes.
 	 *
 	 * Can be used with the `open` prop to fully control the open state.
@@ -100,7 +108,14 @@ const ErrorRegionRoot = forwardRef<"div", ErrorRegionRootProps>(
 	(props, forwardedRef) => {
 		useInit();
 
-		const { label, items = [], open: openProp, onOpenChange, ...rest } = props;
+		const {
+			label,
+			items = [],
+			open: openProp,
+			onOpenChange,
+			setOpen: setOpenProp,
+			...rest
+		} = props;
 		const labelId = React.useId();
 		const sectionLabelledBy = props["aria-label"]
 			? undefined
@@ -112,7 +127,9 @@ const ErrorRegionRoot = forwardRef<"div", ErrorRegionRootProps>(
 		const [open, setOpen] = useControlledState(
 			false,
 			openProp,
-			onOpenChange as React.Dispatch<React.SetStateAction<boolean>>,
+			(onOpenChange ?? setOpenProp) as React.Dispatch<
+				React.SetStateAction<boolean>
+			>,
 		);
 
 		const containerRef = React.useRef<HTMLDivElement>(null);

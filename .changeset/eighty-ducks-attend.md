@@ -1,5 +1,5 @@
 ---
-"@stratakit/structures": minor
+"@stratakit/structures": patch
 ---
 
-Renamed `setOpen` prop of `unstable_ErrorRegion.Root` to `onOpenChange`.
+Added `onOpenChange` prop to `unstable_ErrorRegion.Root`. The `setOpen` prop is now deprecated.

@@ -33,7 +33,7 @@ Make sure the **Accordion** is suitable for your use case. There may be other, m
 - Added [`markerPlacement`](#marker-placement) prop to `AccordionSummary` to override responsive design.
 - Added details indentation when the `markerPlacement` is set to `"start"`.
 - `disableGutters` is not supported and always defaults to `true`.
-- The `elevation` prop is not supported and defaults to `0`.
+- The `elevation` prop is not supported. Accordions always render flat.
 - The default value of the `root` slot's [`square`](https://mui.com/material-ui/api/paper/#paper-prop-square) prop defaults to true except when `variant="outlined"`.
 - You are not required to attribute `<AccordionSummary>` with `aria-controls`.
 - Removed [`role="region"`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/region_role) semantics. The **Accordion** no longer creates a region landmark.

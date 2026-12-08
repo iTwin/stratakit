@@ -99,12 +99,7 @@ declare module "@mui/material/Accordion" {
 		/** @deprecated StrataKit does not support this prop. */
 		disableGutters?: boolean | undefined;
 
-		/**
-		 * The default elevation with `@stratakit/mui` is `0`.
-		 *
-		 * @default 0
-		 * @deprecated StrataKit does not support this prop.
-		 */
+		/** @deprecated StrataKit does not support this prop. */
 		elevation?: PaperOwnProps["elevation"];
 	}
 }

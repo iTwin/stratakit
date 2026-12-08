@@ -34,7 +34,7 @@ const MuiListItemButton = forwardRef<"button", BaseProps<"button">>(
 			roleProp ??
 			(tagName === "A" ? "link" : undefined) ??
 			(tagName === "BUTTON" ? "button" : undefined);
-		const isSelectable =
+		const ariaSelectable =
 			role === "gridcell" ||
 			role === "option" ||
 			role === "row" ||
@@ -46,7 +46,7 @@ const MuiListItemButton = forwardRef<"button", BaseProps<"button">>(
 					"ListItemButton: `aria-pressed` is required when button is toggleable.",
 				);
 			}
-			if (isSelected && isSelectable && ariaSelected === undefined) {
+			if (isSelected && ariaSelectable && ariaSelected === undefined) {
 				console.error(
 					`ListItemButton: \`aria-selected\` is required when \`role="${role}"\` is selectable.`,
 				);
@@ -57,7 +57,7 @@ const MuiListItemButton = forwardRef<"button", BaseProps<"button">>(
 			<MuiButtonBase
 				aria-current={isSelected && role === "link" ? "true" : undefined}
 				aria-pressed={isSelected && role === "button" ? "true" : undefined}
-				aria-selected={isSelected && isSelectable ? "true" : undefined}
+				aria-selected={isSelected && ariaSelectable ? "true" : undefined}
 				{...props}
 				ref={useMergedRefs(determineTagName, forwardedRef)}
 			/>

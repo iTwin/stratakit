@@ -4,7 +4,9 @@
  *--------------------------------------------------------------------------------------------*/
 
 .MuiCard-root:is(.MuiPaper-root) {
-	--_MuiPaper-background-color: var(--stratakit-color-bg-elevation-base);
+	&:where(.MuiPaper-outlined) {
+		--_MuiPaper-background-color: var(--stratakit-color-bg-elevation-base);
+	}
 
 	&:where([data-_sk-actionable]) {
 		cursor: pointer;

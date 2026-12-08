@@ -1,0 +1,1 @@
+import{t as e}from"./arrow-down-BiO7_gP2.js";var t=`${e}#icon`;`${e}`;export{t};

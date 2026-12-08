@@ -1,0 +1,1 @@
+import{t as e}from"./upload-BErTIVN0.js";var t=`${e}#icon`;`${e}`;export{t};

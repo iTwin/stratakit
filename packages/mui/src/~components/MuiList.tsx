@@ -14,6 +14,7 @@ import type { BaseProps } from "@stratakit/internal-utils/props";
 
 const MuiListItemButton = forwardRef<"button", BaseProps<"button">>(
 	(props, forwardedRef) => {
+		const { "aria-pressed": ariaPressed } = props;
 		const isSelected = props.className?.includes("Mui-selected");
 
 		const [tagName, setTagName] = React.useState<string | undefined>(undefined);
@@ -24,6 +25,14 @@ const MuiListItemButton = forwardRef<"button", BaseProps<"button">>(
 			},
 			[],
 		);
+
+		DEV: {
+			if (isSelected && tagName === "BUTTON" && ariaPressed === undefined) {
+				console.error(
+					"ListItemButton: `aria-pressed` is required when button is selectable.",
+				);
+			}
+		}
 
 		return (
 			<MuiButtonBase

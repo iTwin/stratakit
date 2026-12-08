@@ -27,7 +27,7 @@
 	}
 
 	&:where(.MuiPaper-elevation4, .MuiPaper-elevation5, .MuiPaper-elevation6) {
-		--_MuiPaper-background-color: var(--stratakit-color-bg-page-base);
+		--_MuiPaper-background-color: var(--stratakit-color-bg-elevation-base);
 		box-shadow: var(--stratakit-shadow-surface-sm);
 	}
 
@@ -39,7 +39,7 @@
 			.MuiPaper-elevation11,
 			.MuiPaper-elevation12
 		) {
-		--_MuiPaper-background-color: var(--stratakit-color-bg-elevation-base);
+		--_MuiPaper-background-color: var(--stratakit-color-bg-elevation-level-1);
 		box-shadow: var(--stratakit-shadow-surface-md);
 	}
 
@@ -52,7 +52,7 @@
 			.MuiPaper-elevation18,
 			.MuiPaper-elevation19
 		) {
-		--_MuiPaper-background-color: var(--stratakit-color-bg-elevation-level-1);
+		--_MuiPaper-background-color: var(--stratakit-color-bg-elevation-level-2);
 		box-shadow: var(--stratakit-shadow-surface-lg);
 	}
 

@@ -1,0 +1,1 @@
+import{t as e}from"./Skeleton.BHMQ365K.js";import{t}from"./VisuallyHidden.BdeOBer7.js";import{fr as n}from"./chevron-down.Wjnnag6B.js";var r=n(),i=()=>(0,r.jsxs)(r.Fragment,{children:[(0,r.jsx)(e,{variant:`text`}),(0,r.jsx)(t,{children:`Loading…`})]});export{i as default};

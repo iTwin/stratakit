@@ -5,7 +5,9 @@
 
 :where(.MuiPaper-root) {
 	--Paper-overlay: unset !important; /* Remove background-image overlay that MUI adds in dark mode */
-	background-color: var(--_MuiPaper-background-color, transparent);
+	--_MuiPaper-background-color: transparent;
+
+	background-color: var(--_MuiPaper-background-color);
 	border-color: var(--_MuiPaper-border-color, var(--stratakit-color-border-page-base));
 	transition: none; /* Remove `box-shadow` transition added by MUI */
 

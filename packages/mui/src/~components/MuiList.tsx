@@ -14,7 +14,11 @@ import type { BaseProps } from "@stratakit/internal-utils/props";
 
 const MuiListItemButton = forwardRef<"button", BaseProps<"button">>(
 	(props, forwardedRef) => {
-		const { "aria-pressed": ariaPressed } = props;
+		const {
+			"aria-pressed": ariaPressed,
+			"aria-selected": ariaSelected,
+			role: roleProp,
+		} = props;
 		const isSelected = props.className?.includes("Mui-selected");
 
 		const [tagName, setTagName] = React.useState<string | undefined>(undefined);
@@ -26,18 +30,32 @@ const MuiListItemButton = forwardRef<"button", BaseProps<"button">>(
 			[],
 		);
 
+		const role =
+			roleProp ??
+			(tagName === "A" ? "link" : undefined) ??
+			(tagName === "BUTTON" ? "button" : undefined);
+		const isSelectable =
+			role === "gridcell" ||
+			role === "option" ||
+			role === "row" ||
+			role === "tab";
+
 		DEV: {
-			if (isSelected && tagName === "BUTTON" && ariaPressed === undefined) {
+			if (isSelected && role === "button" && ariaPressed === undefined) {
 				console.error(
-					"ListItemButton: `aria-pressed` is required when button is selectable.",
+					"ListItemButton: `aria-pressed` is required when button is toggleable.",
+				);
+			}
+			if (isSelected && isSelectable && ariaSelected === undefined) {
+				console.error(
+					`ListItemButton: \`aria-selected\` is required when \`role="${role}"\` is selectable.`,
 				);
 			}
 		}
 
 		return (
 			<MuiButtonBase
-				aria-current={isSelected && tagName === "A" ? "true" : undefined}
-				aria-pressed={isSelected && tagName === "BUTTON" ? "true" : undefined}
+				aria-current={isSelected && role === "link" ? "true" : undefined}
 				{...props}
 				ref={useMergedRefs(determineTagName, forwardedRef)}
 			/>

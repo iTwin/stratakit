@@ -1,1 +1,0 @@
-import{t as e}from"./status-success-Da_ediax.js";var t=`${e}#icon`;`${e}`;export{t};

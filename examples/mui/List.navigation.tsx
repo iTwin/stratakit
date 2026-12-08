@@ -15,7 +15,7 @@ export default () => {
 	return (
 		<List disablePadding dense>
 			<ListItem disablePadding>
-				<ListItemButton render={<a />} nativeButton={false}>
+				<ListItemButton href="#dashboard" nativeButton={false}>
 					<ListItemIcon>
 						<Icon href={svgPlaceholder} />
 					</ListItemIcon>
@@ -31,7 +31,7 @@ export default () => {
 				</ListItemButton>
 				<List disablePadding>
 					<ListItem disablePadding>
-						<ListItemButton render={<a />} nativeButton={false}>
+						<ListItemButton href="#users" nativeButton={false}>
 							<ListItemIcon>
 								<Icon href={svgPlaceholder} />
 							</ListItemIcon>
@@ -39,7 +39,7 @@ export default () => {
 						</ListItemButton>
 					</ListItem>
 					<ListItem disablePadding>
-						<ListItemButton selected render={<a />} nativeButton={false}>
+						<ListItemButton selected href="#teams" nativeButton={false}>
 							<ListItemIcon>
 								<Icon href={svgPlaceholder} />
 							</ListItemIcon>
@@ -49,7 +49,7 @@ export default () => {
 				</List>
 			</ListItem>
 			<ListItem disablePadding>
-				<ListItemButton render={<a />} nativeButton={false}>
+				<ListItemButton href="#reports" nativeButton={false}>
 					<ListItemIcon>
 						<Icon href={svgPlaceholder} />
 					</ListItemIcon>

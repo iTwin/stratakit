@@ -1,1 +1,0 @@
-import{t as e}from"./clock-bu4vyBgY.js";var t=`${e}#icon`,n=`${e}#icon-large`;export{n,t};

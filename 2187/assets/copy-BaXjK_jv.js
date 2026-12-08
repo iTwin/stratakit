@@ -1,0 +1,1 @@
+import{t as e}from"./copy-guXN_tRa.js";`${e}`;var t=`${e}#icon-large`;export{t};

@@ -1,0 +1,1 @@
+import{t as e}from"./status-warning-Cgi2dFrU.js";var t=`${e}#icon`;`${e}`;export{t};

@@ -1,1 +1,0 @@
-import{i as e}from"./Anchor-TSYlRj3W.js";import{t}from"./jsx-runtime-Bh_K4F0w.js";var n=t(),r=()=>(0,n.jsx)(e,{href:`/getting-started`,children:`Getting started`});export{r as default};

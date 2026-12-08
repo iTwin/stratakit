@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-BLXQ4ufn.js";var t=e({default:()=>n}),n=`/assets/placeholder-DKNetxeO.svg`;export{t as n,n as t};

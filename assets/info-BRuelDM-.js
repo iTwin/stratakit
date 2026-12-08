@@ -1,0 +1,1 @@
+import{t as e}from"./info-Crp-PxIA.js";var t=`${e}#icon`;`${e}`;export{t};

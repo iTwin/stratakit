@@ -35,11 +35,7 @@ export default () => {
 			</ListItem>
 
 			<ListItem className={styles.disclosure} disablePadding>
-				<ListItemButton
-					onClick={handleClick}
-					aria-expanded={open}
-					aria-controls="management-group"
-				>
+				<ListItemButton onClick={handleClick} aria-expanded={open}>
 					<ListItemIcon>
 						<Icon href={svgPlaceholder} />
 					</ListItemIcon>
@@ -47,7 +43,6 @@ export default () => {
 					<Icon href={open ? svgChevronUp : svgChevronDown} />
 				</ListItemButton>
 				<List
-					id="management-group"
 					className={styles.group}
 					disablePadding
 					hidden={open ? undefined : true}

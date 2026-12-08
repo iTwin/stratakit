@@ -26,7 +26,7 @@ Make sure the **Card** is suitable for your use case. There may be other, more a
 
 Modifications to `Card`:
 
-- The `raised` and `square` props are not supported.
+- The `elevation`, `raised` and `square` props are not supported.
 - Rendered as an [`<article>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/article) element by default. This programmatically indicates the bounds of the **Card’s** contents.
 - The `variant` prop defaults to `"outlined"`.
 
@@ -44,11 +44,12 @@ Modifications to `CardActionArea`:
 
 ## Examples
 
-### Elevation
+### Variants
 
-Set `variant="elevation"` and use the `elevation` prop to control how prominently the **Card** is raised. See [**Paper** elevation](/components/paper/#elevation) for the available values.
+- **Outlined:** Default card styling. If you're not sure what variant to use, use this one.
+- **Elevation:** Raises the card from the page with a shadow. Use to make a card stand out from surrounding content. Elevated cards use a fixed elevation.
 
-::example{src="mui/Card.elevation" min-height="250px"}
+::example{src="mui/Card.variants" min-height="325px"}
 
 ### Actions
 

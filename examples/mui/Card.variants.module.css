@@ -3,13 +3,10 @@
  * See LICENSE.md in the project root for license terms and full copyright notice.
  *--------------------------------------------------------------------------------------------*/
 
-.stack {
-	align-items: stretch;
-	inline-size: 100%;
+.card {
+	max-width: 345px;
 }
 
-.card {
-	inline-size: 200px;
-	min-inline-size: 0;
-	flex-shrink: 1;
+.media {
+	max-block-size: 140px;
 }

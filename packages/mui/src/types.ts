@@ -901,6 +901,23 @@ declare module "@mui/material/List" {
 	}
 }
 
+declare module "@mui/material/ListItem" {
+	interface ListItemOwnProps {
+		/**
+		 * The initial expanded state of the nested list.
+		 */
+		defaultExpanded?: boolean;
+		/**
+		 * Used to control the expanded state of the nested list.
+		 */
+		expanded?: boolean;
+		/**
+		 * Callback fired when the expanded state changes.
+		 */
+		onExpandedChange?: (expanded: boolean) => void;
+	}
+}
+
 declare module "@mui/material/ListItemButton" {
 	interface ListItemButtonOwnProps extends ButtonBaseDeprecatedProps {
 		LinkComponent?: never;

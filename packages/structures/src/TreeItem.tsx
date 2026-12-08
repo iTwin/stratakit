@@ -347,7 +347,7 @@ function moveToParent(
 
 	// Walk backwards past any siblings of this item to find the item that should be the parent
 	let parentIndex = activeIndex;
-	while (parentIndex >= 0 && items[parentIndex].level === activeItem.level) {
+	while (parentIndex >= 0 && items[parentIndex].level >= activeItem.level) {
 		parentIndex--;
 	}
 

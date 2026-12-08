@@ -198,6 +198,9 @@ test.describe("keyboard", () => {
 		const item_2_2_1_leaf = page.getByRole("treeitem", {
 			name: "Deeply Nested Child",
 		});
+		const item_2_3_leaf = page.getByRole("treeitem", {
+			name: "Child Item 3",
+		});
 		const item_3_leaf = page.getByRole("treeitem", {
 			name: "Last Item",
 		});
@@ -238,6 +241,7 @@ test.describe("keyboard", () => {
 		});
 
 		await test.step("ArrowLeft on leaf item moves focus to parent", async () => {
+			await item_2_3_leaf.focus();
 			await page.keyboard.press("ArrowLeft");
 			await expect(item_2_parent).toBeFocused();
 		});

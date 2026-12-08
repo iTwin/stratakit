@@ -296,13 +296,13 @@ function ExpansionTest({ selectable }: VariantProps) {
 						label="Child Item 1"
 						aria-level={2}
 						aria-posinset={1}
-						aria-setsize={2}
+						aria-setsize={3}
 					/>
 					<Tree.Item
 						label="Child Item 2"
 						aria-level={2}
 						aria-posinset={2}
-						aria-setsize={2}
+						aria-setsize={3}
 						expanded={nestedExpanded}
 						onExpandedChange={setNestedExpanded}
 					/>
@@ -314,6 +314,12 @@ function ExpansionTest({ selectable }: VariantProps) {
 							aria-setsize={1}
 						/>
 					)}
+					<Tree.Item
+						label="Child Item 3"
+						aria-level={2}
+						aria-posinset={3}
+						aria-setsize={3}
+					/>
 				</>
 			)}
 			<Tree.Item

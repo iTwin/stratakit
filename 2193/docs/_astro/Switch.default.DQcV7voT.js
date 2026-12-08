@@ -1,0 +1,1 @@
+import{t as e}from"./FormControlLabel.D4VlRhkT.js";import{t}from"./Switch.CYdZMG5J.js";import{fr as n}from"./chevron-down.CCb16rYU.js";var r=n(),i=()=>(0,r.jsx)(e,{control:(0,r.jsx)(t,{}),label:`Dark mode`});export{i as default};

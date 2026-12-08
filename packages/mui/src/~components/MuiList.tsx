@@ -56,6 +56,8 @@ const MuiListItemButton = forwardRef<"button", BaseProps<"button">>(
 		return (
 			<MuiButtonBase
 				aria-current={isSelected && role === "link" ? "true" : undefined}
+				aria-pressed={isSelected && role === "button" ? "true" : undefined}
+				aria-selected={isSelected && isSelectable ? "true" : undefined}
 				{...props}
 				ref={useMergedRefs(determineTagName, forwardedRef)}
 			/>

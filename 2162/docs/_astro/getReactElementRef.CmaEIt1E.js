@@ -1,1 +1,0 @@
-import{t as e}from"./react.Co-VADX7.js";import"./example-embed.astro_astro_type_script_index_0_lang.DRB64FSN.js";e();function t(e){return e?.props?.ref||null}export{t};

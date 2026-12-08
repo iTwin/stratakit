@@ -1,1 +1,0 @@
-import{i as e}from"./Anchor.C0mziiV8.js";import{fr as t}from"./chevron-down.B1qmMfEz.js";var n=t(),r=()=>(0,n.jsx)(e,{href:`/getting-started`,children:`Getting started`});export{r as default};

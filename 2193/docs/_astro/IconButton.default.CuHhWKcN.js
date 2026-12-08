@@ -1,0 +1,1 @@
+import{fr as e,n as t,wt as n}from"./chevron-down.Bz84mEvh.js";import{t as r}from"./download.CN_zvvJ5.js";var i=`${r}#icon`;`${r}`;var a=e(),o=()=>(0,a.jsx)(t,{label:`Download`,children:(0,a.jsx)(n,{href:i})});export{o as default};

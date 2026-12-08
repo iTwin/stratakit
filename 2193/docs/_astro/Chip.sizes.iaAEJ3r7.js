@@ -1,0 +1,1 @@
+import{t as e}from"./Chip.Ct4FrnhU.js";import{t}from"./Stack.CRvx2TDT.js";import{fr as n}from"./chevron-down.Bz84mEvh.js";var r=n(),i=()=>(0,r.jsxs)(t,{spacing:2,direction:`row`,sx:{alignItems:`center`,flexWrap:`wrap`},children:[(0,r.jsx)(e,{size:`small`,label:`Small`}),(0,r.jsx)(e,{label:`Medium`})]});export{i as default};

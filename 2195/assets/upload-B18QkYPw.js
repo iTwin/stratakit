@@ -1,1 +1,0 @@
-import{t as e}from"./upload-C3qe_DYL.js";var t=`${e}#icon`;`${e}`;export{t};

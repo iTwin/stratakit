@@ -9,7 +9,7 @@
 		"preview": "vite preview"
 	},
 	"dependencies": {
-		"@mui/material": "^9.5.0",
+		"@mui/material": "^9.6.0",
 		"@stratakit/foundations": "^1.2.0",
 		"@stratakit/icons": "^1.0.0",
 		"@stratakit/mui": "^1.4.0",

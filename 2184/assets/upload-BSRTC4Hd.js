@@ -1,1 +1,0 @@
-import{t as e}from"./upload-D-Eu_OiI.js";var t=`${e}#icon`;`${e}`;export{t};

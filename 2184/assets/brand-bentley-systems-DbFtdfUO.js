@@ -1,1 +1,0 @@
-import{t as e}from"./brand-bentley-systems-DT278fCh.js";var t=`${e}#icon`;`${e}`,`${e}`;var n=`${e}#filled-large`;export{n,t};

@@ -318,7 +318,7 @@ function createTheme() {
 			MuiCard: {
 				defaultProps: {
 					component: MuiCard,
-					variant: "outlined",
+					variant: "elevation",
 					elevation: 4,
 				},
 			},

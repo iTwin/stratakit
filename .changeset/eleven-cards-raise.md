@@ -2,4 +2,4 @@
 "@stratakit/mui": minor
 ---
 
-Add support for `variant="elevation"` of `Card` component. Elevated cards use a fixed elevation.
+Added support for `variant="elevation"` of `Card` component, and changed the default variant from `"outlined"` to `"elevation"`. Elevated cards use a fixed elevation.

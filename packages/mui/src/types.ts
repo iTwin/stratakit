@@ -395,13 +395,6 @@ declare module "@mui/material/Card" {
 
 		/** @deprecated StrataKit does not support this prop. */
 		square?: PaperOwnProps["square"];
-
-		/**
-		 * The default variant with `@stratakit/mui` is `"outlined"`.
-		 *
-		 * @default 'outlined'
-		 */
-		variant?: PaperOwnProps["variant"];
 	}
 }
 

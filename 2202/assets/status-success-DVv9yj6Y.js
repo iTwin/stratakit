@@ -1,0 +1,1 @@
+import{t as e}from"./status-success-C_KL8O5_.js";var t=`${e}#icon`;`${e}`;export{t};

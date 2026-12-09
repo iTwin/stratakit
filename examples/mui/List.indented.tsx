@@ -33,7 +33,7 @@ export default () => {
 				</ListItemButton>
 			</ListItem>
 			<ListItem disablePadding>
-				<ListItemButton>
+				<ListItemButton disabled>
 					<ListItemIcon>
 						<Icon href={svgDelete} />
 					</ListItemIcon>

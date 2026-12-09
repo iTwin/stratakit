@@ -179,6 +179,21 @@
 	color: inherit;
 }
 
+:is(.MuiListItemButton-root, .MuiListItem-root) {
+	border-color: Canvas;
+
+	&:where(.Mui-selected) {
+		background-color: SelectedItem;
+		border-color: SelectedItemText;
+		color: SelectedItemText;
+		--🥝Icon-color: SelectedItemText;
+
+		.MuiListItemText-primary {
+			forced-color-adjust: none; /* removing the backplate */ /* TODO: Can we do better? */
+		}
+	}
+}
+
 .MuiMenuItem-root {
 	border-color: Canvas;
 

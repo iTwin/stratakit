@@ -23,17 +23,6 @@ on:
           - dev
           - latest
 
-  workflow_call:
-    inputs:
-      package:
-        required: true
-        type: string
-        default: bricks
-      tag:
-        required: true
-        type: string
-        default: alpha
-
 jobs:
   pack:
     name: Build and pack

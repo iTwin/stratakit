@@ -1,0 +1,1 @@
+import{t as e}from"./Divider.D_wM-J4B.js";import{pr as t}from"./chevron-down.BD0BCVS9.js";var n={divider:`_divider_etlms_6`},r=t(),i=()=>(0,r.jsx)(e,{className:n.divider,orientation:`vertical`});export{i as default};

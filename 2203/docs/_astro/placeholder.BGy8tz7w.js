@@ -1,0 +1,1 @@
+import{t as e}from"./placeholder.UQoIF4rr.js";var t=`${e}#icon`;`${e}`;export{t};

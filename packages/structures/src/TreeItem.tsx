@@ -882,7 +882,12 @@ const TreeItemInlineAction = React.memo(
 				// @ts-expect-error: Using string value as a workaround for React 18
 				inert={visible === false ? "true" : undefined}
 				{...rest}
-				render={<ToolbarItem render={props.render} />}
+				render={
+					<ToolbarItem
+						render={props.render}
+						shouldRegisterItem={visible !== false}
+					/>
+				}
 				dot={dot}
 				variant="ghost"
 				className={cx("🥝TreeItemAction", props.className)}

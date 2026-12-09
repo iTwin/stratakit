@@ -14,12 +14,10 @@ import type { BaseProps } from "@stratakit/internal-utils/props";
 
 // ----------------------------------------------------------------------------
 
-interface TreeProps extends BaseProps {
-	/** Accessible name for the tree control. */
-	"aria-label"?: string;
-	/** Id of element containing the accessible name of the element. */
-	"aria-labelledby"?: string;
-}
+type LabelOrLabelledBy =
+	| { "aria-label"?: undefined; "aria-labelledby": string }
+	| { "aria-label": string; "aria-labelledby"?: undefined };
+type TreeProps = BaseProps & LabelOrLabelledBy;
 
 /**
  * A tree is a hierarchical list of items that can be expanded or collapsed, or optionally selected.
@@ -41,6 +39,12 @@ const Tree = forwardRef<"div", TreeProps>((props, forwardedRef) => {
 	useInit();
 
 	const composite = useCompositeStore({ orientation: "vertical" });
+
+	if (!!props["aria-label"] === !!props["aria-labelledby"]) {
+		throw new Error(
+			"Exactly one of aria-label or aria-labelledby must be passed to Tree.Root",
+		);
+	}
 
 	return (
 		<Role.div

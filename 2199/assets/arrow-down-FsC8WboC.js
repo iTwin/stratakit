@@ -1,0 +1,1 @@
+import{t as e}from"./arrow-down-C5J_OxBo.js";var t=`${e}#icon`;`${e}`;export{t};

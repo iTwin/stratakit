@@ -65,45 +65,41 @@ DEV: MuiList.displayName = "MuiList";
 
 // ----------------------------------------------------------------------------
 
-interface MuiListItemProps extends BaseProps<"li">, ListItemProps {}
+const MuiListItem = forwardRef<"li", ListItemProps>((props, forwardedRef) => {
+	const {
+		expanded: expandedProp,
+		defaultExpanded,
+		onExpandedChange,
+		...rest
+	} = props;
 
-const MuiListItem = forwardRef<"li", MuiListItemProps>(
-	(props, forwardedRef) => {
-		const {
-			expanded: expandedProp,
-			defaultExpanded,
-			onExpandedChange,
-			...rest
-		} = props;
+	const [expanded, setExpanded] = useControlledState(
+		defaultExpanded ?? false,
+		expandedProp,
+		onExpandedChange as React.Dispatch<React.SetStateAction<boolean>>,
+	);
 
-		const [expanded, setExpanded] = useControlledState(
-			defaultExpanded ?? false,
-			expandedProp,
-			onExpandedChange as React.Dispatch<React.SetStateAction<boolean>>,
-		);
-
-		const isExpander =
-			expandedProp !== undefined || defaultExpanded !== undefined;
-		return (
-			<MuiListItemContext.Provider
-				value={
-					isExpander
-						? {
-								expanded,
-								setExpanded,
-							}
-						: undefined
-				}
-			>
-				<Role.li
-					data-_sk-expander={isExpander ? "true" : undefined}
-					{...rest}
-					ref={forwardedRef}
-				/>
-			</MuiListItemContext.Provider>
-		);
-	},
-);
+	const isExpander =
+		expandedProp !== undefined || defaultExpanded !== undefined;
+	return (
+		<MuiListItemContext.Provider
+			value={
+				isExpander
+					? {
+							expanded,
+							setExpanded,
+						}
+					: undefined
+			}
+		>
+			<Role.li
+				data-_sk-expander={isExpander ? "true" : undefined}
+				{...rest}
+				ref={forwardedRef}
+			/>
+		</MuiListItemContext.Provider>
+	);
+});
 DEV: MuiListItem.displayName = "MuiListItem";
 
 // ----------------------------------------------------------------------------

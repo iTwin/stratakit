@@ -9,21 +9,17 @@ import {
 	PortalContext as AkPortalContext,
 	Portal,
 } from "@ariakit/react/portal";
-import Grow from "@mui/material/Grow";
 import Paper from "@mui/material/Paper";
-import { PopoverPaper, PopoverRoot } from "@mui/material/Popover";
 import { PortalContext } from "@stratakit/foundations";
 import { useMergedRefs, useSafeContext } from "@stratakit/internal-utils/hooks";
 import { forwardRef } from "@stratakit/internal-utils/react";
 import cx from "classnames";
 import { PortalProvider } from "../PortalProvider.js";
 
-import type { GrowProps } from "@mui/material/Grow";
 import type {
 	PopoverOrigin,
 	PopoverOwnerState,
 	PopoverProps,
-	PopoverRootProps,
 } from "@mui/material/Popover";
 import type { BaseProps } from "@stratakit/internal-utils/props";
 
@@ -31,7 +27,6 @@ import type { BaseProps } from "@stratakit/internal-utils/props";
 
 const MuiPopoverContext = React.createContext<
 	| {
-			nonModal: PopoverProps["nonModal"];
 			open: PopoverProps["open"];
 			onClose: PopoverProps["onClose"];
 	  }
@@ -40,38 +35,15 @@ const MuiPopoverContext = React.createContext<
 
 // ----------------------------------------------------------------------------
 
-interface MuiPopoverRootSlotProps extends PopoverProps {}
-
-const MuiPopoverRootSlot = forwardRef<"div", MuiPopoverRootSlotProps>(
-	(props, forwardedRef) => {
-		const { nonModal, ...rest } = props;
-		const { open, onClose } = props;
-
-		// Similar to Dialog: Ariakit impl. is opt-in to reduce consumer-side risk.
-		// This introduces behavioral differences for the end-user.
-		return (
-			<MuiPopoverContext.Provider value={{ nonModal, open, onClose }}>
-				{nonModal ? (
-					<MuiPopoverNonModalRoot {...rest} ref={forwardedRef} />
-				) : (
-					<PopoverRoot
-						{...(rest as unknown as PopoverRootProps)}
-						ref={forwardedRef}
-					/>
-				)}
-			</MuiPopoverContext.Provider>
-		);
-	},
-);
-DEV: MuiPopoverRootSlot.displayName = "MuiPopoverRootSlot";
-
-// ----------------------------------------------------------------------------
-
-interface MuiPopoverNonModalRootProps extends PopoverProps {
+interface MuiPopoverRootSlotProps extends PopoverProps {
 	ownerState?: PopoverOwnerState;
 }
 
-const MuiPopoverNonModalRoot = forwardRef<"div", MuiPopoverNonModalRootProps>(
+/**
+ * Overrides `PopoverRoot` -> `Modal` component.
+ * Uses Ariakit's popover to avoid focus trap and implement click-through.
+ */
+const MuiPopoverRootSlot = forwardRef<"div", MuiPopoverRootSlotProps>(
 	(props, forwardedRef) => {
 		const {
 			// biome-ignore-start lint/correctness/noUnusedVariables: Unused props of `Dialog`
@@ -100,17 +72,19 @@ const MuiPopoverNonModalRoot = forwardRef<"div", MuiPopoverNonModalRootProps>(
 		const { container } = React.useContext(PortalContext) ?? {};
 
 		return (
-			<AkPortalContext.Provider value={container ?? null}>
-				<Portal
-					{...rest}
-					className={cx("MuiPopoverNonModalRoot", rest.className)}
-					ref={forwardedRef}
-				/>
-			</AkPortalContext.Provider>
+			<MuiPopoverContext.Provider value={{ open, onClose }}>
+				<AkPortalContext.Provider value={container ?? null}>
+					<Portal
+						{...rest}
+						className={cx("MuiPopoverNonModalRoot", rest.className)}
+						ref={forwardedRef}
+					/>
+				</AkPortalContext.Provider>
+			</MuiPopoverContext.Provider>
 		);
 	},
 );
-DEV: MuiPopoverNonModalRoot.displayName = "MuiPopoverNonModalRoot";
+DEV: MuiPopoverRootSlot.displayName = "MuiPopoverRootSlot";
 
 // ----------------------------------------------------------------------------
 
@@ -157,18 +131,18 @@ interface MuiPopoverPaperSlotProps extends BaseProps {
 	ownerState?: Pick<PopoverOwnerState, "anchorEl">;
 }
 
+/**
+ * Overrides `PopoverPaper`.
+ */
 const MuiPopoverPaperSlot = forwardRef<"div", MuiPopoverPaperSlotProps>(
 	(props, forwardedRef) => {
-		const { nonModal } = useSafeContext(MuiPopoverContext);
-
 		const containerRef = React.useRef<HTMLDivElement | null>(null);
 		const [container, setContainer] = React.useState<HTMLElement | null>(null);
 
 		const getContainer = React.useCallback(() => containerRef.current, []);
 
-		const Component = nonModal ? MuiPopoverNonModalPaper : PopoverPaper;
 		return (
-			<Component
+			<MuiPopoverNonModalPaper
 				{...(props as unknown as BaseProps)}
 				ref={useMergedRefs(forwardedRef, useFallbackLabel(props))}
 			>
@@ -179,7 +153,7 @@ const MuiPopoverPaperSlot = forwardRef<"div", MuiPopoverPaperSlotProps>(
 					{props.children}
 				</PortalProvider>
 				<div ref={useMergedRefs(containerRef, setContainer)} />
-			</Component>
+			</MuiPopoverNonModalPaper>
 		);
 	},
 );
@@ -232,14 +206,13 @@ DEV: MuiPopoverNonModalPaper.displayName = "MuiPopoverNonModalPaper";
 
 // ----------------------------------------------------------------------------
 
+/**
+ * Overrides `Grow`.
+ * Fixes: TypeError: Cannot read properties of null (reading 'scrollTop') in Transition w/ unmountOnHide
+ */
 const MuiPopoverTransition = forwardRef<"div", BaseProps>(
-	(props, forwardedRef) => {
-		const { nonModal } = useSafeContext(MuiPopoverContext);
-
-		// TypeError: Cannot read properties of null (reading 'scrollTop') in Transition w/ unmountOnHide
-		if (nonModal) return <>{props.children}</>;
-
-		return <Grow {...(props as unknown as GrowProps)} ref={forwardedRef} />;
+	(props, _forwardedRef) => {
+		return <>{props.children}</>;
 	},
 );
 

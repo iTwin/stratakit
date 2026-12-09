@@ -41,7 +41,6 @@ export default () => {
 						"aria-labelledby": headingId,
 					},
 				}}
-				nonModal
 				anchorReference="none" // Positioning issue with `keepMounted`. Let Ariakit handle positioning (no good way to handle via theme, e.g. change `anchorOrigin` based on `nonModal`)
 			>
 				<Typography

@@ -1007,10 +1007,6 @@ declare module "@mui/material/Popover" {
 		elevation?: number | undefined;
 		/** @deprecated StrataKit does not support this prop. */
 		marginThreshold?: number | null | undefined;
-		/**
-		 * When set to `true`, the popover becomes non-modal (modeless).
-		 */
-		nonModal?: boolean;
 	}
 }
 

@@ -34,6 +34,8 @@ const MuiListItemContext = React.createContext<
 const MuiList = forwardRef<"ul", ListProps>((props, forwardedRef) => {
 	const { indented = false, ...rest } = props;
 
+	const itemCtx = React.useContext(MuiListItemContext);
+
 	return (
 		<ThemeProvider<Theme>
 			theme={(outerTheme) => ({
@@ -50,7 +52,12 @@ const MuiList = forwardRef<"ul", ListProps>((props, forwardedRef) => {
 				},
 			})}
 		>
-			<Role.ul {...rest} data-_sk-indented={indented} ref={forwardedRef} />
+			<Role.ul
+				hidden={itemCtx ? !itemCtx.expanded : undefined}
+				{...rest}
+				data-_sk-indented={indented}
+				ref={forwardedRef}
+			/>
 		</ThemeProvider>
 	);
 });
@@ -89,7 +96,7 @@ const MuiListItem = forwardRef<"li", MuiListItemProps>(
 				}
 			>
 				<Role.li
-					data-_sk-sublist-expander={isExpander ? "true" : undefined}
+					data-_sk-expander={isExpander ? "true" : undefined}
 					{...rest}
 					ref={forwardedRef}
 				/>

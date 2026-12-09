@@ -1,1 +1,0 @@
-import{t as e}from"./copy-BahE-cUe.js";`${e}`;var t=`${e}#icon-large`;export{t};

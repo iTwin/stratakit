@@ -1,0 +1,1 @@
+import{t as e}from"./error-DyqwE_FB.js";var t=`${e}#icon`;`${e}`;export{t};

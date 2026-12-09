@@ -1,0 +1,1 @@
+import{t as e}from"./rename-K12Df0Hc.js";var t=`${e}#icon`;`${e}`;export{t};

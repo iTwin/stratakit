@@ -9,7 +9,7 @@ on:
         type: string
 
 jobs:
-  # This job has access to the npm token, so it must not check out the repo or install deps.
+  # This job calls `npm publish` (via OIDC auth), so it must not check out the repo or install deps.
   # It will publish the `npm-tarballs` artifact uploaded by an earlier job in the same workflow run.
   publish:
     name: Publish package tarballs
@@ -35,5 +35,5 @@ jobs:
         working-directory: release
         run: |
           for tarball in *.tgz; do
-            npm publish "./$tarball" --provenance --access public --tag ${{ inputs.tag }}
+            npm publish "./$tarball" --access public --tag ${{ inputs.tag }}
           done

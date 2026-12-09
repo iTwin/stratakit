@@ -1,0 +1,1 @@
+import{t as e}from"./arrow-down-BgEbLlh6.js";var t=`${e}#icon`;`${e}`;export{t};

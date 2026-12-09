@@ -1,0 +1,1 @@
+import{t as e}from"./error-CN_Y1qaM.js";var t=`${e}#icon`;`${e}`;export{t};

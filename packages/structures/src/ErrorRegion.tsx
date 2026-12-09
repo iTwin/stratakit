@@ -112,8 +112,8 @@ const ErrorRegionRoot = forwardRef<"div", ErrorRegionRootProps>(
 			label,
 			items = [],
 			open: openProp,
-			onOpenChange,
 			setOpen: setOpenProp,
+			onOpenChange = setOpenProp,
 			...rest
 		} = props;
 		const labelId = React.useId();
@@ -127,9 +127,7 @@ const ErrorRegionRoot = forwardRef<"div", ErrorRegionRootProps>(
 		const [open, setOpen] = useControlledState(
 			false,
 			openProp,
-			(onOpenChange ?? setOpenProp) as React.Dispatch<
-				React.SetStateAction<boolean>
-			>,
+			onOpenChange as React.Dispatch<React.SetStateAction<boolean>>,
 		);
 
 		const containerRef = React.useRef<HTMLDivElement>(null);

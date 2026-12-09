@@ -1,1 +1,0 @@
-import{fr as e,n as t,wt as n}from"./chevron-down.C9z3Ak-X.js";import{t as r}from"./placeholder.CZQnsv4p.js";var i=e(),a=[`left`,`top`,`bottom`,`right`],o=()=>a.map(e=>(0,i.jsx)(t,{label:`${e.charAt(0).toUpperCase()}${e.slice(1)}`,labelPlacement:e,children:(0,i.jsx)(n,{href:r})},e));export{o as default};

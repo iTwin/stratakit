@@ -1,0 +1,1 @@
+import{t as e}from"./more-vertical-DSEHKE-d.js";var t=`${e}#icon`;`${e}`;export{t};

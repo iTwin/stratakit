@@ -1,1 +1,0 @@
-import{t as e}from"./popover-context-CwOqAyxQ.js";import{t}from"./popover-store-D2q6n1e7.js";import{t as n}from"./jsx-runtime-Bh_K4F0w.js";var r=n();function i(n={}){let i=t(n);return(0,r.jsx)(e,{value:i,children:n.children})}export{i as t};

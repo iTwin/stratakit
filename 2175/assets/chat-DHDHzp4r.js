@@ -1,1 +1,0 @@
-import{t as e}from"./chat-Dejth2p5.js";var t=`${e}#icon`;`${e}`;export{t};

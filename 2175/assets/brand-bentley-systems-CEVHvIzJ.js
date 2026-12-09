@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-BLXQ4ufn.js";var t=e({default:()=>n}),n=`/2175/assets/brand-bentley-systems-DMOR13Wg.svg`;export{t as n,n as t};

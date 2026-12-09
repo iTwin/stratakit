@@ -1,1 +1,0 @@
-import{i as e}from"./Anchor.BdoXsB_F.js";import{pr as t}from"./chevron-down.C4aIUePc.js";var n=t(),r=()=>(0,n.jsxs)(`div`,{style:{display:`flex`,gap:8},children:[(0,n.jsx)(e,{tone:`accent`,href:`https://www.example.com/`,children:`Accent`}),(0,n.jsx)(e,{tone:`neutral`,href:`https://www.example.com/`,children:`Neutral`})]});export{r as default};

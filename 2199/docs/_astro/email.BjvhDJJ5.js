@@ -1,0 +1,1 @@
+var e=`/2199/docs/_astro/email.Cirwk_Wr.svg`,t=`${e}#icon`,n=`${e}#icon-large`;export{n,t};

@@ -1,1 +1,0 @@
-import{t as e}from"./IconButton.BDO-XedI.js";import{t}from"./download.6PQUdFd2.js";import{pr as n}from"./chevron-down.uL2-imDp.js";var r=n(),i=()=>(0,r.jsx)(e,{label:`Download`,icon:t});export{i as default};

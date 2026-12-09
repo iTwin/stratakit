@@ -1,1 +1,0 @@
-import{t as e}from"./Divider.IsCQBEEr.js";import{pr as t}from"./chevron-down.uL2-imDp.js";var n=t(),r=()=>(0,n.jsx)(e,{});export{r as default};

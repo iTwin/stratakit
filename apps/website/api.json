@@ -2023,6 +2023,12 @@
 								"jsdoc": "Label for the error header, usually indicating the number of errors displayed.\n\nChanges to the `label` prop will be communicated\nusing a [live region](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions)."
 							},
 							{
+								"name": "onOpenChange",
+								"type": "((open: boolean) => void) | undefined",
+								"optional": true,
+								"jsdoc": "Callback fired when the open state of the region changes.\n\nCan be used with the `open` prop to fully control the open state."
+							},
+							{
 								"name": "open",
 								"type": "boolean | undefined",
 								"optional": true,

@@ -12,29 +12,39 @@ import Typography from "@mui/material/Typography";
 
 import styles from "./Card.variants.module.css";
 
-const descriptions = {
-	outlined:
-		"An outlined card relies on a border instead of a shadow for separation.",
-	elevation: "An elevated card is raised from the page with a shadow.",
-} as const;
-
 export default () => {
 	return (
 		<Stack spacing={2} direction="row" sx={{ flexWrap: "wrap" }}>
-			{(["outlined", "elevation"] as const).map((variant) => (
-				<Card key={variant} className={styles.card} variant={variant}>
-					<CardHeader
-						title={
-							<CardActionArea render={<a href="#" />} nativeButton={false}>
-								{variant.charAt(0).toUpperCase() + variant.slice(1)}
-							</CardActionArea>
-						}
-					/>
-					<CardContent>
-						<Typography gutterBottom>{descriptions[variant]}</Typography>
-					</CardContent>
-				</Card>
-			))}
+			<Card variant="outlined" className={styles.card}>
+				<CardHeader
+					title={
+						<CardActionArea render={<a href="#" />} nativeButton={false}>
+							Outlined
+						</CardActionArea>
+					}
+				/>
+				<CardContent>
+					<Typography gutterBottom>
+						An outlined card relies on a border instead of a shadow for
+						separation.
+					</Typography>
+				</CardContent>
+			</Card>
+
+			<Card variant="elevation" className={styles.card}>
+				<CardHeader
+					title={
+						<CardActionArea render={<a href="#" />} nativeButton={false}>
+							Elevation
+						</CardActionArea>
+					}
+				/>
+				<CardContent>
+					<Typography gutterBottom>
+						An elevated card is raised from the page with a shadow.
+					</Typography>
+				</CardContent>
+			</Card>
 		</Stack>
 	);
 };

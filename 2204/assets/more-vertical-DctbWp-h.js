@@ -1,0 +1,1 @@
+import{t as e}from"./more-vertical-C2sR_Q0S.js";var t=`${e}#icon`;`${e}`;export{t};

@@ -1,0 +1,1 @@
+import{t as e}from"./edit-Bm5t0UmZ.js";var t=`${e}#icon`,n=`${e}#icon-large`;export{n,t};

@@ -1,0 +1,1 @@
+import{t as e}from"./chat-lq_VodMV.js";var t=`${e}#icon`;`${e}`;export{t};

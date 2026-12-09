@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-BLXQ4ufn.js";var t=e({default:()=>n}),n=`/2200/assets/add-5OH7uSHB.svg`;export{t as n,n as t};

@@ -1,0 +1,1 @@
+import{t as e}from"./Banner.B1qezqyg.js";import{pr as t}from"./chevron-down.BMwu0Fq3.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Update complete`,message:`Your settings have been saved successfully.`});export{r as default};

@@ -1,1 +1,0 @@
-import{X as e,Y as t}from"./chevron-down.DsToRUxy.js";function n(t){return e(`MuiInputLabel`,t)}var r=t(`MuiInputLabel`,[`root`,`focused`,`disabled`,`error`,`required`,`asterisk`,`formControl`,`sizeSmall`,`shrink`,`animated`,`standard`,`filled`,`outlined`]);export{r as n,n as t};

@@ -10,10 +10,11 @@ on:
         default: bricks
         options:
           - foundations
+          - mui
           - icons
           - bricks
           - structures
-          - compat
+          - internal-utils
       tag:
         description: "Which npm tag to publish to?"
         required: true

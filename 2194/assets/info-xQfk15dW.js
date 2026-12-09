@@ -1,1 +1,0 @@
-import{t as e}from"./info-Boadm1kO.js";var t=`${e}#icon`;`${e}`;export{t};

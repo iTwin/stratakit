@@ -1,1 +1,0 @@
-import{t as e}from"./placeholder.Bolotk5_.js";var t=`${e}#icon`;`${e}`;export{t};

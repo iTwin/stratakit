@@ -1,1 +1,0 @@
-import{t as e}from"./Button.D2WDMUte.js";import{pr as t}from"./chevron-down.BtytQPmq.js";var n=t(),r=()=>(0,n.jsxs)(`div`,{style:{display:`flex`,gap:8},children:[(0,n.jsx)(e,{tone:`accent`,children:`Accent`}),(0,n.jsx)(e,{tone:`neutral`,children:`Neutral`})]});export{r as default};

@@ -1,1 +1,0 @@
-import{G as e}from"./chevron-down.DJTKGtd_.js";var t=e;export{t};

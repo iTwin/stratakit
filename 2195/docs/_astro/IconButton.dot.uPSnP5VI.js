@@ -1,0 +1,1 @@
+import{t as e}from"./IconButton.BDO-XedI.js";import{t}from"./notifications.nlQJwHmB.js";import{pr as n}from"./chevron-down.uL2-imDp.js";var r=n(),i=()=>(0,r.jsx)(e,{label:`Notifications`,dot:`You have unread notifications`,icon:t});export{i as default};

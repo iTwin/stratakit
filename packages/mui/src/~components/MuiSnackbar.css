@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 .MuiSnackbarContent-root:is(.MuiPaper-root) {
-	background-color: var(--stratakit-color-bg-elevation-emphasis);
+	--_MuiPaper-background-color: var(--stratakit-color-bg-elevation-emphasis);
 	box-shadow: var(--stratakit-shadow-surface-lg);
 
 	border: none;

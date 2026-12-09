@@ -103,7 +103,10 @@ export default definePage(
 			setRenderError(false);
 		}, []);
 		return (
-			<Tree.Root style={{ maxInlineSize: overflow ? 300 : undefined }}>
+			<Tree.Root
+				style={{ maxInlineSize: overflow ? 300 : undefined }}
+				aria-label="Items"
+			>
 				{flatData.map((item) => {
 					const { index, childIndex } = item;
 
@@ -252,7 +255,7 @@ function ActionsTest({
 	const inlineActions = allActions.slice(0, inline);
 	const actions = allActions.slice(inline);
 	return (
-		<Tree.Root>
+		<Tree.Root aria-label="Items">
 			<Tree.Item
 				label="Item 1"
 				aria-level={1}
@@ -272,7 +275,7 @@ function ExpansionTest({ selectable }: VariantProps) {
 	const [expanded, setExpanded] = React.useState(false);
 
 	return (
-		<Tree.Root>
+		<Tree.Root aria-label="Items">
 			<Tree.Item
 				label="Parent Item"
 				aria-level={1}

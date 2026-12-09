@@ -691,7 +691,7 @@ function SandboxTree({ data: treeData }: { data: TreeItemData[] }) {
 					);
 				})}
 			/>
-			<Tree.Root className={styles.tree}>
+			<Tree.Root className={styles.tree} aria-label="Layers">
 				{deferredItems.map((item) => {
 					const hasError = errorItems.find(
 						(errorItem) => errorItem.id === item.id,

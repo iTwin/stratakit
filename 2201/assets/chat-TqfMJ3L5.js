@@ -1,0 +1,1 @@
+import{t as e}from"./chat-BPi2M5WW.js";var t=`${e}#icon`;`${e}`;export{t};

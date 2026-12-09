@@ -1,0 +1,1 @@
+import{t as e}from"./dismiss-Dc-DO_z9.js";var t=`${e}#icon`;`${e}`;export{t};

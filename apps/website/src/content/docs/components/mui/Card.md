@@ -46,6 +46,8 @@ Modifications to `CardActionArea`:
 
 ### Variants
 
+The `variant` prop can be used to control the visual look of the **Card**.
+
 - **Outlined:** Default card styling. If you're not sure what variant to use, use this one.
 - **Elevation:** Raises the card from the page with a shadow. Use to make a card stand out from surrounding content. Elevated cards use a fixed elevation.
 

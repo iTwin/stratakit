@@ -507,6 +507,9 @@ importers:
 
   examples:
     dependencies:
+      "@ariakit/react":
+        specifier: ^0.4.41
+        version: 0.4.41(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       "@mui/material":
         specifier: "catalog:"
         version: 9.6.0(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1))(@types/react@19.3.3)(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -534,6 +537,9 @@ importers:
       "@stratakit/structures":
         specifier: workspace:*
         version: link:../packages/structures
+      classnames:
+        specifier: ^2.5.1
+        version: 2.5.1
       date-fns:
         specifier: ^4.4.0
         version: 4.4.0

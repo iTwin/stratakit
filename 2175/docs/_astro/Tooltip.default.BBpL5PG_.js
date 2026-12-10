@@ -1,0 +1,1 @@
+import{t as e}from"./Button.E9k35Vem.js";import{t}from"./Tooltip.B_QP8F3C.js";import{pr as n}from"./chevron-down.D-sAIpo0.js";var r=n(),i=()=>(0,r.jsx)(t,{content:`Save is disabled until you finish reading the documentation.`,type:`description`,children:(0,r.jsx)(e,{disabled:!0,children:`Save`})});export{i as default};

@@ -163,11 +163,6 @@ interface TreeItemProps extends Omit<BaseProps, "content" | "children"> {
 	error?: boolean | string;
 }
 
-type TreeItemCompositeStoreItem = {
-	id: string;
-	level: number;
-};
-
 /**
  * A treeitem is a node in a tree structure that may be expanded or collapsed to reveal or hide its descendants.
  *
@@ -213,8 +208,7 @@ const TreeItem = React.memo(
 			...rest
 		} = props;
 
-		const compositeContext =
-			useCompositeContext() as CompositeStore<TreeItemCompositeStoreItem>;
+		const treeItemStore = useTreeItemStore();
 
 		const onExpanderClick = useEventHandlers(() => {
 			if (expanded === undefined) return;
@@ -250,7 +244,7 @@ const TreeItem = React.memo(
 					onExpandedChange?.(true);
 				} else if (expanded === true) {
 					try {
-						moveToFirstChild(compositeContext);
+						moveToFirstChild(treeItemStore);
 					} catch (error) {
 						console.error(
 							error instanceof Error ? error.message : String(error),
@@ -267,7 +261,7 @@ const TreeItem = React.memo(
 				} else {
 					// leaf and internal nodes have same behavior
 					try {
-						moveToParent(compositeContext);
+						moveToParent(treeItemStore);
 					} catch (error) {
 						console.error(
 							error instanceof Error ? error.message : String(error),
@@ -305,9 +299,22 @@ const TreeItem = React.memo(
 );
 DEV: TreeItem.displayName = "Tree.Item";
 
-function getItems(
-	context: CompositeStore<TreeItemCompositeStoreItem> | undefined,
-) {
+// ----------------------------------------------------------------------------
+
+interface TreeItemCompositeStoreItem {
+	id: string;
+	level: number;
+}
+
+function useTreeItemStore() {
+	const context = useCompositeContext();
+	if (!context) {
+		throw new Error("Missing context, Tree.Item should be inside of Tree.Root");
+	}
+	return context as CompositeStore<TreeItemCompositeStoreItem>;
+}
+
+function getItems(context: CompositeStore<TreeItemCompositeStoreItem>) {
 	if (!context) {
 		throw new Error(
 			"Missing context:  Tree.Item cannot be outside of Tree.Root",
@@ -321,24 +328,22 @@ function getItems(
 			"Tree does not have an activeId, but Tree.Item got an key event",
 		);
 	}
-	const items = context.getState().renderedItems;
-	const activeIndex = items.findIndex((item) => item.id === activeId);
+	const renderedItems = context.getState().renderedItems;
+	const activeIndex = renderedItems.findIndex((item) => item.id === activeId);
 	if (activeIndex === -1) {
 		throw new Error(`Cannot find id ${activeId} in TreeItems`);
 	}
 
 	return {
-		activeItem: items[activeIndex],
+		activeItem: renderedItems[activeIndex],
 		activeIndex,
-		items,
+		renderedItems,
 	};
 }
 
-function moveToFirstChild(
-	context: CompositeStore<TreeItemCompositeStoreItem> | undefined,
-) {
-	const { activeItem, activeIndex, items } = getItems(context);
-	const firstChild = items.at(activeIndex + 1);
+function moveToFirstChild(context: CompositeStore<TreeItemCompositeStoreItem>) {
+	const { activeItem, activeIndex, renderedItems } = getItems(context);
+	const firstChild = renderedItems.at(activeIndex + 1);
 	if (!firstChild || activeItem.level + 1 !== firstChild.level) {
 		throw new Error(
 			`Child for expanded tree item was not found in the DOM. The tree is either invalid or virtualized. See https://stratakit.bentley.com/docs/components/tree/#virtualization.`,
@@ -348,10 +353,8 @@ function moveToFirstChild(
 	context?.move(firstChild.id);
 }
 
-function moveToParent(
-	context: CompositeStore<TreeItemCompositeStoreItem> | undefined,
-) {
-	const { activeIndex, activeItem, items } = getItems(context);
+function moveToParent(context: CompositeStore<TreeItemCompositeStoreItem>) {
+	const { activeIndex, activeItem, renderedItems } = getItems(context);
 
 	if (activeItem.level === 1) {
 		return;
@@ -359,11 +362,15 @@ function moveToParent(
 
 	// Walk backwards past any siblings of this item to find the item that should be the parent
 	let parentIndex = activeIndex;
-	while (parentIndex >= 0 && items[parentIndex].level >= activeItem.level) {
+	while (
+		parentIndex >= 0 &&
+		renderedItems[parentIndex].level >= activeItem.level
+	) {
 		parentIndex--;
 	}
 
-	const possibleParent = parentIndex >= 0 ? items[parentIndex] : undefined;
+	const possibleParent =
+		parentIndex >= 0 ? renderedItems[parentIndex] : undefined;
 	if (!possibleParent || possibleParent.level !== activeItem.level - 1) {
 		throw new Error(
 			`Parent for tree item was not found in the DOM. The tree is either invalid or virtualized. See https://stratakit.bentley.com/docs/components/tree/#virtualization.`,

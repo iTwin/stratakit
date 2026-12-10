@@ -14,12 +14,10 @@
 		&::before {
 			content: "";
 			position: absolute;
+			inset-inline-start: var(--stratakit-space-500);
 			inset-block: 0;
 			border-inline-start: 1px solid var(--stratakit-color-border-page-base);
 			border-radius: var(--stratakit-radius-sm);
-
-			inset-inline-start: var(--stratakit-space-500);
-			transform: translateX(-0.5px);
 		}
 	}
 }
@@ -102,10 +100,8 @@
 				content: "";
 				position: absolute;
 				border-radius: var(--stratakit-radius-sm);
-				inset-inline-start: calc(
-					var(--stratakit-space-500) -
-					1px
-				); /* Place on top of the faint indentation line */
+				inset-inline-start: var(--stratakit-space-500);
+				transform: translateX(-0.5px); /* Place on top of the faint indentation line */
 				inline-size: 2px;
 				block-size: 1rem;
 				background-color: var(--stratakit-color-border-accent-strong);

@@ -1,0 +1,1 @@
+import{t as e}from"./star-8g0hlIs9.js";var t=`${e}#icon`,n=`${e}#icon-large`;`${e}`,`${e}`;export{n,t};

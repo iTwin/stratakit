@@ -69,6 +69,27 @@
 	}
 }
 
+.MuiListItem-root {
+	&:where([data-_sk-expander="true"]) {
+		flex-direction: column;
+		align-items: normal;
+	}
+}
+
+.MuiListItemButton-root {
+	&:where([aria-expanded="true"]) {
+		--🥝MuiListItemButtonChevron-rotate: 180deg;
+	}
+}
+
+.🥝MuiListItemButtonChevron {
+	rotate: var(--🥝MuiListItemButtonChevron-rotate);
+
+	@media (prefers-reduced-motion: no-preference) {
+		transition: rotate 150ms ease-in-out;
+	}
+}
+
 :is(.MuiListItemIcon-root, .MuiListItemAvatar-root) {
 	min-width: unset;
 }

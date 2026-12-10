@@ -3,7 +3,6 @@
  * See LICENSE.md in the project root for license terms and full copyright notice.
  *--------------------------------------------------------------------------------------------*/
 
-import * as React from "react";
 import { Icon } from "@stratakit/foundations";
 import { svgArrowDown } from "@stratakit/icons/arrow-down";
 import { svgCalendar } from "@stratakit/icons/calendar";
@@ -30,8 +29,10 @@ import { svgSortingDescending } from "@stratakit/icons/sorting-descending";
 import { svgStatusSuccess } from "@stratakit/icons/status-success";
 import { svgVisibilityHide } from "@stratakit/icons/visibility-hide";
 import { svgWarning } from "@stratakit/icons/warning";
+import { forwardRef } from "@stratakit/internal-utils/react";
 
 import type SvgIcon from "@mui/material/SvgIcon";
+import type * as React from "react";
 
 // ----------------------------------------------------------------------------
 
@@ -40,7 +41,7 @@ interface SvgProps
 		Pick<React.ComponentProps<typeof SvgIcon>, "titleAccess"> {}
 
 function createIconComponent(href: string) {
-	return React.forwardRef<SVGSVGElement, SvgProps>(
+	return forwardRef<"svg", SvgProps>(
 		// biome-ignore lint/correctness/noComponentHookFactories: This gets called once in the module, not per render.
 		function IconComponent(props, forwardedRef) {
 			const {

@@ -1,0 +1,5 @@
+language js
+
+`React.forwardRef` as $comp where {
+	register_diagnostic(span=$comp, message="Use the `forwardRef` utility from `@stratakit/internal-utils/react`.")
+}

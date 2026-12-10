@@ -26,6 +26,7 @@ const MuiAccordionRootSlot = forwardRef<"div", MuiAccordionRootSlotProps>(
 			<Paper
 				{...props}
 				square={square ?? variant !== "outlined"} // Disable rounded corners on non-outlined variants
+				elevation={0} // The `elevation` prop is not supported, so accordions always render flat
 				ref={forwardedRef}
 			/>
 		);

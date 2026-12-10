@@ -1,0 +1,1 @@
+import{t as e}from"./Link._TkS-gdJ.js";import{pr as t}from"./chevron-down.DPtAbXvl.js";var n=t(),r=()=>(0,n.jsx)(e,{href:`/`,children:`Home`});export{r as default};

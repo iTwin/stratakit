@@ -1,1 +1,0 @@
-import{t as e}from"./chat-Bradt36n.js";var t=`${e}#icon`;`${e}`;export{t};

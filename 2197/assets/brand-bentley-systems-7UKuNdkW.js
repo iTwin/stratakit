@@ -1,0 +1,1 @@
+import{t as e}from"./brand-bentley-systems-DCu0My2g.js";var t=`${e}#icon`;`${e}`,`${e}`;var n=`${e}#filled-large`;export{n,t};

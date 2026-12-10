@@ -2605,6 +2605,12 @@
 						"baseProps": ["BaseProps.render"],
 						"props": [
 							{
+								"name": "size",
+								"type": "\"small\"",
+								"optional": false,
+								"jsdoc": "Size of the tree. Only `\"small\"` is supported currently."
+							},
+							{
 								"name": "aria-label",
 								"type": "string | undefined",
 								"optional": true,
@@ -2615,12 +2621,6 @@
 								"type": "string | undefined",
 								"optional": true,
 								"jsdoc": "Id of element containing the accessible name of the element."
-							},
-							{
-								"name": "size",
-								"type": "\"small\" | undefined",
-								"optional": true,
-								"jsdoc": "Size of the tree. Only `\"small\"` is supported currently."
 							}
 						],
 						"baseElement": "div",

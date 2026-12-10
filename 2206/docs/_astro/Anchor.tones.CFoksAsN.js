@@ -1,0 +1,1 @@
+import{i as e}from"./Anchor.4yqo3ySp.js";import{pr as t}from"./chevron-down.w54n5QQH.js";var n=t(),r=()=>(0,n.jsxs)(`div`,{style:{display:`flex`,gap:8},children:[(0,n.jsx)(e,{tone:`accent`,href:`https://www.example.com/`,children:`Accent`}),(0,n.jsx)(e,{tone:`neutral`,href:`https://www.example.com/`,children:`Neutral`})]});export{r as default};

@@ -15,5 +15,11 @@
 	},
 	"hostRequirements": {
 		"cpus": 4
+	},
+	"features": {
+		"ghcr.io/devcontainers/features/node:2": {
+			"version": "26",
+			"pnpmVersion": "12.26.0"
+		}
 	}
 }

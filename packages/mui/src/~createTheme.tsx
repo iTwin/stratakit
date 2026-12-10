@@ -568,13 +568,11 @@ function createTheme() {
 				defaultProps: {
 					component: Role.div,
 					disableScrollLock: true,
+					anchorReference: "none",
 					slots: {
 						root: MuiPopoverRootSlot,
 						paper: MuiPopoverPaperSlot,
 						transition: MuiPopoverTransition,
-					},
-					slotProps: {
-						paper: { role: "dialog" },
 					},
 				},
 			},

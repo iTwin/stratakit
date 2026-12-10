@@ -3,7 +3,13 @@
  * See LICENSE.md in the project root for license terms and full copyright notice.
  *--------------------------------------------------------------------------------------------*/
 
-.MuiPopover-paper {
-	/** Disable transitions so the Ariakit popover closes instantly. */
-	transition: none;
+.🥝MuiPopoverRootSlot {
+	border-radius: var(--stratakit-radius-md);
+	min-inline-size: min(95vi, 164px);
+	max-inline-size: var(--popover-available-width);
+	max-block-size: var(--popover-available-height);
+}
+
+.🥝MuiPopoverPaperSlot {
+	position: static;
 }

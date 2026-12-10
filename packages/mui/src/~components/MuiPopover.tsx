@@ -5,13 +5,11 @@
 
 import * as React from "react";
 import * as AkPopover from "@ariakit/react/popover";
-import {
-	PortalContext as AkPortalContext,
-	Portal,
-} from "@ariakit/react/portal";
-import Paper from "@mui/material/Paper";
+import { PortalContext as AkPortalContext } from "@ariakit/react/portal";
+import { useStoreState } from "@ariakit/react/store";
+import { PopoverPaper } from "@mui/material/Popover";
 import { PortalContext } from "@stratakit/foundations";
-import { useMergedRefs, useSafeContext } from "@stratakit/internal-utils/hooks";
+import { useMergedRefs } from "@stratakit/internal-utils/hooks";
 import { forwardRef } from "@stratakit/internal-utils/react";
 import cx from "classnames";
 import { PortalProvider } from "../PortalProvider.js";
@@ -22,16 +20,6 @@ import type {
 	PopoverProps,
 } from "@mui/material/Popover";
 import type { BaseProps } from "@stratakit/internal-utils/props";
-
-// ----------------------------------------------------------------------------
-
-const MuiPopoverContext = React.createContext<
-	| {
-			open: PopoverProps["open"];
-			onClose: PopoverProps["onClose"];
-	  }
-	| undefined
->(undefined);
 
 // ----------------------------------------------------------------------------
 
@@ -47,6 +35,7 @@ const MuiPopoverRootSlot = forwardRef<"div", MuiPopoverRootSlotProps>(
 	(props, forwardedRef) => {
 		const {
 			// biome-ignore-start lint/correctness/noUnusedVariables: Unused props of `Dialog`
+			anchorOrigin,
 			classes,
 			closeAfterTransition = false,
 			container: _container,
@@ -64,6 +53,7 @@ const MuiPopoverRootSlot = forwardRef<"div", MuiPopoverRootSlotProps>(
 			open,
 			slotProps,
 			slots,
+			transformOrigin,
 			ownerState,
 			// biome-ignore-end lint/correctness/noUnusedVariables: Unused props of `Dialog`
 			...rest
@@ -71,16 +61,35 @@ const MuiPopoverRootSlot = forwardRef<"div", MuiPopoverRootSlotProps>(
 
 		const { container } = React.useContext(PortalContext) ?? {};
 
+		const store = AkPopover.usePopoverStore();
+		const contentElement = useStoreState(store, "contentElement");
+
+		const placement = originToPlacement(anchorOrigin, transformOrigin);
 		return (
-			<MuiPopoverContext.Provider value={{ open, onClose }}>
-				<AkPortalContext.Provider value={container ?? null}>
-					<Portal
+			<AkPortalContext.Provider value={container ?? null}>
+				<AkPopover.PopoverProvider
+					open={open}
+					placement={placement ?? "bottom-start"}
+					store={store}
+				>
+					<AkPopover.Popover
+						unmountOnHide={!keepMounted}
+						portal
+						modal={false}
+						onClose={(e) => {
+							onClose?.(e, "escapeKeyDown");
+						}}
 						{...rest}
-						className={cx("MuiPopoverNonModalRoot", rest.className)}
+						className={cx("🥝MuiPopoverRootSlot", props.className)}
 						ref={forwardedRef}
-					/>
-				</AkPortalContext.Provider>
-			</MuiPopoverContext.Provider>
+					>
+						{/* Not setting unstable_getContainer; contentElement is defined when children are first rendered. */}
+						<PortalProvider container={contentElement ?? null}>
+							{props.children}
+						</PortalProvider>
+					</AkPopover.Popover>
+				</AkPopover.PopoverProvider>
+			</AkPortalContext.Provider>
 		);
 	},
 );
@@ -90,10 +99,9 @@ DEV: MuiPopoverRootSlot.displayName = "MuiPopoverRootSlot";
 
 /** Returns a callback ref that sets a fallback value for `ariaLabelledByElements` using `ownerState.anchorEl`. */
 export function useFallbackLabel(
-	props: Pick<
-		MuiPopoverPaperSlotProps,
-		"aria-label" | "aria-labelledby" | "ownerState"
-	>,
+	props: Pick<MuiPopoverPaperSlotProps, "aria-label" | "aria-labelledby"> & {
+		ownerState?: Pick<PopoverOwnerState, "anchorEl">;
+	},
 ) {
 	const {
 		"aria-label": ariaLabel,
@@ -128,7 +136,7 @@ export function useFallbackLabel(
 // ----------------------------------------------------------------------------
 
 interface MuiPopoverPaperSlotProps extends BaseProps {
-	ownerState?: Pick<PopoverOwnerState, "anchorEl">;
+	ownerState?: PopoverOwnerState;
 }
 
 /**
@@ -136,73 +144,24 @@ interface MuiPopoverPaperSlotProps extends BaseProps {
  */
 const MuiPopoverPaperSlot = forwardRef<"div", MuiPopoverPaperSlotProps>(
 	(props, forwardedRef) => {
-		const containerRef = React.useRef<HTMLDivElement | null>(null);
-		const [container, setContainer] = React.useState<HTMLElement | null>(null);
-
-		const getContainer = React.useCallback(() => containerRef.current, []);
+		const { style } = props;
+		const {
+			// Ignore `opacity: 0`
+			opacity: _opacity,
+			...restStyle
+		} = style ?? {};
 
 		return (
-			<MuiPopoverNonModalPaper
-				{...(props as unknown as BaseProps)}
+			<PopoverPaper
+				{...props}
+				className={cx("🥝MuiPopoverPaperSlot", props.className)}
+				style={restStyle}
 				ref={useMergedRefs(forwardedRef, useFallbackLabel(props))}
-			>
-				<PortalProvider
-					container={container}
-					unstable_getContainer={getContainer}
-				>
-					{props.children}
-				</PortalProvider>
-				<div ref={useMergedRefs(containerRef, setContainer)} />
-			</MuiPopoverNonModalPaper>
+			/>
 		);
 	},
 );
 DEV: MuiPopoverPaperSlot.displayName = "MuiPopoverPaperSlot";
-
-// ----------------------------------------------------------------------------
-
-interface MuiPopoverNonModalPaperProps extends BaseProps {
-	ownerState?: PopoverOwnerState;
-}
-
-const MuiPopoverNonModalPaper = forwardRef<"div", MuiPopoverNonModalPaperProps>(
-	(props, forwardedRef) => {
-		const { "aria-modal": _ariaModal, ownerState, ...rest } = props;
-		const {
-			keepMounted = false,
-			anchorOrigin,
-			transformOrigin,
-		} = ownerState ?? {};
-
-		const { open, onClose } = useSafeContext(MuiPopoverContext);
-
-		const placement = originToPlacement(anchorOrigin, transformOrigin);
-		return (
-			<AkPopover.PopoverProvider
-				open={open}
-				placement={placement ?? "bottom-start"}
-			>
-				<AkPopover.Popover
-					unmountOnHide={!keepMounted}
-					portal={false}
-					autoFocusOnShow={true}
-					modal={false}
-					onClose={(e) => {
-						onClose?.(e, "escapeKeyDown");
-					}}
-					{...rest}
-					style={{
-						...props.style,
-						opacity: undefined,
-					}}
-					ref={forwardedRef}
-					render={<Paper />}
-				/>
-			</AkPopover.PopoverProvider>
-		);
-	},
-);
-DEV: MuiPopoverNonModalPaper.displayName = "MuiPopoverNonModalPaper";
 
 // ----------------------------------------------------------------------------
 

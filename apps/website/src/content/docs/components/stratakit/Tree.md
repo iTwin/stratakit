@@ -97,7 +97,7 @@ A button to the left of each item is reserved for expanding and collapsing it, w
 
 :::note[Keyboard behavior]
 
-To support full keyboard interaction, the left and right arrow keys are be used for for collapsing and expanding items, and moving between levels in the **Tree**. The up and down arrow keys enable moving _between_ items.
+To support full keyboard interaction, the left and right arrow keys are used for collapsing and expanding items, and moving between levels in the **Tree**. The up and down arrow keys enable moving _between_ items.
 
 :::
 

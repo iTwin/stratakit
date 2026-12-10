@@ -1,0 +1,1 @@
+import{t as e}from"./error-3NQvP-CD.js";var t=`${e}#icon`;`${e}`;export{t};

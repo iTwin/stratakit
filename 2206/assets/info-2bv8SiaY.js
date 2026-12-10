@@ -1,0 +1,1 @@
+import{t as e}from"./info-CEVSYdhe.js";var t=`${e}#icon`;`${e}`;export{t};

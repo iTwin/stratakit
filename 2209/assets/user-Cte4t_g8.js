@@ -1,0 +1,1 @@
+import{t as e}from"./user-HzZ-9LB8.js";var t=`${e}#icon`,n=`${e}#icon-large`;export{n,t};

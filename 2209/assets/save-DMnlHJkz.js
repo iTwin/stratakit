@@ -1,0 +1,1 @@
+import{t as e}from"./save-CI5SR533.js";`${e}`;var t=`${e}#icon-large`;export{t};

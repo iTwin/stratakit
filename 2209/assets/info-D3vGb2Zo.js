@@ -1,0 +1,1 @@
+import{t as e}from"./info-Cu-eBWZB.js";var t=`${e}#icon`;`${e}`;export{t};

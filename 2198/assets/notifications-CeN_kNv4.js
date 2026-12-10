@@ -1,1 +1,0 @@
-import{t as e}from"./notifications-DQ4K-e4o.js";var t=`${e}#icon`,n=`${e}#icon-large`;export{n,t};

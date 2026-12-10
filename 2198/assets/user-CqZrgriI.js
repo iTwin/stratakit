@@ -1,1 +1,0 @@
-import{t as e}from"./user-DrJ95hFc.js";var t=`${e}#icon`,n=`${e}#icon-large`;export{n,t};

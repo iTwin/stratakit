@@ -9,16 +9,25 @@ import ListIndented from "examples/mui/List.indented.tsx";
 import ListNavigation from "examples/mui/List.navigation.tsx";
 import ListSecondaryActionOnly from "examples/mui/List.secondary-action-only.tsx";
 import ListSubheader from "examples/mui/List.subheader.tsx";
+import { createKnob, DefaultPropsProvider } from "~/~utils.tsx";
 
-export default function ListExamples() {
+import type { KnobProps } from "~/~utils.tsx";
+
+export default function ListExamples({ disabled }: KnobProps<typeof knobs>) {
 	return (
-		<Stack spacing={2} sx={{ alignSelf: "stretch" }}>
-			<ListDefault />
-			<ListAvatar />
-			<ListSubheader />
-			<ListSecondaryActionOnly />
-			<ListIndented />
-			<ListNavigation />
-		</Stack>
+		<DefaultPropsProvider value={{ MuiListItemButton: { disabled } }}>
+			<Stack spacing={2} sx={{ alignSelf: "stretch" }}>
+				<ListDefault />
+				<ListAvatar />
+				<ListSubheader />
+				<ListSecondaryActionOnly />
+				<ListIndented />
+				<ListNavigation />
+			</Stack>
+		</DefaultPropsProvider>
 	);
 }
+
+export const knobs = {
+	disabled: createKnob({ type: "boolean" }),
+};

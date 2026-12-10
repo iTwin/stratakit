@@ -1,0 +1,1 @@
+import{t as e}from"./TextField.0xw_QhPx.js";import{pr as t}from"./chevron-down.ZHpADFUY.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Name`});export{r as default};

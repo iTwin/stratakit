@@ -1,1 +1,0 @@
-import{t as e}from"./more-vertical-BVA_VxDC.js";var t=`${e}#icon`;`${e}`;export{t};

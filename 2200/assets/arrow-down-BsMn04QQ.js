@@ -1,1 +1,0 @@
-import{t as e}from"./arrow-down-Bw-Kr1-V.js";var t=`${e}#icon`;`${e}`;export{t};

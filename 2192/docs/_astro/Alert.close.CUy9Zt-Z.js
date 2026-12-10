@@ -1,1 +1,0 @@
-import{t as e}from"./Alert._ygSAP0j.js";import{fr as t}from"./chevron-down.25NTbIsh.js";var n=t(),r=()=>(0,n.jsx)(e,{severity:`error`,onClose:()=>{},children:`The request was not approved.`});export{r as default};

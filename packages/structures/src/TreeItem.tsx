@@ -233,13 +233,8 @@ const TreeItem = React.memo(
 				return;
 			}
 
-			if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") {
-				return;
-			}
-
-			event.preventDefault(); // Prevent scrolling
-
 			if (event.key === "ArrowRight") {
+				event.preventDefault(); // Prevent scrolling
 				if (expanded === false) {
 					onExpandedChange?.(true);
 				} else if (expanded === true) {
@@ -256,6 +251,7 @@ const TreeItem = React.memo(
 			}
 
 			if (event.key === "ArrowLeft") {
+				event.preventDefault(); // Prevent scrolling
 				if (expanded === true) {
 					onExpandedChange?.(false);
 				} else {

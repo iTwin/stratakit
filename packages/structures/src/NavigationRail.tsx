@@ -35,10 +35,14 @@ type NavigationRailState = {
 
 function createNavigationRailStore(
 	initialState: Pick<NavigationRailState, "expanded">,
+	onExpandedChange: (expanded: boolean) => void,
 ) {
 	return createStore(
 		combine(initialState, (set) => ({
-			setExpanded: (expanded: boolean) => set({ expanded }),
+			setExpanded: (expanded: boolean) => {
+				set({ expanded });
+				onExpandedChange(expanded);
+			},
 		})),
 	);
 }
@@ -49,24 +53,27 @@ const NavigationRailContext = React.createContext<
 
 type NavigationRailProviderProps = React.PropsWithChildren<
 	Required<Pick<NavigationRailRootProps, "defaultExpanded">> &
-		Pick<NavigationRailRootProps, "expanded" | "setExpanded">
+		Pick<NavigationRailRootProps, "expanded" | "onExpandedChange">
 >;
 
 function NavigationRailProvider(props: NavigationRailProviderProps) {
-	const { defaultExpanded, expanded, setExpanded: setExpandedProp } = props;
+	const { defaultExpanded, expanded } = props;
+
+	const onExpandedChange = useStableCallback(props.onExpandedChange);
 
 	const [store] = React.useState(() =>
-		createNavigationRailStore({ expanded: expanded ?? defaultExpanded }),
+		createNavigationRailStore(
+			{ expanded: expanded ?? defaultExpanded },
+			onExpandedChange,
+		),
 	);
-
-	const setExpanded = useStableCallback(setExpandedProp ?? (() => {}));
 
 	React.useEffect(
 		function synchronizeWithProps() {
 			if (expanded === undefined) return; // Uncontrolled
-			store.setState({ expanded, setExpanded }); // Controlled
+			store.setState({ expanded, setExpanded: onExpandedChange }); // Controlled
 		},
-		[store, expanded, setExpanded],
+		[store, expanded, onExpandedChange],
 	);
 
 	return (
@@ -108,7 +115,7 @@ interface NavigationRailRootProps extends NavigationRailRootInnerProps {
 	 *
 	 * This prop is optional; if not provided, the `NavigationRail` will manage its own state internally.
 	 *
-	 * This should be used in conjunction with the `setExpanded` prop to reflect internal state changes.
+	 * This should be used in conjunction with the `onExpandedChange` prop to reflect internal state changes.
 	 */
 	expanded?: boolean;
 
@@ -116,6 +123,15 @@ interface NavigationRailRootProps extends NavigationRailRootInnerProps {
 	 * Callback that is called when the expanded state of the `NavigationRail` changes.
 	 *
 	 * This is useful for syncing the internal state of the `NavigationRail` with external state.
+	 */
+	onExpandedChange?: (expanded: boolean) => void;
+
+	/**
+	 * Callback that is called when the expanded state of the `NavigationRail` changes.
+	 *
+	 * This prop will be ignored if the `onExpandedChange` prop is provided.
+	 *
+	 * @deprecated Use `onExpandedChange` instead.
 	 */
 	setExpanded?: (expanded: boolean) => void;
 }
@@ -159,13 +175,19 @@ const NavigationRailRoot = forwardRef<"nav", NavigationRailRootProps>(
 	(props, forwardedRef) => {
 		useInit();
 
-		const { defaultExpanded = false, expanded, setExpanded, ...rest } = props;
+		const {
+			defaultExpanded = false,
+			expanded,
+			setExpanded,
+			onExpandedChange = setExpanded,
+			...rest
+		} = props;
 
 		return (
 			<NavigationRailProvider
 				defaultExpanded={defaultExpanded}
 				expanded={expanded}
-				setExpanded={setExpanded}
+				onExpandedChange={onExpandedChange}
 			>
 				<NavigationRailRootInner {...rest} ref={forwardedRef} />
 			</NavigationRailProvider>
@@ -233,7 +255,7 @@ interface NavigationRailToggleButtonProps
  * It is typically placed inside `NavigationRail.Header`, next to the logo.
  *
  * When this button is clicked, it toggles the internal expanded state of the `NavigationRail`,
- * and also calls the `setExpanded` callback prop if provided, to allow syncing with external state.
+ * and also calls the `onExpandedChange` callback prop if provided, to allow syncing with external state.
  */
 const NavigationRailToggleButton = forwardRef<
 	"button",

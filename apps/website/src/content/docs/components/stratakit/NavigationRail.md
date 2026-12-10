@@ -148,7 +148,7 @@ Combine **NavigationRail** with other components to create a more complex naviga
 
 In the example below:
 
-- The [`NavigationRail.Root`](/reference/structures/NavigationRail/#NavigationRail.Root) state is controlled via the [`expanded`](/reference/structures/NavigationRail#NavigationRail.Root.expanded) and [`setExpanded`](/reference/structures/NavigationRail#NavigationRail.Root.setExpanded) props, enabling conditional rendering based on whether the rail is expanded or collapsed.
+- The [`NavigationRail.Root`](/reference/structures/NavigationRail/#NavigationRail.Root) state is controlled via the [`expanded`](/reference/structures/NavigationRail#NavigationRail.Root.expanded) and [`onExpandedChange`](/reference/structures/NavigationRail#NavigationRail.Root.onExpandedChange) props, enabling conditional rendering based on whether the rail is expanded or collapsed.
 - The [**Badge**](/components/badge/) component is used to display a notification indicator for the "Notifications" item.
   - When the rail is collapsed, a dot badge is shown next to the icon. The [`suffix`](/reference/structures/NavigationRail/#NavigationRail.Button.suffix) prop is used to display the notification count via the tooltip, so that the resulting tooltip reads "Notifications (3)".
   - When the rail is expanded, an [inline badge](/components/badge/#inline) with the notification count "3" is displayed next to the label via the `suffix` prop.

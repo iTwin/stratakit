@@ -56,7 +56,12 @@ export default definePage(
 		const [active, setActive] = React.useState("administration");
 
 		return (
-			<NavigationRail.Root defaultExpanded={!!defaultExpanded}>
+			<NavigationRail.Root
+				defaultExpanded={!!defaultExpanded}
+				onExpandedChange={(expanded) => {
+					console.log(`onExpandedChange: ${expanded}`);
+				}}
+			>
 				<NavigationRail.Header>
 					<Icon
 						alt="Acme app"
@@ -188,9 +193,9 @@ function ControlledState({ defaultExpanded }: VariantProps) {
 		>
 			<NavigationRail.Root
 				expanded={expanded}
-				setExpanded={(expanded) => {
+				onExpandedChange={(expanded) => {
 					setExpanded(expanded);
-					console.log(`setExpanded: ${expanded}`);
+					console.log(`onExpandedChange: ${expanded}`);
 				}}
 			>
 				<NavigationRail.Header>

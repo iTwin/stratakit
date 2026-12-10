@@ -1,0 +1,1 @@
+import{t as e}from"./more-vertical-DupheB2g.js";var t=`${e}#icon`;`${e}`;export{t};

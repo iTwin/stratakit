@@ -1,1 +1,0 @@
-import{t as e}from"./chevron-down-BlwLEUC-.js";var t=`${e}#icon`;`${e}`;export{t};

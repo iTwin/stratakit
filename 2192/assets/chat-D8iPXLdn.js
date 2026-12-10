@@ -1,1 +1,0 @@
-import{t as e}from"./chat-BSpI-5bx.js";var t=`${e}#icon`;`${e}`;export{t};

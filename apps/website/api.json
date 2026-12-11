@@ -2243,19 +2243,24 @@
 					},
 					{
 						"name": "List",
-						"baseProps": ["BaseProps.render"],
+						"baseProps": [],
 						"props": [
 							{
 								"name": "children",
 								"type": "ReactNode",
-								"optional": true,
-								"jsdoc": "The navigation items as `children`. Each child should be a `NavigationRail.ListItem`,\ncontaining a `NavigationRail.Link` or `NavigationRail.Button`.\n\nThis is an alternative to the `items` prop."
+								"optional": true
 							},
 							{
 								"name": "items",
 								"type": "ReactNode[] | undefined",
 								"optional": true,
 								"jsdoc": "List of the navigation items. Each item should be a `NavigationRail.Link` or `NavigationRail.Button`,\nand will be automatically wrapped in a `NavigationRail.ListItem`.\n\nThis is the recommended alternative to the `children` prop."
+							},
+							{
+								"name": "render",
+								"type": "(props: P) => React.ReactNode | React.ReactElement | undefined",
+								"optional": true,
+								"jsdoc": "Allows the component to be rendered as a different HTML element or React\ncomponent. The value can be a React element or a function that takes in the\noriginal component props and gives back a React element with the props\nmerged."
 							}
 						],
 						"baseElement": "div",
@@ -2302,6 +2307,13 @@
 						"baseElement": "a",
 						"jsdoc": "`NavigationRail.Link` is used for top-level navigation items that link to major pages.\n\n- Should be passed to the `items` prop of `NavigationRail.List` (or as a child of `NavigationRail.ListItem`).\n- Must have a short `label` and a recognizable `icon`. The `label` will be shown as a tooltip when collapsed.\n\nExample:\n```tsx\n<NavigationRail.List\n  items={[\n    <NavigationRail.Link key=\"home\" label=\"Home\" icon={svgHomeLarge} href=\"/\" />,\n  ]}\n/>\n```",
 						"barrelName": "unstable_NavigationRail.Link"
+					},
+					{
+						"name": "Anchor",
+						"baseProps": [],
+						"props": [],
+						"deprecated": true,
+						"barrelName": "unstable_NavigationRail.Anchor"
 					},
 					{
 						"name": "Button",

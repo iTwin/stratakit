@@ -1,1 +1,0 @@
-import{t as e}from"./save-BOzHikjd.js";`${e}`;var t=`${e}#icon-large`;export{t};

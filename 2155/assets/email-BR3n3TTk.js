@@ -1,0 +1,1 @@
+import{t as e}from"./email-DrQ9RCGQ.js";`${e}`;var t=`${e}#icon-large`;export{t};

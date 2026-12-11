@@ -50,12 +50,6 @@ const Tree = forwardRef<"div", TreeProps>((props, forwardedRef) => {
 
 	const composite = useCompositeStore({ orientation: "vertical" });
 
-	if (!!props["aria-label"] === !!props["aria-labelledby"]) {
-		throw new Error(
-			"Exactly one of aria-label or aria-labelledby must be passed to Tree.Root",
-		);
-	}
-
 	return (
 		<Role.div
 			role="tree"

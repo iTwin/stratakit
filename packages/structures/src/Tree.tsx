@@ -19,6 +19,8 @@ interface TreeProps extends BaseProps {
 	"aria-label"?: string;
 	/** Id of element containing the accessible name of the element. */
 	"aria-labelledby"?: string;
+	/** Size of the tree. Only `"small"` is supported currently. */
+	size?: "small";
 }
 
 /**
@@ -28,7 +30,7 @@ interface TreeProps extends BaseProps {
  *
  * Example:
  * ```tsx
- * <Tree.Root aria-label="Example Tree">
+ * <Tree.Root size="small" aria-label="Example Tree">
  *   <Tree.Item label="Parent 1" aria-level={1} aria-posinset={1} aria-setsize={2} />
  *   <Tree.Item label="Child 1.1" aria-level={2} aria-posinset={1} aria-setsize={2} />
  *   <Tree.Item label="Child 1.2" aria-level={2} aria-posinset={2} aria-setsize={2} />
@@ -40,12 +42,14 @@ interface TreeProps extends BaseProps {
 const Tree = forwardRef<"div", TreeProps>((props, forwardedRef) => {
 	useInit();
 
+	const { size: _, ...rest } = props;
+
 	const composite = useCompositeStore({ orientation: "vertical" });
 
 	return (
 		<Role.div
 			role="tree"
-			{...props}
+			{...rest}
 			render={<Composite store={composite} />}
 			className={cx("🥝Tree", props.className)}
 			ref={forwardedRef}

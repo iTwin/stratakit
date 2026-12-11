@@ -1,1 +1,0 @@
-import{n as e,o as t,t as n}from"./jsx-runtime-B5D6rtQP.js";import{n as r}from"./preload-helper-CyORsHsV.js";import{t as i}from"./~navigation-Cm44rdEj.js";var a=r(),o=n(),s=t(function(){let t=(0,a.c)(1),n;return t[0]===Symbol.for(`react.memo_cache_sentinel`)?(n=(0,o.jsx)(i,{mainContent:(0,o.jsx)(e,{})}),t[0]=n):n=t[0],n});export{s as default};

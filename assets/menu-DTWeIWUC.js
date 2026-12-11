@@ -1,0 +1,1 @@
+import{t as e}from"./menu-BBQ_XlJ7.js";`${e}`;var t=`${e}#icon-large`;export{t};

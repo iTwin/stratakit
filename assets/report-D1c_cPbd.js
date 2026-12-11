@@ -1,0 +1,1 @@
+import{t as e}from"./report-cFd878ot.js";`${e}`;var t=`${e}#icon-large`;export{t};

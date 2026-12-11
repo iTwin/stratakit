@@ -35,36 +35,38 @@ const MuiPopoverRootSlot = forwardRef<"div", MuiPopoverRootSlotProps>(
 	(props, forwardedRef) => {
 		const {
 			// biome-ignore-start lint/correctness/noUnusedVariables: Unused props of `Dialog`
-			anchorOrigin,
-			classes,
-			closeAfterTransition = false,
+			anchorOrigin: _anchorOrigin,
+			classes: _classes,
+			closeAfterTransition: _closeAfterTransition,
 			container: _container,
-			component,
-			disableAutoFocus = false,
-			disableEnforceFocus = false,
-			disablePortal = false,
-			disableRestoreFocus = false,
-			disableScrollLock = false,
-			hideBackdrop = false,
-			keepMounted = false,
-			onClose,
-			onTransitionEnter,
-			onTransitionExited,
-			open,
-			slotProps,
-			slots,
-			transformOrigin,
-			ownerState,
+			component: _component,
+			disableAutoFocus: _disableAutoFocus,
+			disableEnforceFocus: _disableEnforceFocus,
+			disablePortal: _disablePortal,
+			disableRestoreFocus: _disableRestoreFocus,
+			disableScrollLock: _disableScrollLock,
+			hideBackdrop: _hideBackdrop,
+			keepMounted: _keepMounted,
+			onClose: _onClose,
+			onTransitionEnter: _onTransitionEnter,
+			onTransitionExited: _onTransitionExited,
+			open: _open,
+			slotProps: _slotProps,
+			slots: _slots,
+			transformOrigin: _transformOrigin,
 			// biome-ignore-end lint/correctness/noUnusedVariables: Unused props of `Dialog`
+			ownerState,
 			...rest
 		} = props;
+		const { open, onClose, keepMounted, anchorOrigin, transformOrigin } =
+			ownerState ?? {};
 
 		const { container } = React.useContext(PortalContext) ?? {};
 
 		const store = AkPopover.usePopoverStore();
 		const contentElement = useStoreState(store, "contentElement");
 
-		const placement = originToPlacement(anchorOrigin, transformOrigin);
+		const placement = toPlacement(anchorOrigin, transformOrigin);
 		return (
 			<AkPortalContext.Provider value={container ?? null}>
 				<AkPopover.PopoverProvider
@@ -76,10 +78,10 @@ const MuiPopoverRootSlot = forwardRef<"div", MuiPopoverRootSlotProps>(
 						unmountOnHide={!keepMounted}
 						portal
 						modal={false}
+						{...rest}
 						onClose={(e) => {
 							onClose?.(e, "escapeKeyDown");
 						}}
-						{...rest}
 						className={cx("🥝MuiPopoverRootSlot", props.className)}
 						ref={forwardedRef}
 					>
@@ -177,8 +179,7 @@ const MuiPopoverTransition = forwardRef<"div", BaseProps>(
 
 // ----------------------------------------------------------------------------
 
-// TODO: map to placement. There are fewer placement options.
-function originToPlacement(
+function toPlacement(
 	anchorOrigin: PopoverOrigin | undefined,
 	transformOrigin: PopoverOrigin | undefined,
 ): AkPopover.PopoverProviderProps["placement"] {
@@ -191,11 +192,11 @@ function originToPlacement(
 
 	if (
 		anchorOrigin.vertical === "bottom" &&
-		anchorOrigin.horizontal === "right" &&
+		anchorOrigin.horizontal === "center" &&
 		transformOrigin.vertical === "top" &&
-		transformOrigin.horizontal === "right"
+		transformOrigin.horizontal === "center"
 	)
-		return "bottom-end";
+		return "bottom";
 
 	if (
 		anchorOrigin.vertical === "bottom" &&
@@ -204,6 +205,87 @@ function originToPlacement(
 		transformOrigin.horizontal === "left"
 	)
 		return "bottom-start";
+
+	if (
+		anchorOrigin.vertical === "bottom" &&
+		anchorOrigin.horizontal === "right" &&
+		transformOrigin.vertical === "top" &&
+		transformOrigin.horizontal === "right"
+	)
+		return "bottom-end";
+
+	if (
+		anchorOrigin.vertical === "center" &&
+		anchorOrigin.horizontal === "left" &&
+		transformOrigin.vertical === "center" &&
+		transformOrigin.horizontal === "right"
+	)
+		return "left";
+
+	if (
+		anchorOrigin.vertical === "top" &&
+		anchorOrigin.horizontal === "left" &&
+		transformOrigin.vertical === "top" &&
+		transformOrigin.horizontal === "right"
+	)
+		return "left-start";
+
+	if (
+		anchorOrigin.vertical === "bottom" &&
+		anchorOrigin.horizontal === "left" &&
+		transformOrigin.vertical === "bottom" &&
+		transformOrigin.horizontal === "right"
+	)
+		return "left-end";
+
+	if (
+		anchorOrigin.vertical === "center" &&
+		anchorOrigin.horizontal === "right" &&
+		transformOrigin.vertical === "center" &&
+		transformOrigin.horizontal === "left"
+	)
+		return "right";
+
+	if (
+		anchorOrigin.vertical === "top" &&
+		anchorOrigin.horizontal === "right" &&
+		transformOrigin.vertical === "top" &&
+		transformOrigin.horizontal === "left"
+	)
+		return "right-start";
+
+	if (
+		anchorOrigin.vertical === "bottom" &&
+		anchorOrigin.horizontal === "right" &&
+		transformOrigin.vertical === "bottom" &&
+		transformOrigin.horizontal === "left"
+	)
+		return "right-end";
+
+	if (
+		anchorOrigin.vertical === "top" &&
+		anchorOrigin.horizontal === "center" &&
+		transformOrigin.vertical === "bottom" &&
+		transformOrigin.horizontal === "center"
+	)
+		return "top";
+
+	if (
+		anchorOrigin.vertical === "top" &&
+		anchorOrigin.horizontal === "left" &&
+		transformOrigin.vertical === "bottom" &&
+		transformOrigin.horizontal === "left"
+	)
+		return "top-start";
+
+	if (
+		anchorOrigin.vertical === "top" &&
+		anchorOrigin.horizontal === "right" &&
+		transformOrigin.vertical === "bottom" &&
+		transformOrigin.horizontal === "right"
+	)
+		return "top-end";
+
 	return undefined;
 }
 

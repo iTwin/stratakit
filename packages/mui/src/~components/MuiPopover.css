@@ -12,4 +12,6 @@
 
 .🥝MuiPopoverPaperSlot {
 	position: static;
+	max-block-size: unset;
+	max-inline-size: unset;
 }

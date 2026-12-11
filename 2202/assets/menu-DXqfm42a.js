@@ -1,0 +1,1 @@
+import{t as e}from"./menu-Bj-fDPzb.js";`${e}`;var t=`${e}#icon-large`;export{t};

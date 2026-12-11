@@ -1,0 +1,1 @@
+import{t as e}from"./email-CUB1RMT5.js";`${e}`;var t=`${e}#icon-large`;export{t};

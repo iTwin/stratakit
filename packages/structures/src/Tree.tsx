@@ -14,14 +14,18 @@ import type { BaseProps } from "@stratakit/internal-utils/props";
 
 // ----------------------------------------------------------------------------
 
-interface TreeProps extends BaseProps {
-	/** Accessible name for the tree control. */
-	"aria-label"?: string;
-	/** Id of element containing the accessible name of the element. */
-	"aria-labelledby"?: string;
+type TreeProps = BaseProps & {
 	/** Size of the tree. Only `"small"` is supported currently. */
 	size?: "small";
-}
+} & (
+		| {
+				/** Accessible name for the tree control. Exactly one of `aria-label` or `aria-labelled` by is required.*/
+				"aria-label"?: undefined;
+				/** Id of element containing the accessible name of the element. Exactly one of `aria-label` or `aria-labelled` by is required.*/
+				"aria-labelledby": string;
+		  }
+		| { "aria-label": string; "aria-labelledby"?: undefined }
+	);
 
 /**
  * A tree is a hierarchical list of items that can be expanded or collapsed, or optionally selected.

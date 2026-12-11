@@ -19,9 +19,9 @@ type TreeProps = BaseProps & {
 	size?: "small";
 } & (
 		| {
-				/** Accessible name for the tree control. Exactally one of `aria-label` or `aria-labelled` by is required.*/
+				/** Accessible name for the tree control. Exactly one of `aria-label` or `aria-labelled` by is required.*/
 				"aria-label"?: undefined;
-				/** Id of element containing the accessible name of the element. Exactally one of `aria-label` or `aria-labelled` by is required.*/
+				/** Id of element containing the accessible name of the element. Exactly one of `aria-label` or `aria-labelled` by is required.*/
 				"aria-labelledby": string;
 		  }
 		| { "aria-label": string; "aria-labelledby"?: undefined }

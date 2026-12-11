@@ -4,6 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import * as React from "react";
+import { FocusTrapRegion } from "@ariakit/react/focus-trap";
 import * as AkPopover from "@ariakit/react/popover";
 import { PortalContext as AkPortalContext } from "@ariakit/react/portal";
 import { useStoreState } from "@ariakit/react/store";
@@ -152,18 +153,23 @@ interface MuiPopoverPaperSlotProps extends BaseProps {
  */
 const MuiPopoverPaperSlot = forwardRef<"div", MuiPopoverPaperSlotProps>(
 	(props, forwardedRef) => {
-		const { style } = props;
-		const {
-			// Ignore `opacity: 0`
-			opacity: _opacity,
-			...restStyle
-		} = style ?? {};
+		const { ownerState } = props;
+		const { disableEnforceFocus = true } = ownerState ?? {};
 
 		return (
 			<PopoverPaper
 				{...props}
+				render={
+					<FocusTrapRegion
+						enabled={!disableEnforceFocus}
+						render={props.render}
+					/>
+				}
 				className={cx("🥝MuiPopoverPaperSlot", props.className)}
-				style={restStyle}
+				style={{
+					...props.style,
+					opacity: undefined, // Ignore `opacity: 0`
+				}}
 				ref={useMergedRefs(forwardedRef, useFallbackLabel(props))}
 			/>
 		);

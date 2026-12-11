@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{st as t}from"./jsx-runtime-B5D6rtQP.js";var n=e(t(),1),r=typeof window<`u`?n.useLayoutEffect:n.useEffect;function i(e){let t=n.useRef(e);return r(()=>{t.current=e}),n.useRef((...e)=>(0,t.current)(...e)).current}export{r as n,i as t};

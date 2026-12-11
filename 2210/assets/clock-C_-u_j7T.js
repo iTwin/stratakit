@@ -1,0 +1,1 @@
+import{t as e}from"./clock-C06Skb9G.js";var t=`${e}#icon`,n=`${e}#icon-large`;export{n,t};

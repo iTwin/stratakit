@@ -1,0 +1,1 @@
+import{t as e}from"./copy-D-rkLLvU.js";`${e}`;var t=`${e}#icon-large`;export{t};

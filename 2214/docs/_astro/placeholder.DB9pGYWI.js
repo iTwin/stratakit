@@ -1,0 +1,1 @@
+import{t as e}from"./placeholder.G8OSuLaf.js";var t=`${e}#icon`;`${e}`;export{t};

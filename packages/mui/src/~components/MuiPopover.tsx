@@ -58,8 +58,14 @@ const MuiPopoverRootSlot = forwardRef<"div", MuiPopoverRootSlotProps>(
 			ownerState,
 			...rest
 		} = props;
-		const { open, onClose, keepMounted, anchorOrigin, transformOrigin } =
-			ownerState ?? {};
+		const {
+			open,
+			onClose,
+			disablePortal = false,
+			keepMounted = false,
+			anchorOrigin,
+			transformOrigin,
+		} = ownerState ?? {};
 
 		const { container } = React.useContext(PortalContext) ?? {};
 
@@ -76,7 +82,7 @@ const MuiPopoverRootSlot = forwardRef<"div", MuiPopoverRootSlotProps>(
 				>
 					<AkPopover.Popover
 						unmountOnHide={!keepMounted}
-						portal
+						portal={!disablePortal}
 						modal={false}
 						{...rest}
 						onClose={(e) => {

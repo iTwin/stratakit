@@ -242,11 +242,13 @@ test.describe("keyboard", () => {
 
 	test("skips hidden actions", async ({ page }) => {
 		await page.goto("/tests/tree?actions&hiddenIds=2");
+		await expect(page.getByRole("tree")).toBeVisible();
+
 		await page.keyboard.press("Tab");
 		await page.keyboard.press("Tab");
-		expect(page.getByRole("button", { name: "Action 1" })).toBeFocused();
+		await expect(page.getByRole("button", { name: "Action 1" })).toBeFocused();
 		await page.keyboard.press("ArrowRight");
-		expect(page.getByRole("button", { name: "More" })).toBeFocused();
+		await expect(page.getByRole("button", { name: "More" })).toBeFocused();
 	});
 
 	test("selection", async ({ page }) => {

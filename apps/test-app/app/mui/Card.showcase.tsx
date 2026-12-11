@@ -6,6 +6,7 @@ import Stack from "@mui/material/Stack";
 import CardActions from "examples/mui/Card.actions.tsx";
 import CardDefault from "examples/mui/Card.default.tsx";
 import CardHeader from "examples/mui/Card.menu.tsx";
+import CardVariants from "examples/mui/Card.variants.tsx";
 
 export default function CardExamples() {
 	return (
@@ -13,6 +14,7 @@ export default function CardExamples() {
 			<CardDefault />
 			<CardActions />
 			<CardHeader />
+			<CardVariants />
 		</Stack>
 	);
 }

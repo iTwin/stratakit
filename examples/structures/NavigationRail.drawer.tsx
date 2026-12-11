@@ -34,7 +34,7 @@ export default () => {
 
 			<Drawer open={open} onClose={() => setOpen(false)}>
 				<NavigationRail.Root
-					defaultExpanded // stay expanded inside the Drawer
+					expanded // stay expanded inside the Drawer
 					className={styles.navigationRail}
 				>
 					<NavigationRail.Header>
@@ -45,12 +45,8 @@ export default () => {
 						/>
 						<NavigationRail.ToggleButton
 							label="Close navigation"
-							aria-pressed={undefined}
-							onClick={(e) => {
-								// close the Drawer, not the NavigationRail
-								e.preventDefault();
-								setOpen(false);
-							}}
+							aria-pressed={undefined} // remove default semantics since this controls the Drawer, not the NavigationRail
+							onClick={() => setOpen(false)}
 						/>
 					</NavigationRail.Header>
 

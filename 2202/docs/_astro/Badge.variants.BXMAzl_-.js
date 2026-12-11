@@ -1,1 +1,0 @@
-import{t as e}from"./Badge.CPHtR7SG.js";import{pr as t}from"./chevron-down.D0m7ZI8F.js";var n=t(),r=()=>(0,n.jsxs)(`div`,{style:{display:`flex`,gap:8},children:[(0,n.jsx)(e,{variant:`solid`,label:`Solid`}),(0,n.jsx)(e,{variant:`muted`,label:`Muted`}),(0,n.jsx)(e,{variant:`outline`,label:`Outline`})]});export{r as default};

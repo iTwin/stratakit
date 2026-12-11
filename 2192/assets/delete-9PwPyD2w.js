@@ -1,1 +1,0 @@
-import{t as e}from"./delete-Duiii0s_.js";var t=`${e}#icon`,n=`${e}#icon-large`;export{n,t};

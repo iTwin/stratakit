@@ -1,1 +1,0 @@
-import{t as e}from"./Chip.afU0omF2.js";import{pr as t}from"./chevron-down.D-sAIpo0.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Clickable Chip`,onClick:()=>{console.log(`Clicked`)}});export{r as default};

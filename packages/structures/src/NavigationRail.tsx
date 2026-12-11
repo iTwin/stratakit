@@ -716,7 +716,10 @@ const NavigationRailLink = forwardRef<"a", NavigationRailLinkProps>(
 );
 DEV: NavigationRailLink.displayName = "NavigationRail.Link";
 
-/** @deprecated Use `NavigationRail.Link` instead. */
+/**
+ * Alias for `NavigationRailLink`.
+ * @deprecated Use `NavigationRail.Link` instead.
+ */
 const NavigationRailAnchor = NavigationRailLink;
 
 // ----------------------------------------------------------------------------

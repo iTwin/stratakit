@@ -4,6 +4,9 @@
  *--------------------------------------------------------------------------------------------*/
 
 .MuiList-root {
+	--_MuiListItem-padding-inline: var(--stratakit-space-200);
+	--_MuiList-indent-inset: calc(var(--_MuiListItem-padding-inline) + (1rem * 0.5));
+
 	&:where(.MuiList-padding) {
 		padding-block-start: var(--stratakit-space-100);
 		padding-block-end: var(--stratakit-space-100);
@@ -14,12 +17,10 @@
 		&::before {
 			content: "";
 			position: absolute;
+			inset-inline-start: var(--_MuiList-indent-inset);
 			inset-block: 0;
 			border-inline-start: 1px solid var(--stratakit-color-border-page-base);
 			border-radius: var(--stratakit-radius-sm);
-
-			inset-inline-start: var(--stratakit-space-500);
-			transform: translateX(-0.5px);
 		}
 	}
 }
@@ -37,13 +38,13 @@
 	line-height: unset;
 	min-block-size: var(--stratakit-size-control-listitem-height-large);
 
-	border-block: 1px solid transparent;
+	border: 1px solid transparent;
 	margin-block-end: -1px; /* prevent double border */
 
 	padding-block-start: var(--stratakit-space-100);
 	padding-block-end: var(--stratakit-space-100);
-	padding-inline-start: var(--stratakit-space-300);
-	padding-inline-end: var(--stratakit-space-300);
+	padding-inline-start: var(--_MuiListItem-padding-inline);
+	padding-inline-end: var(--_MuiListItem-padding-inline);
 
 	&:where(.MuiListSubheader-sticky) {
 		background-color: var(--stratakit-color-bg-page-base);
@@ -63,8 +64,8 @@
 		);
 	}
 
-	&:where(.Mui-selected) {
-		border-block: 1px solid var(--stratakit-color-border-accent-strong);
+	&:where(.Mui-selected:not(.Mui-disabled)) {
+		border-color: var(--stratakit-color-border-accent-strong);
 		background-color: var(--stratakit-color-bg-glow-on-surface-accent-pressed);
 		color: var(--stratakit-color-text-accent-strong);
 		--🥝Icon-color: var(--stratakit-color-icon-accent-strong);
@@ -79,8 +80,20 @@
 }
 
 .MuiListItemButton-root {
+	border-radius: var(--stratakit-radius-sm);
+
 	&:where([aria-expanded="true"]) {
 		--🥝MuiListItemButtonChevron-rotate: 180deg;
+	}
+
+	&:where(.Mui-disabled) {
+		--🥝Icon-color: var(--stratakit-color-icon-neutral-disabled);
+		color: var(--stratakit-color-text-neutral-disabled);
+		opacity: 1;
+
+		:where(.MuiListItemText-secondary) {
+			color: inherit;
+		}
 	}
 }
 
@@ -118,16 +131,17 @@
 	}
 
 	.MuiListItemButton-root {
-		&:where(.Mui-selected) {
+		&:where(.Mui-selected:not(.Mui-disabled)) {
 			&::after {
 				content: "";
 				position: absolute;
 				border-radius: var(--stratakit-radius-sm);
 				inset-inline-start: calc(
-					var(--stratakit-space-500) -
+					var(--_MuiList-indent-inset) -
 					1px
-				); /* Place on top of the faint indentation line */
-				inline-size: 2px;
+				); /* Counteract the `ListItemButton` border */
+				transform: translate(-25%); /* Place on top of the faint indentation line */
+				inline-size: var(--stratakit-space-50);
 				block-size: 1rem;
 				background-color: var(--stratakit-color-border-accent-strong);
 			}

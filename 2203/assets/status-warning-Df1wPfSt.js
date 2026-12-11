@@ -1,1 +1,0 @@
-import{t as e}from"./status-warning-BYdOA_Eu.js";var t=`${e}#icon`;`${e}`;export{t};

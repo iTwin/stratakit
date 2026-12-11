@@ -1,1 +1,0 @@
-import{t as e}from"./Kbd.Bcw1-i_y.js";import{pr as t}from"./chevron-down.j8UmHynw.js";var n=t(),r=()=>(0,n.jsxs)(`div`,{style:{display:`flex`,gap:8},children:[(0,n.jsx)(e,{variant:`solid`,children:`Solid`}),(0,n.jsx)(e,{variant:`muted`,children:`Muted`}),(0,n.jsx)(e,{variant:`ghost`,children:`Ghost`})]});export{r as default};

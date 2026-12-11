@@ -35,7 +35,7 @@ test.describe("expansion", () => {
 			page.on("console", (msg) => {
 				consoleText += `${msg.text()}\n`;
 			});
-			expect(consoleText).not.toContain("setExpanded");
+			expect(consoleText).not.toContain("onExpandedChange");
 
 			const toggleButton = page.getByRole("button", {
 				name: "Expand navigation",
@@ -46,14 +46,12 @@ test.describe("expansion", () => {
 			// Expand
 			await toggleButton.click();
 			await expect(toggleButton).toHaveAttribute("aria-pressed", "true");
-			if (type === "controlled")
-				expect(consoleText).toContain("setExpanded: true");
+			expect(consoleText).toContain("onExpandedChange: true");
 
 			// Collapse
 			await toggleButton.click();
 			await expect(toggleButton).toHaveAttribute("aria-pressed", "false");
-			if (type === "controlled")
-				expect(consoleText).toContain("setExpanded: false");
+			expect(consoleText).toContain("onExpandedChange: false");
 		});
 
 		test(`defaultExpanded (${type})`, async ({ page }) => {

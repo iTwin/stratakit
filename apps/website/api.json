@@ -2185,7 +2185,13 @@
 								"name": "expanded",
 								"type": "boolean | undefined",
 								"optional": true,
-								"jsdoc": "Control whether the `NavigationRail` is expanded or collapsed.\n\nWhen `true`, the `NavigationRail` shows both icons and labels for its items.\nWhen `false`, it shows only icons, with labels available as tooltips.\n\nThis prop is optional; if not provided, the `NavigationRail` will manage its own state internally.\n\nThis should be used in conjunction with the `setExpanded` prop to reflect internal state changes."
+								"jsdoc": "Control whether the `NavigationRail` is expanded or collapsed.\n\nWhen `true`, the `NavigationRail` shows both icons and labels for its items.\nWhen `false`, it shows only icons, with labels available as tooltips.\n\nThis prop is optional; if not provided, the `NavigationRail` will manage its own state internally.\n\nThis should be used in conjunction with the `onExpandedChange` prop to reflect internal state changes."
+							},
+							{
+								"name": "onExpandedChange",
+								"type": "((expanded: boolean) => void) | undefined",
+								"optional": true,
+								"jsdoc": "Callback that is called when the expanded state of the `NavigationRail` changes.\n\nThis is useful for syncing the internal state of the `NavigationRail` with external state."
 							},
 							{
 								"name": "render",
@@ -2197,7 +2203,7 @@
 								"name": "setExpanded",
 								"type": "((expanded: boolean) => void) | undefined",
 								"optional": true,
-								"jsdoc": "Callback that is called when the expanded state of the `NavigationRail` changes.\n\nThis is useful for syncing the internal state of the `NavigationRail` with external state."
+								"jsdoc": "Callback that is called when the expanded state of the `NavigationRail` changes.\n\nThis prop will be ignored if the `onExpandedChange` prop is provided."
 							}
 						],
 						"baseElement": "nav",
@@ -2230,7 +2236,7 @@
 							}
 						],
 						"baseElement": "button",
-						"jsdoc": "`NavigationRail.ToggleButton` toggles the expanded/collapsed state of the `NavigationRail`.\nIt is typically placed inside `NavigationRail.Header`, next to the logo.\n\nWhen this button is clicked, it toggles the internal expanded state of the `NavigationRail`,\nand also calls the `setExpanded` callback prop if provided, to allow syncing with external state.",
+						"jsdoc": "`NavigationRail.ToggleButton` toggles the expanded/collapsed state of the `NavigationRail`.\nIt is typically placed inside `NavigationRail.Header`, next to the logo.\n\nWhen this button is clicked, it toggles the internal expanded state of the `NavigationRail`,\nand also calls the `onExpandedChange` callback prop if provided, to allow syncing with external state.",
 						"barrelName": "unstable_NavigationRail.ToggleButton"
 					},
 					{
@@ -2595,10 +2601,16 @@
 								"type": "string | undefined",
 								"optional": true,
 								"jsdoc": "Id of element containing the accessible name of the element."
+							},
+							{
+								"name": "size",
+								"type": "\"small\" | undefined",
+								"optional": true,
+								"jsdoc": "Size of the tree. Only `\"small\"` is supported currently."
 							}
 						],
 						"baseElement": "div",
-						"jsdoc": "A tree is a hierarchical list of items that can be expanded or collapsed, or optionally selected.\n\n`Tree.Root` is the root component for a tree. `Tree.Item`s are rendered as a flat list in the `Tree.Root` component to create a hierarchical tree structure.\n\nExample:\n```tsx\n<Tree.Root aria-label=\"Example Tree\">\n  <Tree.Item label=\"Parent 1\" aria-level={1} aria-posinset={1} aria-setsize={2} />\n  <Tree.Item label=\"Child 1.1\" aria-level={2} aria-posinset={1} aria-setsize={2} />\n  <Tree.Item label=\"Child 1.2\" aria-level={2} aria-posinset={2} aria-setsize={2} />\n  <Tree.Item label=\"Parent 2\" aria-level={1} aria-posinset={2} aria-setsize={2} />\n  <Tree.Item label=\"Child 2.1\" aria-level={2} aria-posinset={1} aria-setsize={1} />\n</Tree.Root>\n```",
+						"jsdoc": "A tree is a hierarchical list of items that can be expanded or collapsed, or optionally selected.\n\n`Tree.Root` is the root component for a tree. `Tree.Item`s are rendered as a flat list in the `Tree.Root` component to create a hierarchical tree structure.\n\nExample:\n```tsx\n<Tree.Root size=\"small\" aria-label=\"Example Tree\">\n  <Tree.Item label=\"Parent 1\" aria-level={1} aria-posinset={1} aria-setsize={2} />\n  <Tree.Item label=\"Child 1.1\" aria-level={2} aria-posinset={1} aria-setsize={2} />\n  <Tree.Item label=\"Child 1.2\" aria-level={2} aria-posinset={2} aria-setsize={2} />\n  <Tree.Item label=\"Parent 2\" aria-level={1} aria-posinset={2} aria-setsize={2} />\n  <Tree.Item label=\"Child 2.1\" aria-level={2} aria-posinset={1} aria-setsize={1} />\n</Tree.Root>\n```",
 						"barrelName": "Tree.Root"
 					},
 					{
@@ -2739,7 +2751,7 @@
 							}
 						],
 						"baseElement": "div",
-						"jsdoc": "A treeitem is a node in a tree structure that may be expanded or collapsed to reveal or hide its descendants.\n\n`Tree.Item`s can be rendered inside a `Tree.Root`. Additional properties are specified to the `Tree.Item`s to create a hierarchical tree structure.\n\nExample:\n```tsx\n<Tree.Root>\n  <Tree.Item label=\"Parent\" aria-level={1} aria-posinset={1} aria-setsize={1} />\n  <Tree.Item label=\"Child 1\" aria-level={2} aria-posinset={1} aria-setsize={2} />\n  <Tree.Item label=\"Child 2\" aria-level={2} aria-posinset={2} aria-setsize={2}  />\n</Tree.Root>\n```\n\nThe `label` and `icon` props can be used to specify the treeitem's own content.\n\nThe `aria-level` prop is used to specify the nesting level of the treeitem. Nesting levels start at 1.\n\nThe `aria-posinset` and `aria-setsize` props are used to define the treeitem's position in the current level of tree items.\n\nThe `expanded` and `onExpandedChange` props can be used to control the expansion state of a treeitem.\n\nThe `selected` and `onSelectedChange` props can be used to control the selection state of a treeitem.\n\nSecondary actions can be passed into the `actions` prop.",
+						"jsdoc": "A treeitem is a node in a tree structure that may be expanded or collapsed to reveal or hide its descendants.\n\n`Tree.Item`s can be rendered inside a `Tree.Root`. Additional properties are specified to the `Tree.Item`s to create a hierarchical tree structure.\n\nExample:\n```tsx\n<Tree.Root size=\"small\">\n  <Tree.Item label=\"Parent\" aria-level={1} aria-posinset={1} aria-setsize={1} />\n  <Tree.Item label=\"Child 1\" aria-level={2} aria-posinset={1} aria-setsize={2} />\n  <Tree.Item label=\"Child 2\" aria-level={2} aria-posinset={2} aria-setsize={2}  />\n</Tree.Root>\n```\n\nThe `label` and `icon` props can be used to specify the treeitem's own content.\n\nThe `aria-level` prop is used to specify the nesting level of the treeitem. Nesting levels start at 1.\n\nThe `aria-posinset` and `aria-setsize` props are used to define the treeitem's position in the current level of tree items.\n\nThe `expanded` and `onExpandedChange` props can be used to control the expansion state of a treeitem.\n\nThe `selected` and `onSelectedChange` props can be used to control the selection state of a treeitem.\n\nSecondary actions can be passed into the `actions` prop.",
 						"barrelName": "Tree.Item"
 					}
 				],

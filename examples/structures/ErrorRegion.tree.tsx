@@ -77,7 +77,7 @@ function RepositoryTree(props: RepositoryTreeProps) {
 	const { errors, onError, onRetry } = props;
 	const [expandedItems, setExpandedItems] = React.useState(["features"]);
 	return (
-		<Tree.Root className={styles.tree}>
+		<Tree.Root size="small" className={styles.tree}>
 			{flatRepositoryData.map((item) => {
 				const ancestorCollapsed = item.parentIds.some(
 					(parentId) => !expandedItems.includes(parentId),

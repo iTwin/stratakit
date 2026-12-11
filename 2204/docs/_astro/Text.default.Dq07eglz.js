@@ -1,0 +1,1 @@
+import{t as e}from"./Text.qb5spQh7.js";import{pr as t}from"./chevron-down.HQeeTaHy.js";var n=t(),r=()=>(0,n.jsx)(e,{variant:`body-sm`,children:`Basic text`});export{r as default};

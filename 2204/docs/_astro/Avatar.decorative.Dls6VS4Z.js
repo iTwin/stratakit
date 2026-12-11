@@ -1,0 +1,1 @@
+import{t as e}from"./Avatar.UM0sqxY_.js";import{t}from"./Link.CE59iBtp.js";import{t as n}from"./user.J20g8Pnd.js";import{pr as r,wt as i}from"./chevron-down.HQeeTaHy.js";var a={link:`_link_g2exl_6`},o=r(),s=()=>(0,o.jsxs)(t,{className:a.link,href:`#profile`,children:[(0,o.jsx)(e,{children:(0,o.jsx)(i,{href:n})}),`Kit Stratan`]});export{s as default};

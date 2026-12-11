@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import * as React from "react";
-import { CompositeItem } from "@ariakit/react/composite";
+import { CompositeItem, useCompositeContext } from "@ariakit/react/composite";
 import { Role } from "@ariakit/react/role";
 import { Toolbar, ToolbarItem } from "@ariakit/react/toolbar";
 import { IconButton } from "@stratakit/bricks";
@@ -20,6 +20,7 @@ import { ChevronDown, MoreHorizontal, StatusIcon } from "./~utils.icons.js";
 import * as ListItem from "./~utils.ListItem.js";
 import * as DropdownMenu from "./DropdownMenu.js";
 
+import type { CompositeStore } from "@ariakit/react/composite";
 import type { BaseProps } from "@stratakit/internal-utils/props";
 
 // ----------------------------------------------------------------------------
@@ -207,6 +208,8 @@ const TreeItem = React.memo(
 			...rest
 		} = props;
 
+		const treeItemStore = useTreeItemStore();
+
 		const onExpanderClick = useEventHandlers(() => {
 			if (expanded === undefined) return;
 			onExpandedChange?.(!expanded);
@@ -230,12 +233,38 @@ const TreeItem = React.memo(
 				return;
 			}
 
-			if (expanded === undefined) return;
-
-			if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+			if (event.key === "ArrowRight") {
 				event.preventDefault(); // Prevent scrolling
+				if (expanded === false) {
+					onExpandedChange?.(true);
+				} else if (expanded === true) {
+					try {
+						moveToFirstChild(treeItemStore);
+					} catch (error) {
+						console.error(
+							error instanceof Error ? error.message : String(error),
+							event.currentTarget,
+						);
+					}
+				}
+				// Arrow right does nothing for leaf items
+			}
 
-				onExpandedChange?.(event.key === "ArrowRight");
+			if (event.key === "ArrowLeft") {
+				event.preventDefault(); // Prevent scrolling
+				if (expanded === true) {
+					onExpandedChange?.(false);
+				} else {
+					// leaf and internal nodes have same behavior
+					try {
+						moveToParent(treeItemStore);
+					} catch (error) {
+						console.error(
+							error instanceof Error ? error.message : String(error),
+							event.currentTarget,
+						);
+					}
+				}
 			}
 		};
 
@@ -265,6 +294,86 @@ const TreeItem = React.memo(
 	}),
 );
 DEV: TreeItem.displayName = "Tree.Item";
+
+// ----------------------------------------------------------------------------
+
+interface TreeItemCompositeStoreItem {
+	id: string;
+	level: number;
+}
+
+function useTreeItemStore() {
+	const context = useCompositeContext();
+	if (!context) {
+		throw new Error("Missing context, Tree.Item should be inside of Tree.Root");
+	}
+	return context as CompositeStore<TreeItemCompositeStoreItem>;
+}
+
+function getItems(context: CompositeStore<TreeItemCompositeStoreItem>) {
+	if (!context) {
+		throw new Error(
+			"Missing context:  Tree.Item cannot be outside of Tree.Root",
+		);
+	}
+
+	const state = context.getState();
+	const activeId = state.activeId;
+	if (!activeId) {
+		throw new Error(
+			"Tree does not have an activeId, but Tree.Item got an key event",
+		);
+	}
+	const renderedItems = context.getState().renderedItems;
+	const activeIndex = renderedItems.findIndex((item) => item.id === activeId);
+	if (activeIndex === -1) {
+		throw new Error(`Cannot find id ${activeId} in TreeItems`);
+	}
+
+	return {
+		activeItem: renderedItems[activeIndex],
+		activeIndex,
+		renderedItems,
+	};
+}
+
+function moveToFirstChild(context: CompositeStore<TreeItemCompositeStoreItem>) {
+	const { activeItem, activeIndex, renderedItems } = getItems(context);
+	const firstChild = renderedItems.at(activeIndex + 1);
+	if (!firstChild || activeItem.level + 1 !== firstChild.level) {
+		throw new Error(
+			`Child for expanded tree item was not found in the DOM. The tree is either invalid or virtualized. See https://stratakit.bentley.com/docs/components/tree/#virtualization.`,
+		);
+	}
+
+	context?.move(firstChild.id);
+}
+
+function moveToParent(context: CompositeStore<TreeItemCompositeStoreItem>) {
+	const { activeIndex, activeItem, renderedItems } = getItems(context);
+
+	if (activeItem.level === 1) {
+		return;
+	}
+
+	// Walk backwards past any siblings of this item to find the item that should be the parent
+	let parentIndex = activeIndex;
+	while (
+		parentIndex >= 0 &&
+		renderedItems[parentIndex].level >= activeItem.level
+	) {
+		parentIndex--;
+	}
+
+	const possibleParent =
+		parentIndex >= 0 ? renderedItems[parentIndex] : undefined;
+	if (!possibleParent || possibleParent.level !== activeItem.level - 1) {
+		throw new Error(
+			`Parent for tree item was not found in the DOM. The tree is either invalid or virtualized. See https://stratakit.bentley.com/docs/components/tree/#virtualization.`,
+		);
+	}
+	context?.move(possibleParent.id);
+}
 
 // ----------------------------------------------------------------------------
 
@@ -367,6 +476,18 @@ const TreeItemRoot = React.memo(
 				}) as React.CSSProperties,
 			[styleProp, level],
 		);
+
+		const getItem = React.useCallback(
+			(item: {
+				id: string;
+				element?: HTMLElement | null;
+			}): TreeItemCompositeStoreItem => ({
+				...item,
+				level,
+			}),
+			[level],
+		);
+
 		return (
 			<CompositeItem
 				render={
@@ -383,6 +504,7 @@ const TreeItemRoot = React.memo(
 						ref={forwardedRef}
 					/>
 				}
+				getItem={getItem}
 			>
 				{props.children}
 			</CompositeItem>

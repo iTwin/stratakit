@@ -1,1 +1,0 @@
-import{n as e,pr as t,wt as n}from"./chevron-down.C7pB3Kf4.js";import{t as r}from"./download.CVR-UMfs.js";var i=`${r}#icon`;`${r}`;var a=t(),o=()=>(0,a.jsx)(e,{label:`Download`,children:(0,a.jsx)(n,{href:i})});export{o as default};

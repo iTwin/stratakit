@@ -16,6 +16,7 @@ links:
 - Reduced the hit target size of `StepButton`.
 - Ripple effect removed from `StepButton`. The `centerRipple`, `disableRipple`, `disableTouchRipple`, `focusRipple`, `TouchRippleProps` and `touchRippleRef` props are not supported.
 - The `action` prop of `StepButton` is not supported.
+- The `elevation` prop of `MobileStepper` is not supported.
 - The `connector` prop is used to add `aria-hidden="true"` to the `StepConnector`.
 - Includes `forced-colors` support.
 

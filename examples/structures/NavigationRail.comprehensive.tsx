@@ -26,7 +26,7 @@ export default () => {
 	const [expanded, setExpanded] = React.useState(false);
 	return (
 		<div className={styles.container}>
-			<NavigationRail.Root expanded={expanded} setExpanded={setExpanded}>
+			<NavigationRail.Root expanded={expanded} onExpandedChange={setExpanded}>
 				<NavigationRail.Header>
 					<Icon
 						alt="Acme app"

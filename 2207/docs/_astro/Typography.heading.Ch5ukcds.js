@@ -1,1 +1,0 @@
-import{t as e}from"./Typography.DNANos_V.js";import{pr as t}from"./chevron-down.sUuk8y4S.js";var n=t(),r=()=>(0,n.jsx)(e,{variant:`headline-md`,render:(0,n.jsx)(`h2`,{}),children:`Heading text`});export{r as default};

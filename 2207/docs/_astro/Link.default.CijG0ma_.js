@@ -1,1 +1,0 @@
-import{t as e}from"./Link.D7ap0cmp.js";import{pr as t}from"./chevron-down.sUuk8y4S.js";var n=t(),r=()=>(0,n.jsx)(e,{href:`/`,children:`Home`});export{r as default};

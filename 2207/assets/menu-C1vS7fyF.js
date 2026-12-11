@@ -1,0 +1,1 @@
+import{t as e}from"./menu-DoE8lxgS.js";`${e}`;var t=`${e}#icon-large`;export{t};

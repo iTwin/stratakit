@@ -24,7 +24,11 @@ export default () => {
 	};
 
 	return (
-		<Tree.Root className={styles.tree} aria-label="Engineering Departments">
+		<Tree.Root
+			size="small"
+			className={styles.tree}
+			aria-label="Engineering Departments"
+		>
 			<Tree.Item
 				label="Software Engineering"
 				aria-level={1}

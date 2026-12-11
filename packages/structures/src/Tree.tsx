@@ -14,8 +14,10 @@ import type { BaseProps } from "@stratakit/internal-utils/props";
 
 // ----------------------------------------------------------------------------
 
-type TreeProps = BaseProps &
-	(
+type TreeProps = BaseProps & {
+	/** Size of the tree. Only `"small"` is supported currently. */
+	size?: "small";
+} & (
 		| {
 				/** Accessible name for the tree control. Exactally one of `aria-label` or `aria-labelled` by is required.*/
 				"aria-label"?: undefined;
@@ -32,7 +34,7 @@ type TreeProps = BaseProps &
  *
  * Example:
  * ```tsx
- * <Tree.Root aria-label="Example Tree">
+ * <Tree.Root size="small" aria-label="Example Tree">
  *   <Tree.Item label="Parent 1" aria-level={1} aria-posinset={1} aria-setsize={2} />
  *   <Tree.Item label="Child 1.1" aria-level={2} aria-posinset={1} aria-setsize={2} />
  *   <Tree.Item label="Child 1.2" aria-level={2} aria-posinset={2} aria-setsize={2} />
@@ -43,6 +45,8 @@ type TreeProps = BaseProps &
  */
 const Tree = forwardRef<"div", TreeProps>((props, forwardedRef) => {
 	useInit();
+
+	const { size: _, ...rest } = props;
 
 	const composite = useCompositeStore({ orientation: "vertical" });
 
@@ -55,7 +59,7 @@ const Tree = forwardRef<"div", TreeProps>((props, forwardedRef) => {
 	return (
 		<Role.div
 			role="tree"
-			{...props}
+			{...rest}
 			render={<Composite store={composite} />}
 			className={cx("🥝Tree", props.className)}
 			ref={forwardedRef}

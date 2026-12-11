@@ -18,6 +18,7 @@ export default () => {
 
 	return (
 		<Tree.Root
+			size="small"
 			className={styles.tree}
 			aria-label="Engineering Departments"
 			aria-multiselectable="true"

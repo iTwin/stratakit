@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.5.0
+
+### Minor Changes
+
+- [#2156](https://github.com/iTwin/stratakit/pull/2156): Changed underlying element of [`MenuList`](https://mui.com/material-ui/api/menu-list/) from `<ul>` to `<div>` when rendered with `role="menu"`. [`MenuItem`s](https://mui.com/material-ui/api/menu-item/) rendered in such menus are changed from `<li>` to `<button>`. This is needed to properly support grouping of [`Menu`](https://mui.com/material-ui/api/menu/) items.
+- [#2198](https://github.com/iTwin/stratakit/pull/2198): Added support for `variant="elevation"` of `Card` component, and changed the default variant from `"outlined"` to `"elevation"`. Elevated cards use a fixed elevation.
+- [#2156](https://github.com/iTwin/stratakit/pull/2156): Add support for `divider` prop of [`MenuItem`](https://mui.com/material-ui/api/menu-item/) component. This is useful for visually separating groups of menu items.
+- [#2164](https://github.com/iTwin/stratakit/pull/2164): Updated the minimum version of `@mui/material` from `^9.5.0` to `^9.6.0`.
+
+### Patch Changes
+
+- [#2119](https://github.com/iTwin/stratakit/pull/2119): Updated `Paper` elevation styling to map every `elevation` level to the semantic `surface` shadow scale.
+- [#2198](https://github.com/iTwin/stratakit/pull/2198): Removed the `background-color` from the `"outlined"` variant of `Card`. Outlined cards now render with a transparent background.
+- [#2119](https://github.com/iTwin/stratakit/pull/2119): Deprecated the `elevation` prop of `Accordion`, `Alert`, `MobileStepper`, and `SnackbarContent` components.
+- Updated dependencies:
+  - @stratakit/foundations@1.2.2
+
 ## 1.4.1
 
 ### Patch Changes

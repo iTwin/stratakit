@@ -2185,7 +2185,13 @@
 								"name": "expanded",
 								"type": "boolean | undefined",
 								"optional": true,
-								"jsdoc": "Control whether the `NavigationRail` is expanded or collapsed.\n\nWhen `true`, the `NavigationRail` shows both icons and labels for its items.\nWhen `false`, it shows only icons, with labels available as tooltips.\n\nThis prop is optional; if not provided, the `NavigationRail` will manage its own state internally.\n\nThis should be used in conjunction with the `setExpanded` prop to reflect internal state changes."
+								"jsdoc": "Control whether the `NavigationRail` is expanded or collapsed.\n\nWhen `true`, the `NavigationRail` shows both icons and labels for its items.\nWhen `false`, it shows only icons, with labels available as tooltips.\n\nThis prop is optional; if not provided, the `NavigationRail` will manage its own state internally.\n\nThis should be used in conjunction with the `onExpandedChange` prop to reflect internal state changes."
+							},
+							{
+								"name": "onExpandedChange",
+								"type": "((expanded: boolean) => void) | undefined",
+								"optional": true,
+								"jsdoc": "Callback that is called when the expanded state of the `NavigationRail` changes.\n\nThis is useful for syncing the internal state of the `NavigationRail` with external state."
 							},
 							{
 								"name": "render",
@@ -2197,7 +2203,7 @@
 								"name": "setExpanded",
 								"type": "((expanded: boolean) => void) | undefined",
 								"optional": true,
-								"jsdoc": "Callback that is called when the expanded state of the `NavigationRail` changes.\n\nThis is useful for syncing the internal state of the `NavigationRail` with external state."
+								"jsdoc": "Callback that is called when the expanded state of the `NavigationRail` changes.\n\nThis prop will be ignored if the `onExpandedChange` prop is provided."
 							}
 						],
 						"baseElement": "nav",
@@ -2230,7 +2236,7 @@
 							}
 						],
 						"baseElement": "button",
-						"jsdoc": "`NavigationRail.ToggleButton` toggles the expanded/collapsed state of the `NavigationRail`.\nIt is typically placed inside `NavigationRail.Header`, next to the logo.\n\nWhen this button is clicked, it toggles the internal expanded state of the `NavigationRail`,\nand also calls the `setExpanded` callback prop if provided, to allow syncing with external state.",
+						"jsdoc": "`NavigationRail.ToggleButton` toggles the expanded/collapsed state of the `NavigationRail`.\nIt is typically placed inside `NavigationRail.Header`, next to the logo.\n\nWhen this button is clicked, it toggles the internal expanded state of the `NavigationRail`,\nand also calls the `onExpandedChange` callback prop if provided, to allow syncing with external state.",
 						"barrelName": "unstable_NavigationRail.ToggleButton"
 					},
 					{
@@ -2243,19 +2249,24 @@
 					},
 					{
 						"name": "List",
-						"baseProps": ["BaseProps.render"],
+						"baseProps": [],
 						"props": [
 							{
 								"name": "children",
 								"type": "ReactNode",
-								"optional": true,
-								"jsdoc": "The navigation items as `children`. Each child should be a `NavigationRail.ListItem`,\ncontaining a `NavigationRail.Link` or `NavigationRail.Button`.\n\nThis is an alternative to the `items` prop."
+								"optional": true
 							},
 							{
 								"name": "items",
 								"type": "ReactNode[] | undefined",
 								"optional": true,
 								"jsdoc": "List of the navigation items. Each item should be a `NavigationRail.Link` or `NavigationRail.Button`,\nand will be automatically wrapped in a `NavigationRail.ListItem`.\n\nThis is the recommended alternative to the `children` prop."
+							},
+							{
+								"name": "render",
+								"type": "(props: P) => React.ReactNode | React.ReactElement | undefined",
+								"optional": true,
+								"jsdoc": "Allows the component to be rendered as a different HTML element or React\ncomponent. The value can be a React element or a function that takes in the\noriginal component props and gives back a React element with the props\nmerged."
 							}
 						],
 						"baseElement": "div",

@@ -136,10 +136,11 @@
 				content: "";
 				position: absolute;
 				border-radius: var(--stratakit-radius-sm);
-				inset-inline-start: var(
-					--_MuiList-indent-inset
-				); /* Place on top of the faint indentation line */
-				transform: translateX(-50%);
+				inset-inline-start: calc(
+					var(--_MuiList-indent-inset) -
+					1px
+				); /* Counteract the `ListItemButton` border */
+				transform: translate(-25%); /* Place on top of the faint indentation line */
 				inline-size: var(--stratakit-space-50);
 				block-size: 1rem;
 				background-color: var(--stratakit-color-border-accent-strong);

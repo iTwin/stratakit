@@ -1,1 +1,0 @@
-import{t as e}from"./Button.CwUQ2eln.js";import{pr as t}from"./chevron-down.BD0BCVS9.js";var n=t(),r=()=>(0,n.jsxs)(`div`,{style:{display:`flex`,gap:8},children:[(0,n.jsx)(e,{variant:`solid`,children:`Solid`}),(0,n.jsx)(e,{variant:`outline`,children:`Outline`}),(0,n.jsx)(e,{variant:`ghost`,children:`Ghost`})]});export{r as default};

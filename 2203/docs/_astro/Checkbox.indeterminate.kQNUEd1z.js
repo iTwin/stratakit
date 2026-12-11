@@ -1,0 +1,1 @@
+import{t as e}from"./Checkbox.BBAulpsp.js";import{t}from"./FormControlLabel.DgBLhLYo.js";import{pr as n}from"./chevron-down.j8UmHynw.js";var r=n(),i=()=>(0,r.jsx)(t,{control:(0,r.jsx)(e,{indeterminate:!0}),label:`Indeterminate`});export{i as default};

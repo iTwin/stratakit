@@ -96,11 +96,12 @@ interface TestToolbarProps {
 }
 
 function TestToolbar({ orientation, hasPopup }: TestToolbarProps) {
+	const labelPlacement = orientation === "vertical" ? "right" : undefined;
 	return (
 		<Toolbar.Group variant="solid" orientation={orientation}>
 			<Toolbar.Item
 				render={
-					<IconButton label="Click me">
+					<IconButton label="Click me" labelPlacement={labelPlacement}>
 						<Icon href={svgPlaceholderLarge} size="large" />
 					</IconButton>
 				}
@@ -113,7 +114,12 @@ function TestToolbar({ orientation, hasPopup }: TestToolbarProps) {
 			/>
 			<Toolbar.Item
 				render={
-					<ToggleButton label="Click me" selected value="1">
+					<ToggleButton
+						label="Click me"
+						selected
+						value="1"
+						labelPlacement={labelPlacement}
+					>
 						<Icon href={svgPlaceholderLarge} size="large" />
 					</ToggleButton>
 				}
@@ -122,6 +128,7 @@ function TestToolbar({ orientation, hasPopup }: TestToolbarProps) {
 				render={
 					<IconButton
 						label="Click me"
+						labelPlacement={labelPlacement}
 						aria-haspopup={hasPopup ? "true" : undefined} // Just for visual test. Do not do this in real code.
 					>
 						<Icon href={svgPlaceholderLarge} size="large" />

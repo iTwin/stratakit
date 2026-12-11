@@ -1,7 +1,7 @@
 {
 	"name": "@stratakit/mui",
 	"type": "module",
-	"version": "1.4.1",
+	"version": "1.5.0",
 	"license": "MIT",
 	"sideEffects": false,
 	"types": "./dist/index.d.ts",
@@ -70,7 +70,7 @@
 	},
 	"peerDependencies": {
 		"@mui/material": "^9.6.0",
-		"@stratakit/foundations": "^1.2.1",
+		"@stratakit/foundations": "^1.2.2",
 		"react": "^19.0.0",
 		"react-dom": "^19.0.0"
 	},

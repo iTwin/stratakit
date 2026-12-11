@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.2
+
+### Patch Changes
+
+- [#2183](https://github.com/iTwin/stratakit/pull/2183): Fixed `--stratakit-shadow-brand-logo-base` so that it uses `drop-shadow()` syntax, to be applied with `filter`.
+
 ## 1.2.1
 
 ### Patch Changes

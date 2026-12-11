@@ -4,12 +4,14 @@
  *--------------------------------------------------------------------------------------------*/
 
 import * as React from "react";
-import { Divider, IconButton } from "@stratakit/bricks";
+import Divider from "@mui/material/Divider";
+import IconButton from "@mui/material/IconButton";
+import Menu from "@mui/material/Menu";
+import MenuItem from "@mui/material/MenuItem";
+import ToggleButton from "@mui/material/ToggleButton";
+import { Icon } from "@stratakit/foundations";
 import { svgPlaceholderLarge } from "@stratakit/icons/placeholder";
-import {
-	DropdownMenu,
-	unstable_Toolbar as Toolbar,
-} from "@stratakit/structures";
+import { unstable_Toolbar as Toolbar } from "@stratakit/structures";
 import { definePage } from "~/~utils.tsx";
 
 export default definePage(
@@ -18,49 +20,65 @@ export default definePage(
 		const setActive = (id: string) => {
 			setActive_((prev) => (prev === id ? "" : id));
 		};
+		const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+		const open = Boolean(anchorEl);
+		const handleClose = () => {
+			setAnchorEl(null);
+		};
 		return (
 			<Toolbar.Group variant="solid">
 				<Toolbar.Item
 					render={
-						<IconButton
-							icon={svgPlaceholderLarge}
+						<ToggleButton
 							label="Click me"
-							variant="ghost"
-							active={active === "1"}
-							onClick={() => setActive("1")}
-						/>
+							selected={active === "1"}
+							onChange={() => setActive("1")}
+							value="1"
+						>
+							<Icon href={svgPlaceholderLarge} size="large" />
+						</ToggleButton>
 					}
 				/>
 				<Toolbar.Item
 					render={(itemProps) => (
-						<DropdownMenu.Provider>
-							<DropdownMenu.Button
-								render={
-									<IconButton
-										icon={svgPlaceholderLarge}
-										label="Click me"
-										variant="ghost"
-										{...itemProps}
-									/>
-								}
-							/>
-							<DropdownMenu.Content>
-								<DropdownMenu.Item label="Action 1" />
-								<DropdownMenu.Item label="Action 2" />
-								<DropdownMenu.Item label="Action 3" />
-							</DropdownMenu.Content>
-						</DropdownMenu.Provider>
+						<>
+							<IconButton
+								{...itemProps}
+								color={undefined}
+								label="Click me"
+								aria-haspopup="true"
+								aria-expanded={open ? "true" : "false"}
+								onClick={(event) => setAnchorEl(event.currentTarget)}
+							>
+								<Icon href={svgPlaceholderLarge} size="large" />
+							</IconButton>
+							<Menu
+								anchorEl={anchorEl}
+								open={open}
+								onClose={handleClose}
+								slotProps={{
+									list: {
+										dense: true,
+									},
+								}}
+							>
+								<MenuItem onClick={handleClose}>Action 1</MenuItem>
+								<MenuItem onClick={handleClose}>Action 2</MenuItem>
+								<MenuItem onClick={handleClose}>Action 3</MenuItem>
+							</Menu>
+						</>
 					)}
 				/>
 				<Toolbar.Item
 					render={
-						<IconButton
-							icon={svgPlaceholderLarge}
+						<ToggleButton
 							label="Click me"
-							variant="ghost"
-							active={active === "3"}
-							onClick={() => setActive("3")}
-						/>
+							selected={active === "3"}
+							onChange={() => setActive("3")}
+							value="3"
+						>
+							<Icon href={svgPlaceholderLarge} size="large" />
+						</ToggleButton>
 					}
 				/>
 			</Toolbar.Group>
@@ -82,34 +100,32 @@ function TestToolbar({ orientation, hasPopup }: TestToolbarProps) {
 		<Toolbar.Group variant="solid" orientation={orientation}>
 			<Toolbar.Item
 				render={
-					<IconButton
-						icon={svgPlaceholderLarge}
-						label="Click me"
-						variant="ghost"
-					/>
+					<IconButton label="Click me">
+						<Icon href={svgPlaceholderLarge} size="large" />
+					</IconButton>
 				}
 			/>
 			<Divider
 				orientation={orientation === "horizontal" ? "vertical" : "horizontal"}
+				flexItem
+				margin
+				variant="middle"
 			/>
 			<Toolbar.Item
 				render={
-					<IconButton
-						icon={svgPlaceholderLarge}
-						label="Click me"
-						variant="ghost"
-						active
-					/>
+					<ToggleButton label="Click me" selected value="1">
+						<Icon href={svgPlaceholderLarge} size="large" />
+					</ToggleButton>
 				}
 			/>
 			<Toolbar.Item
 				render={
 					<IconButton
-						icon={svgPlaceholderLarge}
 						label="Click me"
-						variant="ghost"
 						aria-haspopup={hasPopup ? "true" : undefined} // Just for visual test. Do not do this in real code.
-					/>
+					>
+						<Icon href={svgPlaceholderLarge} size="large" />
+					</IconButton>
 				}
 			/>
 		</Toolbar.Group>

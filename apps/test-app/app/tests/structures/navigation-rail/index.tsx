@@ -56,7 +56,12 @@ export default definePage(
 		const [active, setActive] = React.useState("administration");
 
 		return (
-			<NavigationRail.Root defaultExpanded={!!defaultExpanded}>
+			<NavigationRail.Root
+				defaultExpanded={!!defaultExpanded}
+				onExpandedChange={(expanded) => {
+					console.log(`onExpandedChange: ${expanded}`);
+				}}
+			>
 				<NavigationRail.Header>
 					<Icon
 						alt="Acme app"
@@ -67,19 +72,18 @@ export default definePage(
 				</NavigationRail.Header>
 
 				<NavigationRail.Content>
-					<NavigationRail.List>
-						{Object.entries(exampleNavItems).map(([key, item]) => (
-							<NavigationRail.ListItem key={key}>
-								<NavigationRail.Link
-									icon={item.icon}
-									label={item.label}
-									href="#" // placeholder
-									active={active === key}
-									onClick={() => setActive(key)}
-								/>
-							</NavigationRail.ListItem>
+					<NavigationRail.List
+						items={Object.entries(exampleNavItems).map(([key, item]) => (
+							<NavigationRail.Link
+								key={key}
+								icon={item.icon}
+								label={item.label}
+								href="#" // placeholder
+								active={active === key}
+								onClick={() => setActive(key)}
+							/>
 						))}
-					</NavigationRail.List>
+					/>
 
 					<Divider />
 
@@ -189,9 +193,9 @@ function ControlledState({ defaultExpanded }: VariantProps) {
 		>
 			<NavigationRail.Root
 				expanded={expanded}
-				setExpanded={(expanded) => {
+				onExpandedChange={(expanded) => {
 					setExpanded(expanded);
-					console.log(`setExpanded: ${expanded}`);
+					console.log(`onExpandedChange: ${expanded}`);
 				}}
 			>
 				<NavigationRail.Header>

@@ -1,7 +1,7 @@
 {
 	"name": "@stratakit/structures",
 	"type": "module",
-	"version": "0.6.5",
+	"version": "0.6.6",
 	"license": "MIT",
 	"sideEffects": false,
 	"types": "./dist/index.d.ts",
@@ -123,12 +123,12 @@
 		"dev": "wireit"
 	},
 	"dependencies": {
-		"@ariakit/react": "^0.4.41",
+		"@ariakit/react": "^0.4.44",
 		"@stratakit/bricks": "^0.6.2",
 		"@stratakit/internal-utils": "^0.2.1",
 		"classnames": "^2.5.1",
 		"react-compiler-runtime": "^1.0.0",
-		"zustand": "^5.0.15"
+		"zustand": "^5.1.0"
 	},
 	"devDependencies": {
 		"@types/node": "catalog:",
@@ -140,7 +140,7 @@
 		"typescript": "catalog:"
 	},
 	"peerDependencies": {
-		"@stratakit/foundations": "^1.2.0",
+		"@stratakit/foundations": "^1.2.1",
 		"react": "^19.0.0",
 		"react-dom": "^19.0.0"
 	},

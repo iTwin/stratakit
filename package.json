@@ -11,29 +11,28 @@
 		"format": "pnpm format:biome && pnpm prettier --write",
 		"format:biome": "biome format . --write",
 		"lint": "biome check --error-on-warnings --formatter-enabled=false --linter-enabled=true .",
-		"lint:copyright": "tsx internal/copyright-linter.ts",
+		"lint:copyright": "node internal/copyright-linter.ts",
 		"prettier": "prettier . '!**/*.{js,jsx,ts,tsx,cjs,cts,mjs,mts,css,json,jsonc}' --check",
 		"test": "pnpm --filter=@stratakit/test-app --filter=@stratakit/icons --filter=internal test",
-		"changeset": "pnpx @changesets/cli@3.0.3",
+		"changeset": "pnpx @changesets/cli@3.1.0",
 		"changeset:version": "pnpm run changeset version && pnpm format",
 		"changeset:release": "pnpm run build && pnpm run changeset pack --out-dir dist/release && pnpm run changeset git-tag"
 	},
 	"devDependencies": {
 		"@actions/github": "^9.1.1",
-		"@biomejs/biome": "2.6.6",
+		"@biomejs/biome": "2.6.9",
 		"@playwright/test": "catalog:",
 		"@types/node": "catalog:",
 		"colorjs.io": "^0.7.1",
 		"fast-glob": "^3.3.3",
 		"internal": "workspace:*",
-		"lefthook": "^2.2.1",
-		"prettier": "3.9.10",
-		"tsx": "^4.23.15",
+		"lefthook": "^2.2.4",
+		"prettier": "3.10.1",
 		"typescript": "catalog:",
-		"wireit": "^0.14.13"
+		"wireit": "^0.15.0"
 	},
 	"engines": {
-		"node": ">=22.19.0"
+		"node": ">=26.14.0"
 	},
-	"packageManager": "pnpm@11.18.0"
+	"packageManager": "pnpm@12.26.0"
 }

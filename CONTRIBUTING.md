@@ -10,7 +10,7 @@ We follow our [engineering principles](./notes/principles.md) when working on St
 
 ### Local setup
 
-To clone and build the repo locally, you'll need [Git](https://git-scm.com), [Node 22+](https://nodejs.org/en/download/), and [Pnpm 10](https://pnpm.io/installation) installed on your computer.
+To clone and build the repo locally, you'll need [Git](https://git-scm.com), [Node 26+](https://nodejs.org/en/download/), and [Pnpm 12](https://pnpm.io/installation) installed on your computer.
 
 1. [Clone the repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository). You can do this from the command line or using the Github Desktop app.
 

@@ -18,12 +18,12 @@ jobs:
 
       - uses: pnpm/action-setup@v6
         with:
-          version: 11.18.0
+          version: 12.26.0
 
-      - name: Use Node 22.x
+      - name: Use Node 26.x
         uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: 26.x
           cache: "pnpm"
 
       - run: pnpm install
@@ -38,12 +38,12 @@ jobs:
 
       - uses: pnpm/action-setup@v6
         with:
-          version: 11.18.0
+          version: 12.26.0
 
-      - name: Use Node 22.x
+      - name: Use Node 26.x
         uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: 26.x
           cache: "pnpm"
 
       - run: pnpm install
@@ -59,14 +59,14 @@ jobs:
 
       - uses: pnpm/action-setup@v6
         with:
-          version: 11.18.0
+          version: 12.26.0
 
       - uses: biomejs/setup-biome@v2
 
-      - name: Use Node 22.x
+      - name: Use Node 26.x
         uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: 26.x
           cache: "pnpm"
 
       - run: pnpm install
@@ -96,12 +96,12 @@ jobs:
 
       - uses: pnpm/action-setup@v6
         with:
-          version: 11.18.0
+          version: 12.26.0
 
-      - name: Use Node 22.x
+      - name: Use Node 26.x
         uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: 26.x
           cache: "pnpm"
 
       - run: pnpm install
@@ -119,6 +119,7 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: mcr.microsoft.com/playwright:v1.64.0-noble
+      options: --init
     strategy:
       fail-fast: false
       matrix:
@@ -129,7 +130,7 @@ jobs:
 
       - uses: pnpm/action-setup@v6
         with:
-          version: 11.18.0
+          version: 12.26.0
 
       - run: pnpm install
       - run: pnpm run build
@@ -155,7 +156,7 @@ jobs:
 
       - uses: pnpm/action-setup@v6
         with:
-          version: 11.18.0
+          version: 12.26.0
 
       - run: pnpm install
       - run: pnpm run build
@@ -173,12 +174,12 @@ jobs:
 
       - uses: pnpm/action-setup@v6
         with:
-          version: 11.18.0
+          version: 12.26.0
 
-      - name: Use Node 22.x
+      - name: Use Node 26.x
         uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: 26.x
           cache: "pnpm"
 
       - run: pnpm install

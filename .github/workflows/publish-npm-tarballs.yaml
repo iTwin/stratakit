@@ -28,10 +28,10 @@ jobs:
           name: npm-tarballs
           path: release
 
-      - name: Use Node 22.x
+      - name: Use Node 26.x
         uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: 26.x
           registry-url: https://registry.npmjs.org/
 
       - name: Publish package tarballs

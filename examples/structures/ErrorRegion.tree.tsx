@@ -32,8 +32,9 @@ export default () => {
 								<Link href={`#${error.itemId}`}>{error.itemLabel}</Link>
 							</>
 						}
-						actions={
+						actions={[
 							<Link
+								key="retry"
 								render={<button />}
 								onClick={() => {
 									setErrors((prevErrors) =>
@@ -42,8 +43,8 @@ export default () => {
 								}}
 							>
 								Retry
-							</Link>
-						}
+							</Link>,
+						]}
 					/>
 				))}
 			/>

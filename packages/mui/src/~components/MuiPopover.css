@@ -1,0 +1,17 @@
+/*---------------------------------------------------------------------------------------------
+ * Copyright (c) Bentley Systems, Incorporated. All rights reserved.
+ * See LICENSE.md in the project root for license terms and full copyright notice.
+ *--------------------------------------------------------------------------------------------*/
+
+.🥝MuiPopoverRootSlot {
+	border-radius: var(--stratakit-radius-md);
+	min-inline-size: min(95vi, 164px);
+	max-inline-size: var(--popover-available-width);
+	max-block-size: var(--popover-available-height);
+}
+
+.🥝MuiPopoverPaperSlot {
+	position: static;
+	max-block-size: unset;
+	max-inline-size: unset;
+}

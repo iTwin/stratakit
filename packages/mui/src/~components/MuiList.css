@@ -8,6 +8,18 @@
 		padding-block-start: var(--stratakit-space-100);
 		padding-block-end: var(--stratakit-space-100);
 	}
+
+	&:where([data-_sk-indented="true"]) {
+		/* Faint indentation line that runs across all items */
+		&::before {
+			content: "";
+			position: absolute;
+			inset-inline-start: var(--stratakit-space-500);
+			inset-block: 0;
+			border-inline-start: 1px solid var(--stratakit-color-border-page-base);
+			border-radius: var(--stratakit-radius-sm);
+		}
+	}
 }
 
 :is(
@@ -15,9 +27,13 @@
 	.MuiListSubheader-root,
 	.MuiListItem-root:where(.MuiListItem-padding)
 ) {
+	display: flex;
+	align-items: center;
+	align-content: center;
+	gap: var(--stratakit-space-200);
+
 	line-height: unset;
 	min-block-size: var(--stratakit-size-control-listitem-height-large);
-	align-content: center;
 
 	border-block: 1px solid transparent;
 	margin-block-end: -1px; /* prevent double border */
@@ -26,7 +42,6 @@
 	padding-block-end: var(--stratakit-space-100);
 	padding-inline-start: var(--stratakit-space-300);
 	padding-inline-end: var(--stratakit-space-300);
-	gap: var(--stratakit-space-200);
 
 	&:where(.MuiListSubheader-sticky) {
 		background-color: var(--stratakit-color-bg-page-base);
@@ -65,4 +80,32 @@
 
 .MuiListItem-secondaryAction {
 	inset-inline-end: var(--stratakit-space-300);
+}
+
+@scope (.MuiList-root[data-_sk-indented="true"]) to (.MuiList-root) {
+	:is(
+		.MuiListItemButton-root,
+		.MuiListSubheader-root,
+		.MuiListItem-root:where(.MuiListItem-padding)
+	) {
+		&::before {
+			content: "";
+			inline-size: var(--stratakit-space-400);
+		}
+	}
+
+	.MuiListItemButton-root {
+		&:where(.Mui-selected) {
+			&::after {
+				content: "";
+				position: absolute;
+				border-radius: var(--stratakit-radius-sm);
+				inset-inline-start: var(--stratakit-space-500);
+				transform: translateX(-0.5px); /* Place on top of the faint indentation line */
+				inline-size: 2px;
+				block-size: 1rem;
+				background-color: var(--stratakit-color-border-accent-strong);
+			}
+		}
+	}
 }

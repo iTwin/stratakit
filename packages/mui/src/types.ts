@@ -1133,6 +1133,15 @@ declare module "@mui/material/Stack" {
 		 * @default true
 		 */
 		useFlexGap?: StackOwnProps["useFlexGap"];
+
+		/** Sets the `align-items` style property. */
+		alignItems?: React.CSSProperties["alignItems"];
+
+		/** Sets the `justify-content` style property. */
+		justifyContent?: React.CSSProperties["justifyContent"];
+
+		/** Sets the `flex-wrap` style property. */
+		flexWrap?: React.CSSProperties["flexWrap"];
 	}
 }
 

@@ -1,0 +1,1 @@
+import{t as e}from"./Button.f56faCWY.js";import{pr as t}from"./chevron-down.tu-_DGsd.js";var n=t(),r=()=>(0,n.jsx)(e,{children:`Create new`});export{r as default};

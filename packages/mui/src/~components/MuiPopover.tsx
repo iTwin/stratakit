@@ -15,58 +15,47 @@ import { forwardRef } from "@stratakit/internal-utils/react";
 import cx from "classnames";
 import { PortalProvider } from "../PortalProvider.js";
 
-import type {
-	PopoverOrigin,
-	PopoverOwnerState,
-	PopoverProps,
-} from "@mui/material/Popover";
+import type { ModalProps } from "@mui/material/Modal";
+import type { PopoverOrigin, PopoverOwnerState } from "@mui/material/Popover";
 import type { BaseProps } from "@stratakit/internal-utils/props";
 
 // ----------------------------------------------------------------------------
 
-interface MuiPopoverRootSlotProps extends PopoverProps {
+interface MuiPopoverRootSlotProps extends ModalProps {
 	ownerState?: PopoverOwnerState;
 }
 
 /**
  * Overrides `PopoverRoot` -> `Modal` component.
- * Uses Ariakit's popover to avoid focus trap and implement click-through.
  */
 const MuiPopoverRootSlot = forwardRef<"div", MuiPopoverRootSlotProps>(
 	(props, forwardedRef) => {
 		const {
-			// biome-ignore-start lint/correctness/noUnusedVariables: Unused props of `Popover`
-			anchorOrigin: _anchorOrigin,
-			classes: _classes,
-			closeAfterTransition: _closeAfterTransition,
+			// biome-ignore-start lint/correctness/noUnusedVariables: Unused props
+			classes,
+			component,
+			closeAfterTransition,
 			container: _container,
-			component: _component,
-			disableAutoFocus: _disableAutoFocus,
-			disableEnforceFocus: _disableEnforceFocus,
-			disablePortal: _disablePortal,
-			disableRestoreFocus: _disableRestoreFocus,
-			disableScrollLock: _disableScrollLock,
-			hideBackdrop: _hideBackdrop,
-			keepMounted: _keepMounted,
-			onClose: _onClose,
-			onTransitionEnter: _onTransitionEnter,
-			onTransitionExited: _onTransitionExited,
-			open: _open,
-			slotProps: _slotProps,
-			slots: _slots,
-			transformOrigin: _transformOrigin,
-			// biome-ignore-end lint/correctness/noUnusedVariables: Unused props of `Popover`
+			disableAutoFocus,
+			disableEnforceFocus,
+			disableRestoreFocus,
+			disableScrollLock,
+			hideBackdrop,
+			onTransitionEnter,
+			onTransitionExited,
+			slots,
+			slotProps,
+			sx,
+			// biome-ignore-end lint/correctness/noUnusedVariables: Unused props
+			disablePortal = false,
+			keepMounted = false,
+			onClose,
+			open,
 			ownerState,
 			...rest
 		} = props;
-		const {
-			open,
-			onClose,
-			disablePortal = false,
-			keepMounted = false,
-			anchorOrigin,
-			transformOrigin,
-		} = ownerState ?? {};
+
+		const { anchorOrigin, transformOrigin } = ownerState ?? {};
 
 		const { container } = React.useContext(PortalContext) ?? {};
 

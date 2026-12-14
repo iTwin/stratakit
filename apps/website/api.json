@@ -2011,6 +2011,18 @@
 						"baseProps": [],
 						"props": [
 							{
+								"name": "aria-label",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Name of the region navigational landmark.\n\nThis label should remain stable throughout the lifetime of the region.\n\nExactly one of `aria-label` or `aria-labelled` by is required."
+							},
+							{
+								"name": "aria-labelledby",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Identifies the element that labels the region navigational landmark.\n\nThis label should remain stable throughout the lifetime of the region.\n\nExactly one of `aria-label` or `aria-labelled` by is required."
+							},
+							{
 								"name": "items",
 								"type": "ReactNode[] | undefined",
 								"optional": true,

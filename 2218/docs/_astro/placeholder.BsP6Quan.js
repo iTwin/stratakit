@@ -1,0 +1,1 @@
+import{t as e}from"./placeholder.CdoOkw16.js";var t=`${e}#icon`;`${e}`;export{t};

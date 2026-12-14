@@ -68,16 +68,22 @@ type ErrorRegionRootExtraProps =
 			 * Name of the region navigational landmark.
 			 *
 			 * This label should remain stable throughout the lifetime of the region.
+			 *
+			 * Exactly one of `aria-label` or `aria-labelled` by is required.
 			 */
-			"aria-label": string | undefined;
-	  }
-	| {
+			"aria-label": string;
 			/**
 			 * Identifies the element that labels the region navigational landmark.
 			 *
 			 * This label should remain stable throughout the lifetime of the region.
+			 *
+			 * Exactly one of `aria-label` or `aria-labelled` by is required.
 			 */
-			"aria-labelledby": string | undefined;
+			"aria-labelledby"?: undefined;
+	  }
+	| {
+			"aria-label"?: undefined;
+			"aria-labelledby": string;
 	  };
 
 type ErrorRegionRootProps = ErrorRegionRootBaseProps &

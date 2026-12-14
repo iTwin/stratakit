@@ -55,7 +55,11 @@ const MuiPopoverRootSlot = forwardRef<"div", MuiPopoverRootSlotProps>(
 			...rest
 		} = props;
 
-		const { anchorOrigin, transformOrigin } = ownerState ?? {};
+		const {
+			anchorEl: anchorElOrFn,
+			anchorOrigin,
+			transformOrigin,
+		} = ownerState ?? {};
 
 		const { container } = React.useContext(PortalContext) ?? {};
 
@@ -65,6 +69,16 @@ const MuiPopoverRootSlot = forwardRef<"div", MuiPopoverRootSlotProps>(
 
 		const store = AkPopover.usePopoverStore();
 		const contentElement = useStoreState(store, "contentElement");
+
+		React.useEffect(() => {
+			const anchorElement = (() => {
+				const anchorEl =
+					typeof anchorElOrFn === "function" ? anchorElOrFn() : anchorElOrFn;
+				if (anchorEl instanceof HTMLElement) return anchorEl;
+				return null;
+			})();
+			store.setAnchorElement(anchorElement);
+		}, [store, anchorElOrFn]);
 
 		const placement = toPlacement(anchorOrigin, transformOrigin);
 		return (

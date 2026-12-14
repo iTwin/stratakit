@@ -1,0 +1,1 @@
+import{t as e}from"./Chip.BMO1-cV8.js";import{pr as t}from"./chevron-down.C90O9FqO.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Clickable and deletable Chip`,onClick:()=>{console.log(`Clicked`)},onDelete:()=>{console.log(`Deleted`)}});export{r as default};

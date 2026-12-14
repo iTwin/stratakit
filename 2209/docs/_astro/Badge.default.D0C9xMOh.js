@@ -1,0 +1,1 @@
+import{t as e}from"./Badge.CW1IdLsq.js";import{pr as t}from"./chevron-down.C90O9FqO.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Pending`});export{r as default};

@@ -1,0 +1,1 @@
+import{h as e}from"./chevron-down.CxU0roGY.js";import{i as t,r as n,t as r}from"./mergeSlotProps.DY_q0wfk.js";function i(i){let{elementType:a,externalSlotProps:o,ownerState:s,skipResolvingSlotProps:c=!1,...l}=i,u=c?{}:n(o,s),{props:d,internalRef:f}=r({...l,externalSlotProps:u}),p=e(f,u?.ref,i.additionalProps?.ref);return t(a,{...d,ref:p},s)}export{i as t};

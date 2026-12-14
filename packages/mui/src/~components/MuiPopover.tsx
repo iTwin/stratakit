@@ -78,6 +78,7 @@ const MuiPopoverRootSlot = forwardRef<"div", MuiPopoverRootSlotProps>(
 						unmountOnHide={!keepMounted}
 						portal={!disablePortal}
 						modal={false}
+						gutter={8}
 						hideOnEscape={() => {
 							closeReason.current = "escapeKeyDown";
 							return true;

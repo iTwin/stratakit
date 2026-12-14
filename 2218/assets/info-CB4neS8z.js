@@ -1,0 +1,1 @@
+import{t as e}from"./info-Dy0Wea-0.js";var t=`${e}#icon`;`${e}`;export{t};

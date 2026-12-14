@@ -1,1 +1,0 @@
-import{S as e,x as t}from"./DefaultPropsProvider-DdeGHb-y.js";function n(t){return e(`MuiListItemIcon`,t)}var r=t(`MuiListItemIcon`,[`root`,`alignItemsFlexStart`]);export{r as n,n as t};

@@ -4,8 +4,6 @@
  *--------------------------------------------------------------------------------------------*/
 
 .MuiCard-root:is(.MuiPaper-root) {
-	--_MuiPaper-background-color: var(--stratakit-color-bg-elevation-base);
-
 	&:where([data-_sk-actionable]) {
 		cursor: pointer;
 		transition: background-color 150ms ease-out;

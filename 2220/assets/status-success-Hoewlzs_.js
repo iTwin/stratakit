@@ -1,0 +1,1 @@
+import{t as e}from"./status-success-hxIFuz3C.js";var t=`${e}#icon`;`${e}`;export{t};

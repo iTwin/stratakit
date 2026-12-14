@@ -1,0 +1,1 @@
+import{t as e}from"./email-CshwM_r8.js";`${e}`;var t=`${e}#icon-large`;export{t};

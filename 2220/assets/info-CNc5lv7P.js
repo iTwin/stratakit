@@ -1,0 +1,1 @@
+import{t as e}from"./info-DU_XK1HL.js";var t=`${e}#icon`;`${e}`;export{t};

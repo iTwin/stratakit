@@ -1,1 +1,0 @@
-import{t as e}from"./chevron-up-DKdEr2Tl.js";var t=`${e}#icon`;`${e}`;export{t};

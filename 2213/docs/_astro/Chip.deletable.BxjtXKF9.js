@@ -1,1 +1,0 @@
-import{t as e}from"./Chip.C7x0oXMo.js";import{pr as t}from"./chevron-down.DJFS2Kno.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Deletable Chip`,onDelete:()=>{console.log(`Deleted`)}});export{r as default};

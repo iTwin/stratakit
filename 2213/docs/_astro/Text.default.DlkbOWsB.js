@@ -1,1 +1,0 @@
-import{t as e}from"./Text.CZtazyss.js";import{pr as t}from"./chevron-down.DJFS2Kno.js";var n=t(),r=()=>(0,n.jsx)(e,{variant:`body-sm`,children:`Basic text`});export{r as default};

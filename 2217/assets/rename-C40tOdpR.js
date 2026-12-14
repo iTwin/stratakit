@@ -1,0 +1,1 @@
+import{t as e}from"./rename-DCegp64u.js";var t=`${e}#icon`;`${e}`;export{t};

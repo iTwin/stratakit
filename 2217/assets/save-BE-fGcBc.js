@@ -1,0 +1,1 @@
+import{t as e}from"./save-DV8VN1A-.js";`${e}`;var t=`${e}#icon-large`;export{t};

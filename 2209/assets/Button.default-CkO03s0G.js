@@ -1,1 +1,0 @@
-import{t as e}from"./Button-TBp-_HO4.js";import{t}from"./jsx-runtime-BAuy4d4z.js";var n=t(),r=()=>(0,n.jsx)(e,{onClick:()=>{},children:`Create new`});export{r as default};

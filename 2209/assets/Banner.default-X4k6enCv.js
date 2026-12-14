@@ -1,1 +1,0 @@
-import{s as e}from"./Banner-y2PDiOZQ.js";import{t}from"./jsx-runtime-BAuy4d4z.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Update complete`,message:`Your settings have been saved successfully.`});export{r as default};

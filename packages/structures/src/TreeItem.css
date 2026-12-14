@@ -20,7 +20,7 @@
 				z-index: 1; /* Ensure the outline appears above the actions */
 				pointer-events: none;
 				outline: var(--🥝focus-outline);
-				outline-offset: -1px;
+				outline-offset: -2px;
 			}
 		}
 

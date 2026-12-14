@@ -2315,6 +2315,14 @@
 						"barrelName": "unstable_NavigationRail.Link"
 					},
 					{
+						"name": "Anchor",
+						"baseProps": [],
+						"props": [],
+						"jsdoc": "Alias for `NavigationRailLink`.",
+						"deprecated": true,
+						"barrelName": "unstable_NavigationRail.Anchor"
+					},
+					{
 						"name": "Button",
 						"baseProps": ["BaseProps.render"],
 						"props": [

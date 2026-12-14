@@ -1,1 +1,0 @@
-import{pr as e,wt as t}from"./chevron-down.Cgt82BI0.js";var n=`/2175/docs/_astro/Icon.custom.QzTIDwip.svg`,r=e(),i=()=>(0,r.jsx)(t,{href:`${n}#icon`,alt:`Filled Circle`});export{i as default};

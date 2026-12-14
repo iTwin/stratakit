@@ -35,7 +35,7 @@ interface MuiPopoverRootSlotProps extends PopoverProps {
 const MuiPopoverRootSlot = forwardRef<"div", MuiPopoverRootSlotProps>(
 	(props, forwardedRef) => {
 		const {
-			// biome-ignore-start lint/correctness/noUnusedVariables: Unused props of `Dialog`
+			// biome-ignore-start lint/correctness/noUnusedVariables: Unused props of `Popover`
 			anchorOrigin: _anchorOrigin,
 			classes: _classes,
 			closeAfterTransition: _closeAfterTransition,
@@ -55,7 +55,7 @@ const MuiPopoverRootSlot = forwardRef<"div", MuiPopoverRootSlotProps>(
 			slotProps: _slotProps,
 			slots: _slots,
 			transformOrigin: _transformOrigin,
-			// biome-ignore-end lint/correctness/noUnusedVariables: Unused props of `Dialog`
+			// biome-ignore-end lint/correctness/noUnusedVariables: Unused props of `Popover`
 			ownerState,
 			...rest
 		} = props;

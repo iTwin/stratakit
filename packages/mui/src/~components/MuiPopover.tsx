@@ -35,7 +35,6 @@ const MuiPopoverRootSlot = forwardRef<"div", MuiPopoverRootSlotProps>(
 			classes,
 			component,
 			closeAfterTransition,
-			container: _container,
 			disableAutoFocus,
 			disableEnforceFocus,
 			disableRestoreFocus,
@@ -47,6 +46,7 @@ const MuiPopoverRootSlot = forwardRef<"div", MuiPopoverRootSlotProps>(
 			slotProps,
 			sx,
 			// biome-ignore-end lint/correctness/noUnusedVariables: Unused props
+			container: containerProp,
 			disablePortal = false,
 			keepMounted = false,
 			onClose,
@@ -61,7 +61,7 @@ const MuiPopoverRootSlot = forwardRef<"div", MuiPopoverRootSlotProps>(
 			transformOrigin,
 		} = ownerState ?? {};
 
-		const { container } = React.useContext(PortalContext) ?? {};
+		const { container: containerCtx } = React.useContext(PortalContext) ?? {};
 
 		const closeReason = React.useRef<"backdropClick" | "escapeKeyDown">(
 			"backdropClick",
@@ -80,6 +80,14 @@ const MuiPopoverRootSlot = forwardRef<"div", MuiPopoverRootSlotProps>(
 			store.setAnchorElement(anchorElement);
 		}, [store, anchorElOrFn]);
 
+		const containerEl = (() => {
+			if (!containerProp) return undefined;
+
+			const containerEl =
+				typeof containerProp === "function" ? containerProp() : containerProp;
+			return containerEl instanceof HTMLElement ? containerEl : null;
+		})();
+		const container = containerEl === undefined ? containerCtx : containerEl;
 		const placement = toPlacement(anchorOrigin, transformOrigin);
 		return (
 			<AkPortalContext.Provider value={container ?? null}>

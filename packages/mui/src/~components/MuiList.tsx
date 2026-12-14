@@ -30,15 +30,15 @@ const MuiListItemButton = forwardRef<"button", BaseProps<"button">>(
 			[],
 		);
 
-		const role =
-			roleProp ??
-			(tagName === "A" ? "link" : undefined) ??
-			(tagName === "BUTTON" ? "button" : undefined);
-		const ariaSelectable =
-			role === "gridcell" ||
-			role === "option" ||
-			role === "row" ||
-			role === "tab";
+		const role = (() => {
+			if (roleProp) return roleProp;
+			if (tagName === "A") return "link";
+			if (tagName === "BUTTON") return "button";
+			return undefined;
+		})();
+		const ariaSelectable = ["gridcell", "option", "row", "tab"].includes(
+			role ?? "",
+		);
 
 		DEV: {
 			if (isSelected && role === "button" && ariaPressed === undefined) {

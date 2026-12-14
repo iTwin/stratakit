@@ -1,0 +1,1 @@
+import{X as e,Y as t}from"./chevron-down.l7AW65f1.js";function n(t){return e(`MuiListItemIcon`,t)}var r=t(`MuiListItemIcon`,[`root`,`alignItemsFlexStart`]);export{r as n,n as t};

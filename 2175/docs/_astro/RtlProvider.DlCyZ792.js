@@ -1,0 +1,1 @@
+import{t as e}from"./react.CzoKcxj0.js";import{pr as t}from"./chevron-down.l7AW65f1.js";import{n}from"./example-embed.astro_astro_type_script_index_0_lang.BtKs1aT_.js";var r=n(e(),1),i=t(),a=r.createContext(void 0);function o({value:e,...t}){return(0,i.jsx)(a.Provider,{value:e??!0,...t})}var s=()=>r.useContext(a)??!1;export{s as n,o as t};

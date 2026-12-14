@@ -1,0 +1,1 @@
+import{n as e}from"./useEventCallback-B1VH-Wxz.js";var t=e;export{t};

@@ -1,0 +1,1 @@
+import{t as e}from"./Alert-BER_y4Vu.js";import{t}from"./jsx-runtime-BAuy4d4z.js";var n=t(),r=()=>(0,n.jsx)(e,{severity:`error`,onClose:()=>{},children:`The request was not approved.`});export{r as default};

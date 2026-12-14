@@ -1,0 +1,1 @@
+import{y as e}from"./DefaultPropsProvider-BuzCCFRi.js";var t=e();export{t};

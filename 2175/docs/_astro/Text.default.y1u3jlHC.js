@@ -1,1 +1,0 @@
-import{t as e}from"./Text.DPRavyS_.js";import{pr as t}from"./chevron-down.l7AW65f1.js";var n=t(),r=()=>(0,n.jsx)(e,{variant:`body-sm`,children:`Basic text`});export{r as default};

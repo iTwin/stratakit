@@ -1,0 +1,1 @@
+import{t as e}from"./window-popout-D1WYVv2v.js";var t=`${e}#icon`;`${e}`;export{t};

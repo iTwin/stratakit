@@ -1,0 +1,1 @@
+import{t as e}from"./upload-BVhm0Ihh.js";var t=`${e}#icon`;`${e}`;export{t};

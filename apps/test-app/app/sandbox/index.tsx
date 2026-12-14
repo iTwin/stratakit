@@ -33,7 +33,7 @@ import { svgVisibilityHide } from "@stratakit/icons/visibility-hide";
 import { svgVisibilityShow } from "@stratakit/icons/visibility-show";
 import {
 	DropdownMenu,
-	unstable_ErrorRegion as ErrorRegion,
+	ErrorRegion,
 	Tabs,
 	unstable_Toolbar as Toolbar,
 	Tree,

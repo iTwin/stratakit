@@ -43,7 +43,7 @@
 			"development": "./dist/DEV/DropdownMenu.js",
 			"default": "./dist/DropdownMenu.js"
 		},
-		"./unstable_ErrorRegion": {
+		"./ErrorRegion": {
 			"@stratakit/source": "./src/ErrorRegion.tsx",
 			"types": "./dist/ErrorRegion.d.ts",
 			"development": "./dist/DEV/ErrorRegion.js",

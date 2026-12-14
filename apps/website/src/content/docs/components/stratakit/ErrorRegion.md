@@ -1,7 +1,7 @@
 ---
 title: ErrorRegion
 description: Error regions collate errors generated from an interactive dataset.
-status: unstable
+status: stable
 links:
   apiReference: "#api-reference"
 ---

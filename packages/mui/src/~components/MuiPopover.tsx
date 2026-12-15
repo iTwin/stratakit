@@ -47,7 +47,7 @@ const MuiPopoverRootSlot = forwardRef<"div", MuiPopoverRootSlotProps>(
 			// biome-ignore-end lint/correctness/noUnusedVariables: Unused props
 			container: containerProp,
 			disablePortal = false,
-			hideBackdrop = false,
+			hideBackdrop,
 			keepMounted = false,
 			onClose,
 			open,
@@ -100,7 +100,7 @@ const MuiPopoverRootSlot = forwardRef<"div", MuiPopoverRootSlotProps>(
 						unmountOnHide={!keepMounted}
 						portal={!disablePortal}
 						modal={false}
-						backdrop={!hideBackdrop}
+						backdrop={hideBackdrop === undefined ? undefined : !hideBackdrop}
 						gutter={8}
 						hideOnEscape={() => {
 							closeReason.current = "escapeKeyDown";

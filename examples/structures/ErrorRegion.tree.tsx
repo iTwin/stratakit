@@ -5,10 +5,7 @@
 
 import * as React from "react";
 import Link from "@mui/material/Link";
-import {
-	unstable_ErrorRegion as ErrorRegion,
-	Tree,
-} from "@stratakit/structures";
+import { ErrorRegion, Tree } from "@stratakit/structures";
 
 import svgRetry from "@stratakit/icons/retry.svg";
 import styles from "./ErrorRegion.tree.module.css";

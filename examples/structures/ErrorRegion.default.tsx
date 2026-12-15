@@ -3,7 +3,7 @@
  * See LICENSE.md in the project root for license terms and full copyright notice.
  *--------------------------------------------------------------------------------------------*/
 import Link from "@mui/material/Link";
-import { unstable_ErrorRegion as ErrorRegion } from "@stratakit/structures";
+import { ErrorRegion } from "@stratakit/structures";
 
 export default () => {
 	const errors = [1, 2];

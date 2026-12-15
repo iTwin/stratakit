@@ -107,7 +107,7 @@ const MuiListItem = forwardRef<"li", ListItemProps>((props, forwardedRef) => {
 		defaultExpanded !== undefined ||
 		onExpandedChange !== undefined
 	) {
-		return <MuiExpandableListItem {...props} />;
+		return <MuiExpandableListItem {...props} ref={forwardedRef} />;
 	}
 
 	return <Role.li {...rest} ref={forwardedRef} />;

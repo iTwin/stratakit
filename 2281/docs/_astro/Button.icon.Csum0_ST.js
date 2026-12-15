@@ -1,0 +1,1 @@
+import{t as e}from"./Button.dx3fGnGX.js";import{t}from"./add.BLc97JWG.js";import{pr as n,wt as r}from"./chevron-down.OaBTFGk2.js";var i=n(),a=()=>(0,i.jsx)(e,{endIcon:(0,i.jsx)(r,{href:t}),children:`Create new`});export{a as default};

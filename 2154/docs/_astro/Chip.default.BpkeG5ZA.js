@@ -1,1 +1,0 @@
-import{t as e}from"./Chip.CpFaTRaV.js";import{pr as t}from"./chevron-down.BRU_NphU.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Default Chip`});export{r as default};

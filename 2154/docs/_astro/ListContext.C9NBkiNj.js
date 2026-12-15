@@ -1,0 +1,1 @@
+import{t as e}from"./react.C9nrvKCB.js";import{n as t}from"./example-embed.astro_astro_type_script_index_0_lang.D8sC5Obr.js";var n=t(e(),1).createContext({});export{n as t};

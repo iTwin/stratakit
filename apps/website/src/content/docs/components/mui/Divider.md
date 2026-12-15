@@ -57,9 +57,13 @@ The `margin` prop can be set to include some space before and after the **Divide
 
 ::example{src="mui/Divider.margin" min-height="150px"}
 
-### Variant
+### Variants
 
-The variant can control how much of the container the **Divider** spans. The default is `"fullWidth"`.
+The [`variant`](https://mui.com/material-ui/api/divider/#divider-prop-variant) prop can be used to control how much of the container the **Divider** spans. The default is `"fullWidth"`.
+
+- **Full-width:** Default divider styling. Spans the entire available width of the container.
+- **Middle:** Leaves space between the divider and the edges of the container.
+- **Inset:** Offsets the divider from the leading edge so it aligns with the content.
 
 ::example{src="mui/Divider.variant" min-height="275px"}
 

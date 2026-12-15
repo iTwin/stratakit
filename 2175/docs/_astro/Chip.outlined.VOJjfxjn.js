@@ -1,1 +1,0 @@
-import{t as e}from"./Chip.C4bNivT5.js";import{pr as t}from"./chevron-down.xp9gvfSg.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Outlined Chip`,variant:`outlined`});export{r as default};

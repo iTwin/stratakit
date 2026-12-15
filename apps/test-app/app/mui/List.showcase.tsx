@@ -6,7 +6,7 @@ import Stack from "@mui/material/Stack";
 import ListAvatar from "examples/mui/List.avatar.tsx";
 import ListDefault from "examples/mui/List.default.tsx";
 import ListIndented from "examples/mui/List.indented.tsx";
-import ListNavigation from "examples/mui/List.navigation.tsx";
+import ListNested from "examples/mui/List.nested.tsx";
 import ListSecondaryActionOnly from "examples/mui/List.secondary-action-only.tsx";
 import ListSubheader from "examples/mui/List.subheader.tsx";
 import { createKnob, DefaultPropsProvider } from "~/~utils.tsx";
@@ -17,12 +17,12 @@ export default function ListExamples({ disabled }: KnobProps<typeof knobs>) {
 	return (
 		<DefaultPropsProvider value={{ MuiListItemButton: { disabled } }}>
 			<Stack spacing={2} sx={{ alignSelf: "stretch" }}>
-				<ListDefault />
-				<ListAvatar />
-				<ListSubheader />
-				<ListSecondaryActionOnly />
-				<ListIndented />
-				<ListNavigation />
+        <ListDefault />
+        <ListAvatar />
+        <ListSubheader />
+        <ListSecondaryActionOnly />
+        <ListIndented />
+        <ListNested />
 			</Stack>
 		</DefaultPropsProvider>
 	);

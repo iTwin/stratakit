@@ -22,7 +22,7 @@ import type { BaseProps } from "@stratakit/internal-utils/props";
 
 // ----------------------------------------------------------------------------
 
-const MuiListItemContext = React.createContext<
+const MuiExpandableListItemContext = React.createContext<
 	| {
 			expanded: boolean;
 			setExpanded: (expanded: boolean) => void;
@@ -35,7 +35,7 @@ const MuiListItemContext = React.createContext<
 const MuiList = forwardRef<"ul", ListProps>((props, forwardedRef) => {
 	const { indented = false, ...rest } = props;
 
-	const itemCtx = React.useContext(MuiListItemContext);
+	const expandableCtx = React.useContext(MuiExpandableListItemContext);
 
 	return (
 		<ThemeProvider<Theme>
@@ -53,12 +53,14 @@ const MuiList = forwardRef<"ul", ListProps>((props, forwardedRef) => {
 				},
 			})}
 		>
-			<Role.ul
-				hidden={itemCtx ? !itemCtx.expanded : undefined}
-				{...rest}
-				data-_sk-indented={indented}
-				ref={forwardedRef}
-			/>
+			<MuiExpandableListItemContext.Provider value={undefined}>
+				<Role.ul
+					hidden={expandableCtx ? !expandableCtx.expanded : undefined}
+					{...rest}
+					data-_sk-indented={indented}
+					ref={forwardedRef}
+				/>
+			</MuiExpandableListItemContext.Provider>
 		</ThemeProvider>
 	);
 });
@@ -66,40 +68,49 @@ DEV: MuiList.displayName = "MuiList";
 
 // ----------------------------------------------------------------------------
 
+const MuiExpandableListItem = forwardRef<"li", ListItemProps>(
+	(props, forwardedRef) => {
+		const {
+			expanded: expandedProp,
+			defaultExpanded = false,
+			onExpandedChange,
+			...rest
+		} = props;
+
+		const [expanded, setExpanded] = useControlledState(
+			defaultExpanded,
+			expandedProp,
+			onExpandedChange as React.Dispatch<React.SetStateAction<boolean>>,
+		);
+
+		return (
+			<MuiExpandableListItemContext.Provider
+				value={{
+					expanded,
+					setExpanded,
+				}}
+			>
+				<Role.li data-_sk-expander="true" {...rest} ref={forwardedRef} />
+			</MuiExpandableListItemContext.Provider>
+		);
+	},
+);
+DEV: MuiExpandableListItem.displayName = "MuiExpandableListItem";
+
+// ----------------------------------------------------------------------------
+
 const MuiListItem = forwardRef<"li", ListItemProps>((props, forwardedRef) => {
-	const {
-		expanded: expandedProp,
-		defaultExpanded,
-		onExpandedChange,
-		...rest
-	} = props;
+	const { expanded, defaultExpanded, onExpandedChange, ...rest } = props;
 
-	const [expanded, setExpanded] = useControlledState(
-		defaultExpanded ?? false,
-		expandedProp,
-		onExpandedChange as React.Dispatch<React.SetStateAction<boolean>>,
-	);
+	if (
+		expanded !== undefined ||
+		defaultExpanded !== undefined ||
+		onExpandedChange !== undefined
+	) {
+		return <MuiExpandableListItem {...props} ref={forwardedRef} />;
+	}
 
-	const isExpander =
-		expandedProp !== undefined || defaultExpanded !== undefined;
-	return (
-		<MuiListItemContext.Provider
-			value={
-				isExpander
-					? {
-							expanded,
-							setExpanded,
-						}
-					: undefined
-			}
-		>
-			<Role.li
-				data-_sk-expander={isExpander ? "true" : undefined}
-				{...rest}
-				ref={forwardedRef}
-			/>
-		</MuiListItemContext.Provider>
-	);
+	return <Role.li {...rest} ref={forwardedRef} />;
 });
 DEV: MuiListItem.displayName = "MuiListItem";
 
@@ -113,7 +124,7 @@ const MuiListItemButton = forwardRef<"button", BaseProps<"button">>(
 			"aria-checked": ariaChecked,
 		} = props;
 		const { expanded, setExpanded } =
-			React.useContext(MuiListItemContext) ?? {};
+			React.useContext(MuiExpandableListItemContext) ?? {};
 
 		const isSelected = props.className?.includes("Mui-selected");
 

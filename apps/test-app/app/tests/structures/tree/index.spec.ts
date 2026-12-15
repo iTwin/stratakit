@@ -302,11 +302,15 @@ test.describe("keyboard", () => {
 
 	test("skips hidden actions", async ({ page }) => {
 		await page.goto("/tests/tree?actions&hiddenIds=2");
+		await expect(page.getByRole("tree")).toBeVisible();
+
 		await page.keyboard.press("Tab");
+		// Wait for actions toolbar to become visible before tabbing to it.
+		await expect(page.getByRole("toolbar")).toBeVisible();
 		await page.keyboard.press("Tab");
-		expect(page.getByRole("button", { name: "Action 1" })).toBeFocused();
+		await expect(page.getByRole("button", { name: "Action 1" })).toBeFocused();
 		await page.keyboard.press("ArrowRight");
-		expect(page.getByRole("button", { name: "More" })).toBeFocused();
+		await expect(page.getByRole("button", { name: "More" })).toBeFocused();
 	});
 
 	test("selection", async ({ page }) => {
@@ -350,13 +354,11 @@ test.describe("keyboard", () => {
 		// ⬇️ focus Item 1.1
 		await page.keyboard.press("ArrowDown");
 		await expect(item1_1).toBeFocused();
+		await expect(toolbar1_1).toBeVisible();
+		await expect(toolbar1_1Actions).toHaveCount(2);
 
 		// Tab: focus first action within Item 1.1
 		await page.keyboard.press("Tab");
-		await page.waitForTimeout(100);
-		await expect(toolbar1_1).toBeVisible();
-		await page.waitForTimeout(100);
-		await expect(toolbar1_1Actions).toHaveCount(2);
 		await expect(toolbar1_1Actions.first()).toBeFocused();
 
 		// ➡️ focus next action within Item 1.1

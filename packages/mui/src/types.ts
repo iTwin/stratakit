@@ -387,7 +387,7 @@ declare module "@mui/material/BottomNavigationAction" {
 
 declare module "@mui/material/Card" {
 	interface CardOwnProps {
-		/** @deprecated StrataKit does not support this prop. */
+		/** @deprecated StrataKit does not support this prop. `variant="elevation"` uses a fixed elevation. */
 		elevation?: PaperOwnProps["elevation"];
 
 		/** @deprecated StrataKit does not support this prop. */
@@ -395,14 +395,6 @@ declare module "@mui/material/Card" {
 
 		/** @deprecated StrataKit does not support this prop. */
 		square?: PaperOwnProps["square"];
-
-		/**
-		 * The default variant with `@stratakit/mui` is `"outlined"`.
-		 *
-		 * @default 'outlined'
-		 * @deprecated StrataKit does not support this prop.
-		 */
-		variant?: PaperOwnProps["variant"];
 	}
 }
 

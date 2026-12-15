@@ -34,7 +34,7 @@ A **Tree** constitutes three key components:
 [`Tree.Item`s](/reference/structures/Tree/#Tree.Item) are supplied as children of [`Tree.Root`](/reference/structures/Tree/#Tree.Root). The components themselves are not nestable. Instead, the [`aria-level`](/reference/structures/Tree/#Tree.Item.aria-level) prop (required) describes the level of the item in the hierarchy. The [`aria-posinset`](/reference/structures/Tree/#Tree.Item.aria-posinset) and [`aria-setsize`](/reference/structures/Tree/#Tree.Item.aria-setsize) props are also required.
 
 ```jsx
-<Tree.Root>
+<Tree.Root size="small">
 	<Tree.Item label="Parent" aria-level={1} aria-posinset={1} aria-setsize={1} />
 	<Tree.Item label="Child 1" aria-level={2} aria-posinset={1} aria-setsize={2} />
 	<Tree.Item label="Child 2" aria-level={2} aria-posinset={2} aria-setsize={2} />
@@ -77,7 +77,7 @@ actions={[
 Any [`Tree.Item`](/reference/structures/Tree/#Tree.Item) can be expanded to reveal other `Tree.Item`s. If the [`expanded`](/reference/structures/Tree/#Tree.Item.expanded) prop is omitted, the `Tree.Item` is considered a _leaf_. “Child 1” and “Child 2” are both _leaves_ in the following example.
 
 ```jsx
-<Tree.Root>
+<Tree.Root size="small">
   <Tree.Item
     label="Parent"
     aria-level={1}
@@ -124,7 +124,7 @@ In the following example, “Item 1.1” and “Item 3” are selected from the 
 Selecting an item applies `aria-selected="true"`. Where it's possible to select multiple items, you must apply [`aria-multiselectable="true"`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-multiselectable) to `Tree.Root`.
 
 ```jsx
-<Tree.Root className={styles.tree} aria-multiselectable="true">
+<Tree.Root size="small" className={styles.tree} aria-multiselectable="true">
 	...
 </Tree.Root>
 ```

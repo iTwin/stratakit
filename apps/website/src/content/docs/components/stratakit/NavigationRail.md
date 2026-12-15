@@ -148,7 +148,7 @@ Combine **NavigationRail** with other components to create a more complex naviga
 
 In the example below:
 
-- The [`NavigationRail.Root`](/reference/structures/NavigationRail/#NavigationRail.Root) state is controlled via the [`expanded`](/reference/structures/NavigationRail#NavigationRail.Root.expanded) and [`setExpanded`](/reference/structures/NavigationRail#NavigationRail.Root.setExpanded) props, enabling conditional rendering based on whether the rail is expanded or collapsed.
+- The [`NavigationRail.Root`](/reference/structures/NavigationRail/#NavigationRail.Root) state is controlled via the [`expanded`](/reference/structures/NavigationRail#NavigationRail.Root.expanded) and [`onExpandedChange`](/reference/structures/NavigationRail#NavigationRail.Root.onExpandedChange) props, enabling conditional rendering based on whether the rail is expanded or collapsed.
 - The [**Badge**](/components/badge/) component is used to display a notification indicator for the "Notifications" item.
   - When the rail is collapsed, a dot badge is shown next to the icon. The [`suffix`](/reference/structures/NavigationRail/#NavigationRail.Button.suffix) prop is used to display the notification count via the tooltip, so that the resulting tooltip reads "Notifications (3)".
   - When the rail is expanded, an [inline badge](/components/badge/#inline) with the notification count "3" is displayed next to the label via the `suffix` prop.
@@ -156,6 +156,14 @@ In the example below:
 - The [**Menu**](/components/menu/) component is used to expose multiple related actions for the "Account" item.
 
 ::example{src="structures/NavigationRail.comprehensive" min-height="450px" min-width="450px" vertical-stretch}
+
+### Drawer
+
+The **NavigationRail** can be rendered inside a [**Drawer**](/components/drawer/) triggered by an [**IconButton**](/components/iconbutton/). This can be useful when screen real estate is at a premium or otherwise limited (e.g. on narrow viewports).
+
+The [`defaultExpanded`](/reference/structures/NavigationRail#NavigationRail.Root.defaultExpanded) prop is used to keep the **NavigationRail** expanded inside the **Drawer**.
+
+::example{src="structures/NavigationRail.drawer" min-width="450px"}
 
 ## ✅ Do
 
@@ -181,3 +189,4 @@ In the example below:
 - [`NavigationRail.Link`](/reference/structures/NavigationRail/#NavigationRail.Link)
 - [`NavigationRail.Button`](/reference/structures/NavigationRail/#NavigationRail.Button)
 - [`NavigationRail.ToggleButton`](/reference/structures/NavigationRail/#NavigationRail.ToggleButton)
+- [`Drawer`](https://mui.com/material-ui/api/drawer/)

@@ -103,7 +103,10 @@ export default definePage(
 			setRenderError(false);
 		}, []);
 		return (
-			<Tree.Root style={{ maxInlineSize: overflow ? 300 : undefined }}>
+			<Tree.Root
+				size="small"
+				style={{ maxInlineSize: overflow ? 300 : undefined }}
+			>
 				{flatData.map((item) => {
 					const { index, childIndex } = item;
 
@@ -253,7 +256,7 @@ function ActionsTest({
 	const inlineActions = allActions.slice(0, inline);
 	const actions = allActions.slice(inline);
 	return (
-		<Tree.Root>
+		<Tree.Root size="small">
 			<Tree.Item
 				label="Item 1"
 				aria-level={1}
@@ -274,7 +277,7 @@ function ExpansionTest({ selectable }: VariantProps) {
 	const [nestedExpanded, setNestedExpanded] = React.useState(false);
 
 	return (
-		<Tree.Root>
+		<Tree.Root size="small">
 			<Tree.Item
 				label="First Item"
 				aria-level={1}

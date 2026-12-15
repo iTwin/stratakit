@@ -22,28 +22,31 @@ const MuiListItemButton = forwardRef<"button", BaseProps<"button">>(
 		const isSelected = props.className?.includes("Mui-selected");
 
 		const [element, setElement] = React.useState<HTMLElement | null>(null);
-		const [tagName, setTagName] = React.useState<string | undefined>(undefined);
-		const [roleAttr, setRoleAttr] = React.useState<string | undefined>(
-			undefined,
-		);
-
-		React.useEffect(() => {
-			if (!element) return;
-			setRoleAttr(element.getAttribute("role") ?? undefined);
-			setTagName(element.tagName);
-		}, [element]);
-
-		const role = (() => {
-			if (roleAttr !== undefined) return roleAttr;
-			if (tagName === "A") return "link";
-			if (tagName === "BUTTON") return "button";
-			return undefined;
-		})();
-		const ariaSelectable = ["gridcell", "option", "row", "tab"].includes(
-			role ?? "",
-		);
 
 		DEV: {
+			const [tagName, setTagName] = React.useState<string | undefined>(
+				undefined,
+			);
+			const [roleAttr, setRoleAttr] = React.useState<string | undefined>(
+				undefined,
+			);
+
+			React.useEffect(() => {
+				if (!element) return;
+				setRoleAttr(element.getAttribute("role") ?? undefined);
+				setTagName(element.tagName);
+			}, [element]);
+
+			const role = (() => {
+				if (roleAttr !== undefined) return roleAttr;
+				if (tagName === "A") return "link";
+				if (tagName === "BUTTON") return "button";
+				return undefined;
+			})();
+			const ariaSelectable = ["gridcell", "option", "row", "tab"].includes(
+				role ?? "",
+			);
+
 			if (
 				isSelected &&
 				role === "button" &&

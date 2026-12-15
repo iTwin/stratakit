@@ -181,16 +181,29 @@
 
 :is(.MuiListItemButton-root, .MuiListItem-root) {
 	border-color: Canvas;
+	margin-block-end: 0;
 
 	&:where(.Mui-selected:not(.Mui-disabled)) {
 		background-color: SelectedItem;
 		border-color: SelectedItemText;
 		color: SelectedItemText;
 		--🥝Icon-color: SelectedItemText;
+		--_MuiListItem-active-stripe-color: SelectedItemText;
+	}
 
-		.MuiListItemText-primary {
-			forced-color-adjust: none; /* removing the backplate */
-		}
+	&:where(.Mui-selected.Mui-disabled) {
+		--_MuiListItem-active-stripe-color: GrayText;
+		background-color: Canvas;
+		border-color: GrayText;
+		color: GrayText;
+	}
+}
+
+:is(.MuiListItemText-primary, .MuiListItemText-secondary) {
+	color: inherit;
+	
+	:where(.MuiListItemButton-root.Mui-selected) & {
+		forced-color-adjust: none; /* removing the backplate */
 	}
 }
 

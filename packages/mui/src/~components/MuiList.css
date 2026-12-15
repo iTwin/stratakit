@@ -6,6 +6,7 @@
 .MuiList-root {
 	--_MuiListItem-padding-inline: var(--stratakit-space-200);
 	--_MuiList-indent-inset: calc(var(--_MuiListItem-padding-inline) + (1rem * 0.5));
+	--_MuiList-indent-stripe-color: var(--stratakit-color-border-page-base);
 
 	&:where(.MuiList-padding) {
 		padding-block-start: var(--stratakit-space-100);
@@ -19,7 +20,7 @@
 			position: absolute;
 			inset-inline-start: var(--_MuiList-indent-inset);
 			inset-block: 0;
-			border-inline-start: 1px solid var(--stratakit-color-border-page-base);
+			border-inline-start: 1px solid var(--_MuiList-indent-stripe-color);
 			border-radius: var(--stratakit-radius-sm);
 		}
 	}
@@ -117,8 +118,8 @@
 	gap: var(--stratakit-space-100);
 }
 
-.MuiListItemText-secondary {
-	:where(.MuiListItemButton-root.Mui-disabled) & {
+:is(.MuiListItemText-primary, .MuiListItemText-secondary) {
+	:where(.MuiListItemButton-root):where(.Mui-selected, .Mui-disabled) & {
 		color: inherit;
 	}
 }
@@ -141,7 +142,11 @@
 				transform: translate(-25%); /* Place on top of the faint indentation line */
 				inline-size: var(--stratakit-space-50);
 				block-size: 1rem;
-				background-color: var(--stratakit-color-border-accent-strong);
+				background-color: var(--_MuiListItem-active-stripe-color, var(--stratakit-color-border-accent-strong));
+			}
+
+			&:where(.Mui-disabled) {
+				--_MuiListItem-active-stripe-color: var(--_MuiList-indent-stripe-color);
 			}
 		}
 	}

@@ -1,1 +1,0 @@
-import{t as e}from"./Divider.Df_56a-1.js";import{pr as t}from"./chevron-down.ByzojGgG.js";var n=t(),r=()=>(0,n.jsx)(`div`,{style:{minInlineSize:200},children:(0,n.jsx)(e,{})});export{r as default};

@@ -1,0 +1,1 @@
+import{t as e}from"./chevron-up-8fumfDa3.js";var t=`${e}#icon`;`${e}`;export{t};

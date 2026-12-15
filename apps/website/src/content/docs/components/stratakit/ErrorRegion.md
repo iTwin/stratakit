@@ -84,12 +84,12 @@ hasErrors ? <ErrorRegion.Root items={[<ErrorRegion.Item />]} /> : null;
 
 The **ErrorRegion** is initially collapsed, showing only a toggle `<button>` to expand and reveal the list of `ErrorRegion.Item`s. This disclosure state is handled automatically by default.
 
-Alternatively, use the [`open`](/reference/structures/ErrorRegion/#ErrorRegion.Root.open) and [`setOpen`](/reference/structures/ErrorRegion/#ErrorRegion.Root.setOpen) props to control the disclosure state.
+Alternatively, use the [`open`](/reference/structures/ErrorRegion/#ErrorRegion.Root.open) and [`onOpenChange`](/reference/structures/ErrorRegion/#ErrorRegion.Root.onOpenChange) props to control the disclosure state.
 
 ```tsx
 const [open, setOpen] = React.useState(false);
 
-<ErrorRegion.Root open={open} setOpen={setOpen} />;
+<ErrorRegion.Root open={open} onOpenChange={setOpen} />;
 ```
 
 ### Error association

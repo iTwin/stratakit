@@ -56,6 +56,8 @@ const ToolbarGroup = forwardRef<"div", ToolbarGroupProps>(
 	(props, forwardedRef) => {
 		useInit();
 
+		const { variant: _, ...rest } = props;
+
 		return (
 			<IconButtonContext.Provider
 				value={React.useMemo(() => ({ iconSize: "large" }), [])}
@@ -69,7 +71,7 @@ const ToolbarGroup = forwardRef<"div", ToolbarGroupProps>(
 					)}
 				>
 					<Toolbar.Toolbar
-						{...props}
+						{...rest}
 						className={cx("🥝Toolbar", props.className)}
 						ref={forwardedRef}
 					/>

@@ -41,7 +41,7 @@ import { MuiDivider } from "./~components/MuiDivider.js";
 import { MuiDrawerPaper } from "./~components/MuiDrawer.js";
 import { MuiIconButton } from "./~components/MuiIconButton.js";
 import { MuiInputLabel } from "./~components/MuiInputLabel.js";
-import { MuiList } from "./~components/MuiList.js";
+import { MuiList, MuiListItemButton } from "./~components/MuiList.js";
 import { MuiMenuList, MuiMenuListSlot } from "./~components/MuiMenu.js";
 import { MuiPopoverPaperSlot } from "./~components/MuiPopover.js";
 import { MuiSelectInput } from "./~components/MuiSelect.js";
@@ -319,7 +319,8 @@ function createTheme() {
 			MuiCard: {
 				defaultProps: {
 					component: MuiCard,
-					variant: "outlined",
+					variant: "elevation",
+					elevation: 4,
 				},
 			},
 			MuiCardActionArea: {
@@ -505,7 +506,7 @@ function createTheme() {
 			MuiListItem: { defaultProps: { component: Role.li } },
 			MuiListItemButton: {
 				defaultProps: {
-					component: MuiButtonBase,
+					component: MuiListItemButton,
 					nativeButton: true,
 				},
 			},

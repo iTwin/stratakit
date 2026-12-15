@@ -17,7 +17,7 @@ export default () => {
 	return (
 		<List disablePadding indented>
 			<ListItem disablePadding>
-				<ListItemButton selected>
+				<ListItemButton selected aria-pressed="true">
 					<ListItemIcon>
 						<Icon href={svgEmail} />
 					</ListItemIcon>

@@ -11,6 +11,7 @@ links:
 ## StrataKit MUI modifications
 
 - Spacing and sizing has been adjusted to better align with StrataKit's more compact visual design language.
+- Added `indented` prop to `List` to control the [indentation](#indented).
 - Added `expanded`, `defaultExpanded`, and `onExpandedChange` props to `ListItem` to support [nested lists](#nested).
 - The `ListSubheader` component renders as a `<div>` element by default.
 - The selected `ListItemButton` component automatically applies the `aria-current` attribute based on its role. Console warnings are emitted when required `aria-current`, `aria-pressed` or `aria-selected` attributes are missing for selectable controls.

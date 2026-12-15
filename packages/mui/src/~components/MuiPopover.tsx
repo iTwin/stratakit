@@ -117,6 +117,10 @@ const MuiPopoverRootSlot = forwardRef<"div", MuiPopoverRootSlotProps>(
 						}}
 						{...rest}
 						className={cx("🥝MuiPopoverRootSlot", props.className)}
+						style={{
+							zIndex: "var(--stratakit-mui-zIndex-modal)",
+							...props.style,
+						}}
 						ref={forwardedRef}
 					>
 						{/* Not setting unstable_getContainer; contentElement is defined when children are first rendered. */}

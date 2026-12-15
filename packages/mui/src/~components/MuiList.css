@@ -90,10 +90,6 @@
 		--🥝Icon-color: var(--stratakit-color-icon-neutral-disabled);
 		color: var(--stratakit-color-text-neutral-disabled);
 		opacity: 1;
-
-		:where(.MuiListItemText-secondary) {
-			color: inherit;
-		}
 	}
 }
 
@@ -112,6 +108,12 @@
 .MuiListItemText-root {
 	margin: 0;
 	gap: var(--stratakit-space-100);
+}
+
+.MuiListItemText-secondary {
+	:where(.MuiListItemButton-root.Mui-disabled) & {
+		color: inherit;
+	}
 }
 
 .MuiListItem-secondaryAction {

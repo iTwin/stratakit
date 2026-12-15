@@ -1,1 +1,0 @@
-import{i as e}from"./Anchor.sk-jI0-z.js";import{pr as t}from"./chevron-down.Cnle-mzP.js";var n=t(),r=()=>(0,n.jsx)(e,{href:`/getting-started`,children:`Getting started`});export{r as default};

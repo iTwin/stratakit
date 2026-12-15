@@ -1,1 +1,0 @@
-import{t as e}from"./TextField.CFSAnFfo.js";import{pr as t}from"./chevron-down.BUMnLhPf.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Name`});export{r as default};

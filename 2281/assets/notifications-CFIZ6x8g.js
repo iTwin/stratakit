@@ -1,0 +1,1 @@
+import{t as e}from"./notifications-Cgc_osWW.js";var t=`${e}#icon`,n=`${e}#icon-large`;export{n,t};

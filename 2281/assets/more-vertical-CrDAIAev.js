@@ -1,0 +1,1 @@
+import{t as e}from"./more-vertical-wyv_kCqo.js";var t=`${e}#icon`;`${e}`;export{t};

@@ -36,15 +36,15 @@ The [`secondaryAction`](https://mui.com/material-ui/api/list-item/#list-item-pro
 
 ### Indented
 
-Nested lists apply additional indentation by default. It is useful for creating hierarchical list structures. Additionally, you can use the `indented` prop of `List` to control the indentation manually.
+Indentation is useful for creating hierarchical list structures. [Nested lists](#nested) apply indentation by default. Additionally, you can use the `indented` prop of `List` to control the indentation manually.
 
 ::example{src="mui/List.indented" min-height="150px" min-width="300px"}
 
-### Navigation
+### Nested
 
 Nest multiple **Lists** to create hierarchical navigation structures. Use `href` prop of `ListItemButton` to render each navigation item as an [`<a>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a). To add disclosure for nested lists, use the `defaultExpanded` prop of `ListItem`. Alternatively, use the `expanded` and `onExpandedChange` props to control the expanded state manually.
 
-::example{src="mui/List.navigation" min-height="200px" min-width="300px" vertical-stretch}
+::example{src="mui/List.nested" min-height="200px" min-width="300px" vertical-stretch}
 
 ## API reference
 

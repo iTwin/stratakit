@@ -526,6 +526,9 @@ function createTheme() {
 					component: Role.div,
 					slots: {
 						list: MuiMenuListSlot,
+						root: MuiPopoverRootSlot,
+						paper: MuiPopoverPaperSlot,
+						transition: MuiPopoverTransition,
 					},
 					slotProps: {
 						paper: {

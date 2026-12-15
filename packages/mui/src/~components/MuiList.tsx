@@ -14,24 +14,24 @@ import type { BaseProps } from "@stratakit/internal-utils/props";
 
 const MuiListItemButton = forwardRef<"button", BaseProps<"button">>(
 	(props, forwardedRef) => {
-		const {
-			"aria-pressed": ariaPressed,
-			"aria-selected": ariaSelected,
-			role: roleProp,
-		} = props;
+		const { "aria-pressed": ariaPressed, "aria-selected": ariaSelected } =
+			props;
 		const isSelected = props.className?.includes("Mui-selected");
 
+		const [element, setElement] = React.useState<HTMLElement | null>(null);
 		const [tagName, setTagName] = React.useState<string | undefined>(undefined);
-		const determineTagName = React.useCallback(
-			(element: HTMLElement | null) => {
-				if (!element) return;
-				setTagName(element.tagName);
-			},
-			[],
+		const [roleAttr, setRoleAttr] = React.useState<string | undefined>(
+			undefined,
 		);
 
+		React.useEffect(() => {
+			if (!element) return;
+			setRoleAttr(element.getAttribute("role") ?? undefined);
+			setTagName(element.tagName);
+		}, [element]);
+
 		const role = (() => {
-			if (roleProp) return roleProp;
+			if (roleAttr !== undefined) return roleAttr;
 			if (tagName === "A") return "link";
 			if (tagName === "BUTTON") return "button";
 			return undefined;
@@ -59,7 +59,7 @@ const MuiListItemButton = forwardRef<"button", BaseProps<"button">>(
 				aria-pressed={isSelected && role === "button" ? "true" : undefined}
 				aria-selected={isSelected && ariaSelectable ? "true" : undefined}
 				{...props}
-				ref={useMergedRefs(determineTagName, forwardedRef)}
+				ref={useMergedRefs(setElement, forwardedRef)}
 			/>
 		);
 	},

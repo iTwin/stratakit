@@ -14,8 +14,11 @@ import type { BaseProps } from "@stratakit/internal-utils/props";
 
 const MuiListItemButton = forwardRef<"button", BaseProps<"button">>(
 	(props, forwardedRef) => {
-		const { "aria-pressed": ariaPressed, "aria-selected": ariaSelected } =
-			props;
+		const {
+			"aria-pressed": ariaPressed,
+			"aria-selected": ariaSelected,
+			"aria-checked": ariaChecked,
+		} = props;
 		const isSelected = props.className?.includes("Mui-selected");
 
 		const [element, setElement] = React.useState<HTMLElement | null>(null);
@@ -41,12 +44,22 @@ const MuiListItemButton = forwardRef<"button", BaseProps<"button">>(
 		);
 
 		DEV: {
-			if (isSelected && role === "button" && ariaPressed === undefined) {
+			if (
+				isSelected &&
+				role === "button" &&
+				ariaPressed === undefined &&
+				!("aria-current" in props)
+			) {
 				console.error(
 					"ListItemButton: `aria-pressed` is required when button is toggleable.",
 				);
 			}
-			if (isSelected && ariaSelectable && ariaSelected === undefined) {
+			if (
+				isSelected &&
+				ariaSelectable &&
+				ariaSelected === undefined &&
+				!("aria-current" in props)
+			) {
 				console.error(
 					`ListItemButton: \`aria-selected\` is required when \`role="${role}"\` is selectable.`,
 				);
@@ -55,9 +68,14 @@ const MuiListItemButton = forwardRef<"button", BaseProps<"button">>(
 
 		return (
 			<MuiButtonBase
-				aria-current={isSelected && role === "link" ? "true" : undefined}
-				aria-pressed={isSelected && role === "button" ? "true" : undefined}
-				aria-selected={isSelected && ariaSelectable ? "true" : undefined}
+				aria-current={
+					isSelected &&
+					ariaPressed === undefined &&
+					ariaSelected === undefined &&
+					ariaChecked === undefined
+						? "true"
+						: undefined
+				}
 				{...props}
 				ref={useMergedRefs(setElement, forwardedRef)}
 			/>

@@ -1,1 +1,0 @@
-import{t as e}from"./Divider.DB_QWM5p.js";import{t}from"./Typography.Ct4le9EN.js";import{pr as n}from"./chevron-down.RAN1DQFi.js";var r=n(),i=()=>(0,r.jsx)(e,{children:(0,r.jsx)(t,{variant:`subtitle-md`,render:(0,r.jsx)(`h3`,{}),noWrap:!0,children:`New messages`})});export{i as default};

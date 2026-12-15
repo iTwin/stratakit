@@ -1,1 +1,0 @@
-import{t as e}from"./placeholder.9zYatcom.js";var t=`${e}#icon`;`${e}`;export{t};

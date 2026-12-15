@@ -1,1 +1,0 @@
-import{t as e}from"./Divider.DB_QWM5p.js";import{pr as t}from"./chevron-down.RAN1DQFi.js";var n=t(),r=()=>(0,n.jsx)(e,{});export{r as default};

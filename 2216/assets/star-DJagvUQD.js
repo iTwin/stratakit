@@ -1,1 +1,0 @@
-import{t as e}from"./star-u8Bde1DW.js";var t=`${e}#icon`,n=`${e}#icon-large`;`${e}`,`${e}`;export{n,t};

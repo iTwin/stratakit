@@ -1,1 +1,0 @@
-import{t as e}from"./TextField.C2vohRjP.js";import{pr as t}from"./chevron-down.Dkwowo8i.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Description`,multiline:!0});export{r as default};

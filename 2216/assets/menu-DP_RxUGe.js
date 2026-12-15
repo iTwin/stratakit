@@ -1,1 +1,0 @@
-import{t as e}from"./menu-BBTb_1u9.js";`${e}`;var t=`${e}#icon-large`;export{t};

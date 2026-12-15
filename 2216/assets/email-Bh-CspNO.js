@@ -1,1 +1,0 @@
-import{t as e}from"./email-Brew036t.js";`${e}`;var t=`${e}#icon-large`;export{t};

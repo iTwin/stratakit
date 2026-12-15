@@ -147,6 +147,7 @@ const MuiListItemButton = forwardRef<"button", BaseProps<"button">>(
 				isSelected &&
 				role === "button" &&
 				ariaPressed === undefined &&
+				expanded === undefined &&
 				!("aria-current" in props)
 			) {
 				console.error(
@@ -157,10 +158,16 @@ const MuiListItemButton = forwardRef<"button", BaseProps<"button">>(
 				isSelected &&
 				ariaSelectable &&
 				ariaSelected === undefined &&
+				expanded === undefined &&
 				!("aria-current" in props)
 			) {
 				console.error(
 					`ListItemButton: \`aria-selected\` is required when \`role="${role}"\` is selectable.`,
+				);
+			}
+			if (isSelected && expanded) {
+				console.error(
+					"ListItemButton: `selected` prop should not be used in expandable `ListItem`",
 				);
 			}
 		}
@@ -169,6 +176,7 @@ const MuiListItemButton = forwardRef<"button", BaseProps<"button">>(
 			<MuiButtonBase
 				aria-current={
 					isSelected &&
+					expanded === undefined &&
 					ariaPressed === undefined &&
 					ariaSelected === undefined &&
 					ariaChecked === undefined

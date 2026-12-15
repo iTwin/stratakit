@@ -2,4 +2,4 @@
 "@stratakit/structures": major
 ---
 
-`ErrorRegion` is now a stable component.
+Renamed `unstable_ErrorRegion` to `ErrorRegion`. The `ErrorRegion` component is now stable.

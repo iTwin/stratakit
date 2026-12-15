@@ -52,7 +52,7 @@
 	}
 
 	:where(.MuiList-root.MuiList-dense) & {
-		min-block-size: 2rem;
+		min-block-size: var(--stratakit-size-control-listitem-height-medium);
 		font-size: var(--stratakit-font-size-body-sm);
 		line-height: var(--stratakit-line-height-body-sm);
 	}

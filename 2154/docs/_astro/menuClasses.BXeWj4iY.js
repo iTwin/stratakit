@@ -1,1 +1,0 @@
-import{X as e,Y as t}from"./chevron-down.CNnsj30P.js";function n(t){return e(`MuiMenu`,t)}var r=t(`MuiMenu`,[`root`,`paper`,`list`]);export{r as n,n as t};

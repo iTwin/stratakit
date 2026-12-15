@@ -2,4 +2,4 @@
 "@stratakit/structures": patch
 ---
 
-Fixed focus outline for `TreeItem`.
+Fixed focus outlines being clipped on `Tree.Item` and `Tree.ItemAction`.

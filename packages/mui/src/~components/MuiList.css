@@ -70,6 +70,13 @@
 		color: var(--stratakit-color-text-accent-strong);
 		--🥝Icon-color: var(--stratakit-color-icon-accent-strong);
 	}
+
+	:where(.MuiList-root[data-_sk-indented="true"]) & {
+		&::before {
+			content: "";
+			inline-size: var(--stratakit-space-400);
+		}
+	}
 }
 
 .MuiListItem-root {
@@ -120,20 +127,9 @@
 	inset-inline-end: var(--stratakit-space-300);
 }
 
-@scope (.MuiList-root[data-_sk-indented="true"]) to (.MuiList-root) {
-	:is(
-		.MuiListItemButton-root,
-		.MuiListSubheader-root,
-		.MuiListItem-root:where(.MuiListItem-padding)
-	) {
-		&::before {
-			content: "";
-			inline-size: var(--stratakit-space-400);
-		}
-	}
-
-	.MuiListItemButton-root {
-		&:where(.Mui-selected:not(.Mui-disabled)) {
+.MuiListItemButton-root {
+	:where(.MuiList-root[data-_sk-indented="true"]) & {
+		&:where(.Mui-selected) {
 			&::after {
 				content: "";
 				position: absolute;

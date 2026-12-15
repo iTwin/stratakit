@@ -169,7 +169,7 @@ interface TreeItemProps extends Omit<BaseProps, "content" | "children"> {
  *
  * Example:
  * ```tsx
- * <Tree.Root>
+ * <Tree.Root size="small">
  *   <Tree.Item label="Parent" aria-level={1} aria-posinset={1} aria-setsize={1} />
  *   <Tree.Item label="Child 1" aria-level={2} aria-posinset={1} aria-setsize={2} />
  *   <Tree.Item label="Child 2" aria-level={2} aria-posinset={2} aria-setsize={2}  />
@@ -760,7 +760,12 @@ const TreeItemInlineAction = React.memo(
 				// @ts-expect-error: Using string value as a workaround for React 18
 				inert={visible === false ? "true" : undefined}
 				{...rest}
-				render={<ToolbarItem render={props.render} />}
+				render={
+					<ToolbarItem
+						render={props.render}
+						shouldRegisterItem={visible !== false}
+					/>
+				}
 				dot={dot}
 				variant="ghost"
 				className={cx("🥝TreeItemAction", props.className)}

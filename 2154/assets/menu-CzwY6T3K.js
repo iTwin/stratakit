@@ -1,0 +1,1 @@
+import{t as e}from"./menu-DURopyE5.js";`${e}`;var t=`${e}#icon-large`;export{t};

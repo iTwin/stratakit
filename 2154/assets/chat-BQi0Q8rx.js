@@ -1,0 +1,1 @@
+import{t as e}from"./chat-nzRF0Ing.js";var t=`${e}#icon`;`${e}`;export{t};

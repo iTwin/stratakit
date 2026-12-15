@@ -98,6 +98,9 @@ declare module "@mui/material/Accordion" {
 	interface AccordionOwnProps {
 		/** @deprecated StrataKit does not support this prop. */
 		disableGutters?: boolean | undefined;
+
+		/** @deprecated StrataKit does not support this prop. */
+		elevation?: PaperOwnProps["elevation"];
 	}
 }
 
@@ -147,6 +150,9 @@ declare module "@mui/material/Alert" {
 		 * @deprecated Color is determined by severity
 		 */
 		color?: AlertProps["color"];
+
+		/** @deprecated StrataKit does not support this prop. */
+		elevation?: PaperOwnProps["elevation"];
 	}
 }
 
@@ -381,7 +387,7 @@ declare module "@mui/material/BottomNavigationAction" {
 
 declare module "@mui/material/Card" {
 	interface CardOwnProps {
-		/** @deprecated StrataKit does not support this prop. */
+		/** @deprecated StrataKit does not support this prop. `variant="elevation"` uses a fixed elevation. */
 		elevation?: PaperOwnProps["elevation"];
 
 		/** @deprecated StrataKit does not support this prop. */
@@ -389,14 +395,6 @@ declare module "@mui/material/Card" {
 
 		/** @deprecated StrataKit does not support this prop. */
 		square?: PaperOwnProps["square"];
-
-		/**
-		 * The default variant with `@stratakit/mui` is `"outlined"`.
-		 *
-		 * @default 'outlined'
-		 * @deprecated StrataKit does not support this prop.
-		 */
-		variant?: PaperOwnProps["variant"];
 	}
 }
 
@@ -956,6 +954,13 @@ interface OutlinedInputDeprecatedProps extends InputBaseDeprecatedProps {
 	notched?: OutlinedInputProps["notched"];
 }
 
+declare module "@mui/material/MobileStepper" {
+	interface MobileStepperProps {
+		/** @deprecated StrataKit does not support this prop. */
+		elevation?: PaperOwnProps["elevation"];
+	}
+}
+
 declare module "@mui/material/Pagination" {
 	interface PaginationPropsColorOverrides {
 		primary: false;
@@ -1146,6 +1151,13 @@ declare module "@mui/material/SwipeableDrawer" {
 
 		/** @deprecated StrataKit does not support this prop. */
 		hideBackdrop?: boolean;
+	}
+}
+
+declare module "@mui/material/SnackbarContent" {
+	interface SnackbarContentProps {
+		/** @deprecated StrataKit does not support this prop. */
+		elevation?: PaperOwnProps["elevation"];
 	}
 }
 

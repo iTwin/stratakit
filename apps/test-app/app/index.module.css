@@ -85,14 +85,31 @@ html:has(.page) {
 
 .skipLink {
 	position: fixed;
-	z-index: 1;
+	inset-block-start: var(--stratakit-space-200);
+	inset-inline-start: var(--stratakit-space-200);
+	z-index: 9999;
 
-	&:where(:not(:focus-within, :active)) {
-		clip-path: inset(50%) !important;
-		overflow: hidden !important;
-		white-space: nowrap !important;
-		block-size: 1px !important;
-		inline-size: 1px !important;
+	@media (prefers-reduced-motion: no-preference) {
+		transition:
+			opacity 150ms ease-in-out,
+			transform 150ms ease-in-out,
+			block-size 0s allow-discrete,
+			inline-size 0s allow-discrete,
+			clip-path 0s allow-discrete;
+	}
+
+	&:not(:active, :focus-visible) {
+		opacity: 0;
+		transform: translateY(-170%);
+		transition-delay: 0s, 0s, 150ms, 150ms, 150ms;
+
+		/* #region Visually hidden */
+		clip-path: inset(50%);
+		overflow: hidden;
+		white-space: nowrap;
+		block-size: 1px;
+		inline-size: 1px;
+		/* #endregion Visually hidden */
 	}
 }
 

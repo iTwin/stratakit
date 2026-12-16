@@ -1,0 +1,1 @@
+import{t as e}from"./MenuItem.D9kkFTUe.js";import{t}from"./MenuList.D_MUQBsS.js";import{pr as n}from"./chevron-down.wpN4D1J-.js";var r=n(),i=()=>(0,r.jsxs)(t,{children:[(0,r.jsx)(e,{children:`Profile`}),(0,r.jsx)(e,{children:`My account`}),(0,r.jsx)(e,{children:`Logout`})]});export{i as default};

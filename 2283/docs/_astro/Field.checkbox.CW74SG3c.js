@@ -1,0 +1,1 @@
+import{t as e}from"./Checkbox.CeWP8_ua.js";import{a as t,i as n,t as r}from"./Field.5h-5Cb-4.js";import{pr as i}from"./chevron-down.wpN4D1J-.js";var a=i(),o=()=>(0,a.jsxs)(t,{children:[(0,a.jsx)(r,{render:(0,a.jsx)(e,{})}),(0,a.jsx)(n,{children:`Enable experimental features`})]});export{o as default};

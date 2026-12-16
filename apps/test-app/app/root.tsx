@@ -56,10 +56,12 @@ function LayoutInner({ children }: { children: React.ReactNode }) {
 
 	// Normally we want the return value of `useColorScheme` which adapts to the system preference,
 	// However, we want to set a static value when testing the `/tests/root/` route.
-	const colorScheme = useIsRootTest() ? "dark light" : preferredColorScheme;
+	const colorScheme = useIsRootTest()
+		? "dark light"
+		: `${preferredColorScheme} only`;
 
 	return (
-		<html lang="en" data-color-scheme={colorScheme}>
+		<html lang="en" data-color-scheme={preferredColorScheme}>
 			<head>
 				<meta charSet="utf-8" />
 				<meta name="viewport" content="width=device-width, initial-scale=1" />

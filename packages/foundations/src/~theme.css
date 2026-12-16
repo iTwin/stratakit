@@ -6,14 +6,14 @@
 :host(:where([data-color-scheme="light"])),
 .🥝Root:where([data-_sk-color-scheme="light"]) {
 	@apply --theme("light");
-	color-scheme: light;
+	color-scheme: light only;
 }
 
 [data-color-scheme="dark"],
 :host(:where([data-color-scheme="dark"])),
 .🥝Root:where([data-_sk-color-scheme="dark"]) {
 	@apply --theme("dark");
-	color-scheme: dark;
+	color-scheme: dark only;
 }
 
 html:where([data-_sk-accent-color="cobalt"]),

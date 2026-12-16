@@ -219,7 +219,7 @@ function SynchronizeColorScheme({
 		if (isDocument(rootNode)) {
 			rootNode.documentElement.dataset.colorScheme = colorScheme;
 			const meta = rootNode.querySelector("meta[name='color-scheme']");
-			if (meta) (meta as HTMLMetaElement).content = colorScheme;
+			if (meta) (meta as HTMLMetaElement).content = `${colorScheme} only`;
 		} else if (isShadow(rootNode)) {
 			(rootNode.host as HTMLElement).dataset.colorScheme = colorScheme;
 		}

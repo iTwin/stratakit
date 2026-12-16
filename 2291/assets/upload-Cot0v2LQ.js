@@ -1,0 +1,1 @@
+import{t as e}from"./upload-B419Fa_Q.js";var t=`${e}#icon`;`${e}`;export{t};

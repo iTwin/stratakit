@@ -1,0 +1,1 @@
+import{t as e}from"./status-success-CwrMA1u-.js";var t=`${e}#icon`;`${e}`;export{t};

@@ -4816,6 +4816,26 @@
 		"aliases": ["repeat", "attempt", "again", "restart"],
 		"symbols": ["icon", "icon-large"]
 	},
+	"review": {
+		"aliases": [
+			"feedback",
+			"comment",
+			"evaluate",
+			"evaluation",
+			"assess",
+			"write",
+			"edit",
+			"pencil",
+			"pen",
+			"rating",
+			"annotation",
+			"approval",
+			"inspect",
+			"prospect",
+			"document"
+		],
+		"symbols": ["icon", "icon-large"]
+	},
 	"road": {
 		"aliases": ["navigate", "travel", "direct", "guide", "drive", "way"],
 		"symbols": ["icon", "icon-large"]

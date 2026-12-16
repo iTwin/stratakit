@@ -1,1 +1,0 @@
-import{t as e}from"./react.jJDz7Xyl.js";import"./example-embed.astro_astro_type_script_index_0_lang.6o8EZ4xl.js";e();function t(e){return e?.props?.ref||null}export{t};

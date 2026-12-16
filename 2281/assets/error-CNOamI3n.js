@@ -1,1 +1,0 @@
-import{t as e}from"./error-DRGvCq04.js";var t=`${e}#icon`;`${e}`;export{t};

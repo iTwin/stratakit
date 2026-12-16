@@ -1,1 +1,0 @@
-import{t as e}from"./copy-DTW-P-0f.js";`${e}`;var t=`${e}#icon-large`;export{t};

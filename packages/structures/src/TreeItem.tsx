@@ -291,8 +291,11 @@ DEV: TreeItem.displayName = "Tree.Item";
 
 // ----------------------------------------------------------------------------
 
-interface TreeItemCompositeStoreItem {
-	id: string;
+type CompositeItemLookup = NonNullable<
+	NonNullable<ReturnType<typeof useCompositeContext>>["item"]
+>;
+type CompositeStoreItem = NonNullable<ReturnType<CompositeItemLookup>>;
+interface TreeItemCompositeStoreItem extends CompositeStoreItem {
 	level: number;
 }
 

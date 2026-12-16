@@ -1,0 +1,1 @@
+import{t as e}from"./status-success-Dc88peRA.js";var t=`${e}#icon`;`${e}`;export{t};

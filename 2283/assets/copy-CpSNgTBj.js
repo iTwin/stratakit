@@ -1,0 +1,1 @@
+import{t as e}from"./copy-BZ3z4aHS.js";`${e}`;var t=`${e}#icon-large`;export{t};

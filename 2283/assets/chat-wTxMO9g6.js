@@ -1,0 +1,1 @@
+import{t as e}from"./chat-eW_M4-RE.js";var t=`${e}#icon`;`${e}`;export{t};

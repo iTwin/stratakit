@@ -1,0 +1,1 @@
+import{t as e}from"./error-CsEu7a46.js";var t=`${e}#icon`;`${e}`;export{t};

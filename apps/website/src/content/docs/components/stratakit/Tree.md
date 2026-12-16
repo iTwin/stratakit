@@ -93,6 +93,8 @@ Any [`Tree.Item`](/reference/structures/Tree/#Tree.Item) can be expanded to reve
 </Tree.Root>
 ```
 
+Set `expanded={true}` only on a `Tree.Item` with at least one child. If an item that may have children is found to have none, omit the `expanded` prop so it is treated as a _leaf_.
+
 A button to the left of each item is reserved for expanding and collapsing it, where nested items are included. This is handled by [`onExpandedChange`](/reference/structures/Tree/#Tree.Item.onExpandedChange).
 
 :::note[Keyboard behavior]

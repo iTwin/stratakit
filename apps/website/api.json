@@ -2588,19 +2588,25 @@
 				"composition": [
 					{
 						"name": "Root",
-						"baseProps": ["BaseProps.render"],
+						"baseProps": [],
 						"props": [
 							{
 								"name": "aria-label",
 								"type": "string | undefined",
 								"optional": true,
-								"jsdoc": "Accessible name for the tree control."
+								"jsdoc": "Accessible name for the tree control. Exactly one of `aria-label` or `aria-labelled` by is required."
 							},
 							{
 								"name": "aria-labelledby",
 								"type": "string | undefined",
 								"optional": true,
-								"jsdoc": "Id of element containing the accessible name of the element."
+								"jsdoc": "Id of element containing the accessible name of the element. Exactly one of `aria-label` or `aria-labelled` by is required."
+							},
+							{
+								"name": "render",
+								"type": "(props: P) => React.ReactNode | React.ReactElement | undefined",
+								"optional": true,
+								"jsdoc": "Allows the component to be rendered as a different HTML element or React\ncomponent. The value can be a React element or a function that takes in the\noriginal component props and gives back a React element with the props\nmerged."
 							},
 							{
 								"name": "size",

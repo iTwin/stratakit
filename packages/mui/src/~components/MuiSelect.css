@@ -10,12 +10,24 @@
 	display: flex;
 	align-items: center;
 	gap: var(--✨gap);
+	min-inline-size: 0;
 
 	/* reserve space for the absolute positioned icon */
 	padding-inline-end: calc(
 		(var(--_MuiInput-padding-inline) + var(--✨gap) - 1px) +
 		var(--✨icon-size)
 	);
+
+	&:where(.MuiInputBase-input:not(:has(> *))) {
+		display: block;
+	}
+
+	&,
+	:where(.MuiListItemText-primary, .MuiListItemText-secondary) {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
 }
 
 :is(.MuiSelect-root, .MuiNativeSelect-root) {
@@ -71,10 +83,23 @@
 		}
 	}
 
+	.MuiNativeSelect-select > button {
+		min-inline-size: 0;
+		overflow: hidden;
+		white-space: nowrap;
+	}
+
 	.MuiNativeSelect-select > button > selectedcontent {
 		display: flex;
+		min-inline-size: 0;
 		gap: var(--_NativeSelect-icon-spacing);
 		align-items: center;
+
+		&:where(:not(:has(> *))) {
+			display: block;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
 	}
 
 	:where(.MuiNativeSelect-select) option {

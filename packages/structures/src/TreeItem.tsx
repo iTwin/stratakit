@@ -240,11 +240,8 @@ const TreeItem = React.memo(
 				} else if (expanded === true) {
 					try {
 						moveToFirstChild(treeItemStore);
-					} catch (error) {
-						console.error(
-							error instanceof Error ? error.message : String(error),
-							event.currentTarget,
-						);
+					} catch (_error) {
+						console.error("Failed to move focus", event.currentTarget);
 					}
 				}
 				// Arrow right does nothing for leaf items
@@ -258,11 +255,8 @@ const TreeItem = React.memo(
 					// leaf and internal nodes have same behavior
 					try {
 						moveToParent(treeItemStore);
-					} catch (error) {
-						console.error(
-							error instanceof Error ? error.message : String(error),
-							event.currentTarget,
-						);
+					} catch (_error) {
+						console.error("Failed to move focus", event.currentTarget);
 					}
 				}
 			}
@@ -341,9 +335,7 @@ function moveToFirstChild(context: CompositeStore<TreeItemCompositeStoreItem>) {
 	const { activeItem, activeIndex, renderedItems } = getItems(context);
 	const firstChild = renderedItems.at(activeIndex + 1);
 	if (!firstChild || activeItem.level + 1 !== firstChild.level) {
-		throw new Error(
-			`Child for expanded tree item was not found in the DOM. The tree is either invalid or virtualized. See https://stratakit.bentley.com/docs/components/tree/#virtualization.`,
-		);
+		throw new Error(`Child for expanded tree item was not found in the DOM.`);
 	}
 
 	context?.move(firstChild.id);
@@ -368,9 +360,7 @@ function moveToParent(context: CompositeStore<TreeItemCompositeStoreItem>) {
 	const possibleParent =
 		parentIndex >= 0 ? renderedItems[parentIndex] : undefined;
 	if (!possibleParent || possibleParent.level !== activeItem.level - 1) {
-		throw new Error(
-			`Parent for tree item was not found in the DOM. The tree is either invalid or virtualized. See https://stratakit.bentley.com/docs/components/tree/#virtualization.`,
-		);
+		throw new Error(`Parent for tree item was not found in the DOM.`);
 	}
 	context?.move(possibleParent.id);
 }

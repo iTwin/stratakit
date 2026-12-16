@@ -1,0 +1,1 @@
+import{t as e}from"./copy-BFBoDUO_.js";`${e}`;var t=`${e}#icon-large`;export{t};

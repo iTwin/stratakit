@@ -1,0 +1,1 @@
+import{t as e}from"./email-RoWcOlEP.js";`${e}`;var t=`${e}#icon-large`;export{t};

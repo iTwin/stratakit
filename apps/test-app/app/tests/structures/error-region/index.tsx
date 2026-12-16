@@ -49,7 +49,7 @@ export default definePage(function Page({ items = 2, controls, height }) {
 									<Anchor href="#">Item {error}</Anchor>
 								</>
 							}
-							actions={
+							actions={[
 								<Anchor
 									render={<button />}
 									key="retry"
@@ -58,8 +58,8 @@ export default definePage(function Page({ items = 2, controls, height }) {
 									}
 								>
 									Retry
-								</Anchor>
-							}
+								</Anchor>,
+							]}
 						/>
 					);
 				})}

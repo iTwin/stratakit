@@ -68,6 +68,14 @@ const MuiTab = forwardRef<"button", MuiTabProps>((props, forwardedRef) => {
 
 	const motionOk = useMediaQuery("(prefers-reduced-motion: no-preference)");
 
+	React.useEffect(() => {
+		return () => {
+			setTabActions(undefined);
+			setTabActionsVisible(false);
+			setTabActionsFocused(false);
+		};
+	}, [setTabActions]);
+
 	const tabActions = (
 		<MuiTabActions
 			onBlur={(e) => {

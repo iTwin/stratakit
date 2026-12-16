@@ -17,6 +17,7 @@ import styles from "./Tabs.action.module.css";
 
 export default () => {
 	const [value, setValue] = React.useState(0);
+	const [closed, setClosed] = React.useState<number[]>([]);
 
 	const baseId = React.useId();
 
@@ -25,28 +26,40 @@ export default () => {
 			<Button>Ok</Button>
 			<Box className={styles.container}>
 				<Tabs value={value} onChange={(_, value) => setValue(value)}>
-					<Tab
-						label="Item One"
-						id={`${baseId}-tab0`}
-						actions={[
-							<IconButton key="close" label="Close Item One">
-								<Icon href={svgDismiss} />
-							</IconButton>,
-							<IconButton key="popout" label="Popout Item One">
-								<Icon href={svgWindowPopout} />
-							</IconButton>,
-						]}
-					/>
+					{closed.includes(0) ? null : (
+						<Tab
+							label="Item One"
+							id={`${baseId}-tab0`}
+							actions={[
+								<IconButton
+									key="close"
+									label="Close Item One"
+									onClick={() => setClosed([...closed, 0])}
+								>
+									<Icon href={svgDismiss} />
+								</IconButton>,
+								<IconButton key="popout" label="Popout Item One">
+									<Icon href={svgWindowPopout} />
+								</IconButton>,
+							]}
+						/>
+					)}
 					<Tab label="Item Two" id={`${baseId}-tab1`} />
-					<Tab
-						label="Item Three"
-						id={`${baseId}-tab2`}
-						actions={[
-							<IconButton key="close" label="Close Item Three">
-								<Icon href={svgDismiss} />
-							</IconButton>,
-						]}
-					/>
+					{closed.includes(2) ? null : (
+						<Tab
+							label="Item Three"
+							id={`${baseId}-tab2`}
+							actions={[
+								<IconButton
+									key="close"
+									label="Close Item Three"
+									onClick={() => setClosed([...closed, 2])}
+								>
+									<Icon href={svgDismiss} />
+								</IconButton>,
+							]}
+						/>
+					)}
 				</Tabs>
 				{value === 0 && (
 					<div role="tabpanel" aria-labelledby={`${baseId}-tab0`}>

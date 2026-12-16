@@ -1,0 +1,33 @@
+.main {
+	padding: var(--stratakit-space-400);
+}
+
+.container {
+	max-inline-size: min(600px, 100%);
+	width: 100%;
+	overflow: hidden;
+}
+
+.scrollport {
+	max-height: 500px;
+	overflow: auto;
+}
+
+.stats {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: var(--stratakit-space-100) var(--stratakit-space-200);
+	margin-block-end: var(--stratakit-space-400);
+}
+
+.tree {
+	position: relative;
+	width: 100%;
+}
+
+.item {
+	position: absolute;
+	width: 100%;
+	top: 0;
+	left: 0;
+}

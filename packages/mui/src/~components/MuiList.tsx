@@ -5,7 +5,6 @@
 
 import * as React from "react";
 import { Role } from "@ariakit/react/role";
-import { ThemeProvider } from "@mui/material/styles";
 import {
 	useControlledState,
 	useEventHandlers,
@@ -17,7 +16,6 @@ import { MuiButtonBase } from "./MuiButtonBase.js";
 
 import type { ListProps } from "@mui/material/List";
 import type { ListItemProps } from "@mui/material/ListItem";
-import type { Theme } from "@mui/material/styles";
 import type { BaseProps } from "@stratakit/internal-utils/props";
 
 // ----------------------------------------------------------------------------
@@ -38,30 +36,14 @@ const MuiList = forwardRef<"ul", ListProps>((props, forwardedRef) => {
 	const expandableCtx = React.useContext(MuiExpandableListItemContext);
 
 	return (
-		<ThemeProvider<Theme>
-			theme={(outerTheme) => ({
-				...outerTheme,
-				components: {
-					...outerTheme.components,
-					MuiList: {
-						...outerTheme.components?.MuiList,
-						defaultProps: {
-							...outerTheme.components?.MuiList?.defaultProps,
-							indented: true,
-						},
-					},
-				},
-			})}
-		>
-			<MuiExpandableListItemContext.Provider value={undefined}>
-				<Role.ul
-					hidden={expandableCtx ? !expandableCtx.expanded : undefined}
-					{...rest}
-					data-_sk-indented={indented}
-					ref={forwardedRef}
-				/>
-			</MuiExpandableListItemContext.Provider>
-		</ThemeProvider>
+		<MuiExpandableListItemContext.Provider value={undefined}>
+			<Role.ul
+				hidden={expandableCtx ? !expandableCtx.expanded : undefined}
+				{...rest}
+				data-_sk-indented={indented ? "true" : undefined}
+				ref={forwardedRef}
+			/>
+		</MuiExpandableListItemContext.Provider>
 	);
 });
 DEV: MuiList.displayName = "MuiList";

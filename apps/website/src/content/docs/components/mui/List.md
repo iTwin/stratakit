@@ -38,7 +38,7 @@ The [`secondaryAction`](https://mui.com/material-ui/api/list-item/#list-item-pro
 
 ### Indented
 
-Indentation is useful for creating hierarchical list structures. [Nested lists](#nested) apply indentation by default. Additionally, you can use the `indented` prop of `List` to control the indentation manually.
+Use the `indented` prop of `List` to enable indentation, useful for displaying [nested lists](#nested). Lists nested within indented list are always indented.
 
 ::example{src="mui/List.indented" min-height="150px" min-width="300px"}
 

@@ -29,7 +29,7 @@ export default () => {
 					</ListItemIcon>
 					<ListItemText primary="Management" />
 				</ListItemButton>
-				<List disablePadding>
+				<List disablePadding indented>
 					<ListItem disablePadding>
 						<ListItemButton href="#users" nativeButton={false}>
 							<ListItemIcon>

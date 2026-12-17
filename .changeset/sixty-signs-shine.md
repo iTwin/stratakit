@@ -9,6 +9,8 @@ Added `defaultExpanded`, `expanded` and `onExpandedChange` props to the `ListIte
 	<ListItemButton>
 		<ListItemText primary="Expandable" />
 	</ListItemButton>
-	<List disablePadding>{/* Nested list items go here */}</List>
+	<List disablePadding indented>
+		{/* Nested list items go here */}
+	</List>
 </ListItem>
 ```

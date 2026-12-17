@@ -1,1 +1,0 @@
-import{t as e}from"./Text.CNmavyez.js";import{pr as t}from"./chevron-down.CDADnf22.js";var n=t(),r=()=>(0,n.jsx)(e,{variant:`body-sm`,children:`Basic text`});export{r as default};

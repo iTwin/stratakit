@@ -1,1 +1,0 @@
-import{t as e}from"./arrow-down-4YptUL_V.js";var t=`${e}#icon`;`${e}`;export{t};

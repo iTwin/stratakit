@@ -1,1 +1,0 @@
-import{t as e}from"./Button.DOaiCPen.js";import{pr as t}from"./chevron-down.D2nVt7aP.js";var n=t(),r=()=>(0,n.jsx)(e,{children:`Create new`});export{r as default};

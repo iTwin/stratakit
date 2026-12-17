@@ -1,0 +1,1 @@
+import{t as e}from"./user.Yowc5AVO.js";var t=`${e}#icon`,n=`${e}#icon-large`;export{n,t};

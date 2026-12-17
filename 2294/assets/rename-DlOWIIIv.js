@@ -1,0 +1,1 @@
+import{t as e}from"./rename-BoUIO8as.js";var t=`${e}#icon`;`${e}`;export{t};

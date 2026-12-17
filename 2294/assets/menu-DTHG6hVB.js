@@ -1,0 +1,1 @@
+import{t as e}from"./menu-BumkyuHM.js";`${e}`;var t=`${e}#icon-large`;export{t};

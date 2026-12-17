@@ -8,6 +8,7 @@ import * as AriakitMenu from "@ariakit/react/menu";
 import { useStoreState } from "@ariakit/react/store";
 import Button from "@mui/material/Button";
 import ButtonBase from "@mui/material/ButtonBase";
+import { listClasses } from "@mui/material/List";
 import ListItem from "@mui/material/ListItem";
 import ListItemText from "@mui/material/ListItemText";
 import { menuClasses } from "@mui/material/Menu";
@@ -53,7 +54,9 @@ export default () => {
 	);
 };
 
-function Menu(props: React.ComponentProps<"div">) {
+function Menu(props: React.ComponentProps<"div"> & { dense?: boolean }) {
+	const { dense, ...rest } = props;
+
 	const menuStore = AriakitMenu.useMenuContext();
 	const isSubmenu = !!menuStore?.parent;
 
@@ -64,11 +67,12 @@ function Menu(props: React.ComponentProps<"div">) {
 			portalElement={React.use(PortalContext)?.container}
 			gutter={isSubmenu ? 2 : 8}
 			shift={isSubmenu ? -4 : undefined}
-			{...props}
+			{...rest}
 			className={cx(
 				menuClasses.root,
 				menuClasses.paper,
 				menuClasses.list,
+				{ [listClasses.dense]: dense },
 				styles.menu,
 				props.className,
 			)}
@@ -107,7 +111,6 @@ function MenuItem(
 							[menuItemClasses.divider]: divider,
 							[menuItemClasses.disabled]: props.disabled,
 						},
-						styles.menuItem,
 						props.className,
 					)}
 				/>

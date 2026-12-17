@@ -1,1 +1,0 @@
-import{t as e}from"./Divider.BfqIxL8k.js";import{pr as t}from"./chevron-down.BcnEWw4c.js";var n=t(),r=()=>(0,n.jsx)(e,{});export{r as default};

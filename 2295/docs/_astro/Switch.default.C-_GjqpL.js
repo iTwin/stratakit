@@ -1,0 +1,1 @@
+import{t as e}from"./FormControlLabel.CLLeamEy.js";import{t}from"./Switch.CPUXsZQD.js";import{pr as n}from"./chevron-down.oCLKEeDo.js";var r=n(),i=()=>(0,r.jsx)(e,{control:(0,r.jsx)(t,{}),label:`Dark mode`});export{i as default};

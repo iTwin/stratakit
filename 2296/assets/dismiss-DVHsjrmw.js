@@ -1,0 +1,1 @@
+import{t as e}from"./dismiss-DmLOg1Bk.js";var t=`${e}#icon`;`${e}`;export{t};

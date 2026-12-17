@@ -1,0 +1,1 @@
+import{t as e}from"./arrow-down-CR1cQORE.js";var t=`${e}#icon`;`${e}`;export{t};

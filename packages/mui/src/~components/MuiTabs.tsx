@@ -7,6 +7,7 @@ import * as React from "react";
 import { Role } from "@ariakit/react/role";
 import { type Theme, ThemeProvider } from "@mui/material/styles";
 import useMediaQuery from "@mui/material/useMediaQuery";
+import { isBrowser } from "@stratakit/internal-utils/dom";
 import {
 	useEventHandlers,
 	useSafeContext,
@@ -26,6 +27,13 @@ const MuiTabsContext = React.createContext<
 	  }
 	| undefined
 >(undefined);
+
+// ----------------------------------------------------------------------------
+
+const supportsAnchorPositioning =
+	isBrowser &&
+	typeof CSS !== "undefined" &&
+	CSS.supports?.("anchor-name", "--_sk-tab-actions");
 
 // ----------------------------------------------------------------------------
 
@@ -140,6 +148,7 @@ const MuiTab = forwardRef<"button", MuiTabProps>((props, forwardedRef) => {
 				})}
 			>
 				<MuiTabActions
+					hidden={!supportsAnchorPositioning}
 					data-_sk-decorative
 					data-_sk-anchor={tabActionsVisible ? "true" : undefined}
 				>

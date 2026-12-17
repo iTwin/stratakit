@@ -1,1 +1,0 @@
-import{t as e}from"./Divider.sFXVJQ-3.js";import{pr as t}from"./chevron-down.B-Np4vbo.js";var n=t(),r=()=>(0,n.jsx)(`div`,{style:{blockSize:`calc(100dvh - 16px * 2)`},children:(0,n.jsx)(e,{orientation:`vertical`})});export{r as default};

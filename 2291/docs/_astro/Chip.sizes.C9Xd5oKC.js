@@ -1,1 +1,0 @@
-import{t as e}from"./Chip.CTEUI-OT.js";import{t}from"./Stack.Dm_tRi4l.js";import{pr as n}from"./chevron-down.B-Np4vbo.js";var r=n(),i=()=>(0,r.jsxs)(t,{spacing:2,direction:`row`,sx:{alignItems:`center`,flexWrap:`wrap`},children:[(0,r.jsx)(e,{size:`small`,label:`Small`}),(0,r.jsx)(e,{label:`Medium`})]});export{i as default};

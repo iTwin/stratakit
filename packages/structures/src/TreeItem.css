@@ -131,6 +131,7 @@
 	@layer base {
 		visibility: var(--🥝TreeItem-action-visibility);
 		transition: visibility 16ms; /* This allows some time focus to "settle" before determining final visibility. */
+		--🥝focus-outline-offset: -2px;
 	}
 
 	@layer modifiers {

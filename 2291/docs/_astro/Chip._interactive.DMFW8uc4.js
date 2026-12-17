@@ -1,0 +1,1 @@
+import{t as e}from"./Chip.CTEUI-OT.js";import{pr as t}from"./chevron-down.B-Np4vbo.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Clickable and deletable Chip`,onClick:()=>{console.log(`Clicked`)},onDelete:()=>{console.log(`Deleted`)}});export{r as default};

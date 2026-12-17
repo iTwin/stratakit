@@ -1,1 +1,0 @@
-import{t as e}from"./Alert.DKB97NL9.js";import{t}from"./AlertTitle.Bt5M22-F.js";import{pr as n}from"./chevron-down.BWmyx50w.js";var r=n(),i=()=>(0,r.jsxs)(e,{severity:`error`,role:`alert`,children:[(0,r.jsx)(t,{children:`Invalid credit card`}),`Your bank has declined the charge to your card. Please check the card number or contact your bank.`]});export{i as default};

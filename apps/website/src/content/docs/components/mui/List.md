@@ -12,6 +12,7 @@ links:
 
 - Spacing and sizing has been adjusted to better align with StrataKit's more compact visual design language.
 - The `ListSubheader` component renders as a `<div>` element by default.
+- The selected `ListItemButton` component automatically applies the `aria-current` attribute based on its role. Console warnings are emitted when required `aria-current`, `aria-pressed` or `aria-selected` attributes are missing for selectable controls.
 - The `subheader` props of `List` is not supported. Use the `ListSubheader` component instead.
 - The `color` prop of `ListSubheader` is not supported.
 - The `action` prop of `ListButtonItem` is not supported by StrataKit.

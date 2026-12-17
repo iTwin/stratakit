@@ -312,7 +312,10 @@
 			position-anchor: --_sk-tab-actions;
 			right: anchor(right);
 			align-self: anchor-center;
-			z-index: 1;
+
+			/* Hide behind decorative actions. */
+			z-index: -1;
+			--🥝Icon-color: transparent;
 		}
 	}
 }

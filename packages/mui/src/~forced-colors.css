@@ -201,7 +201,7 @@
 
 :is(.MuiListItemText-primary, .MuiListItemText-secondary) {
 	color: inherit;
-	
+
 	:where(.MuiListItemButton-root.Mui-selected) & {
 		forced-color-adjust: none; /* removing the backplate */
 	}

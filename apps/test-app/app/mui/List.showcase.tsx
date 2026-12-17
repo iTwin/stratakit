@@ -17,12 +17,12 @@ export default function ListExamples({ disabled }: KnobProps<typeof knobs>) {
 	return (
 		<DefaultPropsProvider value={{ MuiListItemButton: { disabled } }}>
 			<Stack spacing={2} sx={{ alignSelf: "stretch" }}>
-        <ListDefault />
-        <ListAvatar />
-        <ListSubheader />
-        <ListSecondaryActionOnly />
-        <ListIndented />
-        <ListNested />
+				<ListDefault />
+				<ListAvatar />
+				<ListSubheader />
+				<ListSecondaryActionOnly />
+				<ListIndented />
+				<ListNested />
 			</Stack>
 		</DefaultPropsProvider>
 	);

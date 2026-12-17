@@ -1,1 +1,0 @@
-import{t as e}from"./Button.Gls5-dEu.js";import{pr as t}from"./chevron-down.BMQTq9cA.js";var n=t(),r=()=>(0,n.jsx)(e,{children:`Create new`});export{r as default};

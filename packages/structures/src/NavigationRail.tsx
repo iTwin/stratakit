@@ -261,27 +261,36 @@ const NavigationRailToggleButton = forwardRef<
 	"button",
 	NavigationRailToggleButtonProps
 >((props, forwardedRef) => {
-	const { label = "Expand navigation", ...rest } = props;
-
 	const expanded = useNavigationRailState((state) => state.expanded);
 	const setExpanded = useNavigationRailState((state) => state.setExpanded);
 
+	const {
+		label = expanded ? "Collapse navigation" : "Expand navigation",
+		...rest
+	} = props;
+
 	return (
-		<Button
-			aria-pressed={expanded ? "true" : "false"}
-			{...rest}
-			className={cx("🥝NavigationRailToggleButton", props.className)}
-			ref={forwardedRef}
-			onClick={useEventHandlers(props.onClick, () => setExpanded(!expanded))}
-		>
-			<svg width="12" height="12" fill="none" aria-hidden="true">
-				<path
-					fill="currentColor"
-					d="M5.405 2.845a.75.75 0 1 0-1.06 1.06L6.439 6 4.345 8.095a.75.75 0 0 0 1.06 1.06L8.03 6.53a.75.75 0 0 0 0-1.06L5.405 2.845Z"
-				/>
-			</svg>
-			<VisuallyHidden>{label}</VisuallyHidden>
-		</Button>
+		<Tooltip content={label} type="label" placement="right">
+			<Button
+				{...rest}
+				className={cx("🥝NavigationRailToggleButton", props.className)}
+				ref={forwardedRef}
+				onClick={useEventHandlers(props.onClick, () => setExpanded(!expanded))}
+			>
+				<svg
+					width="12"
+					height="12"
+					fill="none"
+					aria-hidden="true"
+					className="🥝NavigationRailToggleButtonIcon"
+				>
+					<path
+						fill="currentColor"
+						d="M5.405 2.845a.75.75 0 1 0-1.06 1.06L6.439 6 4.345 8.095a.75.75 0 0 0 1.06 1.06L8.03 6.53a.75.75 0 0 0 0-1.06L5.405 2.845Z"
+					/>
+				</svg>
+			</Button>
+		</Tooltip>
 	);
 });
 DEV: NavigationRailToggleButton.displayName = "NavigationRail.ToggleButton";

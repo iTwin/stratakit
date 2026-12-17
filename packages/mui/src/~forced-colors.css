@@ -349,6 +349,13 @@
 		forced-color-adjust: none; /* removing the backplate */
 		background-color: SelectedItem;
 		color: SelectedItemText;
+
+		/* Reduce double borders. */
+		:where(&) + & {
+			:where(.MuiToggleButtonGroup-root.MuiToggleButtonGroup-horizontal) & {
+				border-inline-start: none;
+			}
+		}
 	}
 }
 

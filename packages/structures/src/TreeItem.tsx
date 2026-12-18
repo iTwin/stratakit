@@ -240,7 +240,7 @@ const TreeItem = React.memo(
 				} else if (expanded === true) {
 					try {
 						moveToFirstChild(treeItemStore);
-					} catch (_error) {
+					} catch {
 						console.error("Failed to move focus", event.currentTarget);
 					}
 				}
@@ -302,29 +302,34 @@ interface TreeItemCompositeStoreItem extends CompositeStoreItem {
 function useTreeItemStore() {
 	const context = useCompositeContext();
 	if (!context) {
-		throw new Error("Missing context, Tree.Item should be inside of Tree.Root");
+		let message: string;
+		DEV: message = "Missing context, Tree.Item should be inside of Tree.Root";
+		throw new Error(message);
 	}
 	return context as CompositeStore<TreeItemCompositeStoreItem>;
 }
 
 function getItems(context: CompositeStore<TreeItemCompositeStoreItem>) {
 	if (!context) {
-		throw new Error(
-			"Missing context:  Tree.Item cannot be outside of Tree.Root",
-		);
+		let message: string;
+		DEV: message = "Missing context:  Tree.Item cannot be outside of Tree.Root";
+		throw new Error(message);
 	}
 
 	const state = context.getState();
 	const activeId = state.activeId;
 	if (!activeId) {
-		throw new Error(
-			"Tree does not have an activeId, but Tree.Item got an key event",
-		);
+		let message: string;
+		DEV: message =
+			"Tree does not have an activeId, but Tree.Item got an key event";
+		throw new Error(message);
 	}
 	const renderedItems = context.getState().renderedItems;
 	const activeIndex = renderedItems.findIndex((item) => item.id === activeId);
 	if (activeIndex === -1) {
-		throw new Error(`Cannot find id ${activeId} in TreeItems`);
+		let message: string;
+		DEV: message = `Cannot find id ${activeId} in TreeItems`;
+		throw new Error(message);
 	}
 
 	return {
@@ -363,7 +368,9 @@ function moveToParent(context: CompositeStore<TreeItemCompositeStoreItem>) {
 	const possibleParent =
 		parentIndex >= 0 ? renderedItems[parentIndex] : undefined;
 	if (!possibleParent || possibleParent.level !== activeItem.level - 1) {
-		throw new Error(`Parent for tree item was not found in the DOM.`);
+		let message: string;
+		DEV: message = `Parent for tree item was not found in the DOM.`;
+		throw new Error(message);
 	}
 	context?.move(possibleParent.id);
 }

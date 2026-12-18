@@ -1,1 +1,0 @@
-import{t as e}from"./Chip.XLS5v8XV.js";import{pr as t}from"./chevron-down.CouussXc.js";var n=t(),r=()=>(0,n.jsxs)(`div`,{style:{display:`flex`,gap:8},children:[(0,n.jsx)(e,{label:`HTML`}),(0,n.jsx)(e,{label:`CSS`}),(0,n.jsx)(e,{label:`JS`})]});export{r as default};

@@ -1,1 +1,0 @@
-import{t as e}from"./Chip.DO1WyKxj.js";import{pr as t}from"./chevron-down.CieHXqn0.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Clickable and deletable Chip`,onClick:()=>{console.log(`Clicked`)},onDelete:()=>{console.log(`Deleted`)}});export{r as default};

@@ -72,12 +72,10 @@ jobs:
     needs: release
     if: needs.release.outputs.has-packages == 'true'
     permissions:
-      id-token: write # for npm provenance
+      id-token: write # for npm trusted publishing
     uses: "./.github/workflows/publish-npm-tarballs.yaml"
     with:
       tag: ${{ needs.release.outputs.npm-tag }}
-    secrets:
-      NPMJS_PUBLISH_ITWIN: ${{ secrets.NPMJS_PUBLISH_ITWIN }}
 
   deploy-docs:
     name: Deploy released docs

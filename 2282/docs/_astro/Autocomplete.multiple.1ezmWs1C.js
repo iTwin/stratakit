@@ -1,1 +1,0 @@
-import{t as e}from"./Autocomplete.Dsi5PW3L.js";import{t}from"./TextField.DYZUTBE4.js";import{pr as n}from"./chevron-down.CcLuajos.js";var r=n(),i=()=>(0,r.jsx)(e,{options:[`Badge`,`Button`,`Checkbox`,`Dialog`,`Divider`,`Progress`,`Rating`,`Select`,`Switch`,`TextField`],renderInput:e=>(0,r.jsx)(t,{...e,label:`Favorite components`}),multiple:!0});export{i as default};

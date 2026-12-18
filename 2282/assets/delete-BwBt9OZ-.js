@@ -1,1 +1,0 @@
-import{t as e}from"./delete-C0x_WR-8.js";var t=`${e}#icon`,n=`${e}#icon-large`;export{n,t};

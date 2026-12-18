@@ -1,1 +1,0 @@
-import{t as e}from"./chat-Dm--Oz8e.js";var t=`${e}#icon`;`${e}`;export{t};

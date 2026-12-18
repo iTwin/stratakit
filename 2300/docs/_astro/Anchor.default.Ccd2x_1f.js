@@ -1,0 +1,1 @@
+import{i as e}from"./Anchor.Da_Xfv3_.js";import{pr as t}from"./chevron-down.iQnM2aB5.js";var n=t(),r=()=>(0,n.jsx)(e,{href:`/getting-started`,children:`Getting started`});export{r as default};

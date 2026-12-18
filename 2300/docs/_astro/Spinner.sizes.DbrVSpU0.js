@@ -1,0 +1,1 @@
+import{t as e}from"./Spinner.CKkX2_LY.js";import{pr as t}from"./chevron-down.iQnM2aB5.js";var n=t(),r=()=>(0,n.jsxs)(`div`,{style:{display:`flex`,gap:8},children:[(0,n.jsx)(e,{size:`small`}),(0,n.jsx)(e,{size:`medium`}),(0,n.jsx)(e,{size:`large`}),(0,n.jsx)(e,{size:`xlarge`})]});export{r as default};

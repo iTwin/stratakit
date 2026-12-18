@@ -1,0 +1,1 @@
+import{t as e}from"./dismiss-D77i-oVG.js";var t=`${e}#icon`;`${e}`;export{t};

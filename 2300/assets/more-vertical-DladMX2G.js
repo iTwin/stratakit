@@ -1,0 +1,1 @@
+import{t as e}from"./more-vertical-NRi4i-Uy.js";var t=`${e}#icon`;`${e}`;export{t};

@@ -88,6 +88,7 @@ Replace legacy StrataKit component usage with their [MUI counterparts](https://m
 | [Description](/reference/bricks/Description)                   | [FormHelperText](https://mui.com/material-ui/api/form-helper-text/)    |
 | [Dialog](/reference/structures/Dialog)                         | [Dialog](https://mui.com/material-ui/api/dialog/)                      |
 | [Divider](/reference/bricks/Divider)                           | [Divider](https://mui.com/material-ui/api/divider/)                    |
+| [DropdownMenu](/reference/structures/DropdownMenu)             | [Menu](https://mui.com/material-ui/api/menu/)                          |
 | [Field](/reference/bricks/Field)                               | [FormControl](https://mui.com/material-ui/api/form-control/)           |
 | [IconButton](/reference/bricks/IconButton)                     | [IconButton](https://mui.com/material-ui/api/icon-button/)             |
 | [Kbd](/reference/bricks/Kbd)                                   | -                                                                      |
@@ -244,6 +245,20 @@ Read additional [StrataKit MUI component documentation](/components/overview/) f
 - Replace the `Divider` component from `@stratakit/bricks` with the `Divider` component from `@mui/material`. See [Divider examples](/components/divider/) for reference.
 - Remove unsupported [`bleed`](/reference/bricks/Divider#Divider.bleed) prop.
 - Replace unsupported [`presentational`](/reference/bricks/Divider#Divider.presentational) prop with a [presentational Divider](/components/divider/#presentational-dividers) that overrides the element type (`render={<div />}`) and role (`role="presentation"`).
+
+### DropdownMenu
+
+- Replace the `DropdownMenu` component from `@stratakit/structures` with the `Menu` component from `@mui/material`. See [Menu examples](/components/menu/) for reference.
+- Change [`DropdownMenu.Provider`](/reference/structures/DropdownMenu#DropdownMenu.Provider) and [`DropdownMenu.Content`](/reference/structures/DropdownMenu#DropdownMenu.Content) components to [`Menu`](https://mui.com/material-ui/api/menu/) component.
+  - Use [`open`](https://mui.com/material-ui/api/menu/#menu-prop-open) prop to replace usage of [`open`](/reference/structures/DropdownMenu#DropdownMenu.Provider.open) prop.
+  - Control the state manually using the `open` prop to replace usage of [`defaultOpen`](/reference/structures/DropdownMenu#DropdownMenu.Provider.defaultOpen) prop.
+  - Use [`onClose`](https://mui.com/material-ui/api/menu/#menu-prop-onClose) prop and handle trigger events to replace usage of [`setOpen`](/reference/structures/DropdownMenu#DropdownMenu.Provider.setOpen) prop.
+  - Use [`anchorOrigin`](https://mui.com/material-ui/api/popover/#popover-prop-anchorOrigin) and [`transformOrigin`](https://mui.com/material-ui/api/popover/#popover-prop-transformOrigin) props to replace usage of [`placement`](/reference/structures/DropdownMenu#DropdownMenu.Provider.placement) prop.
+- Change [`DropdownMenu.Button`](/reference/structures/DropdownMenu#DropdownMenu.Button) component to [`Button`](https://mui.com/material-ui/api/button/) component.
+- Change [`DropdownMenu.Item`](/reference/structures/DropdownMenu#DropdownMenu.Item) component to [`MenuItem`](https://mui.com/material-ui/api/menu-item/) component.
+- Change [`DropdownMenu.CheckboxItem`](/reference/structures/DropdownMenu#DropdownMenu.CheckboxItem) component to [`MenuItem`](https://mui.com/material-ui/api/menu-item/) component with `role="menuitemcheckbox"`.
+- Change [`DropdownMenu.Submenu`](/reference/structures/DropdownMenu#DropdownMenu.Submenu) component based on [submenu example](/components/menu/#submenu).
+- Change [`DropdownMenu.Group`](/reference/structures/DropdownMenu#DropdownMenu.Group) component based on [groups example](/components/menu/#groups).
 
 ### Field
 

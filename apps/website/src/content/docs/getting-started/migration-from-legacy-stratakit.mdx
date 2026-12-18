@@ -92,6 +92,7 @@ Replace legacy StrataKit component usage with their [MUI counterparts](https://m
 | [IconButton](/reference/bricks/IconButton)                     | [IconButton](https://mui.com/material-ui/api/icon-button/)             |
 | [Kbd](/reference/bricks/Kbd)                                   | -                                                                      |
 | [Label](/reference/bricks/Label)                               | [FormLabel](https://mui.com/material-ui/api/form-label/)               |
+| [NavigationList](/reference/structures/NavigationList)         | [List](https://mui.com/material-ui/api/list/)                          |
 | [ProgressBar](/reference/bricks/Progress#Progress.ProgressBar) | [LinearProgress](https://mui.com/material-ui/api/linear-progress/)     |
 | [Radio](/reference/bricks/Radio)                               | [Radio](https://mui.com/material-ui/api/radio/)                        |
 | [Select](/reference/bricks/Select)                             | [Select](https://mui.com/material-ui/api/select/)                      |
@@ -266,6 +267,20 @@ Read additional [StrataKit MUI component documentation](/components/overview/) f
 - Remove [`dot`](/reference/bricks/IconButton#IconButton.dot) prop. Wrap the icon in a [`Badge`](https://mui.com/material-ui/api/badge/) component to [display a badge](/components/iconbutton/#badge).
 - Remove [`labelVariant`](/reference/bricks/IconButton#IconButton.labelVariant) prop. Use a visually hidden label, without a wrapper [`Tooltip`](https://mui.com/material-ui/api/tooltip/).
 - Remove [`variant`](/reference/bricks/IconButton#IconButton.variant) prop. Only `"ghost"` variant is supported by MUI component.
+
+### NavigationList
+
+- Replace the `NavigationList` component from `@stratakit/structures` with the `List` component from `@mui/material`. See [List examples](/components/list/) for reference.
+- Change [`NavigationList.Root`](/reference/structures/NavigationList#NavigationList.Root) component to [`List`](https://mui.com/material-ui/api/list/) component.
+  - Use [`children`](https://mui.com/material-ui/api/list/#list-prop-children) prop to replace usage of [`items`](/reference/structures/NavigationList#NavigationList.Root.items) prop.
+- Change [`NavigationList.Anchor`](/reference/structures/NavigationList#NavigationList.Anchor) component to [`ListItemButton`](https://mui.com/material-ui/api/list-item-button/) component rendered as an [`<a>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a) in a [`ListItem`](https://mui.com/material-ui/api/list-item/).
+  - Use [`ListItemText`](https://mui.com/material-ui/api/list-item-text/) component to replace usage of [`label`](/reference/structures/NavigationList#NavigationList.Anchor.label) prop.
+  - Use [`selected`](https://mui.com/material-ui/api/list-item-button/#list-item-button-prop-selected) prop to replace usage of [`active`](/reference/structures/NavigationList#NavigationList.Anchor.active) prop.
+  - Use [`ListItemIcon`](https://mui.com/material-ui/api/list-item-icon/) component to replace usage of [`icon`](/reference/structures/NavigationList#NavigationList.Anchor.icon) prop.
+- Change [`NavigationList.Subgroup`](/reference/structures/NavigationList#NavigationList.Subgroup) component to [`ListItem`](https://mui.com/material-ui/api/list-item/) component.
+  - Render a `ListItemButton` component to replace usage of [`label`](/reference/structures/NavigationList#NavigationList.Subgroup.label) and [`icon`](/reference/structures/NavigationList#NavigationList.Subgroup.icon) props.
+  - Render a `List` component to replace usage of [`items`](/reference/structures/NavigationList#NavigationList.Subgroup.items) prop.
+  - Use `defaultExpanded` prop to replace usage of [`defaultOpen`](/reference/structures/NavigationList#NavigationList.Subgroup.defaultOpen) prop.
 
 ### ProgressBar
 

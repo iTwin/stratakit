@@ -2198,12 +2198,6 @@
 								"type": "(props: P) => React.ReactNode | React.ReactElement | undefined",
 								"optional": true,
 								"jsdoc": "Allows the component to be rendered as a different HTML element or React\ncomponent. The value can be a React element or a function that takes in the\noriginal component props and gives back a React element with the props\nmerged."
-							},
-							{
-								"name": "setExpanded",
-								"type": "((expanded: boolean) => void) | undefined",
-								"optional": true,
-								"jsdoc": "Callback that is called when the expanded state of the `NavigationRail` changes.\n\nThis prop will be ignored if the `onExpandedChange` prop is provided."
 							}
 						],
 						"baseElement": "nav",

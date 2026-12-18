@@ -1,1 +1,0 @@
-import{t as e}from"./menu-BspC4lgF.js";`${e}`;var t=`${e}#icon-large`;export{t};

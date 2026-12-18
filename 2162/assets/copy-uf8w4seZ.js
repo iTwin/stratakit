@@ -1,1 +1,0 @@
-import{t as e}from"./copy-DU_v5fva.js";`${e}`;var t=`${e}#icon-large`;export{t};

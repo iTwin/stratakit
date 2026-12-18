@@ -1,1 +1,0 @@
-import{t as e}from"./delete-Cf8iP8eq.js";var t=`${e}#icon`,n=`${e}#icon-large`;export{n,t};

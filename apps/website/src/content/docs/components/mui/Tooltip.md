@@ -46,27 +46,6 @@ Use the `describeChild` prop to provide an accessible label via [`aria-label`](h
 
 ::example{src="mui/Tooltip.label"}
 
-### Maximum width
-
-Set `--stratakit-tooltip-max-width` on `slotProps.tooltip.style` to customize an individual tooltip.
-
-```jsx
-<Tooltip
-	title="..."
-	slotProps={{
-		tooltip: {
-			style: {
-				"--stratakit-tooltip-max-width": "25rem",
-			},
-		},
-	}}
->
-	<Button>Save</Button>
-</Tooltip>
-```
-
-Set the variable on `:root` to change the maximum width of all tooltips on the page.
-
 ### IconButton
 
 The **Tooltip** is integrated into the [**IconButton**](/components/iconbutton) component and available via the `label` prop. The **Tooltip** component is _not_ needed.

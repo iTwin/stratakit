@@ -133,7 +133,6 @@ export function AppNavigationRail(props: AppNavigationRailProps) {
 				</NavigationRail.Content>
 
 				<NavigationRail.Footer>
-					<Divider />
 					<NavigationRail.Button
 						label="Settings"
 						icon={svgSettingsLarge}

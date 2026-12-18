@@ -1,1 +1,0 @@
-import{t as e}from"./delete-aAV1_w74.js";var t=`${e}#icon`,n=`${e}#icon-large`;export{n,t};

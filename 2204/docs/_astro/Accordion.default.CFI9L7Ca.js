@@ -1,1 +1,0 @@
-import{n as e,r as t,t as n}from"./AccordionSummary.CaVP9DVm.js";import{pr as r}from"./chevron-down.DBPX_hcL.js";var i=r(),a=()=>(0,i.jsxs)(t,{children:[(0,i.jsx)(n,{children:`What is StrataKit?`}),(0,i.jsx)(e,{children:`StrataKit is Bentley Systems' open source design system and the successor to iTwinUI.`})]});export{a as default};

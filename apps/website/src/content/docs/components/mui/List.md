@@ -11,6 +11,7 @@ links:
 ## StrataKit MUI modifications
 
 - Spacing and sizing has been adjusted to better align with StrataKit's more compact visual design language.
+- Added `indented` prop to `List` to control the [indentation](#indented).
 - The `ListSubheader` component renders as a `<div>` element by default.
 - The selected `ListItemButton` component automatically applies the `aria-current` attribute based on its role. Console warnings are emitted when required `aria-current`, `aria-pressed` or `aria-selected` attributes are missing for selectable controls.
 - The `subheader` props of `List` is not supported. Use the `ListSubheader` component instead.
@@ -33,6 +34,12 @@ links:
 The [`secondaryAction`](https://mui.com/material-ui/api/list-item/#list-item-prop-secondaryAction) prop can be used to show an [**IconButton**](/components/iconbutton), which can be triggered separately from the main `ListItemButton`. In the following example, clicking on the list item text does not trigger any action.
 
 ::example{src="mui/List.secondary-action-only" min-height="150px"}
+
+### Indented
+
+Use the `indented` prop of `List` to enable indentation, useful for displaying hierarchical structures. Lists nested within indented list are always indented.
+
+::example{src="mui/List.indented" min-height="150px" min-width="300px"}
 
 ## API reference
 

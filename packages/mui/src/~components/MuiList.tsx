@@ -4,11 +4,28 @@
  *--------------------------------------------------------------------------------------------*/
 
 import * as React from "react";
+import { Role } from "@ariakit/react/role";
 import { useMergedRefs } from "@stratakit/internal-utils/hooks";
 import { forwardRef } from "@stratakit/internal-utils/react";
 import { MuiButtonBase } from "./MuiButtonBase.js";
 
+import type { ListProps } from "@mui/material/List";
 import type { BaseProps } from "@stratakit/internal-utils/props";
+
+// ----------------------------------------------------------------------------
+
+const MuiList = forwardRef<"ul", ListProps>((props, forwardedRef) => {
+	const { indented = false, ...rest } = props;
+
+	return (
+		<Role.ul
+			{...rest}
+			data-_sk-indented={indented ? "true" : undefined}
+			ref={forwardedRef}
+		/>
+	);
+});
+DEV: MuiList.displayName = "MuiList";
 
 // ----------------------------------------------------------------------------
 
@@ -89,4 +106,4 @@ DEV: MuiListItemButton.displayName = "MuiListItemButton";
 
 // ----------------------------------------------------------------------------
 
-export { MuiListItemButton };
+export { MuiList, MuiListItemButton };

@@ -888,6 +888,29 @@ declare module "@mui/material/List" {
 	interface ListOwnProps {
 		/** @deprecated StrataKit does not support this prop.  Use `ListSubheader` component instead. */
 		subheader?: ListOwnProps["subheader"];
+		/**
+		 * If `true`, the list and lists nested within it will have an indented style.
+		 *
+		 * @default false
+		 */
+		indented?: boolean;
+	}
+}
+
+declare module "@mui/material/ListItem" {
+	interface ListItemOwnProps {
+		/**
+		 * The initial expanded state of the nested list.
+		 */
+		defaultExpanded?: boolean;
+		/**
+		 * Used to control the expanded state of the nested list.
+		 */
+		expanded?: boolean;
+		/**
+		 * Callback fired when the expanded state changes.
+		 */
+		onExpandedChange?: (expanded: boolean) => void;
 	}
 }
 

@@ -1,1 +1,0 @@
-import{t as e}from"./TextField.C0W45j3Q.js";import{t}from"./visuallyHidden.BgYNxp1M.js";import{pr as n}from"./chevron-down.Df7k2hUc.js";var r=n(),i=()=>(0,r.jsx)(e,{label:`Email`,error:!0,helperText:(0,r.jsxs)(r.Fragment,{children:[(0,r.jsx)(`span`,{style:t,children:`Error: `}),`Invalid email address.`]})});export{i as default};

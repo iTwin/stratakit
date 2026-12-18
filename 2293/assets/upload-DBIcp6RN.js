@@ -1,1 +1,0 @@
-import{t as e}from"./upload-DBpItG9c.js";var t=`${e}#icon`;`${e}`;export{t};

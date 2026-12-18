@@ -1,1 +1,0 @@
-import{t as e}from"./rename-Xme9giAi.js";var t=`${e}#icon`;`${e}`;export{t};

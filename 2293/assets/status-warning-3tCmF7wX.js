@@ -1,1 +1,0 @@
-import{t as e}from"./status-warning-D9tHT-ld.js";var t=`${e}#icon`;`${e}`;export{t};

@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.6.7
+
+### Patch Changes
+
+- [#2117](https://github.com/iTwin/stratakit/pull/2117): Added `items` prop to `NavigationRail.List` component, as the recommended alternative to `children`. Each item is automatically wrapped in a `NavigationRail.ListItem`.
+
+  ```tsx
+  <NavigationRail.List
+  	items={[
+  		<NavigationRail.Link key="home" label="Home" icon={svgHomeLarge} href="/" />,
+  		<NavigationRail.Link
+  			key="projects"
+  			label="Projects"
+  			icon={svgProjectLarge}
+  			href="/projects"
+  		/>,
+  	]}
+  />
+  ```
+
+- [#2195](https://github.com/iTwin/stratakit/pull/2195): Added `onOpenChange` prop to `unstable_ErrorRegion.Root`. The `setOpen` prop is now deprecated.
+- [#2203](https://github.com/iTwin/stratakit/pull/2203): Removed unneeded `variant` attribute from `div` rendered by `Toolbar.Group`
+- [#2194](https://github.com/iTwin/stratakit/pull/2194): Fixed bug in `Tree` where hidden item was not skipped over in focus order.
+- [#2296](https://github.com/iTwin/stratakit/pull/2296): Increased border contrast for `NavigationRail`.
+- [#2219](https://github.com/iTwin/stratakit/pull/2219): Fixed focus outlines being clipped on `Tree.Item` and `Tree.ItemAction`.
+- [#2192](https://github.com/iTwin/stratakit/pull/2192): Removed the requirement for `setExpanded` and `expanded` to be passed together.
+- [#2192](https://github.com/iTwin/stratakit/pull/2192): Added `onExpandedChange` prop to `NavigationRail.Root`. The `setExpanded` prop is now deprecated.
+- [#2299](https://github.com/iTwin/stratakit/pull/2299): Deprecated `unstable_NavigationList` components in favor of MUI [`List`](https://mui.com/material-ui/api/list/). See [migration documentation](https://stratakit.bentley.com/docs/getting-started/migration-from-legacy-stratakit/#navigationlist) for additional details.
+- [#2282](https://github.com/iTwin/stratakit/pull/2282): Updated semantics and styling of `NavigationRail.ToggleButton`.
+- [#2197](https://github.com/iTwin/stratakit/pull/2197): Added a `size` prop to `Tree.Root`. This must be set to `"small"` for now.
+- [#2155](https://github.com/iTwin/stratakit/pull/2155): Updated `NavigationRail.ToggleButton` expanded state styling to remove `aria-pressed`.
+- Updated dependencies:
+  - @stratakit/foundations@1.2.2
+
 ## 0.6.6
 
 - [#2116](https://github.com/iTwin/stratakit/pull/2116): Renamed `NavigationRail.Anchor` to `NavigationRail.Link`. The old `NavigationRail.Anchor` has been deprecated.

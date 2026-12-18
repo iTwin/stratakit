@@ -65,7 +65,7 @@ function Menu(props: React.ComponentProps<"div"> & { dense?: boolean }) {
 			render={<Paper elevation={8} />}
 			portal
 			portalElement={React.use(PortalContext)?.container}
-			gutter={isSubmenu ? 2 : 8}
+			gutter={isSubmenu ? 2 : 4}
 			shift={isSubmenu ? -4 : undefined}
 			{...rest}
 			className={cx(

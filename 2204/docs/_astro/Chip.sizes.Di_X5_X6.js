@@ -1,0 +1,1 @@
+import{t as e}from"./Chip.CbV4KT20.js";import{t}from"./Stack.BMUrA_Y7.js";import{pr as n}from"./chevron-down.DBPX_hcL.js";var r=n(),i=()=>(0,r.jsxs)(t,{spacing:2,direction:`row`,sx:{alignItems:`center`,flexWrap:`wrap`},children:[(0,r.jsx)(e,{size:`small`,label:`Small`}),(0,r.jsx)(e,{label:`Medium`})]});export{i as default};

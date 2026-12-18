@@ -1,0 +1,1 @@
+import{T as e,lt as t}from"./useReduceAnimations.94yQR1HZ.js";import{t as n}from"./DatePicker.DP8D40Os.js";import{pr as r}from"./chevron-down.DBPX_hcL.js";var i=r(),a=()=>(0,i.jsx)(e,{dateAdapter:t,children:(0,i.jsx)(n,{label:`Date`,format:`yyyy/MM/dd`,slotProps:{textField:{helperText:`YYYY/MM/DD`}}})});export{a as default};

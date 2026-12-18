@@ -14,12 +14,16 @@ import type { KnobProps } from "~/~utils.tsx";
 
 export default function ToggleButtonExamples({
 	disabled,
+	orientation,
 }: KnobProps<typeof knobs>) {
 	return (
 		<DefaultPropsProvider
 			value={{
-				MuiToggleButtonGroup: { disabled },
-				MuiToggleButton: { disabled },
+				MuiToggleButtonGroup: { disabled, orientation },
+				MuiToggleButton: {
+					disabled,
+					labelPlacement: orientation === "vertical" ? "right" : undefined,
+				},
 			}}
 		>
 			<Stack spacing={4} sx={{ alignItems: "start" }}>
@@ -37,4 +41,8 @@ export default function ToggleButtonExamples({
 
 export const knobs = {
 	disabled: createKnob({ type: "boolean" }),
+	orientation: createKnob({
+		type: "select",
+		options: ["horizontal", "vertical"],
+	}),
 };

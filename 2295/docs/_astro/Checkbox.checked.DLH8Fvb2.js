@@ -1,0 +1,1 @@
+import{t as e}from"./Checkbox.CazF92iP.js";import{t}from"./FormControlLabel.VB_3i3Ze.js";import{pr as n}from"./chevron-down.DjHAMI4e.js";var r=n(),i=()=>(0,r.jsx)(t,{control:(0,r.jsx)(e,{defaultChecked:!0}),label:`Default checked`});export{i as default};

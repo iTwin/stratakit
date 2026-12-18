@@ -644,8 +644,8 @@ function createTheme() {
 			MuiSwipeableDrawer: { defaultProps: { component: Role.div } },
 			MuiTabs: {
 				defaultProps: {
-					component: MuiTabs,
 					allowScrollButtonsMobile: true,
+					component: MuiTabs,
 					slotProps: {
 						scrollButtons: {
 							"aria-hidden": true,

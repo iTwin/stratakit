@@ -294,3 +294,28 @@
 		scroll-padding-block: var(--✨scroll-padding);
 	}
 }
+
+.🥝MuiTabActions {
+	display: flex;
+
+	&:where([data-_sk-decorative]) {
+		&:where([data-_sk-anchor="true"]) {
+			anchor-name: --_sk-tab-actions;
+		}
+	}
+
+	&:where(:not([data-_sk-decorative])) {
+		align-self: center;
+
+		@supports (anchor-name: --_sk-tab-actions) {
+			position: absolute;
+			position-anchor: --_sk-tab-actions;
+			right: anchor(right);
+			align-self: anchor-center;
+
+			/* Hide behind decorative actions. */
+			z-index: -1;
+			--🥝Icon-color: transparent;
+		}
+	}
+}

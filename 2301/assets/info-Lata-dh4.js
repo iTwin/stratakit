@@ -1,0 +1,1 @@
+import{t as e}from"./info-CnU4xknr.js";var t=`${e}#icon`;`${e}`;export{t};

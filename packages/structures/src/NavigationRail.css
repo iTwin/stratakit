@@ -80,16 +80,14 @@
 		inline-size: var(--✨size--outer);
 		block-size: var(--✨size--outer);
 
-		border-radius: var(--stratakit-radius-round);
-		border: 1px solid var(--stratakit-color-border-neutral-muted);
+		border-radius: var(--stratakit-radius-sm);
+		border: 1px solid var(--stratakit-color-border-neutral-base);
 		background-color: var(--stratakit-color-bg-page-base);
 		color: var(--stratakit-color-icon-neutral-base);
 
 		align-self: center;
 		display: grid;
 		place-items: center;
-
-		transition: rotate 150ms ease-out;
 
 		:where(.🥝NavigationRailHeader) & {
 			margin-inline-start: auto;
@@ -108,7 +106,7 @@
 			&:where(:hover) {
 				border-color: color-mix(
 					in oklch,
-					var(--stratakit-color-border-neutral-muted) 100%,
+					var(--stratakit-color-border-neutral-base) 100%,
 					var(--stratakit-color-glow-hue) var(--stratakit-color-border-glow-base-hover-\%)
 				);
 			}
@@ -137,8 +135,15 @@
 				}
 			}
 		}
+	}
+}
 
-		&:where([aria-pressed="true"], .🥝NavigationRail[data-_sk-expanded="true"] &) {
+.🥝NavigationRailToggleButtonIcon {
+	@layer base {
+		transition: rotate 150ms ease-out;
+	}
+	@layer states {
+		:where(.🥝NavigationRail[data-_sk-expanded="true"]) & {
 			rotate: 180deg;
 		}
 	}

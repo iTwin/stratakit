@@ -243,9 +243,9 @@ DEV: NavigationRailHeader.displayName = "NavigationRail.Header";
 interface NavigationRailToggleButtonProps
 	extends Omit<FocusableProps<"button">, "children"> {
 	/**
-	 * Customize the accessible label of the toggle button.
+	 * Customize the accessible label and tooltip text of the toggle button.
 	 *
-	 * @default "Expand navigation".
+	 * By default, it is "Expand navigation" when the rail is collapsed and "Collapse navigation" when the rail is expanded.
 	 */
 	label?: string;
 }

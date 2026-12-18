@@ -1,1 +1,0 @@
-import{t as e}from"./rename-Dar4Taim.js";var t=`${e}#icon`;`${e}`;export{t};

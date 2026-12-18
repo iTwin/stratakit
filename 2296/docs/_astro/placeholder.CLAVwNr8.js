@@ -1,1 +1,0 @@
-var e=`/2296/docs/_astro/placeholder.DKNetxeO.svg`;export{e as t};

@@ -1,1 +1,0 @@
-import{t as e}from"./chat-BBhUNH0b.js";var t=`${e}#icon`;`${e}`;export{t};

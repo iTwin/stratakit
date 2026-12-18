@@ -93,11 +93,13 @@ Any [`Tree.Item`](/reference/structures/Tree/#Tree.Item) can be expanded to reve
 </Tree.Root>
 ```
 
+Set `expanded={true}` only on a `Tree.Item` with at least one child. If an item that may have children is found to have none, omit the `expanded` prop so it is treated as a _leaf_.
+
 A button to the left of each item is reserved for expanding and collapsing it, where nested items are included. This is handled by [`onExpandedChange`](/reference/structures/Tree/#Tree.Item.onExpandedChange).
 
 :::note[Keyboard behavior]
 
-To support full keyboard interaction, the left and right arrow keys are reserved for collapsing and expanding items respectively. The up and down arrow keys enable moving _between_ items.
+To support full keyboard interaction, the left and right arrow keys are used for collapsing and expanding items, and moving between levels in the **Tree**. The up and down arrow keys enable moving _between_ items.
 
 :::
 
@@ -130,6 +132,15 @@ Selecting an item applies `aria-selected="true"`. Where it's possible to select 
 ```
 
 :::
+
+## Virtualization
+
+**Tree** does not provide virtualization. Instead, it works with third-party libraries like [TanStack Virtual](https://tanstack.com/virtual/v3).
+
+Keyboard navigation can move focus to an item outside the viewport, so that item must already be in the DOM. When virtualizing, always render:
+
+1. **The direct parent of every visible item** — the left arrow key moves focus to the parent. Use TanStack Virtual's [`rangeExtractor`](https://tanstack.com/virtual/v3/docs/api/virtualizer#rangeextractor) to add parent indices to the visible range. (Siblings between the parent and the visible items may stay virtualized.)
+2. **At least one item beyond each edge of the viewport** — the up, down, and right arrow keys move focus to adjacent items. TanStack Virtual's default [`overscan`](https://tanstack.com/virtual/v3/docs/api/virtualizer#overscan) of 1 handles this with no extra work.
 
 ## ✅ Do
 

@@ -715,9 +715,16 @@ function SandboxTree({ data: treeData }: { data: TreeItemData[] }) {
 								setSelected(item.id);
 							}}
 							expanded={
-								item.items.length === 0 && !hasError ? undefined : item.expanded
+								item.items.length === 0 && !hasError
+									? undefined
+									: item.expanded && !hasError
 							}
 							onExpandedChange={(expanded) => {
+								if (hasError) {
+									setFailingIds((prev) => {
+										return prev.filter((id) => id !== item.id);
+									});
+								}
 								setItems(
 									produce((prev) => {
 										const treeItem = findTreeItem(prev, item.id);

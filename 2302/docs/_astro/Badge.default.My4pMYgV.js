@@ -1,0 +1,1 @@
+import{t as e}from"./Badge.9g-PprTK.js";import{pr as t}from"./chevron-down.COTip1sM.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Pending`});export{r as default};

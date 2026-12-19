@@ -1,0 +1,1 @@
+import{t as e}from"./upload-Bjzn4PlZ.js";var t=`${e}#icon`;`${e}`;export{t};

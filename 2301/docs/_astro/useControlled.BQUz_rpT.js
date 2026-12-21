@@ -1,1 +1,0 @@
-import{t as e}from"./react.BI5KvZ1z.js";import{n as t}from"./example-embed.astro_astro_type_script_index_0_lang.CfQSptQQ.js";var n=t(e(),1);function r(e){let{controlled:t,default:r,name:i,state:a=`value`}=e,{current:o}=n.useRef(t!==void 0),[s,c]=n.useState(r);return[o?t:s,n.useCallback(e=>{o||c(e)},[])]}export{r as t};

@@ -1,1 +1,0 @@
-import{t as e}from"./Avatar.a_tWIkdo.js";import{pr as t}from"./chevron-down.CF_VuXnJ.js";var n=t(),r=()=>(0,n.jsx)(e,{initials:`WW`,alt:`Willow Winters`});export{r as default};

@@ -223,16 +223,16 @@ test.describe("keyboard", () => {
 			await page.keyboard.press("ArrowDown");
 			await expect(item_2_parent).toBeFocused();
 			await expect(item_2_parent).toHaveAttribute("aria-expanded", "false");
-			expect(item_2_1_leaf).not.toBeVisible();
-			expect(item_2_2_parent).not.toBeVisible();
+			await expect(item_2_1_leaf).not.toBeVisible();
+			await expect(item_2_2_parent).not.toBeVisible();
 		});
 
 		await test.step("ArrowRight on collapsed item expands it but does not move focus", async () => {
 			await page.keyboard.press("ArrowRight");
 			await expect(item_2_parent).toBeFocused();
 			await expect(item_2_parent).toHaveAttribute("aria-expanded", "true");
-			expect(item_2_1_leaf).toBeVisible();
-			expect(item_2_2_parent).toBeVisible();
+			await expect(item_2_1_leaf).toBeVisible();
+			await expect(item_2_2_parent).toBeVisible();
 		});
 
 		await test.step("ArrowRight on expanded item moves focus to first child", async () => {

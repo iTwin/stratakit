@@ -328,7 +328,7 @@ function ExpansionTest({ selectable }: VariantProps) {
 			<Tree.Item
 				label="Last Item"
 				aria-level={1}
-				aria-posinset={1}
+				aria-posinset={3}
 				aria-setsize={3}
 			/>
 		</Tree.Root>

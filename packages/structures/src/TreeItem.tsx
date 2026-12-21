@@ -255,7 +255,7 @@ const TreeItem = React.memo(
 					// leaf and internal nodes have same behavior
 					try {
 						moveToParent(treeItemStore);
-					} catch (_error) {
+					} catch {
 						console.error("Failed to move focus", event.currentTarget);
 					}
 				}
@@ -343,7 +343,9 @@ function moveToFirstChild(context: CompositeStore<TreeItemCompositeStoreItem>) {
 	const { activeItem, activeIndex, renderedItems } = getItems(context);
 	const firstChild = renderedItems.at(activeIndex + 1);
 	if (!firstChild || activeItem.level + 1 !== firstChild.level) {
-		throw new Error(`Child for expanded tree item was not found in the DOM.`);
+		let message: string;
+		DEV: message = `Child for expanded tree item was not found in the DOM.`;
+		throw new Error(message);
 	}
 
 	context?.move(firstChild.id);

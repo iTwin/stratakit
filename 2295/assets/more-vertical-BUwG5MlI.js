@@ -1,1 +1,0 @@
-import{t as e}from"./more-vertical-BTCJLAND.js";var t=`${e}#icon`;`${e}`;export{t};

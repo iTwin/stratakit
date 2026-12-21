@@ -1,0 +1,1 @@
+import{t as e}from"./placeholder.9uYwdvNp.js";var t=`${e}#icon`;`${e}`;export{t};

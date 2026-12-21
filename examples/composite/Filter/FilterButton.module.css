@@ -1,0 +1,22 @@
+/*---------------------------------------------------------------------------------------------
+ * Copyright (c) Bentley Systems, Incorporated. All rights reserved.
+ * See LICENSE.md in the project root for license terms and full copyright notice.
+ *--------------------------------------------------------------------------------------------*/
+.filterIcon {
+	display: inline-grid;
+}
+
+.icon {
+	grid-area: 1 / 1;
+	opacity: 0;
+}
+
+.visible {
+	opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.icon {
+		transition: opacity 150ms ease-out;
+	}
+}

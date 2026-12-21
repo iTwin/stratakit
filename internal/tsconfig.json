@@ -22,7 +22,7 @@
 		"forceConsistentCasingInFileNames": true,
 
 		/* Output */
-		"lib": ["DOM", "ES2022"],
+		"lib": ["DOM", "ES2023"],
 		"target": "es2022",
 		"module": "preserve",
 		"jsx": "react-jsx",

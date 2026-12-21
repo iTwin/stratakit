@@ -558,6 +558,9 @@ importers:
       "@stratakit/icons":
         specifier: workspace:*
         version: link:../packages/icons
+      "@stratakit/internal-utils":
+        specifier: workspace:*
+        version: link:../packages/internal-utils
       "@stratakit/mui":
         specifier: workspace:*
         version: link:../packages/mui

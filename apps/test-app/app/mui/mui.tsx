@@ -122,14 +122,14 @@ export default function Page() {
 				</aside>
 			)}
 
-			<Container
-				maxWidth="md"
-				render={<main />}
-				className={styles.main}
-				tabIndex={-1}
-				id={React.use(SkipLinkContext)?.id}
-			>
-				<Typography variant="headline-lg" render={<h1 />} className={styles.h1}>
+			<Container maxWidth="md" render={<main />} className={styles.main}>
+				<Typography
+					variant="headline-lg"
+					render={<h1 />}
+					className={styles.h1}
+					id={React.use(SkipLinkContext)?.id}
+					tabIndex={-1}
+				>
 					MUI components
 				</Typography>
 

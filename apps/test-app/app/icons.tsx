@@ -30,14 +30,14 @@ export const meta: MetaFunction = () => {
 
 export default function Page() {
 	return (
-		<Container
-			maxWidth="md"
-			render={<main />}
-			className={styles.main}
-			tabIndex={-1}
-			id={React.use(SkipLinkContext)?.id}
-		>
-			<Text variant="headline-md" render={<h1 />} className={styles.h1}>
+		<Container maxWidth="md" render={<main />} className={styles.main}>
+			<Text
+				variant="headline-md"
+				render={<h1 />}
+				className={styles.h1}
+				tabIndex={-1}
+				id={React.use(SkipLinkContext)?.id}
+			>
 				Icons
 			</Text>
 			<Divider />

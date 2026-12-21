@@ -62,7 +62,7 @@ export default function HomePage() {
 		<div className={styles.page}>
 			<Header />
 			<div className={styles.contentWrapper}>
-				<main className={styles.main} tabIndex={-1} id={mainContentId}>
+				<main className={styles.main} id={mainContentId}>
 					<HeroSection />
 					{debugMode && <DebugSection />}
 					{!debugMode && <GettingStartedSection />}

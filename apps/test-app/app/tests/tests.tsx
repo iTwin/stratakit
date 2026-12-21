@@ -38,11 +38,7 @@ export default function Page() {
 						<SecondaryNavigation currentPath={currentPath} />
 					) : null}
 
-					<main
-						className={styles.main}
-						tabIndex={-1}
-						id={React.use(SkipLinkContext)?.id}
-					>
+					<main className={styles.main} id={React.use(SkipLinkContext)?.id}>
 						<VisuallyHidden render={(props) => <h1 {...props} />}>
 							{title}
 						</VisuallyHidden>

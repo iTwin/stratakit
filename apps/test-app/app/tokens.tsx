@@ -61,7 +61,7 @@ const categories = {
 } as const;
 
 export const meta: MetaFunction = () => {
-	return [{ title: "StrataKit tokens" }];
+	return [{ title: "Tokens – StrataKit" }];
 };
 
 // ----------------------------------------------------------------------------

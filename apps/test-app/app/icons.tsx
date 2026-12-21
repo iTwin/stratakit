@@ -25,7 +25,7 @@ function getIconHref(icon: string) {
 }
 
 export const meta: MetaFunction = () => {
-	return [{ title: "StrataKit icons" }];
+	return [{ title: "Icons – StrataKit" }];
 };
 
 export default function Page() {

@@ -1,0 +1,53 @@
+---
+// See https://starlight.astro.build/reference/overrides/#sitetitle
+
+import { svgBrandBentleySystemsFilledLarge } from "@stratakit/icons/brand-bentley-systems";
+import { getTestAppUrl } from "./~utils.ts";
+
+const landingPageUrl = getTestAppUrl().href;
+---
+
+<a href={landingPageUrl} class="site-title sl-flex">
+	<svg viewBox="0 0 24 24" aria-hidden="true">
+		<use href={svgBrandBentleySystemsFilledLarge}></use>
+	</svg>
+	<span class="divider" aria-hidden="true"></span>
+	<span class="title" translate="no">
+		StrataKit
+	</span>
+</a>
+
+<style>
+	@layer overrides {
+		.site-title {
+			align-items: center;
+			gap: var(--stratakit-space-200);
+			color: var(--stratakit-color-text-neutral-primary);
+			text-decoration: none;
+			white-space: nowrap;
+			min-width: 0;
+		}
+
+		svg {
+			flex-shrink: 0;
+			inline-size: 1.5rem;
+			block-size: 1.5rem;
+			color: var(--stratakit-color-brand-logo-fill);
+		}
+
+		.divider {
+			align-self: stretch;
+			border-inline-end: 1px solid var(--stratakit-color-border-page-base);
+		}
+
+		.title {
+			font-size: var(--stratakit-font-size-body-lg);
+			line-height: var(--stratakit-line-height-body-lg);
+			font-weight: 400;
+
+			@media (max-width: 12.5rem) {
+				display: none;
+			}
+		}
+	}
+</style>

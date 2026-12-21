@@ -1,0 +1,1 @@
+import{t as e}from"./Link.CgugbHB3.js";import{pr as t}from"./chevron-down.DhmoOdB-.js";var n=t(),r=()=>(0,n.jsx)(e,{href:`/`,children:`Home`});export{r as default};

@@ -1,0 +1,1 @@
+import{t as e}from"./placeholder.CAP0tueE.js";var t=`${e}#icon`;`${e}`;export{t};

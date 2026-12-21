@@ -3,7 +3,7 @@
  * See LICENSE.md in the project root for license terms and full copyright notice.
  *--------------------------------------------------------------------------------------------*/
 
-.🥝MuiTooltip {
+:is(.🥝MuiTooltip, .MuiTooltip-tooltip) {
 	--✨margin: var(--stratakit-space-50);
 	--✨padding-block: var(--stratakit-space-100);
 	--✨padding-inline: var(--stratakit-space-200);

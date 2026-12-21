@@ -52,7 +52,7 @@
 }
 
 .🥝TableCell {
-	--✨cell-bg--default: var(--stratakit-color-bg-page-base);
+	--✨cell-bg--default: transparent;
 	--✨cell-bg--hover: var(--stratakit-color-bg-glow-on-surface-neutral-hover);
 	--✨cell-bg--active: var(--stratakit-color-bg-glow-on-surface-accent-pressed);
 	--✨cell-bg--active-hover: var(--stratakit-color-bg-glow-on-surface-accent-active-hover);

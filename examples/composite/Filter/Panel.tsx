@@ -8,94 +8,82 @@ import { ShortListPicker } from "./ShortListPicker.tsx";
 
 import type {
 	FilterArrayForProperties,
+	FilterValueFromProperty,
 	Properties,
 	PropertyName,
 	PropertyValuePickerProps,
-	ValueFromProperty,
 } from "./core.ts";
 
 type ValuePickerProps<
 	P extends Properties<P>,
 	Name extends PropertyName<P>,
-> = PropertyValuePickerProps<ValueFromProperty<P[Name]>> & {
-	properties: P;
-	propertyName: Name;
+> = PropertyValuePickerProps<FilterValueFromProperty<P[Name]>> & {
+	property: P[Name];
 };
 
 function ValuePicker<P extends Properties<P>, Name extends PropertyName<P>>(
 	props: ValuePickerProps<P, Name>,
 ) {
-	const { value, onChange, propertyName, properties } = props;
+	const { property } = props;
 
-	if (isCustomProperty(properties)) {
-		const Picker = properties.pickerComponent;
-		return (
-			<Picker
-				value={value}
-				onChange={onChange}
-				valueLabelComponent={properties.valueLabelComponent}
-			/>
-		);
+	if (isCustomProperty<FilterValueFromProperty<P[Name]>>(property)) {
+		const Picker = property.pickerComponent;
+		return <Picker {...props} />;
 	}
 
-	if (isShortListProperty(properties)) {
-		return (
-			<ShortListPicker
-				definition={properties}
-				value={value?.value}
-				onValueChange={(newValue) => {
-					// Nothing selected or everything selected means no filter
-					if (
-						newValue.length === properties.values.length ||
-						newValue.length === 0
-					) {
-						onChange(undefined);
-						return;
-					}
-					onChange({
-						id: crypto.randomUUID(),
-						property: propertyName,
-						value: newValue,
-					});
-				}}
-			/>
-		);
+	if (isShortListProperty<FilterValueFromProperty<P[Name]>>(property)) {
+		return <ShortListPicker {...props} property={property} />;
 	}
 }
 
 export function FilterPanel<P extends Properties<P>>(props: {
-	definitions: Properties<P>;
+	properties: Properties<P>;
 	filters: FilterArrayForProperties<P>;
 	onFiltersChange: (filters: FilterArrayForProperties<P>) => void;
 }) {
-	const { definitions, filters, onFiltersChange } = props;
+	const { properties, filters, onFiltersChange } = props;
+	const propertyNames = Object.keys(properties) as Array<keyof P & string>;
 	return (
 		<div>
-			{Object.entries(definitions).map(([name, definition]) => {
-				const appliedFilterIntex = filters.findIndex(
+			{propertyNames.map((name) => {
+				const property = properties[name];
+				const appliedFilterIndex = filters.findIndex(
 					(filter) => filter.property === name,
 				);
 				const appliedFilter =
-					appliedFilterIntex === -1 ? undefined : filters[appliedFilterIntex];
+					appliedFilterIndex === -1 ? undefined : filters[appliedFilterIndex];
 				return (
 					<div key={name}>
 						<Typography>{name}</Typography>
 						<ValuePicker
-							propertyName={name}
-							properties={definition}
-							value={appliedFilter}
-							onChange={(newValue) => {
+							property={property}
+							value={appliedFilter?.value}
+							onValueChange={(newValue) => {
 								if (!newValue) {
-									onFiltersChange(filters.toSpliced(appliedFilterIntex, 1));
+									onFiltersChange(filters.toSpliced(appliedFilterIndex, 1));
 									return;
 								}
 
-								const newFilters = filters.toSpliced(
-									appliedFilterIntex,
-									1,
-									newValue,
-								);
-								onFiltersChange(newFilters);
+								if (appliedFilter) {
+									const updateFilter = {
+										...appliedFilter,
+										value: newValue,
+									};
+									const newFilters = filters.toSpliced(
+										appliedFilterIndex,
+										1,
+										updateFilter,
+									);
+									onFiltersChange(newFilters);
+									return;
+								}
+
+								const newFilter = {
+									id: crypto.randomUUID(),
+									property: name,
+									value: newValue,
+								};
+								onFiltersChange([...filters, newFilter]);
 							}}
 						/>
 					</div>

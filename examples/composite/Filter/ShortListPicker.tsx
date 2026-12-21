@@ -4,18 +4,67 @@
  *--------------------------------------------------------------------------------------------*/
 import Checkbox from "@mui/material/Checkbox";
 import FormControlLabel from "@mui/material/FormControlLabel";
+import Radio from "@mui/material/Radio";
+import RadioGroup from "@mui/material/RadioGroup";
 import Stack from "@mui/material/Stack";
 import { defaultKeyFunction } from "./core.ts";
 import { DefaultValueLabel } from "./DefaultValueLabel.tsx";
 
-import type { ShortListProperty } from "./core.ts";
+import type { PropertyValuePickerProps, ShortListProperty } from "./core.ts";
 
-export function ShortListPicker<T>(props: {
-	definition: ShortListProperty<T>;
-	value: T[];
-	onValueChange: (value: T[]) => void;
-}) {
-	const { value: currentValues, onValueChange, definition } = props;
+type ShortListMultipleProps<T> = PropertyValuePickerProps<T[]> & {
+	property: ShortListProperty<T> & { multiple: true };
+};
+type ShortListSingleProps<T> = PropertyValuePickerProps<T> & {
+	property: ShortListProperty<T>;
+};
+
+function isMultiplePicker<T>(
+	props: ShortListMultipleProps<T> | ShortListSingleProps<T>,
+): props is ShortListMultipleProps<T> {
+	return props.property.multiple === true;
+}
+
+export function ShortListPicker<T>(
+	props: ShortListMultipleProps<T> | ShortListSingleProps<T>,
+) {
+	return isMultiplePicker(props) ? (
+		<ShortListMultiplePicker {...props} />
+	) : (
+		<ShortListSinglePicker {...props} />
+	);
+}
+
+export function ShortListSinglePicker<T>(props: ShortListSingleProps<T>) {
+	const { value, onValueChange, property: definition } = props;
+	const allValues = definition.values;
+	const ValueLable = definition.valueLabelComponent ?? DefaultValueLabel;
+	const keyFor = definition.getKeyFunction ?? defaultKeyFunction;
+	return (
+		<RadioGroup
+			value={typeof value !== "undefined" ? keyFor(value) : undefined}
+			onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
+				const newKey = event.target.value;
+				const match = allValues.find((v) => keyFor(v) === newKey);
+				onValueChange(match);
+			}}
+		>
+			{allValues.map((value) => {
+				const key = keyFor(value);
+				return (
+					<FormControlLabel
+						key={key}
+						control={<Radio />}
+						label={<ValueLable value={value} />}
+					/>
+				);
+			})}
+		</RadioGroup>
+	);
+}
+
+export function ShortListMultiplePicker<T>(props: ShortListMultipleProps<T>) {
+	const { value: currentValues, onValueChange, property: definition } = props;
 	const allValues = definition.values;
 	const ValueLable = definition.valueLabelComponent ?? DefaultValueLabel;
 	const keyFor = definition.getKeyFunction ?? defaultKeyFunction;
@@ -36,7 +85,11 @@ export function ShortListPicker<T>(props: {
 											currentValues ? [...currentValues, value] : [value],
 										);
 									} else {
-										onValueChange(currentValues.filter((v) => v !== value));
+										onValueChange(
+											currentValues
+												? currentValues.filter((v) => v !== value)
+												: [value],
+										);
 									}
 								}}
 								checked={activeKeys.has(key)}

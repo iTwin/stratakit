@@ -1,1 +1,0 @@
-import{t as e}from"./Text.CMSD8wyl.js";import{pr as t}from"./chevron-down.COTip1sM.js";var n=t(),r=()=>(0,n.jsx)(e,{variant:`body-sm`,children:`Basic text`});export{r as default};

@@ -1,1 +1,0 @@
-import{t as e}from"./Typography.CTw2K-4c.js";import{pr as t}from"./chevron-down.COTip1sM.js";var n=t(),r=()=>(0,n.jsx)(e,{children:`Basic text`});export{r as default};

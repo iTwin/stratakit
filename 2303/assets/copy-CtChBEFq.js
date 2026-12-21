@@ -1,0 +1,1 @@
+import{t as e}from"./copy-DiA224Nj.js";`${e}`;var t=`${e}#icon-large`;export{t};

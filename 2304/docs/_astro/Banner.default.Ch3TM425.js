@@ -1,0 +1,1 @@
+import{t as e}from"./Banner.CATnmWES.js";import{hr as t}from"./_utils.CmLAfeVc.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Update complete`,message:`Your settings have been saved successfully.`});export{r as default};

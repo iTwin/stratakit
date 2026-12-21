@@ -113,6 +113,11 @@ starlight-toc :any-link {
 	}
 }
 
+header.header {
+	--sl-nav-pad-x: var(--stratakit-space-500);
+	border-block-end-color: var(--stratakit-color-border-page-base);
+}
+
 header > .header {
 	gap: var(--stratakit-space-200);
 
@@ -123,6 +128,10 @@ header > .header {
 			flex: 1;
 		}
 	}
+}
+
+header .title-wrapper {
+	padding: 1px; /* align with test-app logo */
 }
 
 site-search button[data-open-modal] {

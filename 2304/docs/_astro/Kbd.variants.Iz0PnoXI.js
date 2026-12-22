@@ -1,1 +1,0 @@
-import{t as e}from"./Kbd.BIjlGJ2-.js";import{hr as t}from"./_utils.CmLAfeVc.js";var n=t(),r=()=>(0,n.jsxs)(`div`,{style:{display:`flex`,gap:8},children:[(0,n.jsx)(e,{variant:`solid`,children:`Solid`}),(0,n.jsx)(e,{variant:`muted`,children:`Muted`}),(0,n.jsx)(e,{variant:`ghost`,children:`Ghost`})]});export{r as default};

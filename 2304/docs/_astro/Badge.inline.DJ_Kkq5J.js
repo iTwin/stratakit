@@ -1,1 +1,0 @@
-import{t as e}from"./Badge.wyz-2x5s.js";import{hr as t}from"./_utils.CmLAfeVc.js";var n=t(),r=()=>(0,n.jsx)(e,{badgeContent:`Pending`,variant:`inline`});export{r as default};

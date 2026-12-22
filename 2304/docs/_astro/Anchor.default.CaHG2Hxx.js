@@ -1,1 +1,0 @@
-import{i as e}from"./Anchor.CP9J3chl.js";import{hr as t}from"./_utils.CmLAfeVc.js";var n=t(),r=()=>(0,n.jsx)(e,{href:`/getting-started`,children:`Getting started`});export{r as default};

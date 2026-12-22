@@ -14,15 +14,17 @@
 	box-shadow: 0px 0px 0px 1px var(--_MuiBadge-border-color) inset;
 	border-radius: var(--stratakit-radius-round);
 	color: var(--_MuiBadge-color);
+	font-variant-numeric: tabular-nums;
 
 	&:where(.MuiBadge-inline) {
-		--_MuiBadge-padding-inline: var(--stratakit-space-300);
+		--_MuiBadge-padding-inline: var(--stratakit-space-150);
 		--_MuiBadge-block-size: 1.5rem;
 
 		block-size: var(--_MuiBadge-block-size);
 		column-gap: var(--stratakit-space-100);
 		padding-inline-start: var(--_MuiBadge-padding-inline);
 		padding-inline-end: var(--_MuiBadge-padding-inline);
+		min-inline-size: var(--_MuiBadge-block-size);
 		position: static;
 		transform: none;
 	}
@@ -31,7 +33,6 @@
 		font-size: var(--stratakit-font-size-body-sm);
 		line-height: var(--stratakit-line-height-body-sm);
 		--_MuiBadge-block-size: 1.25rem;
-		--_MuiBadge-padding-inline: var(--stratakit-space-200);
 	}
 
 	/* #region Type: strong */

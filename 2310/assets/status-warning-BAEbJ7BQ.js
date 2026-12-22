@@ -1,0 +1,1 @@
+import{t as e}from"./status-warning-hgM_WaGj.js";var t=`${e}#icon`;`${e}`;export{t};

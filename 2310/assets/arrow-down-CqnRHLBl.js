@@ -1,0 +1,1 @@
+import{t as e}from"./arrow-down-By7KafSL.js";var t=`${e}#icon`;`${e}`;export{t};

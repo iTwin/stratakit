@@ -1,0 +1,1 @@
+import{t as e}from"./TextField.BPESl2W_.js";import{hr as t}from"./_utils.HyPAnGqZ.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Name`});export{r as default};

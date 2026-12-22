@@ -1,0 +1,1 @@
+import{t as e}from"./Button.DBWK_gDr.js";import{t}from"./add.BnJsLibC.js";import{Et as n,hr as r}from"./_utils.HyPAnGqZ.js";var i=r(),a=()=>(0,i.jsx)(e,{endIcon:(0,i.jsx)(n,{href:t}),children:`Create new`});export{a as default};

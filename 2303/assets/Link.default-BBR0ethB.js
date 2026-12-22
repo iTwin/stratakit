@@ -1,1 +1,0 @@
-import{t as e}from"./Link-vQQmhYCP.js";import{t}from"./jsx-runtime-B5D6rtQP.js";var n=t(),r=()=>(0,n.jsx)(e,{href:`/`,children:`Home`});export{r as default};

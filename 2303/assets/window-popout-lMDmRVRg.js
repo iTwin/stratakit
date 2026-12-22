@@ -1,1 +1,0 @@
-import{t as e}from"./window-popout-C70N-P7K.js";var t=`${e}#icon`;`${e}`;export{t};

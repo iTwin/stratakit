@@ -1,1 +1,0 @@
-import{t as e}from"./chat-CoAYPwlb.js";var t=`${e}#icon`;`${e}`;export{t};

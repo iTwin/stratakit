@@ -7,12 +7,7 @@
 	flex-wrap: wrap;
 	gap: var(--stratakit-space-400);
 	container-type: inline-size;
-}
-
-.secondaryNavHeader {
-	min-block-size: 2.5rem;
-	display: flex;
-	align-items: center;
+	background-color: var(--stratakit-color-bg-page-base);
 }
 
 .main {
@@ -21,7 +16,6 @@
 	min-inline-size: 50%; /* never less than half the screen */
 }
 
-.h2,
 .h3 {
 	padding-inline-start: var(--stratakit-space-200);
 	font-weight: 500;
@@ -35,14 +29,14 @@
 	align-self: flex-start;
 	min-inline-size: min(100vi, 256px);
 	max-inline-size: 100%;
-	padding: var(--stratakit-space-200);
+	padding-inline: var(--stratakit-space-200);
+	padding-block: var(--stratakit-space-300);
 
 	overflow: auto;
 	overflow-inline: clip;
 	scrollbar-gutter: stable;
 
 	background-color: var(--stratakit-color-bg-page-depth);
-	border-block-start: 1px solid var(--stratakit-color-border-neutral-muted);
 
 	display: flex;
 	flex-direction: column;
@@ -51,11 +45,12 @@
 
 	@container (inline-size >= 542px) {
 		order: 0;
-		block-size: 100dvb; /* TODO: move this to page and update visual test selectors. */
+		/* TODO: move this to page and update visual test selectors. */
+		block-size: calc(100dvb - var(--_Header-block-size, 0px));
 		border-inline-end: 1px solid var(--stratakit-color-border-neutral-muted);
 
 		position: sticky;
-		inset-block-start: -1px; /* hide the border off screen */
+		inset-block-start: var(--_Header-block-size, 0px);
 		inset-inline-start: 0;
 	}
 }

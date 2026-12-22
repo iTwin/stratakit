@@ -1,1 +1,0 @@
-import{t as e}from"./error-DW41oCIv.js";var t=`${e}#icon`;`${e}`;export{t};

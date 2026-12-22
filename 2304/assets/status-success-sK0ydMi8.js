@@ -1,1 +1,0 @@
-import{t as e}from"./status-success-CaxttmZ0.js";var t=`${e}#icon`;`${e}`;export{t};

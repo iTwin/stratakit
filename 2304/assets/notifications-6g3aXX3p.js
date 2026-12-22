@@ -1,1 +1,0 @@
-import{t as e}from"./notifications-B4AR2XQh.js";var t=`${e}#icon`,n=`${e}#icon-large`;export{n,t};

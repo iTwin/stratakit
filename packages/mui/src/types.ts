@@ -1291,6 +1291,8 @@ declare module "@mui/material/Tab" {
 		 * @default 'start'
 		 */
 		iconPosition?: TabProps["iconPosition"];
+
+		actions?: React.ReactNode[];
 	}
 }
 

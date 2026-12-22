@@ -306,6 +306,27 @@ test.describe("keyboard", () => {
 		await expect(toolbar1_1Actions.last()).toBeFocused();
 	});
 
+	test("visible actions focus", async ({ page }) => {
+		await page.goto("/tests/tree?visible=true");
+
+		const item1_1 = page.getByRole("treeitem", { name: "Item 1.1" });
+		const item1_2 = page.getByRole("treeitem", { name: "Item 1.2" });
+		await expect(item1_1.getByRole("button").first()).toBeVisible();
+		await expect(item1_2.getByRole("button").first()).toBeVisible();
+
+		await page.keyboard.press("Tab");
+		await page.keyboard.press("ArrowDown");
+		await expect(item1_1).toBeFocused();
+
+		// Tab: focus the actions within the active item
+		await page.keyboard.press("Tab");
+		await expect(item1_1.getByRole("button").first()).toBeFocused();
+
+		// Tab: skips past the visible actions of the next item
+		await page.keyboard.press("Tab");
+		await expect(item1_2.getByRole("button").first()).not.toBeFocused();
+	});
+
 	test("action tooltip", async ({ page }) => {
 		await page.goto("/tests/tree?actions");
 

@@ -3,6 +3,7 @@
  * See LICENSE.md in the project root for license terms and full copyright notice.
  *--------------------------------------------------------------------------------------------*/
 import Stack from "@mui/material/Stack";
+import TabsActions from "examples/mui/Tabs.actions.tsx";
 import TabsColors from "examples/mui/Tabs.colors.tsx";
 import TabsDefault from "examples/mui/Tabs.default.tsx";
 import TabsIcon from "examples/mui/Tabs.icon.tsx";
@@ -33,6 +34,7 @@ export default function TabsExamples({
 				<TabsIcon />
 				<TabsIconOnly />
 				<TabsScrollable />
+				<TabsActions />
 			</Stack>
 		</DefaultPropsProvider>
 	);

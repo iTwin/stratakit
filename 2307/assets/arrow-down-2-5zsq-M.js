@@ -1,0 +1,1 @@
+import{t as e}from"./arrow-down-BTYSVG0Y.js";var t=`${e}#icon`;`${e}`;export{t};

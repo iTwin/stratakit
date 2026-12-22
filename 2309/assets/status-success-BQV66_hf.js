@@ -1,0 +1,1 @@
+import{t as e}from"./status-success-Dnz0-eBt.js";var t=`${e}#icon`;`${e}`;export{t};

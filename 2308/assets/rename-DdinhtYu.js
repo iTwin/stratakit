@@ -1,0 +1,1 @@
+import{t as e}from"./rename-BW5-6MuE.js";var t=`${e}#icon`;`${e}`;export{t};

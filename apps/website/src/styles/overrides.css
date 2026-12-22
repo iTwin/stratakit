@@ -25,6 +25,7 @@
 	--sl-shadow-lg: var(--stratakit-shadow-surface-md);
 
 	--sl-main-pad: var(--stratakit-space-400);
+	--sl-nav-height: 3.5rem;
 
 	--sl-font: var(--stratakit-font-family-sans, "InterVariable");
 	--sl-font-mono: var(--stratakit-font-family-mono, "IBM Plex Mono Var");
@@ -112,6 +113,11 @@ starlight-toc :any-link {
 	}
 }
 
+header.header {
+	--sl-nav-pad-x: var(--stratakit-space-500);
+	border-block-end-color: var(--stratakit-color-border-page-base);
+}
+
 header > .header {
 	gap: var(--stratakit-space-200);
 
@@ -124,16 +130,13 @@ header > .header {
 	}
 }
 
-.site-title {
-	gap: var(--stratakit-space-200);
-	line-height: 1;
-}
-
-.site-title img {
-	height: 2rem;
+header .title-wrapper {
+	padding: 1px; /* align with test-app logo */
 }
 
 site-search button[data-open-modal] {
+	flex-shrink: 0;
+
 	@media (min-width: 50rem) {
 		background-color: var(--stratakit-color-bg-page-base);
 	}
@@ -265,7 +268,7 @@ aside.starlight-aside {
 	}
 }
 
-starlight-menu-button button {
+.sl-menu-button {
 	justify-content: center;
 	align-items: center;
 }

@@ -108,7 +108,7 @@ interface TreeItemProps extends Omit<BaseProps, "content" | "children"> {
 	/**
 	 * The primary label that identifies the tree item and is displayed inside it.
 	 */
-	label: Exclude<React.ReactNode, null | undefined>;
+	label: NonNullable<React.ReactNode>;
 	/** Secondary line of text to display additional information about the tree item. */
 	description?: React.ReactNode;
 	/**

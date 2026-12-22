@@ -1,1 +1,0 @@
-var e=`/2307/docs/_astro/error.DlVzCGS_.svg`,t=`${e}#icon`;`${e}`;export{t};

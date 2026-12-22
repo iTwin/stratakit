@@ -1,1 +1,0 @@
-import{t as e}from"./rename-CveTmFTu.js";var t=`${e}#icon`;`${e}`;export{t};

@@ -1,0 +1,1 @@
+import{t as e}from"./TextField.BeNnTWKT.js";import{hr as t}from"./_utils.arUrn5j_.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Description`,multiline:!0});export{r as default};

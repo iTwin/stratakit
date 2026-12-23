@@ -1,0 +1,1 @@
+import{t as e}from"./Badge.ClwsEOdN.js";import{t}from"./status-warning.DGhnaaGT.js";import{hr as n}from"./_utils.uSB7BZjz.js";var r=n(),i=()=>(0,r.jsx)(e,{label:`Unstable`,tone:`critical`,icon:t});export{i as default};

@@ -1,0 +1,1 @@
+import{t as e}from"./InputAdornment.CBH90Z9d.js";import{t}from"./TextField.GRqC3kjY.js";import{Et as n,hr as r}from"./_utils.uSB7BZjz.js";var i=`/2311/docs/_astro/email-at.BYClD7Uv.svg`,a=`${i}#icon`;`${i}`;var o=r(),s=()=>(0,o.jsx)(t,{label:`Username`,slotProps:{input:{startAdornment:(0,o.jsx)(e,{position:`start`,children:(0,o.jsx)(n,{href:a})})}}});export{s as default};

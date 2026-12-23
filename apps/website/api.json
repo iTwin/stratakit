@@ -2097,6 +2097,7 @@
 						],
 						"baseElement": "div",
 						"jsdoc": "A navigation list displays a collection of navigation links, one of which can be \"active\".\n\nBasic example:\n```tsx\n<NavigationList.Root\n  items={[\n    <NavigationList.Anchor key={1} href=\"/page1\" label=\"Item 1\" />,\n    <NavigationList.Anchor key={2} href=\"/page2\" label=\"Item 2\" active />,\n  ]}\n/>\n```\n\nExample with subgroups:\n```tsx\n<NavigationList.Root\n  items={[\n    <NavigationList.Anchor key={1} href=\"/page1\" label=\"Item 1\" />,\n    <NavigationList.Anchor key={2} href=\"/page2\" label=\"Item 2\" />,\n    <NavigationList.Subgroup\n      key={3}\n      label=\"Subgroup\"\n      items={[\n        <NavigationList.Anchor key={1} href=\"/page3-1\" label=\"Item 3.1\" />,\n        <NavigationList.Anchor key={2} href=\"/page3-2\" label=\"Item 3.2\" />,\n      ]}\n    />,\n  ]}\n/>\n```",
+						"deprecated": true,
 						"barrelName": "unstable_NavigationList.Root"
 					},
 					{
@@ -2129,6 +2130,7 @@
 						],
 						"baseElement": "a",
 						"jsdoc": "An individual anchor within the navigation list. This should perform a navigation\nto a different view, page or section. (Make sure to use proper routing/navigation)\n\nShould be used as an element within the `items` array of `NavigationList.Root`.\n\nExample:\n```tsx\n<NavigationList.Anchor href=\"/profile\"> label=\"Profile\" />\n```",
+						"deprecated": true,
 						"barrelName": "unstable_NavigationList.Anchor"
 					},
 					{
@@ -2162,6 +2164,7 @@
 						],
 						"baseElement": "div",
 						"jsdoc": "A subgroup within the navigation list, used to group related navigation items.\n\nShould be used as an element within the `items` array of `NavigationList.Root`.\n\nExample:\n```tsx\n<NavigationList.Subgroup label=\"Management\" items={[ … ]} />\n```",
+						"deprecated": true,
 						"barrelName": "unstable_NavigationList.Subgroup"
 					}
 				],
@@ -2208,7 +2211,7 @@
 						],
 						"baseElement": "nav",
 						"jsdoc": "The `NavigationRail` presents top-level navigation items in a vertical orientation.\n\nExample:\n```tsx\n<NavigationRail.Root>\n  <NavigationRail.Header>\n    <IconButton label=\"Home\" render={<a href=\"/\" />}>\n      <Icon href={svgBrandBentleySystemsFilled} />\n    </IconButton>\n    <NavigationRail.ToggleButton />\n  </NavigationRail.Header>\n\n  <NavigationRail.Content>\n    <NavigationRail.List\n      items={[\n        <NavigationRail.Link key=\"dashboard\" label=\"Dashboard\" icon={svgDashboardLarge} href=\"/dashboard\" />,\n        <NavigationRail.Link key=\"projects\" label=\"Projects\" icon={svgProjectLarge} href=\"/projects\" />,\n        <NavigationRail.Link key=\"reports\" label=\"Reports\" icon={svgReportLarge} href=\"/reports\" />,\n      ]}\n    />\n  </NavigationRail.Content>\n\n  <NavigationRail.Footer>\n    <NavigationRail.List\n      items={[\n        <NavigationRail.Button key=\"help\" label=\"Help\" icon={svgHelpLarge} onClick={…} />,\n        <NavigationRail.Button key=\"settings\" label=\"Settings\" icon={svgSettingsLarge} onClick={…} />,\n        <NavigationRail.Button key=\"profile\" label=\"Profile\" icon={svgUserLarge} onClick={…} />,\n      ]}\n    />\n  </NavigationRail.Footer>\n</NavigationRail.Root>\n```",
-						"barrelName": "unstable_NavigationRail.Root"
+						"barrelName": "NavigationRail.Root"
 					},
 					{
 						"name": "Header",
@@ -2216,7 +2219,7 @@
 						"props": [],
 						"baseElement": "nav",
 						"jsdoc": "`NavigationRail.Header` represents the header (i.e. top) section of the `NavigationRail` and is\nvisually aligned with the page header next to it.\n\nCan contain a logo and a `NavigationRail.ToggleButton` to collapse/expand the `NavigationRail`.\n\n**Note**: This component is expected to hug the top edge of the page.",
-						"barrelName": "unstable_NavigationRail.Header"
+						"barrelName": "NavigationRail.Header"
 					},
 					{
 						"name": "ToggleButton",
@@ -2236,7 +2239,7 @@
 						],
 						"baseElement": "button",
 						"jsdoc": "`NavigationRail.ToggleButton` toggles the expanded/collapsed state of the `NavigationRail`.\nIt is typically placed inside `NavigationRail.Header`, next to the logo.\n\nWhen this button is clicked, it toggles the internal expanded state of the `NavigationRail`,\nand also calls the `onExpandedChange` callback prop if provided, to allow syncing with external state.",
-						"barrelName": "unstable_NavigationRail.ToggleButton"
+						"barrelName": "NavigationRail.ToggleButton"
 					},
 					{
 						"name": "Content",
@@ -2244,7 +2247,7 @@
 						"props": [],
 						"baseElement": "div",
 						"jsdoc": "`NavigationRail.Content` wraps the main content of the `NavigationRail`, including\nthe primary navigation list.\n\nExample:\n```tsx\n<NavigationRail.Content>\n  <NavigationRail.List items={[…]} />\n</NavigationRail.Content>\n```",
-						"barrelName": "unstable_NavigationRail.Content"
+						"barrelName": "NavigationRail.Content"
 					},
 					{
 						"name": "List",
@@ -2270,7 +2273,7 @@
 						],
 						"baseElement": "div",
 						"jsdoc": "The `NavigationRail.List` represents a list of top-level navigation items.\n\nIt should be used within `NavigationRail.Content` or `NavigationRail.Footer`.\n\nPass the navigation items (`NavigationRail.Link` or `NavigationRail.Button`) to the `items` prop.\nEach item will be automatically wrapped in a `NavigationRail.ListItem`.\n\nExample (with `NavigationRail.Link`):\n```tsx\n<NavigationRail.List\n  items={[\n    <NavigationRail.Link key=\"home\" label=\"Home\" icon={svgHomeLarge} href=\"/\" />,\n    <NavigationRail.Link key=\"projects\" label=\"Projects\" icon={svgProjectLarge} href=\"/projects\" />,\n  ]}\n/>\n```\n\nExample (with `NavigationRail.Button`):\n```tsx\n<NavigationRail.List\n  items={[\n    <NavigationRail.Button key=\"help\" label=\"Help\" icon={svgHelpLarge} onClick={…} />,\n    <NavigationRail.Button key=\"settings\" label=\"Settings\" icon={svgSettingsLarge} onClick={…} />,\n  ]}\n/>\n```\n\nAlternatively, use `children` instead of the `items` prop.\nWhen using `children`, each item must be manually wrapped in a `NavigationRail.ListItem`.\n\nExample (with `children`):\n```tsx\n<NavigationRail.List>\n  <NavigationRail.ListItem>\n    <NavigationRail.Link label=\"Home\" icon={svgHomeLarge} href=\"/\" />\n  </NavigationRail.ListItem>\n  <NavigationRail.ListItem>\n    <NavigationRail.Link label=\"Projects\" icon={svgProjectLarge} href=\"/projects\" />\n  </NavigationRail.ListItem>\n</NavigationRail.List>\n```\n\nMultiple `NavigationRail.List` elements can be used together and be separated by a [`Divider`](https://stratakit.bentley.com/docs/components/divider/).",
-						"barrelName": "unstable_NavigationRail.List"
+						"barrelName": "NavigationRail.List"
 					},
 					{
 						"name": "ListItem",
@@ -2278,7 +2281,7 @@
 						"props": [],
 						"baseElement": "div",
 						"jsdoc": "The `NavigationRail.ListItem` represents a single navigation list item, which should contain\neither a `NavigationRail.Link` or a `NavigationRail.Button`.\n\nThis component only needs to be used when passing `children` to `NavigationRail.List`.\nWhen using the `items` prop, each item is automatically wrapped in a `NavigationRail.ListItem`.\n\nExample:\n```tsx\n<NavigationRail.List>\n  <NavigationRail.ListItem>\n    <NavigationRail.Link label=\"Home\" icon={svgHomeLarge} href=\"/\" />\n  </NavigationRail.ListItem>\n  <NavigationRail.ListItem>\n    <NavigationRail.Button label=\"Settings\" icon={svgSettingsLarge} onClick={…} />\n  </NavigationRail.ListItem>\n</NavigationRail.List>\n```\n\n**Note:** This is a non-interactive wrapper element and should not directly handle user interactions.",
-						"barrelName": "unstable_NavigationRail.ListItem"
+						"barrelName": "NavigationRail.ListItem"
 					},
 					{
 						"name": "Link",
@@ -2311,7 +2314,7 @@
 						],
 						"baseElement": "a",
 						"jsdoc": "`NavigationRail.Link` is used for top-level navigation items that link to major pages.\n\n- Should be passed to the `items` prop of `NavigationRail.List` (or as a child of `NavigationRail.ListItem`).\n- Must have a short `label` and a recognizable `icon`. The `label` will be shown as a tooltip when collapsed.\n\nExample:\n```tsx\n<NavigationRail.List\n  items={[\n    <NavigationRail.Link key=\"home\" label=\"Home\" icon={svgHomeLarge} href=\"/\" />,\n  ]}\n/>\n```",
-						"barrelName": "unstable_NavigationRail.Link"
+						"barrelName": "NavigationRail.Link"
 					},
 					{
 						"name": "Anchor",
@@ -2319,7 +2322,7 @@
 						"props": [],
 						"jsdoc": "Alias for `NavigationRailLink`.",
 						"deprecated": true,
-						"barrelName": "unstable_NavigationRail.Anchor"
+						"barrelName": "NavigationRail.Anchor"
 					},
 					{
 						"name": "Button",
@@ -2346,7 +2349,7 @@
 						],
 						"baseElement": "button",
 						"jsdoc": "`NavigationRail.Button` is used for actions that do not navigate to a new page, but rather perform\nan in-page action, such as opening a dialog or menu.\n\n- Should be passed to the `items` prop of `NavigationRail.List` (or as a child of `NavigationRail.ListItem`).\n- Must have a short `label` and a recognizable `icon`. The `label` will be shown as a tooltip when collapsed.\n\nExample:\n```tsx\n<NavigationRail.List\n  items={[\n    <NavigationRail.Button key=\"notifications\" label=\"Notifications\" icon={svgNotificationsLarge} onClick={showNotificationsDialog} />,\n  ]}\n/>\n```",
-						"barrelName": "unstable_NavigationRail.Button"
+						"barrelName": "NavigationRail.Button"
 					},
 					{
 						"name": "Footer",
@@ -2354,10 +2357,10 @@
 						"props": [],
 						"baseElement": "footer",
 						"jsdoc": "`NavigationRail.Footer` is typically used for grouping secondary actions list near the bottom\nof the `NavigationRail`, away from the main navigation items.\n\nExample:\n```tsx\n<NavigationRail.Footer>\n  <NavigationRail.List items={[…]} />\n</NavigationRail.Footer>\n```",
-						"barrelName": "unstable_NavigationRail.Footer"
+						"barrelName": "NavigationRail.Footer"
 					}
 				],
-				"exportName": "unstable_NavigationRail"
+				"exportName": "NavigationRail"
 			},
 			{
 				"name": "Popover",

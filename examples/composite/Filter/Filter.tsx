@@ -17,7 +17,7 @@ import {
 import { DefaultValueLabel } from "./DefaultValueLabel.tsx";
 import { FilterBar } from "./FilterBar.tsx";
 import { FilterButton } from "./FilterButton.tsx";
-import { FilterPanel } from "./Panel.tsx";
+import { FilterPanel } from "./FilterPanel.tsx";
 
 function DefaultMultipleValueList<T>(props: {
 	values: T[];

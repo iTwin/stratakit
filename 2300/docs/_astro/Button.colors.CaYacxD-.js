@@ -1,0 +1,1 @@
+import{t as e}from"./Button.1j3FQWuC.js";import{t}from"./Stack.BEjy17md.js";import{gr as n}from"./_utils.CzXNZ1xZ.js";var r=n(),i=()=>(0,r.jsxs)(t,{spacing:2,direction:`row`,sx:{flexWrap:`wrap`},children:[(0,r.jsx)(e,{color:`primary`,children:`Primary`}),(0,r.jsx)(e,{color:`secondary`,children:`Secondary`}),(0,r.jsx)(e,{color:`error`,children:`Error`})]});export{i as default};

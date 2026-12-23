@@ -1,0 +1,1 @@
+import{t as e}from"./Chip.sAUGi2Ms.js";import{gr as t}from"./_utils.CEl2x_qP.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Outlined Chip`,variant:`outlined`});export{r as default};

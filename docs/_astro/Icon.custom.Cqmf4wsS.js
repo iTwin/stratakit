@@ -1,0 +1,1 @@
+import{Et as e,gr as t}from"./_utils.CEl2x_qP.js";var n=`/docs/_astro/Icon.custom.QzTIDwip.svg`,r=t(),i=()=>(0,r.jsx)(e,{href:`${n}#icon`,alt:`Filled Circle`});export{i as default};

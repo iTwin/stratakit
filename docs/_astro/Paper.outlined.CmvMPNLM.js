@@ -1,0 +1,1 @@
+import{t as e}from"./Paper.DjnkIcck.js";import{gr as t}from"./_utils.CEl2x_qP.js";var n={paper:`_paper_1m011_5`},r=t(),i=()=>(0,r.jsx)(e,{className:n.paper,variant:`outlined`});export{i as default};

@@ -1,0 +1,1 @@
+import{t as e}from"./Divider.C51i5tsk.js";import{gr as t}from"./_utils.CEl2x_qP.js";var n={divider:`_divider_etlms_6`},r=t(),i=()=>(0,r.jsx)(e,{className:n.divider,orientation:`vertical`});export{i as default};

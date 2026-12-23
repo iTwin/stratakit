@@ -1,0 +1,1 @@
+import{Q as e,Z as t}from"./_utils.CEl2x_qP.js";function n(t){return e(`MuiMenu`,t)}var r=t(`MuiMenu`,[`root`,`paper`,`list`]);export{r as n,n as t};

@@ -42,7 +42,7 @@ export function PlatformBar({ destinations, ...rest }: PlatformBarProps) {
 					render={<Link to="/" />}
 					nativeButton={false}
 					className={styles.logoLink}
-					edge="start"
+					edge="both"
 				>
 					<Icon size="large" render={<BentleyLogo />} className={styles.logo} />
 				</IconButton>
@@ -170,7 +170,6 @@ function HelpButton() {
 				onClose={close}
 				anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
 				transformOrigin={{ vertical: "bottom", horizontal: "left" }}
-				slotProps={{ list: { render: <div /> } }} // TODO: remove
 			>
 				<MenuItem
 					render={<a href="https://example.com/help" target="_blank" />}

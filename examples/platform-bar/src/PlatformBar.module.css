@@ -1,7 +1,3 @@
-.logoLink {
-	margin-inline: -4px; /* TODO: remove */
-}
-
 .logo {
 	filter: var(--stratakit-shadow-brand-logo-base);
 }

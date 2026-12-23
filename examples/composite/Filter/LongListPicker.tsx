@@ -6,6 +6,7 @@ import * as React from "react";
 import Autocomplete from "@mui/material/Autocomplete";
 import CircularProgress from "@mui/material/CircularProgress";
 import TextField from "@mui/material/TextField";
+import { visuallyHidden } from "@mui/utils";
 import { defaultKeyFunction } from "./core.ts";
 import { DefaultValueLabel } from "./DefaultValueLabel.tsx";
 
@@ -100,6 +101,9 @@ export function LongListSinglePicker<T>(props: LongListSingleProps<T>) {
 					error={error}
 					slotProps={{
 						...params.slotProps,
+						inputLabel: {
+							style: visuallyHidden,
+						},
 						input: {
 							...params.slotProps.input,
 							endAdornment: (

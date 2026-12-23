@@ -3,10 +3,11 @@
  * See LICENSE.md in the project root for license terms and full copyright notice.
  *--------------------------------------------------------------------------------------------*/
 import Checkbox from "@mui/material/Checkbox";
+import FormControl from "@mui/material/FormControl";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Radio from "@mui/material/Radio";
 import RadioGroup from "@mui/material/RadioGroup";
-import Stack from "@mui/material/Stack";
+import { visuallyHidden } from "@mui/utils";
 import { defaultKeyFunction } from "./core.ts";
 import { DefaultValueLabel } from "./DefaultValueLabel.tsx";
 
@@ -64,13 +65,14 @@ export function ShortListSinglePicker<T>(props: ShortListSingleProps<T>) {
 }
 
 export function ShortListMultiplePicker<T>(props: ShortListMultipleProps<T>) {
-	const { value: currentValues, onValueChange, property: definition } = props;
-	const allValues = definition.values;
-	const ValueLable = definition.valueLabelComponent ?? DefaultValueLabel;
-	const keyFor = definition.getKeyFunction ?? defaultKeyFunction;
+	const { value: currentValues, onValueChange, property } = props;
+	const allValues = property.values;
+	const ValueLable = property.valueLabelComponent ?? DefaultValueLabel;
+	const keyFor = property.getKeyFunction ?? defaultKeyFunction;
 	const activeKeys = new Set(currentValues?.map(keyFor));
 	return (
-		<Stack>
+		<FormControl render={<fieldset />}>
+			<legend style={visuallyHidden}>{property.label}</legend>
 			{allValues.map((value) => {
 				const key = keyFor(value);
 				return (
@@ -99,6 +101,6 @@ export function ShortListMultiplePicker<T>(props: ShortListMultipleProps<T>) {
 					/>
 				);
 			})}
-		</Stack>
+		</FormControl>
 	);
 }

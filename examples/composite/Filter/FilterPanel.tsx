@@ -66,7 +66,9 @@ export function FilterPanel<P extends Properties<P>>(props: {
 					appliedFilterIndex === -1 ? undefined : filters[appliedFilterIndex];
 				return (
 					<div key={name}>
-						<Typography>{property.label}</Typography>
+						<Typography variant="body-md" color="textSecondary">
+							{property.label}
+						</Typography>
 						<ValuePicker
 							property={property}
 							value={appliedFilter?.value}

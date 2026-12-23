@@ -1,0 +1,1 @@
+import{t as e}from"./Typography.NQSN6Pi7.js";import{hr as t}from"./_utils.ix83oqdL.js";var n=t(),r=()=>(0,n.jsx)(e,{children:`Basic text`});export{r as default};

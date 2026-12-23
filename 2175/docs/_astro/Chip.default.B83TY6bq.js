@@ -1,0 +1,1 @@
+import{t as e}from"./Chip.DRDUuhTl.js";import{hr as t}from"./_utils.DX88sq49.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Default Chip`});export{r as default};

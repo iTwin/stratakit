@@ -1,0 +1,1 @@
+import{t as e}from"./Spinner.BmX5iuqb.js";import{gr as t}from"./_utils.Dq3I3iop.js";var n=t(),r=()=>(0,n.jsxs)(`div`,{style:{display:`flex`,gap:8},children:[(0,n.jsx)(e,{tone:`neutral`}),(0,n.jsx)(e,{tone:`accent`})]});export{r as default};

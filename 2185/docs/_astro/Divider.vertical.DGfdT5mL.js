@@ -1,0 +1,1 @@
+import{t as e}from"./Divider.CKlR4nP6.js";import{gr as t}from"./_utils.D6kjLqLe.js";var n=t(),r=()=>(0,n.jsx)(`div`,{style:{blockSize:`calc(100dvh - 16px * 2)`},children:(0,n.jsx)(e,{orientation:`vertical`})});export{r as default};

@@ -1,0 +1,1 @@
+import{Et as e,gr as t}from"./_utils.DFtXCxK6.js";var n=`/2306/docs/_astro/layers.C_Rs9pWi.svg`,r=`${n}#icon`;`${n}`;var i=t(),a=()=>(0,i.jsx)(e,{href:r,alt:`Layers`});export{a as default};

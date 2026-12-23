@@ -1,0 +1,1 @@
+import{t as e}from"./Kbd.DYFu_x7D.js";import{gr as t}from"./_utils.DFtXCxK6.js";var n=t(),r=()=>(0,n.jsx)(e,{children:`A`});export{r as default};

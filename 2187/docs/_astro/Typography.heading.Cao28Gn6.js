@@ -1,0 +1,1 @@
+import{t as e}from"./Typography.Ls7Idx49.js";import{hr as t}from"./_utils.Cc6kj6r7.js";var n=t(),r=()=>(0,n.jsx)(e,{variant:`headline-md`,render:(0,n.jsx)(`h2`,{}),children:`Heading text`});export{r as default};

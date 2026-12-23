@@ -1,0 +1,1 @@
+import{t as e}from"./Chip.Dxzf-f1K.js";import{hr as t}from"./_utils.Cc6kj6r7.js";var n=t(),r=()=>(0,n.jsxs)(`div`,{style:{display:`flex`,gap:8},children:[(0,n.jsx)(e,{onDismiss:()=>{},label:`sort:updated-desc`}),(0,n.jsx)(e,{onDismiss:()=>{},label:`is:pr`}),(0,n.jsx)(e,{onDismiss:()=>{},label:`is:open`})]});export{r as default};

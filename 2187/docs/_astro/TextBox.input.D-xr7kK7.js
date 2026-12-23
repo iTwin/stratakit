@@ -1,1 +1,0 @@
-import{a as e,i as t,t as n}from"./Field.CSTUbA14.js";import{t as r}from"./TextBox.DAsRTI8N.js";import{pr as i}from"./chevron-down.DKjA0RMs.js";var a=i(),o=()=>(0,a.jsxs)(e,{children:[(0,a.jsx)(t,{children:`Name`}),(0,a.jsx)(n,{render:(0,a.jsx)(r,{})})]});export{o as default};

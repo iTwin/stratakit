@@ -1,1 +1,0 @@
-import{t as e}from"./rename-BBio-Mol.js";var t=`${e}#icon`;`${e}`;export{t};

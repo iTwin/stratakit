@@ -1,1 +1,0 @@
-import{t as e}from"./Typography.DNECXuRn.js";import{gr as t}from"./_utils.-jHNy3NT.js";var n=t(),r=()=>(0,n.jsx)(e,{children:`Basic text`});export{r as default};

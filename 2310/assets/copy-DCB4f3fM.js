@@ -1,1 +1,0 @@
-import{t as e}from"./copy-CP_oXJo1.js";`${e}`;var t=`${e}#icon-large`;export{t};

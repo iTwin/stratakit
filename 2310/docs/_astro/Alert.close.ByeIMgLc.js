@@ -1,1 +1,0 @@
-import{t as e}from"./Alert.DVUn80rx.js";import{gr as t}from"./_utils.-jHNy3NT.js";var n=t(),r=()=>(0,n.jsx)(e,{severity:`error`,onClose:()=>{},children:`The request was not approved.`});export{r as default};

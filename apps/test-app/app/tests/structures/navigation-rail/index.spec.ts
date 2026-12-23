@@ -37,20 +37,17 @@ test.describe("expansion", () => {
 			});
 			expect(consoleText).not.toContain("onExpandedChange");
 
-			const toggleButton = page.getByRole("button", {
-				name: "Expand navigation",
-				exact: true,
-			});
-			await expect(toggleButton).toHaveAttribute("aria-pressed", "false");
+			const toggleButton = page.getByRole("button").first();
+			await expect(toggleButton).toHaveAccessibleName("Expand navigation");
 
 			// Expand
 			await toggleButton.click();
-			await expect(toggleButton).toHaveAttribute("aria-pressed", "true");
+			await expect(toggleButton).toHaveAccessibleName("Collapse navigation");
 			expect(consoleText).toContain("onExpandedChange: true");
 
 			// Collapse
 			await toggleButton.click();
-			await expect(toggleButton).toHaveAttribute("aria-pressed", "false");
+			await expect(toggleButton).toHaveAccessibleName("Expand navigation");
 			expect(consoleText).toContain("onExpandedChange: false");
 		});
 
@@ -59,11 +56,9 @@ test.describe("expansion", () => {
 			if (type === "controlled") params += "&_controlled";
 			await page.goto(`/tests/navigation-rail${params}`);
 
-			const toggleButton = page.getByRole("button", {
-				name: "Expand navigation",
-				exact: true,
-			});
-			await expect(toggleButton).toHaveAttribute("aria-pressed", "true");
+			await expect(
+				page.getByRole("button", { name: "Collapse navigation" }),
+			).toBeVisible();
 		});
 	}
 });

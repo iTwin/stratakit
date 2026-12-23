@@ -2238,8 +2238,7 @@
 								"name": "label",
 								"type": "string | undefined",
 								"optional": true,
-								"jsdoc": "Customize the accessible label of the toggle button.",
-								"defaultValue": "\"Expand navigation\"."
+								"jsdoc": "Customize the accessible label and tooltip text of the toggle button.\n\nBy default, it is \"Expand navigation\" when the rail is collapsed and \"Collapse navigation\" when the rail is expanded."
 							}
 						],
 						"baseElement": "button",

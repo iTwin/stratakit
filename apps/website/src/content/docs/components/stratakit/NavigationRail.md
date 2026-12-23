@@ -51,6 +51,8 @@ This is for the application branding and [`NavigationRail.ToggleButton`](/refere
 </NavigationRail.Header>
 ```
 
+Make sure to pass an appropriate localized `label` prop to the `NavigationRail.ToggleButton`. This `label` text should change depending on whether the rail is expanded or collapsed.
+
 ### [NavigationRail.Content](/reference/structures/NavigationRail#NavigationRail.Content)
 
 The `NavigationRail.Content` component houses a number of [interactive navigation components](#interaction). These can each be one of [`NavigationRail.Link`](/reference/structures/NavigationRail#NavigationRail.Link) or [`NavigationRail.Button`](/reference/structures/NavigationRail#NavigationRail.Button).

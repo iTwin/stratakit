@@ -4,8 +4,9 @@
  *--------------------------------------------------------------------------------------------*/
 
 import * as React from "react";
-import { CompositeItem } from "@ariakit/react/composite";
+import { CompositeItem, useCompositeContext } from "@ariakit/react/composite";
 import { Role } from "@ariakit/react/role";
+import { useStoreState } from "@ariakit/react/store";
 import { Toolbar, ToolbarItem } from "@ariakit/react/toolbar";
 import { IconButton } from "@stratakit/bricks";
 import {
@@ -17,7 +18,7 @@ import {
 	useEventHandlers,
 	useMergedRefs,
 } from "@stratakit/internal-utils/hooks";
-import { forwardRef } from "@stratakit/internal-utils/react";
+import { forwardRef, useLayoutEffect } from "@stratakit/internal-utils/react";
 import cx from "classnames";
 import { ChevronDown, MoreHorizontal, StatusIcon } from "./~utils.icons.js";
 import * as ListItem from "./~utils.ListItem.js";
@@ -27,6 +28,7 @@ import type { BaseProps } from "@stratakit/internal-utils/props";
 
 // ----------------------------------------------------------------------------
 
+const TreeItemActiveContext = React.createContext(false);
 const TreeItemErrorContext =
 	React.createContext<TreeItemProps["error"]>(undefined);
 const TreeItemInlineActionsContext =
@@ -341,7 +343,11 @@ interface TreeItemRootProps
 
 const TreeItemRoot = React.memo(
 	forwardRef<"div", TreeItemRootProps>((props, forwardedRef) => {
+		const defaultId = React.useId();
+
 		const {
+			id = defaultId,
+			children,
 			style: styleProp,
 			"aria-level": level,
 			selected,
@@ -371,8 +377,26 @@ const TreeItemRoot = React.memo(
 				}) as React.CSSProperties,
 			[styleProp, level],
 		);
+
+		const store = useCompositeContext();
+
+		// Ariakit loses track of the active item if its `id` changes,
+		// so we need to manually restore it using `setActiveId`.
+		// See https://github.com/ariakit/ariakit/issues/9056
+		const wasActive = React.useRef(false);
+		useLayoutEffect(
+			function restoreActiveId() {
+				if (wasActive.current) store?.setActiveId(id);
+				return () => {
+					wasActive.current = store?.getState().activeId === id;
+				};
+			},
+			[store, id],
+		);
+
 		return (
 			<CompositeItem
+				id={id}
 				render={
 					<ListItem.Root
 						{...rest}
@@ -389,7 +413,11 @@ const TreeItemRoot = React.memo(
 					/>
 				}
 			>
-				{props.children}
+				<TreeItemActiveContext.Provider
+					value={useStoreState(store, (state) => state?.activeId === id)}
+				>
+					{children}
+				</TreeItemActiveContext.Provider>
 			</CompositeItem>
 		);
 	}),
@@ -679,6 +707,8 @@ interface TreeItemActionProps extends Omit<BaseProps<"button">, "children"> {
 	 * By default, the action is shown only when the treeitem receives hover/focus. When the
 	 * treeitem has an `error`, the action will become always visible (i.e. it will default
 	 * to `true` when `error` is set).
+	 *
+	 * Visible actions are included in the tab order only while their treeitem is active.
 	 */
 	visible?: boolean;
 
@@ -735,6 +765,7 @@ DEV: TreeItemAction.displayName = "Tree.ItemAction";
 const TreeItemInlineAction = React.memo(
 	forwardRef<"button", TreeItemActionProps>((props, forwardedRef) => {
 		const error = React.useContext(TreeItemErrorContext);
+		const withinActiveItem = React.useContext(TreeItemActiveContext);
 
 		const generatedId = React.useId();
 		const {
@@ -760,6 +791,7 @@ const TreeItemInlineAction = React.memo(
 				icon={icon}
 				// @ts-expect-error: Using string value as a workaround for React 18
 				inert={visible === false ? "true" : undefined}
+				tabIndex={withinActiveItem ? undefined : -1} // only keyboard-focusable when within active item
 				{...rest}
 				render={
 					<ToolbarItem

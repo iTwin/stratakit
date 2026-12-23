@@ -4,8 +4,9 @@
  *--------------------------------------------------------------------------------------------*/
 
 import * as React from "react";
-import { CompositeItem } from "@ariakit/react/composite";
+import { CompositeItem, useCompositeContext } from "@ariakit/react/composite";
 import { Role } from "@ariakit/react/role";
+import { useStoreState } from "@ariakit/react/store";
 import { Toolbar, ToolbarItem } from "@ariakit/react/toolbar";
 import { IconButton } from "@stratakit/bricks";
 import {
@@ -13,8 +14,11 @@ import {
 	IconButtonPresentation,
 } from "@stratakit/bricks/secret-internals";
 import { Icon } from "@stratakit/foundations";
-import { useEventHandlers } from "@stratakit/internal-utils/hooks";
-import { forwardRef } from "@stratakit/internal-utils/react";
+import {
+	useEventHandlers,
+	useMergedRefs,
+} from "@stratakit/internal-utils/hooks";
+import { forwardRef, useLayoutEffect } from "@stratakit/internal-utils/react";
 import cx from "classnames";
 import { ChevronDown, MoreHorizontal, StatusIcon } from "./~utils.icons.js";
 import * as ListItem from "./~utils.ListItem.js";
@@ -24,6 +28,7 @@ import type { BaseProps } from "@stratakit/internal-utils/props";
 
 // ----------------------------------------------------------------------------
 
+const TreeItemActiveContext = React.createContext(false);
 const TreeItemErrorContext =
 	React.createContext<TreeItemProps["error"]>(undefined);
 const TreeItemInlineActionsContext =
@@ -239,6 +244,8 @@ const TreeItem = React.memo(
 			}
 		};
 
+		const treeitemRef = React.useRef<HTMLDivElement>(null);
+
 		return (
 			<TreeItemRootProvider {...props}>
 				<TreeItemRoot
@@ -247,17 +254,16 @@ const TreeItem = React.memo(
 					selected={selected}
 					onClick={useEventHandlers(onClickProp, handleClick)}
 					onKeyDown={useEventHandlers(onKeyDownProp, handleKeyDown)}
-					ref={forwardedRef}
+					ref={useMergedRefs(forwardedRef, treeitemRef)}
 				>
 					{React.useMemo(
 						() => (
-							<TreeItemNode
+							<TreeItemChildren
 								onExpanderClick={onExpanderClick}
-								expanded={expanded}
-								selected={selected}
+								treeitemRef={treeitemRef}
 							/>
 						),
-						[onExpanderClick, expanded, selected],
+						[onExpanderClick],
 					)}
 				</TreeItemRoot>
 			</TreeItemRootProvider>
@@ -337,7 +343,11 @@ interface TreeItemRootProps
 
 const TreeItemRoot = React.memo(
 	forwardRef<"div", TreeItemRootProps>((props, forwardedRef) => {
+		const defaultId = React.useId();
+
 		const {
+			id = defaultId,
+			children,
 			style: styleProp,
 			"aria-level": level,
 			selected,
@@ -367,10 +377,28 @@ const TreeItemRoot = React.memo(
 				}) as React.CSSProperties,
 			[styleProp, level],
 		);
+
+		const store = useCompositeContext();
+
+		// Ariakit loses track of the active item if its `id` changes,
+		// so we need to manually restore it using `setActiveId`.
+		// See https://github.com/ariakit/ariakit/issues/9056
+		const wasActive = React.useRef(false);
+		useLayoutEffect(
+			function restoreActiveId() {
+				if (wasActive.current) store?.setActiveId(id);
+				return () => {
+					wasActive.current = store?.getState().activeId === id;
+				};
+			},
+			[store, id],
+		);
+
 		return (
 			<CompositeItem
+				id={id}
 				render={
-					<Role
+					<ListItem.Root
 						{...rest}
 						role="treeitem"
 						aria-expanded={expanded}
@@ -378,13 +406,18 @@ const TreeItemRoot = React.memo(
 						aria-labelledby={labelId}
 						aria-describedby={describedBy}
 						aria-level={level}
+						data-_sk-error={error ? true : undefined}
 						className={cx("🥝TreeItem", props.className)}
 						style={style}
 						ref={forwardedRef}
 					/>
 				}
 			>
-				{props.children}
+				<TreeItemActiveContext.Provider
+					value={useStoreState(store, (state) => state?.activeId === id)}
+				>
+					{children}
+				</TreeItemActiveContext.Provider>
 			</CompositeItem>
 		);
 	}),
@@ -394,8 +427,7 @@ DEV: TreeItemRoot.displayName = "TreeItemRoot";
 // ----------------------------------------------------------------------------
 
 /** Optimizes performance by delaying the rendering of actions until the tree item becomes visible. */
-function useRenderActions() {
-	const ref = React.useRef<HTMLElement>(null);
+function useRenderActions(ref: React.RefObject<HTMLElement | null>) {
 	const [renderActions, setRenderActions] = React.useState(false);
 	React.useEffect(() => {
 		const el = ref.current;
@@ -412,44 +444,41 @@ function useRenderActions() {
 		return () => {
 			observer.disconnect();
 		};
-	}, [renderActions]);
-	return [ref, renderActions] as const;
+	}, [ref, renderActions]);
+	return renderActions;
 }
 
 // ----------------------------------------------------------------------------
 
-interface TreeItemNodeProps
-	extends Pick<TreeItemProps, "expanded" | "selected">,
-		Pick<TreeItemDecorationsProps, "onExpanderClick"> {}
+interface TreeItemChildrenProps
+	extends Pick<TreeItemDecorationsProps, "onExpanderClick"> {
+	/** Ref to the `treeitem` element, used to detect when it becomes visible. */
+	treeitemRef: React.RefObject<HTMLElement | null>;
+}
 
 /**
- * Displays the styled tree item node.
+ * Contents of the tree item.
+ *
+ * This is memoized separately from `TreeItemRoot`, so that it does not re-render when
+ * the root item's props change (e.g. `style` from a virtualizer).
  * @private
  */
-const TreeItemNode = React.memo((props: TreeItemNodeProps) => {
-	const { expanded, selected, onExpanderClick } = props;
-	const error = React.useContext(TreeItemErrorContext);
+const TreeItemChildren = React.memo((props: TreeItemChildrenProps) => {
+	const { onExpanderClick, treeitemRef } = props;
 
-	const [ref, renderActions] = useRenderActions();
+	const renderActions = useRenderActions(treeitemRef);
 	return (
-		<ListItem.Root
-			data-_sk-expanded={expanded}
-			data-_sk-selected={selected}
-			data-_sk-error={error ? true : undefined}
-			className="🥝TreeItemNode"
-			role={undefined}
-			ref={ref}
-		>
+		<>
 			<TreeItemDecorations onExpanderClick={onExpanderClick} />
 
 			<TreeItemContent />
 			<TreeItemDescription />
 
 			{renderActions && <TreeItemActions />}
-		</ListItem.Root>
+		</>
 	);
 });
-DEV: TreeItemNode.displayName = "TreeItemNode";
+DEV: TreeItemChildren.displayName = "TreeItemChildren";
 
 // ----------------------------------------------------------------------------
 
@@ -678,6 +707,8 @@ interface TreeItemActionProps extends Omit<BaseProps<"button">, "children"> {
 	 * By default, the action is shown only when the treeitem receives hover/focus. When the
 	 * treeitem has an `error`, the action will become always visible (i.e. it will default
 	 * to `true` when `error` is set).
+	 *
+	 * Visible actions are included in the tab order only while their treeitem is active.
 	 */
 	visible?: boolean;
 
@@ -734,6 +765,7 @@ DEV: TreeItemAction.displayName = "Tree.ItemAction";
 const TreeItemInlineAction = React.memo(
 	forwardRef<"button", TreeItemActionProps>((props, forwardedRef) => {
 		const error = React.useContext(TreeItemErrorContext);
+		const withinActiveItem = React.useContext(TreeItemActiveContext);
 
 		const generatedId = React.useId();
 		const {
@@ -759,6 +791,7 @@ const TreeItemInlineAction = React.memo(
 				icon={icon}
 				// @ts-expect-error: Using string value as a workaround for React 18
 				inert={visible === false ? "true" : undefined}
+				tabIndex={withinActiveItem ? undefined : -1} // only keyboard-focusable when within active item
 				{...rest}
 				render={
 					<ToolbarItem

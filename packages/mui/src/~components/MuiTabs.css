@@ -294,3 +294,8 @@
 		scroll-padding-block: var(--✨scroll-padding);
 	}
 }
+
+/* TODO: style as a "Tab" */
+.🥝MuiTabWrapper {
+	display: flex;
+}

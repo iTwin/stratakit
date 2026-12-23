@@ -1282,6 +1282,12 @@ declare module "@mui/material/Tab" {
 	interface TabOwnProps extends ButtonBaseDeprecatedProps {
 		LinkComponent?: never;
 
+		/**
+		 * Secondary actions of the tab (e.g. a close button), displayed inside the tab after its label.
+		 * Must be a list of `IconButton` components.
+		 */
+		actions?: React.ReactNode[];
+
 		/** @deprecated StrataKit does not support this prop. */
 		disableFocusRipple?: TabProps["disableFocusRipple"];
 

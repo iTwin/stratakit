@@ -57,7 +57,7 @@ import {
 	MuiTableHead,
 	MuiTableSortLabelIconSlot,
 } from "./~components/MuiTable.js";
-import { MuiTab, MuiTabs } from "./~components/MuiTabs.js";
+import { MuiTab, MuiTabs, MuiTabsList } from "./~components/MuiTabs.js";
 import { MuiToggleButton } from "./~components/MuiToggleButton.js";
 import { MuiTooltipPopper } from "./~components/MuiTooltip.js";
 import { MuiTypography, variantMapping } from "./~components/MuiTypography.js";
@@ -651,6 +651,9 @@ function createTheme() {
 					component: MuiTabs,
 					allowScrollButtonsMobile: true,
 					slotProps: {
+						list: {
+							component: MuiTabsList,
+						},
 						scrollButtons: {
 							"aria-hidden": true,
 						},

@@ -25,7 +25,7 @@ html:has(.page) {
 }
 
 .header {
-	min-block-size: 4rem;
+	min-block-size: 3.5rem;
 	padding-inline: var(--_padding-inline);
 
 	display: flex;

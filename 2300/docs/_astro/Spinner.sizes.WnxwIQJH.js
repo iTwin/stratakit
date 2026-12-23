@@ -1,1 +1,0 @@
-import{t as e}from"./Spinner.DCo48NN3.js";import{gr as t}from"./_utils.EX81pqsB.js";var n=t(),r=()=>(0,n.jsxs)(`div`,{style:{display:`flex`,gap:8},children:[(0,n.jsx)(e,{size:`small`}),(0,n.jsx)(e,{size:`medium`}),(0,n.jsx)(e,{size:`large`}),(0,n.jsx)(e,{size:`xlarge`})]});export{r as default};

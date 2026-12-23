@@ -1,1 +1,0 @@
-import{Et as e,gr as t,i as n}from"./_utils.EX81pqsB.js";import{t as r}from"./placeholder.xz5iz-pZ.js";var i=t(),a=[`left`,`top`,`bottom`,`right`],o=()=>a.map(t=>(0,i.jsx)(n,{label:`${t.charAt(0).toUpperCase()}${t.slice(1)}`,labelPlacement:t,children:(0,i.jsx)(e,{href:r})},t));export{o as default};

@@ -1,1 +1,0 @@
-import{t as e}from"./rename-DbcmgCFX.js";var t=`${e}#icon`;`${e}`;export{t};

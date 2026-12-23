@@ -1,1 +1,0 @@
-import{t as e}from"./getThemeProps.DX7q_oZH.js";import{$ as t}from"./_utils.EX81pqsB.js";function n(n){let{props:r,name:i,defaultTheme:a,themeId:o}=n,s=t(a);return o&&(s=s[o]||s),e({theme:s,name:i,props:r})}export{n as t};

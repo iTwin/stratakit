@@ -1,1 +1,0 @@
-import{t as e}from"./chevron-up-CIp-p13l.js";var t=`${e}#icon`;`${e}`;export{t};

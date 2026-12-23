@@ -1,1 +1,0 @@
-import{t as e}from"./IconButton.D5eDzriJ.js";import{t}from"./download.C1SfM0Fv.js";import{gr as n}from"./_utils.EX81pqsB.js";var r=n(),i=()=>(0,r.jsx)(e,{label:`Download`,icon:t});export{i as default};

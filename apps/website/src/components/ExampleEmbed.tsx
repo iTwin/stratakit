@@ -8,6 +8,7 @@ import { svgChevronDown } from "@stratakit/icons/chevron-down";
 import { svgScript } from "@stratakit/icons/script";
 import { svgWindowPopout } from "@stratakit/icons/window-popout";
 import { Icon } from "@stratakit/mui";
+import { getTestAppUrl } from "./~utils.ts";
 
 import styles from "./ExampleEmbed.module.css";
 
@@ -131,13 +132,7 @@ function parseSrc(src: string) {
 
 /** Returns a URL to the standalone example page, using the test-app's [`/standalone` route](../../../test-app/app/standalone.tsx). */
 export function getStandaloneExampleUrl(src: string) {
-	const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-
-	// The `/standalone` route is hosted one level above the `/docs` base.
-	let url = new URL(`${base}/../standalone`, import.meta.env.SITE);
-	if (import.meta.env.DEV) {
-		url = new URL("http://localhost:1800/standalone"); // We use a separate dev server for `test-app`.
-	}
+	const url = getTestAppUrl({ path: "standalone" });
 	url.searchParams.set("path", `examples/${src}`);
 
 	return url.href;

@@ -8,6 +8,7 @@ import { FocusTrapRegion } from "@ariakit/react/focus-trap";
 import * as AkPopover from "@ariakit/react/popover";
 import { PortalContext as AkPortalContext } from "@ariakit/react/portal";
 import { useStoreState } from "@ariakit/react/store";
+import Box from "@mui/material/Box";
 import { PopoverPaper } from "@mui/material/Popover";
 import { PortalContext } from "@stratakit/foundations";
 import { useMergedRefs } from "@stratakit/internal-utils/hooks";
@@ -43,7 +44,6 @@ const MuiPopoverRootSlot = forwardRef<"div", MuiPopoverRootSlotProps>(
 			onTransitionExited,
 			slots,
 			slotProps,
-			sx,
 			// biome-ignore-end lint/correctness/noUnusedVariables: Unused props
 			container: containerProp,
 			disablePortal = false,
@@ -96,7 +96,8 @@ const MuiPopoverRootSlot = forwardRef<"div", MuiPopoverRootSlotProps>(
 					placement={placement ?? "bottom-start"}
 					store={store}
 				>
-					<AkPopover.Popover
+					<Box
+						component={AkPopover.Popover}
 						unmountOnHide={!keepMounted}
 						portal={!disablePortal}
 						modal={false}
@@ -127,7 +128,7 @@ const MuiPopoverRootSlot = forwardRef<"div", MuiPopoverRootSlotProps>(
 						<PortalProvider container={contentElement ?? null}>
 							{props.children}
 						</PortalProvider>
-					</AkPopover.Popover>
+					</Box>
 				</AkPopover.PopoverProvider>
 			</AkPortalContext.Provider>
 		);

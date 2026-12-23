@@ -1,1 +1,0 @@
-import{t as e}from"./Button.BFR0v7Ez.js";import{hr as t}from"./_utils.qH63KPM-.js";var n=t(),r=()=>(0,n.jsx)(e,{onClick:()=>{},children:`Create new`});export{r as default};

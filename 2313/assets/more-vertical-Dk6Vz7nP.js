@@ -1,0 +1,1 @@
+import{t as e}from"./more-vertical-DMFCG3rq.js";var t=`${e}#icon`;`${e}`;export{t};

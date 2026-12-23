@@ -1,0 +1,1 @@
+import{t as e}from"./copy-Coki2Bam.js";`${e}`;var t=`${e}#icon-large`;export{t};

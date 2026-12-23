@@ -1,0 +1,1 @@
+import{t as e}from"./Chip.CNP60LFx.js";import{gr as t}from"./_utils.Dog5RtOX.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Outlined Chip`,variant:`outlined`});export{r as default};

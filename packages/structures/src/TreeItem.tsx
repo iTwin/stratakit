@@ -339,7 +339,10 @@ interface TreeItemRootProps
 
 const TreeItemRoot = React.memo(
 	forwardRef<"div", TreeItemRootProps>((props, forwardedRef) => {
+		const defaultId = React.useId();
+
 		const {
+			id = defaultId,
 			children,
 			style: styleProp,
 			"aria-level": level,
@@ -371,11 +374,9 @@ const TreeItemRoot = React.memo(
 			[styleProp, level],
 		);
 
-		const compositeId = React.useId(); // internal id for tracking current item
-
 		return (
 			<CompositeItem
-				id={compositeId}
+				id={id}
 				render={
 					<Role
 						{...rest}
@@ -394,7 +395,7 @@ const TreeItemRoot = React.memo(
 				<TreeItemActiveContext.Provider
 					value={useStoreState(
 						useCompositeContext(),
-						(state) => state?.activeId === compositeId,
+						(state) => state?.activeId === id,
 					)}
 				>
 					{children}
@@ -776,12 +777,12 @@ const TreeItemInlineAction = React.memo(
 				icon={icon}
 				// @ts-expect-error: Using string value as a workaround for React 18
 				inert={visible === false ? "true" : undefined}
+				tabIndex={withinActiveItem ? undefined : -1} // only keyboard-focusable when within active item
 				{...rest}
 				render={
 					<ToolbarItem
 						render={props.render}
 						shouldRegisterItem={visible !== false}
-						tabIndex={withinActiveItem ? undefined : -1} // only keyboard-focusable when within active item
 					/>
 				}
 				dot={dot}

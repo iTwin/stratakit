@@ -1,0 +1,1 @@
+import{t as e}from"./Chip.B7pPvfk_.js";import{hr as t}from"./_utils.rAlbmtHt.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Default Chip`});export{r as default};

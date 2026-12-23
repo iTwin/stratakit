@@ -1,1 +1,0 @@
-import{t as e}from"./Badge.Jkcnba_y.js";import{hr as t}from"./_utils.arUrn5j_.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Pending`});export{r as default};

@@ -1,0 +1,1 @@
+import{t as e}from"./Typography.B-1idSLI.js";import{hr as t}from"./_utils.rAlbmtHt.js";var n=t(),r=()=>(0,n.jsx)(e,{children:`Basic text`});export{r as default};

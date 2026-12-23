@@ -1,1 +1,0 @@
-import{i as e}from"./Anchor.CVFIbDsN.js";import{hr as t}from"./_utils.arUrn5j_.js";var n=t(),r=()=>(0,n.jsx)(e,{href:`/getting-started`,children:`Getting started`});export{r as default};

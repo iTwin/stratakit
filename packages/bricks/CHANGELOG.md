@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.3
+
+### Patch Changes
+
+- [#2295](https://github.com/iTwin/stratakit/pull/2295): Removed background-color from `Table.Cell`.
+- Updated dependencies:
+  - @stratakit/foundations@1.2.2
+
 ## 0.6.2
 
 - [#1964](https://github.com/iTwin/stratakit/pull/1964): Updated `Tooltip` component to use the `PortalContext` from `@stratakit/foundations` instead of Ariakit's `PortalContext`.

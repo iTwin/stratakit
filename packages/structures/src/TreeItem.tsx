@@ -15,7 +15,7 @@ import {
 } from "@stratakit/bricks/secret-internals";
 import { Icon } from "@stratakit/foundations";
 import { useEventHandlers } from "@stratakit/internal-utils/hooks";
-import { forwardRef } from "@stratakit/internal-utils/react";
+import { forwardRef, useLayoutEffect } from "@stratakit/internal-utils/react";
 import cx from "classnames";
 import { ChevronDown, MoreHorizontal, StatusIcon } from "./~utils.icons.js";
 import * as ListItem from "./~utils.ListItem.js";
@@ -374,6 +374,22 @@ const TreeItemRoot = React.memo(
 			[styleProp, level],
 		);
 
+		const store = useCompositeContext();
+
+		// Ariakit loses track of the active item if its `id` changes,
+		// so we need to manually restore it using `setActiveId`.
+		// See https://github.com/ariakit/ariakit/issues/9056
+		const wasActive = React.useRef(false);
+		useLayoutEffect(
+			function restoreActiveId() {
+				if (wasActive.current) store?.setActiveId(id);
+				return () => {
+					wasActive.current = store?.getState().activeId === id;
+				};
+			},
+			[store, id],
+		);
+
 		return (
 			<CompositeItem
 				id={id}
@@ -393,10 +409,7 @@ const TreeItemRoot = React.memo(
 				}
 			>
 				<TreeItemActiveContext.Provider
-					value={useStoreState(
-						useCompositeContext(),
-						(state) => state?.activeId === id,
-					)}
+					value={useStoreState(store, (state) => state?.activeId === id)}
 				>
 					{children}
 				</TreeItemActiveContext.Provider>

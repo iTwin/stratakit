@@ -1,1 +1,0 @@
-import{t as e}from"./upload-DSHs5cRP.js";var t=`${e}#icon`;`${e}`;export{t};

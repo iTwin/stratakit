@@ -1,1 +1,0 @@
-import{Q as e,Z as t}from"./_utils.D6kjLqLe.js";function n(t){return e(`MuiMenuItem`,t)}var r=t(`MuiMenuItem`,[`root`,`focusVisible`,`dense`,`disabled`,`divider`,`gutters`,`selected`]);export{r as n,n as t};

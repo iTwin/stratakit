@@ -1,1 +1,0 @@
-import{t as e}from"./Alert.BfrS4lhH.js";import{gr as t}from"./_utils.D6kjLqLe.js";var n=t(),r=()=>(0,n.jsx)(e,{severity:`error`,onClose:()=>{},children:`The request was not approved.`});export{r as default};

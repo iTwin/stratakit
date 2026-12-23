@@ -1,1 +1,0 @@
-import{t as e}from"./Avatar.DfSXT8VI.js";import{t}from"./user.PwXEjCTn.js";import{Et as n,hr as r}from"./_utils.NVx8YipX.js";var i=r(),a=()=>(0,i.jsx)(e,{"aria-label":`Kit Stratan`,role:`img`,children:(0,i.jsx)(n,{href:t})});export{a as default};

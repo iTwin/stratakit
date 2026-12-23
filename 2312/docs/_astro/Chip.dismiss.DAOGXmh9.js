@@ -1,0 +1,1 @@
+import{t as e}from"./Chip.Bwz17cNx.js";import{gr as t}from"./_utils.z7WG4e--.js";var n=t(),r=()=>(0,n.jsxs)(`div`,{style:{display:`flex`,gap:8},children:[(0,n.jsx)(e,{onDismiss:()=>{},label:`sort:updated-desc`}),(0,n.jsx)(e,{onDismiss:()=>{},label:`is:pr`}),(0,n.jsx)(e,{onDismiss:()=>{},label:`is:open`})]});export{r as default};

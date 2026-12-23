@@ -1,0 +1,1 @@
+import{t as e}from"./TextField.DwFL-Gdf.js";import{gr as t}from"./_utils.z7WG4e--.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Description`,multiline:!0});export{r as default};

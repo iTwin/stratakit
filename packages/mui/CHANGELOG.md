@@ -4,11 +4,10 @@
 
 ### Minor Changes
 
-- [#2156](https://github.com/iTwin/stratakit/pull/2156): Changed underlying element of [`MenuList`](https://mui.com/material-ui/api/menu-list/) from `<ul>` to `<div>` when rendered with `role="menu"`. [`MenuItem`s](https://mui.com/material-ui/api/menu-item/) rendered in such menus are changed from `<li>` to `<button>`. This is needed to properly support grouping of [`Menu`](https://mui.com/material-ui/api/menu/) items.
-- [#2198](https://github.com/iTwin/stratakit/pull/2198): Added support for `variant="elevation"` of `Card` component, and changed the default variant from `"outlined"` to `"elevation"`. Elevated cards use a fixed elevation.
-- [#2156](https://github.com/iTwin/stratakit/pull/2156): Add support for `divider` prop of [`MenuItem`](https://mui.com/material-ui/api/menu-item/) component. This is useful for visually separating groups of menu items.
-- [#2193](https://github.com/iTwin/stratakit/pull/2193): Apply `aria-current` to selected `ListItemButton` based on underlying [role](https://developer.mozilla.org/en-US/docs/Web/API/Element/role). Additionally, console warnings are emitted when required `aria-pressed`, `aria-selected` or `aria-checked` attributes are missing for selectable controls.
 - [#2162](https://github.com/iTwin/stratakit/pull/2162): Added `defaultExpanded`, `expanded` and `onExpandedChange` props to the `ListItem` component. These props allow you to create expandable list items that can be controlled or uncontrolled.
+
+  <details>
+  <summary>Example</summary>
 
   ```tsx
   <ListItem disablePadding defaultExpanded={true}>
@@ -21,21 +20,27 @@
   </ListItem>
   ```
 
-- [#2302](https://github.com/iTwin/stratakit/pull/2302): Added support for `edge="both"` to `IconButton`. It applies a negative margin on btoh sides.
+  </details>
+
 - [#2199](https://github.com/iTwin/stratakit/pull/2199): Added `indented` prop to the `List` component to support indented styling.
+- [#2156](https://github.com/iTwin/stratakit/pull/2156): Added support for `divider` prop of [`MenuItem`](https://mui.com/material-ui/api/menu-item/) component. This is useful for visually separating groups of menu items.
+- [#2198](https://github.com/iTwin/stratakit/pull/2198): Added support for `variant="elevation"` of `Card` component, and changed the default variant from `"outlined"` to `"elevation"`. Elevated cards use a fixed elevation.
+- [#2302](https://github.com/iTwin/stratakit/pull/2302): Added support for `edge="both"` to `IconButton`. It applies a negative margin on btoh sides.
+- [#2193](https://github.com/iTwin/stratakit/pull/2193): Updated semantics of selected `ListItemButton` to apply `aria-current` based on underlying [role](https://developer.mozilla.org/en-US/docs/Web/API/Element/role). Additionally, console warnings are emitted when required `aria-pressed`, `aria-selected` or `aria-checked` attributes are missing for selectable controls.
+- [#2156](https://github.com/iTwin/stratakit/pull/2156): Changed the underlying element of [`MenuList`](https://mui.com/material-ui/api/menu-list/) from `<ul>` to `<div>` when rendered with `role="menu"`. [`MenuItem`s](https://mui.com/material-ui/api/menu-item/) rendered in such menus are changed from `<li>` to `<button>`. This is needed to properly support grouping of [`Menu`](https://mui.com/material-ui/api/menu/) items.
 - [#2164](https://github.com/iTwin/stratakit/pull/2164): Updated the minimum version of `@mui/material` from `^9.5.0` to `^9.6.0`.
 
 ### Patch Changes
 
 - [#2302](https://github.com/iTwin/stratakit/pull/2302): Adjusted the negative margin values of `IconButton`'s `edge` prop to adapt to the icon size.
 - [#2119](https://github.com/iTwin/stratakit/pull/2119): Updated `Paper` elevation styling to map every `elevation` level to the semantic `surface` shadow scale.
-- [#2204](https://github.com/iTwin/stratakit/pull/2204): Improved visuals of `ListItem` when `indented` or `defaultExpanded`.
-- [#2293](https://github.com/iTwin/stratakit/pull/2293): Preserved StrataKit tooltip styling when a custom tooltip slot class is provided.
-- [#2307](https://github.com/iTwin/stratakit/pull/2307): Adjusted inline `Badge` sizing to preserve a 1:1 aspect ratio when a single character is present.
 - [#2198](https://github.com/iTwin/stratakit/pull/2198): Removed the `background-color` from the `"outlined"` variant of `Card`. Outlined cards now render with a transparent background.
+- [#2119](https://github.com/iTwin/stratakit/pull/2119): _Deprecated_ the `elevation` prop of `Accordion`, `Alert`, `MobileStepper`, and `SnackbarContent` components.
+- [#2204](https://github.com/iTwin/stratakit/pull/2204): Improved visuals of `ListItem` when `indented` or `defaultExpanded`.
 - [#2204](https://github.com/iTwin/stratakit/pull/2204): Fixed `ListItemText` secondary text not using the disabled color when the parent `ListItemButton` is disabled.
+- [#2293](https://github.com/iTwin/stratakit/pull/2293): Preserved StrataKit `Tooltip` styling when a custom tooltip slot class is provided.
+- [#2307](https://github.com/iTwin/stratakit/pull/2307): Adjusted inline `Badge` sizing to preserve a 1:1 aspect ratio when a single character is present.
 - [#2294](https://github.com/iTwin/stratakit/pull/2294): Fixed double borders between adjacent selected `ToggleButton`s inside a `ToggleButtonGroup`.
-- [#2119](https://github.com/iTwin/stratakit/pull/2119): Deprecated the `elevation` prop of `Accordion`, `Alert`, `MobileStepper`, and `SnackbarContent` components.
 - Updated dependencies:
   - @stratakit/foundations@1.2.2
   - @stratakit/icons@1.2.0

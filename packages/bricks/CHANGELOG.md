@@ -2,8 +2,6 @@
 
 ## 0.6.3
 
-### Patch Changes
-
 - [#2295](https://github.com/iTwin/stratakit/pull/2295): Removed background-color from `Table.Cell`.
 - Updated dependencies:
   - @stratakit/foundations@1.2.2

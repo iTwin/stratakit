@@ -1,0 +1,1 @@
+import{t as e}from"./Button.Cupv-QZg.js";import{gr as t}from"./_utils.Bs6MtoCI.js";var n=t(),r=()=>(0,n.jsx)(e,{loading:!0,children:`Create new`});export{r as default};

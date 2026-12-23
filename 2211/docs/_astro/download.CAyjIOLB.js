@@ -1,0 +1,1 @@
+var e=`/2211/docs/_astro/download.C2jICFLG.svg`;export{e as t};

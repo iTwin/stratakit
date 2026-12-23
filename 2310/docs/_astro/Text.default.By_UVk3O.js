@@ -1,0 +1,1 @@
+import{t as e}from"./Text.DwG8vvo7.js";import{gr as t}from"./_utils.CfWh06ZY.js";var n=t(),r=()=>(0,n.jsx)(e,{variant:`body-sm`,children:`Basic text`});export{r as default};

@@ -1,1 +1,0 @@
-import{i as e}from"./Anchor.ClAKdC_y.js";import{hr as t}from"./_utils.rAlbmtHt.js";var n=t(),r=()=>(0,n.jsx)(e,{href:`/getting-started`,children:`Getting started`});export{r as default};

@@ -1,1 +1,0 @@
-import{t as e}from"./Button.D9igwODp.js";import{hr as t}from"./_utils.rAlbmtHt.js";var n=t(),r=()=>(0,n.jsx)(e,{children:`Create new`});export{r as default};

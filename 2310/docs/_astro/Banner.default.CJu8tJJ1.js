@@ -1,0 +1,1 @@
+import{t as e}from"./Banner.hrPg6_GI.js";import{gr as t}from"./_utils.CfWh06ZY.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Update complete`,message:`Your settings have been saved successfully.`});export{r as default};

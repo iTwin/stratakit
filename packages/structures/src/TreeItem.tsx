@@ -14,7 +14,10 @@ import {
 	IconButtonPresentation,
 } from "@stratakit/bricks/secret-internals";
 import { Icon } from "@stratakit/foundations";
-import { useEventHandlers } from "@stratakit/internal-utils/hooks";
+import {
+	useEventHandlers,
+	useMergedRefs,
+} from "@stratakit/internal-utils/hooks";
 import { forwardRef, useLayoutEffect } from "@stratakit/internal-utils/react";
 import cx from "classnames";
 import { ChevronDown, MoreHorizontal, StatusIcon } from "./~utils.icons.js";
@@ -241,6 +244,8 @@ const TreeItem = React.memo(
 			}
 		};
 
+		const treeitemRef = React.useRef<HTMLDivElement>(null);
+
 		return (
 			<TreeItemRootProvider {...props}>
 				<TreeItemRoot
@@ -249,17 +254,16 @@ const TreeItem = React.memo(
 					selected={selected}
 					onClick={useEventHandlers(onClickProp, handleClick)}
 					onKeyDown={useEventHandlers(onKeyDownProp, handleKeyDown)}
-					ref={forwardedRef}
+					ref={useMergedRefs(forwardedRef, treeitemRef)}
 				>
 					{React.useMemo(
 						() => (
-							<TreeItemNode
+							<TreeItemChildren
 								onExpanderClick={onExpanderClick}
-								expanded={expanded}
-								selected={selected}
+								treeitemRef={treeitemRef}
 							/>
 						),
-						[onExpanderClick, expanded, selected],
+						[onExpanderClick],
 					)}
 				</TreeItemRoot>
 			</TreeItemRootProvider>
@@ -394,7 +398,7 @@ const TreeItemRoot = React.memo(
 			<CompositeItem
 				id={id}
 				render={
-					<Role
+					<ListItem.Root
 						{...rest}
 						role="treeitem"
 						aria-expanded={expanded}
@@ -402,6 +406,7 @@ const TreeItemRoot = React.memo(
 						aria-labelledby={labelId}
 						aria-describedby={describedBy}
 						aria-level={level}
+						data-_sk-error={error ? true : undefined}
 						className={cx("🥝TreeItem", props.className)}
 						style={style}
 						ref={forwardedRef}
@@ -422,8 +427,7 @@ DEV: TreeItemRoot.displayName = "TreeItemRoot";
 // ----------------------------------------------------------------------------
 
 /** Optimizes performance by delaying the rendering of actions until the tree item becomes visible. */
-function useRenderActions() {
-	const ref = React.useRef<HTMLElement>(null);
+function useRenderActions(ref: React.RefObject<HTMLElement | null>) {
 	const [renderActions, setRenderActions] = React.useState(false);
 	React.useEffect(() => {
 		const el = ref.current;
@@ -440,44 +444,41 @@ function useRenderActions() {
 		return () => {
 			observer.disconnect();
 		};
-	}, [renderActions]);
-	return [ref, renderActions] as const;
+	}, [ref, renderActions]);
+	return renderActions;
 }
 
 // ----------------------------------------------------------------------------
 
-interface TreeItemNodeProps
-	extends Pick<TreeItemProps, "expanded" | "selected">,
-		Pick<TreeItemDecorationsProps, "onExpanderClick"> {}
+interface TreeItemChildrenProps
+	extends Pick<TreeItemDecorationsProps, "onExpanderClick"> {
+	/** Ref to the `treeitem` element, used to detect when it becomes visible. */
+	treeitemRef: React.RefObject<HTMLElement | null>;
+}
 
 /**
- * Displays the styled tree item node.
+ * Contents of the tree item.
+ *
+ * This is memoized separately from `TreeItemRoot`, so that it does not re-render when
+ * the root item's props change (e.g. `style` from a virtualizer).
  * @private
  */
-const TreeItemNode = React.memo((props: TreeItemNodeProps) => {
-	const { expanded, selected, onExpanderClick } = props;
-	const error = React.useContext(TreeItemErrorContext);
+const TreeItemChildren = React.memo((props: TreeItemChildrenProps) => {
+	const { onExpanderClick, treeitemRef } = props;
 
-	const [ref, renderActions] = useRenderActions();
+	const renderActions = useRenderActions(treeitemRef);
 	return (
-		<ListItem.Root
-			data-_sk-expanded={expanded}
-			data-_sk-selected={selected}
-			data-_sk-error={error ? true : undefined}
-			className="🥝TreeItemNode"
-			role={undefined}
-			ref={ref}
-		>
+		<>
 			<TreeItemDecorations onExpanderClick={onExpanderClick} />
 
 			<TreeItemContent />
 			<TreeItemDescription />
 
 			{renderActions && <TreeItemActions />}
-		</ListItem.Root>
+		</>
 	);
 });
-DEV: TreeItemNode.displayName = "TreeItemNode";
+DEV: TreeItemChildren.displayName = "TreeItemChildren";
 
 // ----------------------------------------------------------------------------
 

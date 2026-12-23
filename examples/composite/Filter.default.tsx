@@ -3,13 +3,17 @@
  * See LICENSE.md in the project root for license terms and full copyright notice.
  *--------------------------------------------------------------------------------------------*/
 import * as React from "react";
-import AvatarGroup from "@mui/material/Avatar";
 import Avatar from "@mui/material/Avatar";
+import AvatarGroup from "@mui/material/AvatarGroup";
 import Button from "@mui/material/Button";
 import Divider from "@mui/material/Divider";
-import { Filters } from "./Filter/Filter.tsx";
+import { FilterBar } from "./Filter/FilterBar.tsx";
+import { FilterButtonAndPanel } from "./Filter/FilterButtonAndPanel.tsx";
+import { FilterLabel } from "./Filter/FilterLabel.tsx";
 
 import type { FilterArrayForProperties } from "./Filter/core.ts";
+
+import styles from "./Filter.default.module.css";
 
 type Status = "new" | "in-progress" | "complete" | "rejected";
 type Person = {
@@ -86,11 +90,22 @@ export default function FilterExample() {
 
 	return (
 		<div>
-			<Filters
+			<div className={styles.toolbar}>
+				<FilterButtonAndPanel
+					properties={properties}
+					filters={filters}
+					onFiltersChange={setFilters}
+				/>
+			</div>
+
+			<FilterBar
 				filters={filters}
-				properties={properties}
 				onFiltersChange={setFilters}
+				filterLabelComponent={(props) => (
+					<FilterLabel properties={properties} {...props} />
+				)}
 			/>
+
 			<Divider margin />
 			<Button onClick={() => setFilters(startingFilters)}> reset</Button>
 		</div>

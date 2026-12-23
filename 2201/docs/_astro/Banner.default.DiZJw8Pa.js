@@ -1,1 +1,0 @@
-import{t as e}from"./Banner.CELETE8d.js";import{pr as t}from"./chevron-down.DPNn1LhP.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Update complete`,message:`Your settings have been saved successfully.`});export{r as default};

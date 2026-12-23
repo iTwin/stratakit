@@ -60,7 +60,7 @@ Migration to StrataKit MUI can be done gradually, since both libraries can coexi
 
 4. **Continue using `@stratakit/structures`**
 
-   Replace the usage of [`AccordionItem`](/reference/structures/AccordionItem/), [`Banner`](/reference/structures/Banner/), [`Chip`](/reference/structures/Chip/), [`Dialog`](/reference/structures/Dialog/) and [`NavigationList`](/reference/structures/NavigationList/) components from `@stratakit/structures` package with their [MUI counterparts](#use-mui-components).
+   Replace the usage of [`AccordionItem`](/reference/structures/AccordionItem/), [`Banner`](/reference/structures/Banner/), [`Chip`](/reference/structures/Chip/), [`Dialog`](/reference/structures/Dialog/), [`NavigationList`](/reference/structures/NavigationList/) and [`Tabs`](/reference/structures/Tabs/) components from `@stratakit/structures` package with their [MUI counterparts](#use-mui-components).
 
    ```diff
    - import { Chip } from "@stratakit/structures";
@@ -100,6 +100,7 @@ Replace legacy StrataKit component usage with their [MUI counterparts](https://m
 | [Spinner](/reference/bricks/Spinner)                           | [CircularProgress](https://mui.com/material-ui/api/circular-progress/) |
 | [Switch](/reference/bricks/Switch)                             | [Switch](https://mui.com/material-ui/api/switch/)                      |
 | [Table](/reference/bricks/Table)                               | [Table](https://mui.com/material-ui/api/table/)                        |
+| [Tabs](/reference/structures/Tabs)                             | [Tabs](https://mui.com/material-ui/api/tabs/)                          |
 | [Text](/reference/bricks/Text)                                 | [Typography](https://mui.com/material-ui/api/typography/)              |
 | [TextBox](/reference/bricks/TextBox)                           | [TextField](https://mui.com/material-ui/api/text-field/)               |
 | [Tooltip](/reference/bricks/Tooltip)                           | [Tooltip](https://mui.com/material-ui/api/tooltip/)                    |
@@ -341,6 +342,28 @@ Read additional [StrataKit MUI component documentation](/components/overview/) f
 - Change [`Table.Row`](/reference/bricks/Table#Table.Row) component to [`TableRow`](https://mui.com/material-ui/api/table-row/) component.
 - Change [`Table.Cell`](/reference/bricks/Table#Table.Cell) component to [`TableCell`](https://mui.com/material-ui/api/table-cell/) component.
 - Replace [`Table.Caption`](/reference/bricks/Table#Table.Caption) with a native HTML [`<caption>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/caption) element inside [`Table`](https://mui.com/material-ui/api/table/) component.
+
+### Tabs
+
+- Replace the `Tabs` component from `@stratakit/structures` with the `Tabs` component from `@mui/material`. See [Tabs examples](/components/tabs/) for reference.
+- Change [`Tabs.Provider`](/reference/structures/Tabs#Tabs.Provider) and [`Tabs.TabList`](/reference/structures/Tabs#Tabs.TabList) components to [`Tabs`](https://mui.com/material-ui/api/tabs/) component.
+  - Use [`value`](https://mui.com/material-ui/api/tabs/#tabs-prop-value) prop to replace usage of [`selectedId`](/reference/structures/Tabs#Tabs.Provider.selectedId) prop.
+  - Control the state manually using the `value` prop to replace usage of [`defaultSelectedId`](/reference/structures/Tabs#Tabs.Provider.defaultSelectedId) prop.
+  - Use [`onChange`](https://mui.com/material-ui/api/tabs/#tabs-prop-onChange) prop to replace usage of [`setSelectedId`](/reference/structures/Tabs#Tabs.Provider.setSelectedId) prop.
+  - Use [`selectionFollowsFocus`](https://mui.com/material-ui/api/tabs/#tabs-prop-selectionFollowsFocus) prop to replace usage of [`selectOnMove`](/reference/structures/Tabs#Tabs.Provider.selectOnMove) prop.
+- Change [`tone`](/reference/structures/Tabs#Tabs.TabList.tone) prop to [`textColor`](https://mui.com/material-ui/api/tabs/#tabs-prop-textColor) prop.
+
+  | `tone` value | `textColor` value |
+  | ------------ | ----------------- |
+  | `"neutral"`  | `"secondary"`     |
+  | `"accent"`   | `"primary"`       |
+
+- Change [`Tabs.Tab`](/reference/structures/Tabs#Tabs.Tab) component to [`Tab`](https://mui.com/material-ui/api/tab/) component.
+  - Use [`value`](https://mui.com/material-ui/api/tab/#tab-prop-value) prop to specify the value identifying the selected tab.
+  - Use [`label`](https://mui.com/material-ui/api/tab/#tab-prop-label) prop to replace usage of `children` prop.
+- Change [`Tabs.TabPanel`](/reference/structures/Tabs#Tabs.TabPanel) component to a `div` element with [`role="tabpanel"`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/tabpanel_role).
+  - Set [`aria-labelledby`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) attribute to the `id` of the corresponding `Tab` to replace usage of [`tabId`](/reference/structures/Tabs#Tabs.TabPanel.tabId) prop.
+  - Render the tab panel conditionally to replace usage of [`unmountOnHide`](/reference/structures/Tabs#Tabs.TabPanel.unmountOnHide) prop. Alternatively, use the [`hidden`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/hidden) attribute to keep it mounted.
 
 ### Text
 

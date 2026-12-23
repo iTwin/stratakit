@@ -1,0 +1,1 @@
+import{Q as e,Z as t}from"./_utils.Bp3Ylt3h.js";function n(t){return e(`MuiListItemIcon`,t)}var r=t(`MuiListItemIcon`,[`root`,`alignItemsFlexStart`]);export{r as n,n as t};

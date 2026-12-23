@@ -407,6 +407,7 @@ function ThemeToggle() {
 		<IconButton
 			label="Toggle theme"
 			onClick={() => setColorScheme(colorScheme === "dark" ? "light" : "dark")}
+			variant="outlined"
 		>
 			<Icon href={colorScheme === "dark" ? svgMoon : svgSun} />
 		</IconButton>

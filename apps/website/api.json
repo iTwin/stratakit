@@ -2097,6 +2097,7 @@
 						],
 						"baseElement": "div",
 						"jsdoc": "A navigation list displays a collection of navigation links, one of which can be \"active\".\n\nBasic example:\n```tsx\n<NavigationList.Root\n  items={[\n    <NavigationList.Anchor key={1} href=\"/page1\" label=\"Item 1\" />,\n    <NavigationList.Anchor key={2} href=\"/page2\" label=\"Item 2\" active />,\n  ]}\n/>\n```\n\nExample with subgroups:\n```tsx\n<NavigationList.Root\n  items={[\n    <NavigationList.Anchor key={1} href=\"/page1\" label=\"Item 1\" />,\n    <NavigationList.Anchor key={2} href=\"/page2\" label=\"Item 2\" />,\n    <NavigationList.Subgroup\n      key={3}\n      label=\"Subgroup\"\n      items={[\n        <NavigationList.Anchor key={1} href=\"/page3-1\" label=\"Item 3.1\" />,\n        <NavigationList.Anchor key={2} href=\"/page3-2\" label=\"Item 3.2\" />,\n      ]}\n    />,\n  ]}\n/>\n```",
+						"deprecated": true,
 						"barrelName": "unstable_NavigationList.Root"
 					},
 					{
@@ -2129,6 +2130,7 @@
 						],
 						"baseElement": "a",
 						"jsdoc": "An individual anchor within the navigation list. This should perform a navigation\nto a different view, page or section. (Make sure to use proper routing/navigation)\n\nShould be used as an element within the `items` array of `NavigationList.Root`.\n\nExample:\n```tsx\n<NavigationList.Anchor href=\"/profile\"> label=\"Profile\" />\n```",
+						"deprecated": true,
 						"barrelName": "unstable_NavigationList.Anchor"
 					},
 					{
@@ -2162,6 +2164,7 @@
 						],
 						"baseElement": "div",
 						"jsdoc": "A subgroup within the navigation list, used to group related navigation items.\n\nShould be used as an element within the `items` array of `NavigationList.Root`.\n\nExample:\n```tsx\n<NavigationList.Subgroup label=\"Management\" items={[ … ]} />\n```",
+						"deprecated": true,
 						"barrelName": "unstable_NavigationList.Subgroup"
 					}
 				],
@@ -2407,6 +2410,7 @@
 					],
 					"baseElement": "div",
 					"jsdoc": "A component used to display content in a non-modal window overlay that is placed relative to a trigger element.\n\nExample:\n```tsx\n<Popover\n  content={<>Content</>}\n>\n  <Button>Open</Button>\n</Popover>\n```",
+					"deprecated": true,
 					"barrelName": "unstable_Popover"
 				},
 				"composition": [],

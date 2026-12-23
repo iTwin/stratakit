@@ -1,0 +1,1 @@
+import{t as e}from"./rename-C4HD1Ytb.js";var t=`${e}#icon`;`${e}`;export{t};

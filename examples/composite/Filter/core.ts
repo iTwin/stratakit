@@ -61,7 +61,10 @@ export type LongListProperty<T> = BaseProperty<T> &
 	KeyAccessor<T> &
 	SingleOrMultiple<T> & {
 		type: "long-list";
+		/** Returns a limited set of suggestions for the search text. */
 		values: (search: string) => Promise<T[]>;
+		/** Returns the text shown in the input; defaults to String(value). */
+		toString?: (value: T) => string;
 	};
 
 export type ShortListProperty<T> = BaseProperty<T> &

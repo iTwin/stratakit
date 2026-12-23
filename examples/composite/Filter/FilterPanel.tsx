@@ -3,7 +3,12 @@
  * See LICENSE.md in the project root for license terms and full copyright notice.
  *--------------------------------------------------------------------------------------------*/
 import Typography from "@mui/material/Typography";
-import { isCustomProperty, isShortListProperty } from "./core.ts";
+import {
+	isCustomProperty,
+	isLongListProperty,
+	isShortListProperty,
+} from "./core.ts";
+import { LongListSinglePicker } from "./LongListPicker.tsx";
 import { ShortListPicker } from "./ShortListPicker.tsx";
 
 import type {
@@ -34,6 +39,13 @@ function ValuePicker<P extends Properties<P>, Name extends PropertyName<P>>(
 	if (isShortListProperty<FilterValueFromProperty<P[Name]>>(property)) {
 		return <ShortListPicker {...props} property={property} />;
 	}
+
+	if (
+		isLongListProperty<FilterValueFromProperty<P[Name]>>(property) &&
+		!property.multiple
+	) {
+		return <LongListSinglePicker {...props} property={property} />;
+	}
 }
 
 export function FilterPanel<P extends Properties<P>>(props: {
@@ -44,7 +56,7 @@ export function FilterPanel<P extends Properties<P>>(props: {
 	const { properties, filters, onFiltersChange } = props;
 	const propertyNames = Object.keys(properties) as Array<keyof P & string>;
 	return (
-		<div>
+		<div style={{ minWidth: "240px" }}>
 			{propertyNames.map((name) => {
 				const property = properties[name];
 				const appliedFilterIndex = filters.findIndex(
@@ -54,13 +66,15 @@ export function FilterPanel<P extends Properties<P>>(props: {
 					appliedFilterIndex === -1 ? undefined : filters[appliedFilterIndex];
 				return (
 					<div key={name}>
-						<Typography>{name}</Typography>
+						<Typography>{property.label}</Typography>
 						<ValuePicker
 							property={property}
 							value={appliedFilter?.value}
 							onValueChange={(newValue) => {
-								if (!newValue) {
-									onFiltersChange(filters.toSpliced(appliedFilterIndex, 1));
+								if (newValue === undefined) {
+									if (appliedFilterIndex !== -1) {
+										onFiltersChange(filters.toSpliced(appliedFilterIndex, 1));
+									}
 									return;
 								}
 

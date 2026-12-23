@@ -5,9 +5,10 @@
 import * as React from "react";
 import Popover from "@mui/material/Popover";
 import Typography from "@mui/material/Typography";
-import type { FilterArrayForProperties, Properties } from "./core.ts";
 import { FilterButton } from "./FilterButton.tsx";
 import { FilterPanel } from "./FilterPanel.tsx";
+
+import type { FilterArrayForProperties, Properties } from "./core.ts";
 
 export function FilterButtonAndPanel<P extends Properties<P>>(props: {
 	properties: P;

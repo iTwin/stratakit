@@ -7,19 +7,15 @@ import Avatar from "@mui/material/Avatar";
 import AvatarGroup from "@mui/material/AvatarGroup";
 import Button from "@mui/material/Button";
 import Divider from "@mui/material/Divider";
+import { searchPeople, staticPeople } from "./Filter/Data.ts";
 import { FilterBar } from "./Filter/FilterBar.tsx";
 import { FilterButtonAndPanel } from "./Filter/FilterButtonAndPanel.tsx";
 import { FilterLabel } from "./Filter/FilterLabel.tsx";
 
 import type { FilterArrayForProperties } from "./Filter/core.ts";
+import type { Person, Status } from "./Filter/Data.ts";
 
 import styles from "./Filter.default.module.css";
-
-type Status = "new" | "in-progress" | "complete" | "rejected";
-type Person = {
-	name: string;
-	email: string;
-};
 
 function labelForStatus(status: Status) {
 	switch (status) {
@@ -46,12 +42,12 @@ const properties = {
 	author: {
 		label: "Author",
 		type: "long-list" as const,
-		multiple: true as const,
 		getKeyFunction: (value: Person) => value.email,
-		values: async () => [{ name: "Jane Doe", email: "jane.doe@test.invalid" }],
+		toString: (value: Person) => value.name,
+		values: searchPeople,
 		valueLabelComponent: ({ value }: { value: Person }) => (
 			<>
-				<Avatar sx={{ width: 24, height: 24 }} />
+				<Avatar sx={{ width: 24, height: 24 }} src={value.thumbnailUrl} />
 				{value.name}
 			</>
 		),
@@ -59,7 +55,11 @@ const properties = {
 			<>
 				<AvatarGroup max={3}>
 					{values.map((person) => (
-						<Avatar key={person.email} sx={{ width: 24, height: 24 }} />
+						<Avatar
+							key={person.email}
+							sx={{ width: 24, height: 24 }}
+							src={person.thumbnailUrl}
+						/>
 					))}
 				</AvatarGroup>
 				{values
@@ -77,11 +77,7 @@ const startingFilters: FilterArrayForProperties<typeof properties> = [
 	{
 		id: "2",
 		property: "author",
-		value: [
-			{ name: "Jane.Doe", email: "Jane.Done@test.invalid" },
-			{ name: "Mario", email: "mario@test.invalid" },
-			{ name: "Luigi", email: "luigi@test.invalid" },
-		],
+		value: staticPeople[1],
 	},
 ];
 

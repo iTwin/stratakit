@@ -1,1 +1,0 @@
-import{t as e}from"./Paper.0YK9bHLB.js";import{hr as t}from"./_utils.Bp3Ylt3h.js";var n={paper:`_paper_1m011_5`},r=t(),i=()=>(0,r.jsx)(e,{className:n.paper,variant:`outlined`});export{i as default};

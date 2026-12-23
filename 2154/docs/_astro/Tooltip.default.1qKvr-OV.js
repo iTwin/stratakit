@@ -1,1 +1,0 @@
-import{t as e}from"./Button.Drux20Hn.js";import{t}from"./Tooltip.Cwhz_jYG.js";import{gr as n}from"./_utils.Dog5RtOX.js";var r=n(),i=()=>(0,r.jsx)(t,{title:`Save is disabled until you finish reading the documentation`,children:(0,r.jsx)(e,{disabled:!0,children:`Save`})});export{i as default};

@@ -1,1 +1,0 @@
-import{t as e}from"./Avatar-DnxOhtn5.js";import{t}from"./jsx-runtime-B5D6rtQP.js";var n=t(),r=()=>(0,n.jsx)(e,{initials:`WW`,alt:`Willow Winters`});export{r as default};

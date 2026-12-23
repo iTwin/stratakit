@@ -1,1 +1,0 @@
-import{t as e}from"./upload-Co-h1SVh.js";var t=`${e}#icon`;`${e}`;export{t};

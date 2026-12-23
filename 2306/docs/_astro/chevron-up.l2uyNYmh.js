@@ -1,1 +1,0 @@
-var e=`/2306/docs/_astro/chevron-up.BlPTbJpD.svg`,t=`${e}#icon`;`${e}`;export{t};

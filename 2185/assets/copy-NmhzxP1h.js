@@ -1,0 +1,1 @@
+import{t as e}from"./copy-COJUl_dt.js";`${e}`;var t=`${e}#icon-large`;export{t};

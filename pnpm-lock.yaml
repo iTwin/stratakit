@@ -615,7 +615,7 @@ importers:
         specifier: ^0.4.44
         version: 0.4.44(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       "@stratakit/foundations":
-        specifier: ^1.1.0
+        specifier: ^1.2.2
         version: link:../foundations
       "@stratakit/internal-utils":
         specifier: ^0.2.1
@@ -741,10 +741,10 @@ importers:
         specifier: ^9.6.0
         version: 9.6.0(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.3.3)(react@19.3.1))(@types/react@19.3.3)(react@19.3.1))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       "@stratakit/foundations":
-        specifier: ^1.2.1
+        specifier: ^1.2.2
         version: link:../foundations
       "@stratakit/icons":
-        specifier: ^1.1.0
+        specifier: ^1.2.0
         version: link:../icons
       "@stratakit/internal-utils":
         specifier: ^0.2.1
@@ -787,10 +787,10 @@ importers:
         specifier: ^0.4.44
         version: 0.4.44(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       "@stratakit/bricks":
-        specifier: ^0.6.2
+        specifier: ^0.6.3
         version: link:../bricks
       "@stratakit/foundations":
-        specifier: ^1.2.1
+        specifier: ^1.2.2
         version: link:../foundations
       "@stratakit/internal-utils":
         specifier: ^0.2.1

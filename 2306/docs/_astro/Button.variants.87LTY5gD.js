@@ -1,0 +1,1 @@
+import{t as e}from"./Button.DLPLjb_d.js";import{hr as t}from"./_utils.Cn671fm1.js";var n=t(),r=()=>(0,n.jsxs)(`div`,{style:{display:`flex`,gap:8},children:[(0,n.jsx)(e,{variant:`solid`,children:`Solid`}),(0,n.jsx)(e,{variant:`outline`,children:`Outline`}),(0,n.jsx)(e,{variant:`ghost`,children:`Ghost`})]});export{r as default};

@@ -1,0 +1,1 @@
+import{t as e}from"./error-BEZJf518.js";var t=`${e}#icon`;`${e}`;export{t};

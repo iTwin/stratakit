@@ -1,0 +1,1 @@
+import{t as e}from"./placeholder-C2-1pEne.js";var t=`${e}#icon`,n=`${e}#icon-large`;export{n,t};

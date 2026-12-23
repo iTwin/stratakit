@@ -432,7 +432,7 @@ interface TreeItemChildrenProps
  * Contents of the tree item.
  *
  * This is memoized separately from `TreeItemRoot`, so that it does not re-render when
- * the root item's props change (e.g. `style` from avirtualizer).
+ * the root item's props change (e.g. `style` from a virtualizer).
  * @private
  */
 const TreeItemChildren = React.memo((props: TreeItemChildrenProps) => {

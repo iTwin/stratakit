@@ -1,1 +1,0 @@
-import{t as e}from"./Banner.I58mp1zp.js";import{gr as t}from"./_utils.z7WG4e--.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Update complete`,message:`Your settings have been saved successfully.`});export{r as default};

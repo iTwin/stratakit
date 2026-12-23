@@ -1,1 +1,0 @@
-import{t as e}from"./email-CBo8_ZHZ.js";var t=`${e}#icon`,n=`${e}#icon-large`;export{n,t};

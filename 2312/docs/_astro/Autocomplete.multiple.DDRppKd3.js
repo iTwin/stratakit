@@ -1,1 +1,0 @@
-import{t as e}from"./Autocomplete.o5_117Cd.js";import{t}from"./TextField.DwFL-Gdf.js";import{gr as n}from"./_utils.z7WG4e--.js";var r=n(),i=()=>(0,r.jsx)(e,{options:[`Badge`,`Button`,`Checkbox`,`Dialog`,`Divider`,`Progress`,`Rating`,`Select`,`Switch`,`TextField`],renderInput:e=>(0,r.jsx)(t,{...e,label:`Favorite components`}),multiple:!0});export{i as default};

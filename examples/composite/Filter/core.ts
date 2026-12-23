@@ -6,6 +6,13 @@ import type * as React from "react";
 
 type KeyableValue = string | boolean | number | { id: string };
 
+interface OperatorType<T> {
+	equals: T;
+	"one-of": T[];
+}
+
+type Operator = keyof OperatorType<unknown>;
+
 export function defaultKeyFunction(value: KeyableValue) {
 	if (typeof value === "string") {
 		return value;
@@ -28,30 +35,31 @@ export interface PropertyValuePickerProps<T> {
 type BaseProperty<T> = {
 	label: React.ReactNode;
 	valueLabelComponent?: React.ComponentType<{ value: T }>;
+	operator?: keyof OperatorType<T>;
 };
 
 type MultipleValue<T> = {
-	multiple: true;
+	operator: "one-of";
 	multipleValueLabelComponent?: React.ComponentType<{ values: T[] }>;
 };
 
 export function isMultipleValue<T>(value: unknown): value is MultipleValue<T> {
 	const typed = value as MultipleValue<T>;
-	return typed?.multiple === true;
+	return typed?.operator === "one-of";
 }
 
-type SingleOrMultiple<T> = { multiple?: false } | MultipleValue<T>;
+type SingleOrMultiple<T> = { operator?: "equals" } | MultipleValue<T>;
 
 export interface CustomProperty<T> extends BaseProperty<T> {
 	type: "custom";
 	pickerComponent: React.ComponentType<PropertyValuePickerProps<T>>;
 }
 
-export interface TextProperty extends BaseProperty<string> {
+interface TextProperty extends BaseProperty<string> {
 	type: "text";
 }
 
-type KeyAccessor<T> = T extends KeyableValue
+type KeyAccessor<T> = [T] extends [KeyableValue]
 	? {
 			getKeyFunction?: (value: T) => string;
 		}
@@ -74,45 +82,66 @@ export type ShortListProperty<T> = BaseProperty<T> &
 		values: T[];
 	};
 
-export type PropertyDefinition<T> =
+export function operatorForProperty<T>(property: Property<T>) {
+	return property.operator ?? "equals";
+}
+
+type Property<T> =
 	| CustomProperty<T>
 	| LongListProperty<T>
 	| ShortListProperty<T>
 	| TextProperty;
 
-export type FilterValueFromProperty<D> = D extends TextProperty
-	? string
-	: D extends ShortListProperty<infer T>
-		? D extends { multiple: true }
-			? T[]
-			: T
-		: D extends LongListProperty<infer T>
-			? D extends { multiple: true }
-				? T[]
-				: T
-			: D extends CustomProperty<infer T>
-				? T
-				: unknown;
+type DefaultOperator<O> = O extends undefined ? "equals" : Extract<O, Operator>;
 
-export type PropertyName<D> = keyof D;
+type PropertyOperator<P> = P extends unknown
+	? "operator" extends keyof P
+		? DefaultOperator<P["operator" & keyof P]>
+		: "equals"
+	: never;
+
+type PropertyType<P> = P extends Property<infer T> ? T : never;
+
+export type PropertyName<D> = keyof D & string;
+
+export type PropertyFilterValue<P> =
+	P extends Property<infer T> ? OperatorType<T>[PropertyOperator<P>] : never;
+
+type PropertyFilterType<Property> = Property extends unknown
+	? {
+			[O in PropertyOperator<Property>]: OperatorType<
+				PropertyType<Property>
+			>[O];
+		}
+	: never;
 
 export type Properties<D> = {
-	[K in keyof D]: D[K] extends PropertyDefinition<infer _T> ? D[K] : never;
+	[K in keyof D]: D[K] extends Property<infer _T> ? D[K] : never;
 };
 
-export type Filter<V, Name extends keyof V = keyof V> = {
-	[K in Name]: {
-		id: string;
-		property: K;
-		value: V[K];
-	};
+type PropertiesFilterType<P> = {
+	[Name in keyof P]: PropertyFilterType<P[Name]>;
+};
+
+type FilterForOperators<
+	Name extends PropertyKey,
+	Operators,
+> = Operators extends unknown
+	? {
+			[O in keyof Operators & string]: {
+				id: string;
+				property: Name;
+				operator: O;
+				value: Operators[O];
+			};
+		}[keyof Operators & string]
+	: never;
+
+export type Filter<FT, Name extends keyof FT = keyof FT> = {
+	[K in Name]: FilterForOperators<K, FT[K]>;
 }[Name];
 
-export type FilterTypesForProperties<P> = {
-	[Name in keyof P]: FilterValueFromProperty<P[Name]>;
-};
-
-export type FilterArrayForProperties<P> = Filter<FilterTypesForProperties<P>>[];
+export type FilterArrayForProperties<P> = Filter<PropertiesFilterType<P>>[];
 
 export function isCustomProperty<T>(
 	value: unknown,

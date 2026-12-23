@@ -34,7 +34,7 @@ const properties = {
 	status: {
 		label: "Status",
 		type: "short-list" as const,
-		multiple: true as const,
+		operator: "one-of" as const,
 		values: ["new", "in-progress", "complete", "rejected"] as Status[],
 		valueLabelComponent: ({ value }: { value: Status }) =>
 			labelForStatus(value),
@@ -73,10 +73,11 @@ const properties = {
 };
 
 const startingFilters: FilterArrayForProperties<typeof properties> = [
-	{ id: "1", property: "status", value: ["new" as Status] },
+	{ id: "1", property: "status", operator: "one-of", value: ["new" as Status] },
 	{
 		id: "2",
 		property: "author",
+		operator: "equals",
 		value: staticPeople[1],
 	},
 ];

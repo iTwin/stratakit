@@ -13,7 +13,7 @@ import { DefaultValueLabel } from "./DefaultValueLabel.tsx";
 import type { LongListProperty, PropertyValuePickerProps } from "./core.ts";
 
 type LongListSingleProps<T> = PropertyValuePickerProps<T> & {
-	property: LongListProperty<T> & { multiple?: false };
+	property: LongListProperty<T> & { operator?: "equals" };
 };
 
 export function LongListSinglePicker<T>(props: LongListSingleProps<T>) {

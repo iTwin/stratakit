@@ -14,33 +14,17 @@ import { DefaultValueLabel } from "./DefaultValueLabel.tsx";
 import type { PropertyValuePickerProps, ShortListProperty } from "./core.ts";
 
 type ShortListMultipleProps<T> = PropertyValuePickerProps<T[]> & {
-	property: ShortListProperty<T> & { multiple: true };
+	property: ShortListProperty<T>;
 };
 type ShortListSingleProps<T> = PropertyValuePickerProps<T> & {
 	property: ShortListProperty<T>;
 };
 
-function isMultiplePicker<T>(
-	props: ShortListMultipleProps<T> | ShortListSingleProps<T>,
-): props is ShortListMultipleProps<T> {
-	return props.property.multiple === true;
-}
-
-export function ShortListPicker<T>(
-	props: ShortListMultipleProps<T> | ShortListSingleProps<T>,
-) {
-	return isMultiplePicker(props) ? (
-		<ShortListMultiplePicker {...props} />
-	) : (
-		<ShortListSinglePicker {...props} />
-	);
-}
-
 export function ShortListSinglePicker<T>(props: ShortListSingleProps<T>) {
-	const { value, onValueChange, property: definition } = props;
-	const allValues = definition.values;
-	const ValueLable = definition.valueLabelComponent ?? DefaultValueLabel;
-	const keyFor = definition.getKeyFunction ?? defaultKeyFunction;
+	const { value, onValueChange, property } = props;
+	const allValues = property.values;
+	const ValueLable = property.valueLabelComponent ?? DefaultValueLabel;
+	const keyFor = property.getKeyFunction ?? defaultKeyFunction;
 	return (
 		<RadioGroup
 			value={typeof value !== "undefined" ? keyFor(value) : undefined}

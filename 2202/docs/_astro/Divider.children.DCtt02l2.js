@@ -1,0 +1,1 @@
+import{t as e}from"./Divider.DhwkIo0A.js";import{t}from"./Typography.jF-V-2uk.js";import{hr as n}from"./_utils.BpAXFKuh.js";var r=n(),i=()=>(0,r.jsx)(e,{children:(0,r.jsx)(t,{variant:`subtitle-md`,render:(0,r.jsx)(`h3`,{}),noWrap:!0,children:`New messages`})});export{i as default};

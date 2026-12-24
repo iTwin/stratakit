@@ -7,11 +7,14 @@ import * as React from "react";
 import { type MetaFunction, useHref, useLocation } from "react-router";
 import Container from "@mui/material/Container";
 import IconButton from "@mui/material/IconButton";
+import List from "@mui/material/List";
+import ListItem from "@mui/material/ListItem";
+import ListItemButton from "@mui/material/ListItemButton";
+import ListItemText from "@mui/material/ListItemText";
 import Typography from "@mui/material/Typography";
 import { svgScript } from "@stratakit/icons/script";
 import { svgWindowPopout } from "@stratakit/icons/window-popout";
 import { Icon } from "@stratakit/mui";
-import * as NavigationList from "@stratakit/structures/unstable_NavigationList";
 import {
 	ExamplesShowcase,
 	KnobControlEntrypoint,
@@ -105,12 +108,15 @@ export default function Page() {
 	const navigationItems = Object.keys(components).map((name) => {
 		const id = name.toLowerCase().replace(" ", "-");
 		return (
-			<NavigationList.Anchor
-				key={id}
-				label={name}
-				href={`#${id}`}
-				active={location.hash === `#${id}`}
-			/>
+			<ListItem key={id} disablePadding>
+				<ListItemButton
+					href={`#${id}`}
+					nativeButton={false}
+					selected={location.hash === `#${id}`}
+				>
+					<ListItemText primary={name} />
+				</ListItemButton>
+			</ListItem>
 		);
 	});
 
@@ -118,7 +124,9 @@ export default function Page() {
 		<div className={styles.page}>
 			{isWideScreen && (
 				<aside className={styles.sidebar}>
-					<NavigationList.Root items={navigationItems} />
+					<List disablePadding dense>
+						{navigationItems}
+					</List>
 				</aside>
 			)}
 

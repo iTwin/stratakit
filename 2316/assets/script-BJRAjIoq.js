@@ -1,0 +1,1 @@
+import{t as e}from"./script-DBcLQT_I.js";var t=`${e}#icon`,n=`${e}#icon-large`;export{n,t};

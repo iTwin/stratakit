@@ -1,0 +1,1 @@
+import{t as e}from"./more-vertical-C1nz_ZSP.js";var t=`${e}#icon`;`${e}`;export{t};

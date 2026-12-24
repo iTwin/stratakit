@@ -1,0 +1,1 @@
+import{t as e}from"./chevron-right-BPsMykPf.js";var t=`${e}#icon`;`${e}`;export{t};

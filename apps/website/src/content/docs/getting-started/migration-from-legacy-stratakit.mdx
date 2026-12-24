@@ -22,7 +22,7 @@ Migration to StrataKit MUI can be done gradually, since both libraries can coexi
 2. **Replace `@stratakit/foundations` with `@stratakit/mui`**
 
    Replace the [`Root`](/reference/foundations/Root) component from `@stratakit/foundations` with the `Root` component from `@stratakit/mui`.
-   This unlocks the ability to use [MUI components](https://mui.com/material-ui/all-components/) within the `Root`. Legacy StrataKit components nested within the `Root` will continue to work, enabling gradual migration.
+   This unlocks the ability to use [MUI components](https://mui.com/material-ui/all-components/) within the `Root`.
 
    ```diff
    - import { Root } from "@stratakit/foundations";
@@ -60,7 +60,7 @@ Migration to StrataKit MUI can be done gradually, since both libraries can coexi
 
 4. **Continue using `@stratakit/structures`**
 
-   Replace the usage of [`AccordionItem`](/reference/structures/AccordionItem/), [`Banner`](/reference/structures/Banner/), [`Chip`](/reference/structures/Chip/), [`Dialog`](/reference/structures/Dialog/), [`DropdownMenu`](/reference/structures/DropdownMenu/), [`NavigationList`](/reference/structures/NavigationList/), [`Popover`](/reference/structures/Popover/) and [`Tabs`](/reference/structures/Tabs/) components from `@stratakit/structures` package with their [MUI counterparts](#use-mui-components).
+   Replace the usage of `AccordionItem`, `Banner`, `Chip`, `Dialog`, `DropdownMenu`, `NavigationList`, `Popover` and `Tabs` components from `@stratakit/structures` package with their [MUI counterparts](#use-mui-components).
 
    ```diff
    - import { Chip } from "@stratakit/structures";
@@ -77,24 +77,24 @@ Replace legacy StrataKit component usage with their [MUI counterparts](https://m
 
 | StrataKit component                                            | MUI component                                                          |
 | -------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| [AccordionItem](/reference/structures/AccordionItem/)          | [Accordion](https://mui.com/material-ui/api/accordion/)                |
+| AccordionItem                                                  | [Accordion](https://mui.com/material-ui/api/accordion/)                |
 | [Anchor](/reference/bricks/Anchor)                             | [Link](https://mui.com/material-ui/api/link/)                          |
 | [Avatar](/reference/bricks/Avatar)                             | [Avatar](https://mui.com/material-ui/api/avatar/)                      |
 | [Badge](/reference/bricks/Badge)                               | [Badge](https://mui.com/material-ui/api/badge/)                        |
-| [Banner](/reference/structures/Banner)                         | [Alert](https://mui.com/material-ui/api/alert/)                        |
+| Banner                                                         | [Alert](https://mui.com/material-ui/api/alert/)                        |
 | [Button](/reference/bricks/Button)                             | [Button](https://mui.com/material-ui/api/button/)                      |
 | [Checkbox](/reference/bricks/Checkbox)                         | [Checkbox](https://mui.com/material-ui/api/checkbox/)                  |
-| [Chip](/reference/structures/Chip)                             | [Chip](https://mui.com/material-ui/api/chip/)                          |
+| Chip                                                           | [Chip](https://mui.com/material-ui/api/chip/)                          |
 | [Description](/reference/bricks/Description)                   | [FormHelperText](https://mui.com/material-ui/api/form-helper-text/)    |
-| [Dialog](/reference/structures/Dialog)                         | [Dialog](https://mui.com/material-ui/api/dialog/)                      |
+| Dialog                                                         | [Dialog](https://mui.com/material-ui/api/dialog/)                      |
 | [Divider](/reference/bricks/Divider)                           | [Divider](https://mui.com/material-ui/api/divider/)                    |
-| [DropdownMenu](/reference/structures/DropdownMenu)             | [Menu](https://mui.com/material-ui/api/menu/)                          |
+| DropdownMenu                                                   | [Menu](https://mui.com/material-ui/api/menu/)                          |
 | [Field](/reference/bricks/Field)                               | [FormControl](https://mui.com/material-ui/api/form-control/)           |
 | [IconButton](/reference/bricks/IconButton)                     | [IconButton](https://mui.com/material-ui/api/icon-button/)             |
 | [Kbd](/reference/bricks/Kbd)                                   | -                                                                      |
 | [Label](/reference/bricks/Label)                               | [FormLabel](https://mui.com/material-ui/api/form-label/)               |
-| [NavigationList](/reference/structures/NavigationList)         | [List](https://mui.com/material-ui/api/list/)                          |
-| [Popover](/reference/structures/Popover)                       | [Popover](https://mui.com/material-ui/api/popover/)                    |
+| NavigationList                                                 | [List](https://mui.com/material-ui/api/list/)                          |
+| Popover                                                        | [Popover](https://mui.com/material-ui/api/popover/)                    |
 | [ProgressBar](/reference/bricks/Progress#Progress.ProgressBar) | [LinearProgress](https://mui.com/material-ui/api/linear-progress/)     |
 | [Radio](/reference/bricks/Radio)                               | [Radio](https://mui.com/material-ui/api/radio/)                        |
 | [Select](/reference/bricks/Select)                             | [Select](https://mui.com/material-ui/api/select/)                      |
@@ -102,7 +102,7 @@ Replace legacy StrataKit component usage with their [MUI counterparts](https://m
 | [Spinner](/reference/bricks/Spinner)                           | [CircularProgress](https://mui.com/material-ui/api/circular-progress/) |
 | [Switch](/reference/bricks/Switch)                             | [Switch](https://mui.com/material-ui/api/switch/)                      |
 | [Table](/reference/bricks/Table)                               | [Table](https://mui.com/material-ui/api/table/)                        |
-| [Tabs](/reference/structures/Tabs)                             | [Tabs](https://mui.com/material-ui/api/tabs/)                          |
+| Tabs                                                           | [Tabs](https://mui.com/material-ui/api/tabs/)                          |
 | [Text](/reference/bricks/Text)                                 | [Typography](https://mui.com/material-ui/api/typography/)              |
 | [TextBox](/reference/bricks/TextBox)                           | [TextField](https://mui.com/material-ui/api/text-field/)               |
 | [Tooltip](/reference/bricks/Tooltip)                           | [Tooltip](https://mui.com/material-ui/api/tooltip/)                    |
@@ -115,14 +115,14 @@ Read additional [StrataKit MUI component documentation](/components/overview/) f
 ### AccordionItem
 
 - Replace the `AccordionItem` component from `@stratakit/structures` with the `Accordion` component from `@mui/material`. See [Accordion examples](/components/accordion/) for reference.
-- Change [`AccordionItem.Root`](/reference/structures/AccordionItem/#AccordionItem.Root) component to [`Accordion`](https://mui.com/material-ui/api/accordion/) component.
-- Change [`AccordionItem.Header`](/reference/structures/AccordionItem/#AccordionItem.Header) component to [`AccordionSummary`](https://mui.com/material-ui/api/accordion-summary/) component.
-- Change [`AccordionItem.Content`](/reference/structures/AccordionItem/#AccordionItem.Content) component to [`AccordionDetails`](https://mui.com/material-ui/api/accordion-details/) component.
-- Change [`AccordionItem.Label`](/reference/structures/AccordionItem/#AccordionItem.Label) component to [`Typography`](https://mui.com/material-ui/api/typography/) component.
-- Remove usage of [`AccordionItem.Button`](/reference/structures/AccordionItem/#AccordionItem.Button) component. Button is configured via [`AccordionSummary`](https://mui.com/material-ui/api/accordion-summary/) component instead.
-- Remove usage of [`AccordionItem.Decoration`](/reference/structures/AccordionItem/#AccordionItem.Decoration) component. Provide custom content to [`AccordionSummary`](https://mui.com/material-ui/api/accordion-summary/) component instead.
-- Use [`expandIconWrapper`](https://mui.com/material-ui/api/accordion-summary/#AccordionSummary-css-MuiAccordionSummary-expandIconWrapper) slot to replace usage of [`AccordionItem.Marker`](/reference/structures/AccordionItem/#AccordionItem.Marker) component.
-- Use [`heading`](https://mui.com/material-ui/api/accordion/#Accordion-css-MuiAccordion-heading) slot to replace usage of [`AccordionItem.Heading`](/reference/structures/AccordionItem/#AccordionItem.Heading) component.
+- Change `AccordionItem.Root` component to [`Accordion`](https://mui.com/material-ui/api/accordion/) component.
+- Change `AccordionItem.Header` component to [`AccordionSummary`](https://mui.com/material-ui/api/accordion-summary/) component.
+- Change `AccordionItem.Content` component to [`AccordionDetails`](https://mui.com/material-ui/api/accordion-details/) component.
+- Change `AccordionItem.Label` component to [`Typography`](https://mui.com/material-ui/api/typography/) component.
+- Remove usage of `AccordionItem.Button` component. Button is configured via [`AccordionSummary`](https://mui.com/material-ui/api/accordion-summary/) component instead.
+- Remove usage of `AccordionItem.Decoration` component. Provide custom content to [`AccordionSummary`](https://mui.com/material-ui/api/accordion-summary/) component instead.
+- Use [`expandIconWrapper`](https://mui.com/material-ui/api/accordion-summary/#AccordionSummary-css-MuiAccordionSummary-expandIconWrapper) slot to replace usage of `AccordionItem.Marker` component.
+- Use [`heading`](https://mui.com/material-ui/api/accordion/#Accordion-css-MuiAccordion-heading) slot to replace usage of `AccordionItem.Heading` component.
 
 ### Anchor
 
@@ -165,14 +165,14 @@ Read additional [StrataKit MUI component documentation](/components/overview/) f
 ### Banner
 
 - Replace the `Banner` component from `@stratakit/structures` with the `Alert` component from `@mui/material`. See [Alert examples](/components/alert/) for reference.
-- Change [`Banner`](/reference/structures/Banner#Banner), [`Banner.Root`](/reference/structures/Banner#Banner.Root) components to [`Alert`](https://mui.com/material-ui/api/alert/) component.
-- Change usage of [`label`](/reference/structures/Banner#Banner.label) prop and [`Banner.Label`](/reference/structures/Banner#Banner.Label) component to [`AlertTitle`](https://mui.com/material-ui/api/alert-title/) component.
-- Change usage of [`message`](/reference/structures/Banner#Banner.message) prop and [`Banner.Message`](/reference/structures/Banner#Banner.Message) component to [`children`](https://mui.com/material-ui/api/alert/#alert-prop-children) prop.
-- Change usage of [`actions`](/reference/structures/Banner#Banner.actions) prop and [`Banner.Actions`](/reference/structures/Banner#Banner.Actions) component to [`action`](https://mui.com/material-ui/api/alert/#alert-prop-action) prop. Customize action container via [`action`](https://mui.com/material-ui/api/alert/#Alert-css-MuiAlert-action) slot.
-- Change usage of [`icon`](/reference/structures/Banner#Banner.icon) prop and [`Banner.Icon`](/reference/structures/Banner#Banner.Icon) component to [`icon`](https://mui.com/material-ui/api/alert/#alert-prop-icon) prop. Customize icon container via [`icon`](https://mui.com/material-ui/api/alert/#Alert-css-MuiAlert-icon) slot.
-- Change [`onDismiss`](/reference/structures/Banner#Banner.onDismiss) prop to [`onClose`](https://mui.com/material-ui/api/alert/#alert-prop-onClose) prop.
-- Change usage of [`Banner.DismissButton`](/reference/structures/Banner#Banner.DismissButton) component to [`onClose`](https://mui.com/material-ui/api/alert/#alert-prop-onClose), [`closeText`](https://mui.com/material-ui/api/alert/#alert-prop-closeText) props and [`closeButton`](https://mui.com/material-ui/api/alert/#Alert-css-closeButton), [`closeIcon`](https://mui.com/material-ui/api/alert/#Alert-css-closeIcon) slots.
-- Change [`tone`](/reference/structures/Banner#Banner.tone) prop to [`severity`](https://mui.com/material-ui/api/alert/#alert-prop-severity) prop.
+- Change `Banner`, `Banner.Root` components to [`Alert`](https://mui.com/material-ui/api/alert/) component.
+- Change usage of `label` prop and `Banner.Label` component to [`AlertTitle`](https://mui.com/material-ui/api/alert-title/) component.
+- Change usage of `message` prop and `Banner.Message` component to [`children`](https://mui.com/material-ui/api/alert/#alert-prop-children) prop.
+- Change usage of `actions` prop and `Banner.Actions` component to [`action`](https://mui.com/material-ui/api/alert/#alert-prop-action) prop. Customize action container via [`action`](https://mui.com/material-ui/api/alert/#Alert-css-MuiAlert-action) slot.
+- Change usage of `icon` prop and `Banner.Icon` component to [`icon`](https://mui.com/material-ui/api/alert/#alert-prop-icon) prop. Customize icon container via [`icon`](https://mui.com/material-ui/api/alert/#Alert-css-MuiAlert-icon) slot.
+- Change `onDismiss` prop to [`onClose`](https://mui.com/material-ui/api/alert/#alert-prop-onClose) prop.
+- Change usage of `Banner.DismissButton` component to [`onClose`](https://mui.com/material-ui/api/alert/#alert-prop-onClose), [`closeText`](https://mui.com/material-ui/api/alert/#alert-prop-closeText) props and [`closeButton`](https://mui.com/material-ui/api/alert/#Alert-css-closeButton), [`closeIcon`](https://mui.com/material-ui/api/alert/#Alert-css-closeIcon) slots.
+- Change `tone` prop to [`severity`](https://mui.com/material-ui/api/alert/#alert-prop-severity) prop.
 
   | `tone` value  | `severity` value |
   | ------------- | ---------------- |
@@ -182,7 +182,7 @@ Read additional [StrataKit MUI component documentation](/components/overview/) f
   | `"attention"` | `"warning"`      |
   | `"critical"`  | `"error"`        |
 
-- Update value of [`variant`](/reference/structures/Banner#Banner.variant) prop.
+- Update value of `variant` prop.
 
   | Before      | After        |
   | ----------- | ------------ |
@@ -216,11 +216,11 @@ Read additional [StrataKit MUI component documentation](/components/overview/) f
 ### Chip
 
 - Replace the `Chip` component from `@stratakit/structures` with the `Chip` component from `@mui/material`. See [Chip examples](/components/chip/) for reference.
-- Change [`Chip`](/reference/structures/Chip#Chip), [`Chip.Root`](/reference/structures/Chip#Chip.Root) components to [`Chip`](https://mui.com/material-ui/api/chip/) component.
-- Change usage of [`label`](/reference/structures/Chip#Chip.label) prop and [`Chip.Label`](/reference/structures/Chip#Chip.Label) component to [`label`](https://mui.com/material-ui/api/chip/#chip-prop-label) prop. Customize label container via [`label`](https://mui.com/material-ui/api/chip/#Chip-css-MuiChip-label) slot.
-- Change [`onDismiss`](/reference/structures/Chip#Chip.onDismiss) prop to [`onDelete`](https://mui.com/material-ui/api/chip/#chip-prop-onDelete) prop.
-- Change usage of [`Chip.DismissButton`](/reference/structures/Chip#Chip.DismissButton) component to [`onDelete`](https://mui.com/material-ui/api/chip/#chip-prop-onDelete), [`deleteIcon`](https://mui.com/material-ui/api/chip/#chip-prop-deleteIcon) props.
-- Update value of [`variant`](/reference/structures/Chip#Chip.variant) prop.
+- Change `Chip`, `Chip.Root` components to [`Chip`](https://mui.com/material-ui/api/chip/) component.
+- Change usage of `label` prop and `Chip.Label` component to [`label`](https://mui.com/material-ui/api/chip/#chip-prop-label) prop. Customize label container via [`label`](https://mui.com/material-ui/api/chip/#Chip-css-MuiChip-label) slot.
+- Change `onDismiss` prop to [`onDelete`](https://mui.com/material-ui/api/chip/#chip-prop-onDelete) prop.
+- Change usage of `Chip.DismissButton` component to [`onDelete`](https://mui.com/material-ui/api/chip/#chip-prop-onDelete), [`deleteIcon`](https://mui.com/material-ui/api/chip/#chip-prop-deleteIcon) props.
+- Update value of `variant` prop.
 
   | Before      | After        |
   | ----------- | ------------ |
@@ -235,13 +235,13 @@ Read additional [StrataKit MUI component documentation](/components/overview/) f
 ### Dialog
 
 - Replace the `Dialog` component from `@stratakit/structures` with the `Dialog` component from `@mui/material`. See [Dialog examples](/components/dialog/) for reference.
-- Change [`Dialog.Root`](/reference/structures/Dialog#Dialog.Root) component to [`Dialog`](https://mui.com/material-ui/api/dialog/) component.
-  - Use `reason` argument of [`onClose`](https://mui.com/material-ui/api/dialog/#dialog-prop-onClose) prop to replace usage of [`hideOnInteractOutside`](/reference/structures/Dialog#Dialog.Root.hideOnInteractOutside) prop.
-- Change [`Dialog.Header`](/reference/structures/Dialog#Dialog.Header), [`Dialog.Heading`](/reference/structures/Dialog#Dialog.Heading) components to [`DialogTitle`](https://mui.com/material-ui/api/dialog-title/) component.
-- Change [`Dialog.CloseButton`](/reference/structures/Dialog#Dialog.CloseButton) component to an `IconButton` in the `actions` prop of [`DialogTitle`](https://mui.com/material-ui/api/dialog-title/) component.
-- Change [`Dialog.Content`](/reference/structures/Dialog#Dialog.Content) component to [`DialogContent`](https://mui.com/material-ui/api/dialog-content/) component.
-- Change [`Dialog.Footer`](/reference/structures/Dialog#Dialog.Footer), [`Dialog.ActionList`](/reference/structures/Dialog#Dialog.ActionList) components to [`DialogActions`](https://mui.com/material-ui/api/dialog-actions/) component.
-- Change [`Dialog.Backdrop`](/reference/structures/Dialog#Dialog.Backdrop) component to `slots.backdrop` of [`Dialog`](https://mui.com/material-ui/api/dialog/) component.
+- Change `Dialog.Root` component to [`Dialog`](https://mui.com/material-ui/api/dialog/) component.
+  - Use `reason` argument of [`onClose`](https://mui.com/material-ui/api/dialog/#dialog-prop-onClose) prop to replace usage of `hideOnInteractOutside` prop.
+- Change `Dialog.Header`, `Dialog.Heading` components to [`DialogTitle`](https://mui.com/material-ui/api/dialog-title/) component.
+- Change `Dialog.CloseButton` component to an `IconButton` in the `actions` prop of [`DialogTitle`](https://mui.com/material-ui/api/dialog-title/) component.
+- Change `Dialog.Content` component to [`DialogContent`](https://mui.com/material-ui/api/dialog-content/) component.
+- Change `Dialog.Footer`, `Dialog.ActionList` components to [`DialogActions`](https://mui.com/material-ui/api/dialog-actions/) component.
+- Change `Dialog.Backdrop` component to `slots.backdrop` of [`Dialog`](https://mui.com/material-ui/api/dialog/) component.
 
 ### Divider
 
@@ -252,16 +252,16 @@ Read additional [StrataKit MUI component documentation](/components/overview/) f
 ### DropdownMenu
 
 - Replace the `DropdownMenu` component from `@stratakit/structures` with the `Menu` component from `@mui/material`. See [Menu examples](/components/menu/) for reference.
-- Change [`DropdownMenu.Provider`](/reference/structures/DropdownMenu#DropdownMenu.Provider) and [`DropdownMenu.Content`](/reference/structures/DropdownMenu#DropdownMenu.Content) components to [`Menu`](https://mui.com/material-ui/api/menu/) component.
-  - Use [`open`](https://mui.com/material-ui/api/menu/#menu-prop-open) prop to replace usage of [`open`](/reference/structures/DropdownMenu#DropdownMenu.Provider.open) prop.
-  - Control the state manually using the `open` prop to replace usage of [`defaultOpen`](/reference/structures/DropdownMenu#DropdownMenu.Provider.defaultOpen) prop.
-  - Use [`onClose`](https://mui.com/material-ui/api/menu/#menu-prop-onClose) prop and handle trigger events to replace usage of [`setOpen`](/reference/structures/DropdownMenu#DropdownMenu.Provider.setOpen) prop.
-  - Use [`anchorOrigin`](https://mui.com/material-ui/api/popover/#popover-prop-anchorOrigin) and [`transformOrigin`](https://mui.com/material-ui/api/popover/#popover-prop-transformOrigin) props to replace usage of [`placement`](/reference/structures/DropdownMenu#DropdownMenu.Provider.placement) prop.
-- Change [`DropdownMenu.Button`](/reference/structures/DropdownMenu#DropdownMenu.Button) component to [`Button`](https://mui.com/material-ui/api/button/) component.
-- Change [`DropdownMenu.Item`](/reference/structures/DropdownMenu#DropdownMenu.Item) component to [`MenuItem`](https://mui.com/material-ui/api/menu-item/) component.
-- Change [`DropdownMenu.CheckboxItem`](/reference/structures/DropdownMenu#DropdownMenu.CheckboxItem) component to [`MenuItem`](https://mui.com/material-ui/api/menu-item/) component with `role="menuitemcheckbox"`.
-- Change [`DropdownMenu.Submenu`](/reference/structures/DropdownMenu#DropdownMenu.Submenu) component based on [submenu example](/components/menu/#submenu).
-- Change [`DropdownMenu.Group`](/reference/structures/DropdownMenu#DropdownMenu.Group) component based on [groups example](/components/menu/#groups).
+- Change `DropdownMenu.Provider` and `DropdownMenu.Content` components to [`Menu`](https://mui.com/material-ui/api/menu/) component.
+  - Use [`open`](https://mui.com/material-ui/api/menu/#menu-prop-open) prop to replace usage of `open` prop.
+  - Control the state manually using the `open` prop to replace usage of `defaultOpen` prop.
+  - Use [`onClose`](https://mui.com/material-ui/api/menu/#menu-prop-onClose) prop and handle trigger events to replace usage of `setOpen` prop.
+  - Use [`anchorOrigin`](https://mui.com/material-ui/api/popover/#popover-prop-anchorOrigin) and [`transformOrigin`](https://mui.com/material-ui/api/popover/#popover-prop-transformOrigin) props to replace usage of `placement` prop.
+- Change `DropdownMenu.Button` component to [`Button`](https://mui.com/material-ui/api/button/) component.
+- Change `DropdownMenu.Item` component to [`MenuItem`](https://mui.com/material-ui/api/menu-item/) component.
+- Change `DropdownMenu.CheckboxItem` component to [`MenuItem`](https://mui.com/material-ui/api/menu-item/) component with `role="menuitemcheckbox"`.
+- Change `DropdownMenu.Submenu` component based on [submenu example](/components/menu/#submenu).
+- Change `DropdownMenu.Group` component based on [groups example](/components/menu/#groups).
 
 ### Field
 
@@ -288,26 +288,26 @@ Read additional [StrataKit MUI component documentation](/components/overview/) f
 ### NavigationList
 
 - Replace the `NavigationList` component from `@stratakit/structures` with the `List` component from `@mui/material`. See [List examples](/components/list/) for reference.
-- Change [`NavigationList.Root`](/reference/structures/NavigationList#NavigationList.Root) component to [`List`](https://mui.com/material-ui/api/list/) component.
-  - Use [`children`](https://mui.com/material-ui/api/list/#list-prop-children) prop to replace usage of [`items`](/reference/structures/NavigationList#NavigationList.Root.items) prop.
-- Change [`NavigationList.Anchor`](/reference/structures/NavigationList#NavigationList.Anchor) component to [`ListItemButton`](https://mui.com/material-ui/api/list-item-button/) component rendered as an [`<a>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a) in a [`ListItem`](https://mui.com/material-ui/api/list-item/).
-  - Use [`ListItemText`](https://mui.com/material-ui/api/list-item-text/) component to replace usage of [`label`](/reference/structures/NavigationList#NavigationList.Anchor.label) prop.
-  - Use [`selected`](https://mui.com/material-ui/api/list-item-button/#list-item-button-prop-selected) prop to replace usage of [`active`](/reference/structures/NavigationList#NavigationList.Anchor.active) prop.
-  - Use [`ListItemIcon`](https://mui.com/material-ui/api/list-item-icon/) component to replace usage of [`icon`](/reference/structures/NavigationList#NavigationList.Anchor.icon) prop.
-- Change [`NavigationList.Subgroup`](/reference/structures/NavigationList#NavigationList.Subgroup) component to [`ListItem`](https://mui.com/material-ui/api/list-item/) component with any of the following props: `expanded`, `defaultExpanded` and `onExpandedChange`.
-  - Render a `ListItemButton` component to replace usage of [`label`](/reference/structures/NavigationList#NavigationList.Subgroup.label) and [`icon`](/reference/structures/NavigationList#NavigationList.Subgroup.icon) props.
-  - Render a `List` component to replace usage of [`items`](/reference/structures/NavigationList#NavigationList.Subgroup.items) prop.
-  - Use `defaultExpanded` prop to replace usage of [`defaultOpen`](/reference/structures/NavigationList#NavigationList.Subgroup.defaultOpen) prop.
+- Change `NavigationList.Root` component to [`List`](https://mui.com/material-ui/api/list/) component.
+  - Use [`children`](https://mui.com/material-ui/api/list/#list-prop-children) prop to replace usage of `items` prop.
+- Change `NavigationList.Anchor` component to [`ListItemButton`](https://mui.com/material-ui/api/list-item-button/) component rendered as an [`<a>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a) in a [`ListItem`](https://mui.com/material-ui/api/list-item/).
+  - Use [`ListItemText`](https://mui.com/material-ui/api/list-item-text/) component to replace usage of `label` prop.
+  - Use [`selected`](https://mui.com/material-ui/api/list-item-button/#list-item-button-prop-selected) prop to replace usage of `active` prop.
+  - Use [`ListItemIcon`](https://mui.com/material-ui/api/list-item-icon/) component to replace usage of `icon` prop.
+- Change `NavigationList.Subgroup` component to [`ListItem`](https://mui.com/material-ui/api/list-item/) component with any of the following props: `expanded`, `defaultExpanded` and `onExpandedChange`.
+  - Render a `ListItemButton` component to replace usage of `label` and `icon` props.
+  - Render a `List` component to replace usage of `items` prop.
+  - Use `defaultExpanded` prop to replace usage of `defaultOpen` prop.
 
 ### Popover
 
 - Replace the `Popover` component from `@stratakit/structures` with the `Popover` component from `@mui/material`. See [Popover examples](/components/popover/) for reference.
-- Render the trigger element separately and reference it using the [`anchorEl`](https://mui.com/material-ui/api/popover/#popover-prop-anchorEl) prop to replace usage of [`children`](/reference/structures/Popover#Popover.children) prop.
-- Use [`children`](https://mui.com/material-ui/api/popover/#popover-prop-children) prop to replace usage of [`content`](/reference/structures/Popover#Popover.content) prop.
-- Use [`open`](https://mui.com/material-ui/api/popover/#popover-prop-open) prop to replace usage of [`open`](/reference/structures/Popover#Popover.open) prop. Control the state manually, since uncontrolled usage is not supported.
-- Use [`onClose`](https://mui.com/material-ui/api/popover/#popover-prop-onClose) prop and handle trigger events to replace usage of [`setOpen`](/reference/structures/Popover#Popover.setOpen) prop.
-- Use [`anchorOrigin`](https://mui.com/material-ui/api/popover/#popover-prop-anchorOrigin) and [`transformOrigin`](https://mui.com/material-ui/api/popover/#popover-prop-transformOrigin) props to replace usage of [`placement`](/reference/structures/Popover#Popover.placement) prop.
-- Use [`keepMounted`](https://mui.com/material-ui/api/modal/#modal-prop-keepMounted) prop to replace usage of [`unmountOnHide`](/reference/structures/Popover#Popover.unmountOnHide) prop.
+- Render the trigger element separately and reference it using the [`anchorEl`](https://mui.com/material-ui/api/popover/#popover-prop-anchorEl) prop to replace usage of `children` prop.
+- Use [`children`](https://mui.com/material-ui/api/popover/#popover-prop-children) prop to replace usage of `content` prop.
+- Use [`open`](https://mui.com/material-ui/api/popover/#popover-prop-open) prop to replace usage of `open` prop. Control the state manually, since uncontrolled usage is not supported.
+- Use [`onClose`](https://mui.com/material-ui/api/popover/#popover-prop-onClose) prop and handle trigger events to replace usage of `setOpen` prop.
+- Use [`anchorOrigin`](https://mui.com/material-ui/api/popover/#popover-prop-anchorOrigin) and [`transformOrigin`](https://mui.com/material-ui/api/popover/#popover-prop-transformOrigin) props to replace usage of `placement` prop.
+- Use [`keepMounted`](https://mui.com/material-ui/api/modal/#modal-prop-keepMounted) prop to replace usage of `unmountOnHide` prop.
 
 ### ProgressBar
 
@@ -372,24 +372,24 @@ Read additional [StrataKit MUI component documentation](/components/overview/) f
 ### Tabs
 
 - Replace the `Tabs` component from `@stratakit/structures` with the `Tabs` component from `@mui/material`. See [Tabs examples](/components/tabs/) for reference.
-- Change [`Tabs.Provider`](/reference/structures/Tabs#Tabs.Provider) and [`Tabs.TabList`](/reference/structures/Tabs#Tabs.TabList) components to [`Tabs`](https://mui.com/material-ui/api/tabs/) component.
-  - Use [`value`](https://mui.com/material-ui/api/tabs/#tabs-prop-value) prop to replace usage of [`selectedId`](/reference/structures/Tabs#Tabs.Provider.selectedId) prop.
-  - Control the state manually using the `value` prop to replace usage of [`defaultSelectedId`](/reference/structures/Tabs#Tabs.Provider.defaultSelectedId) prop.
-  - Use [`onChange`](https://mui.com/material-ui/api/tabs/#tabs-prop-onChange) prop to replace usage of [`setSelectedId`](/reference/structures/Tabs#Tabs.Provider.setSelectedId) prop.
-  - Use [`selectionFollowsFocus`](https://mui.com/material-ui/api/tabs/#tabs-prop-selectionFollowsFocus) prop to replace usage of [`selectOnMove`](/reference/structures/Tabs#Tabs.Provider.selectOnMove) prop.
-- Change [`tone`](/reference/structures/Tabs#Tabs.TabList.tone) prop to [`textColor`](https://mui.com/material-ui/api/tabs/#tabs-prop-textColor) prop.
+- Change `Tabs.Provider` and `Tabs.TabList` components to [`Tabs`](https://mui.com/material-ui/api/tabs/) component.
+  - Use [`value`](https://mui.com/material-ui/api/tabs/#tabs-prop-value) prop to replace usage of `selectedId` prop.
+  - Control the state manually using the `value` prop to replace usage of `defaultSelectedId` prop.
+  - Use [`onChange`](https://mui.com/material-ui/api/tabs/#tabs-prop-onChange) prop to replace usage of `setSelectedId` prop.
+  - Use [`selectionFollowsFocus`](https://mui.com/material-ui/api/tabs/#tabs-prop-selectionFollowsFocus) prop to replace usage of `selectOnMove` prop.
+- Change `tone` prop to [`textColor`](https://mui.com/material-ui/api/tabs/#tabs-prop-textColor) prop.
 
   | `tone` value | `textColor` value |
   | ------------ | ----------------- |
   | `"neutral"`  | `"secondary"`     |
   | `"accent"`   | `"primary"`       |
 
-- Change [`Tabs.Tab`](/reference/structures/Tabs#Tabs.Tab) component to [`Tab`](https://mui.com/material-ui/api/tab/) component.
+- Change `Tabs.Tab` component to [`Tab`](https://mui.com/material-ui/api/tab/) component.
   - Use [`value`](https://mui.com/material-ui/api/tab/#tab-prop-value) prop to specify the value identifying the selected tab.
   - Use [`label`](https://mui.com/material-ui/api/tab/#tab-prop-label) prop to replace usage of `children` prop.
-- Change [`Tabs.TabPanel`](/reference/structures/Tabs#Tabs.TabPanel) component to a `div` element with [`role="tabpanel"`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/tabpanel_role).
-  - Set [`aria-labelledby`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) attribute to the `id` of the corresponding `Tab` to replace usage of [`tabId`](/reference/structures/Tabs#Tabs.TabPanel.tabId) prop.
-  - Render the tab panel conditionally to replace usage of [`unmountOnHide`](/reference/structures/Tabs#Tabs.TabPanel.unmountOnHide) prop. Alternatively, use the [`hidden`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/hidden) attribute to keep it mounted.
+- Change `Tabs.TabPanel` component to a `div` element with [`role="tabpanel"`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/tabpanel_role).
+  - Set [`aria-labelledby`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-labelledby) attribute to the `id` of the corresponding `Tab` to replace usage of `tabId` prop.
+  - Render the tab panel conditionally to replace usage of `unmountOnHide` prop. Alternatively, use the [`hidden`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/hidden) attribute to keep it mounted.
 
 ### Text
 

@@ -7,7 +7,6 @@ import * as React from "react";
 import * as ReactDOM from "react-dom";
 import { Button } from "@stratakit/bricks";
 import { Root } from "@stratakit/foundations";
-import { DropdownMenu } from "@stratakit/structures";
 import { definePage, useColorScheme } from "~/~utils.tsx";
 
 export const handle = { title: "Root", rootTest: true };
@@ -55,14 +54,6 @@ function LightAndShadowComponents() {
 	return (
 		<div style={{ display: "flex", gap: 4, flexWrap: "wrap" }} ref={setHost}>
 			<Button>Button (light)</Button>
-			<DropdownMenu.Provider>
-				<DropdownMenu.Button>Menu (light)</DropdownMenu.Button>
-
-				<DropdownMenu.Content>
-					<DropdownMenu.Item label="Item 1" />
-					<DropdownMenu.Item label="Item 2" />
-				</DropdownMenu.Content>
-			</DropdownMenu.Provider>
 
 			{shadow &&
 				ReactDOM.createPortal(
@@ -73,15 +64,6 @@ function LightAndShadowComponents() {
 						rootNode={shadow}
 					>
 						<Button>Button (shadow)</Button>
-
-						<DropdownMenu.Provider>
-							<DropdownMenu.Button>Menu (shadow)</DropdownMenu.Button>
-
-							<DropdownMenu.Content>
-								<DropdownMenu.Item label="Item 1" />
-								<DropdownMenu.Item label="Item 2" />
-							</DropdownMenu.Content>
-						</DropdownMenu.Provider>
 					</Root>,
 					shadow,
 				)}

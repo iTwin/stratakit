@@ -61,7 +61,3 @@
 		filter: var(--_swatch-filter, none);
 	}
 }
-
-.accordionItemContent {
-	grid-column: 1 / -1;
-}

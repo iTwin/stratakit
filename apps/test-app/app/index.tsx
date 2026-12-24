@@ -339,7 +339,7 @@ function DebugSection() {
 						title="StrataKit components"
 						icon={svgComponentsLarge}
 						description="Live demos of custom StrataKit components."
-						href={useHref("/tests/accordion-item")}
+						href={useHref("/tests/anchor")}
 					/>
 				</li>
 

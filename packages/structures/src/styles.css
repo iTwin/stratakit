@@ -6,16 +6,9 @@
 @import "./~utils.ListItem.css" layer(stratakit.components);
 @import "./~utils.icons.css" layer(stratakit.components);
 
-@import "./AccordionItem.css" layer(stratakit.components);
-@import "./Banner.css" layer(stratakit.components);
-@import "./Chip.css" layer(stratakit.components);
-@import "./Dialog.css" layer(stratakit.components);
 @import "./DropdownMenu.css" layer(stratakit.components);
 @import "./ErrorRegion.css" layer(stratakit.components);
-@import "./NavigationList.css" layer(stratakit.components);
 @import "./NavigationRail.css" layer(stratakit.components);
-@import "./Popover.css" layer(stratakit.components);
-@import "./Tabs.css" layer(stratakit.components);
 @import "./Toolbar.css" layer(stratakit.components);
 @import "./Tree.css" layer(stratakit.components);
 @import "./TreeItem.css" layer(stratakit.components);

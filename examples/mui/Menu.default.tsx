@@ -24,7 +24,9 @@ export default () => {
 				aria-haspopup="true"
 				aria-expanded={open ? "true" : "false"}
 				endIcon={<Icon href={open ? svgChevronUp : svgChevronDown} />}
-				onClick={(event) => setAnchorEl(event.currentTarget)}
+				onClick={(event) =>
+					setAnchorEl((prev) => (prev ? null : event.currentTarget))
+				}
 			>
 				User actions
 			</Button>

@@ -4,11 +4,15 @@
 		"apis": [
 			{
 				"name": "Icon",
-				"composition": [],
-				"reexport": {
-					"packageName": "foundations",
-					"apiName": "Icon"
-				}
+				"composition": [
+					{
+						"name": "Icon",
+						"baseProps": [],
+						"props": [],
+						"jsdoc": "Icon component that provides fill and sizing to the SVGs from `@stratakit/icons`.\n\nThe `href` prop expects a valid URL to a specific symbol within an `.svg` file.\nIt works with the named exports from `@stratakit/icons`, as well as custom `.svg` files.\n\n```tsx\n<Icon href={svgArrow} />\n```\n\nInline SVG elements are also supported, via the `render` prop:\n\n```tsx\n<Icon render={<svg><path d=\"…\" fill=\"currentColor\" /></svg>} />\n```\n\nBy default, this component assumes that the icon is decorative, so it adds `aria-hidden` by default.\n\nIf the icon is semantically meaningful, the `alt` prop can be used to provide alternative text.\n\n```tsx\n<Icon href={…} alt=\"Help\" />\n```",
+						"barrelName": "Icon"
+					}
+				]
 			},
 			{
 				"name": "PortalProvider",
@@ -1163,10 +1167,772 @@
 						"baseProps": [],
 						"props": [
 							{
+								"name": "accentHeight",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "accumulate",
+								"type": "\"none\" | \"sum\" | undefined",
+								"optional": true
+							},
+							{
+								"name": "additive",
+								"type": "\"sum\" | \"replace\" | undefined",
+								"optional": true
+							},
+							{
+								"name": "alignmentBaseline",
+								"type": "\"alphabetic\" | \"hanging\" | \"ideographic\" | \"mathematical\" | \"auto\" | \"baseline\" | \"before-edge\" | \"text-before-edge\" | \"middle\" | \"central\" | \"after-edge\" | \"text-after-edge\" | \"inherit\" | undefined",
+								"optional": true
+							},
+							{
+								"name": "allowReorder",
+								"type": "\"no\" | \"yes\" | undefined",
+								"optional": true
+							},
+							{
+								"name": "alphabetic",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
 								"name": "alt",
 								"type": "string | undefined",
 								"optional": true,
 								"jsdoc": "Alternative text describing the icon.\n\nWhen this prop is passed, the SVG gets rendered as `role=\"img\"` and labelled\nusing the provided text.\n\nThis prop is not required if the icon is purely decorative. By default, the icon\nwill be hidden from the accessibility tree."
+							},
+							{
+								"name": "amplitude",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "arabicForm",
+								"type": "\"initial\" | \"medial\" | \"terminal\" | \"isolated\" | undefined",
+								"optional": true
+							},
+							{
+								"name": "aria-activedescendant",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Identifies the currently active element when DOM focus is on a composite widget, textbox, group, or application."
+							},
+							{
+								"name": "aria-atomic",
+								"type": "Booleanish | undefined",
+								"optional": true,
+								"jsdoc": "Indicates whether assistive technologies will present all, or only parts of, the changed region based on the change notifications defined by the aria-relevant attribute."
+							},
+							{
+								"name": "aria-autocomplete",
+								"type": "\"list\" | \"inline\" | \"none\" | \"both\" | undefined",
+								"optional": true,
+								"jsdoc": "Indicates whether inputting text could trigger display of one or more predictions of the user's intended value for an input and specifies how predictions would be\npresented if they are made."
+							},
+							{
+								"name": "aria-braillelabel",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Indicates an element is being modified and that assistive technologies MAY want to wait until the modifications are complete before exposing them to the user."
+							},
+							{
+								"name": "aria-brailleroledescription",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Defines a human-readable, author-localized abbreviated description for the role of an element, which is intended to be converted into Braille."
+							},
+							{
+								"name": "aria-busy",
+								"type": "Booleanish | undefined",
+								"optional": true
+							},
+							{
+								"name": "aria-checked",
+								"type": "boolean | \"mixed\" | \"true\" | \"false\" | undefined",
+								"optional": true,
+								"jsdoc": "Indicates the current \"checked\" state of checkboxes, radio buttons, and other widgets."
+							},
+							{
+								"name": "aria-colcount",
+								"type": "number | undefined",
+								"optional": true,
+								"jsdoc": "Defines the total number of columns in a table, grid, or treegrid."
+							},
+							{
+								"name": "aria-colindex",
+								"type": "number | undefined",
+								"optional": true,
+								"jsdoc": "Defines an element's column index or position with respect to the total number of columns within a table, grid, or treegrid."
+							},
+							{
+								"name": "aria-colindextext",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Defines a human readable text alternative of aria-colindex."
+							},
+							{
+								"name": "aria-colspan",
+								"type": "number | undefined",
+								"optional": true,
+								"jsdoc": "Defines the number of columns spanned by a cell or gridcell within a table, grid, or treegrid."
+							},
+							{
+								"name": "aria-controls",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Identifies the element (or elements) whose contents or presence are controlled by the current element."
+							},
+							{
+								"name": "aria-current",
+								"type": "boolean | \"time\" | \"step\" | \"date\" | \"true\" | \"false\" | \"page\" | \"location\" | undefined",
+								"optional": true,
+								"jsdoc": "Indicates the element that represents the current item within a container or set of related elements."
+							},
+							{
+								"name": "aria-describedby",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Identifies the element (or elements) that describes the object."
+							},
+							{
+								"name": "aria-description",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Defines a string value that describes or annotates the current element."
+							},
+							{
+								"name": "aria-details",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Identifies the element that provides a detailed, extended description for the object."
+							},
+							{
+								"name": "aria-disabled",
+								"type": "Booleanish | undefined",
+								"optional": true,
+								"jsdoc": "Indicates that the element is perceivable but disabled, so it is not editable or otherwise operable."
+							},
+							{
+								"name": "aria-dropeffect",
+								"type": "\"link\" | \"none\" | \"copy\" | \"execute\" | \"move\" | \"popup\" | undefined",
+								"optional": true,
+								"jsdoc": "Indicates what functions can be performed when a dragged object is released on the drop target."
+							},
+							{
+								"name": "aria-errormessage",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Identifies the element that provides an error message for the object."
+							},
+							{
+								"name": "aria-expanded",
+								"type": "Booleanish | undefined",
+								"optional": true,
+								"jsdoc": "Indicates whether the element, or another grouping element it controls, is currently expanded or collapsed."
+							},
+							{
+								"name": "aria-flowto",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Identifies the next element (or elements) in an alternate reading order of content which, at the user's discretion,\nallows assistive technology to override the general default of reading in document source order."
+							},
+							{
+								"name": "aria-grabbed",
+								"type": "Booleanish | undefined",
+								"optional": true,
+								"jsdoc": "Indicates an element's \"grabbed\" state in a drag-and-drop operation."
+							},
+							{
+								"name": "aria-haspopup",
+								"type": "boolean | \"dialog\" | \"menu\" | \"true\" | \"false\" | \"grid\" | \"listbox\" | \"tree\" | undefined",
+								"optional": true,
+								"jsdoc": "Indicates the availability and type of interactive popup element, such as menu or dialog, that can be triggered by an element."
+							},
+							{
+								"name": "aria-hidden",
+								"type": "Booleanish | undefined",
+								"optional": true,
+								"jsdoc": "Indicates whether the element is exposed to an accessibility API."
+							},
+							{
+								"name": "aria-invalid",
+								"type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\" | undefined",
+								"optional": true,
+								"jsdoc": "Indicates the entered value does not conform to the format expected by the application."
+							},
+							{
+								"name": "aria-keyshortcuts",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Indicates keyboard shortcuts that an author has implemented to activate or give focus to an element."
+							},
+							{
+								"name": "aria-label",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Defines a string value that labels the current element."
+							},
+							{
+								"name": "aria-labelledby",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Identifies the element (or elements) that labels the current element."
+							},
+							{
+								"name": "aria-level",
+								"type": "number | undefined",
+								"optional": true,
+								"jsdoc": "Defines the hierarchical level of an element within a structure."
+							},
+							{
+								"name": "aria-live",
+								"type": "\"off\" | \"assertive\" | \"polite\" | undefined",
+								"optional": true,
+								"jsdoc": "Indicates that an element will be updated, and describes the types of updates the user agents, assistive technologies, and user can expect from the live region."
+							},
+							{
+								"name": "aria-modal",
+								"type": "Booleanish | undefined",
+								"optional": true,
+								"jsdoc": "Indicates whether an element is modal when displayed."
+							},
+							{
+								"name": "aria-multiline",
+								"type": "Booleanish | undefined",
+								"optional": true,
+								"jsdoc": "Indicates whether a text box accepts multiple lines of input or only a single line."
+							},
+							{
+								"name": "aria-multiselectable",
+								"type": "Booleanish | undefined",
+								"optional": true,
+								"jsdoc": "Indicates that the user may select more than one item from the current selectable descendants."
+							},
+							{
+								"name": "aria-orientation",
+								"type": "\"horizontal\" | \"vertical\" | undefined",
+								"optional": true,
+								"jsdoc": "Indicates whether the element's orientation is horizontal, vertical, or unknown/ambiguous."
+							},
+							{
+								"name": "aria-owns",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Identifies an element (or elements) in order to define a visual, functional, or contextual parent/child relationship\nbetween DOM elements where the DOM hierarchy cannot be used to represent the relationship."
+							},
+							{
+								"name": "aria-placeholder",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Defines a short hint (a word or short phrase) intended to aid the user with data entry when the control has no value.\nA hint could be a sample value or a brief description of the expected format."
+							},
+							{
+								"name": "aria-posinset",
+								"type": "number | undefined",
+								"optional": true,
+								"jsdoc": "Defines an element's number or position in the current set of listitems or treeitems. Not required if all elements in the set are present in the DOM."
+							},
+							{
+								"name": "aria-pressed",
+								"type": "boolean | \"mixed\" | \"true\" | \"false\" | undefined",
+								"optional": true,
+								"jsdoc": "Indicates the current \"pressed\" state of toggle buttons."
+							},
+							{
+								"name": "aria-readonly",
+								"type": "Booleanish | undefined",
+								"optional": true,
+								"jsdoc": "Indicates that the element is not editable, but is otherwise operable."
+							},
+							{
+								"name": "aria-relevant",
+								"type": "\"text\" | \"additions\" | \"additions removals\" | \"additions text\" | \"all\" | \"removals\" | \"removals additions\" | \"removals text\" | \"text additions\" | \"text removals\" | undefined",
+								"optional": true,
+								"jsdoc": "Indicates what notifications the user agent will trigger when the accessibility tree within a live region is modified."
+							},
+							{
+								"name": "aria-required",
+								"type": "Booleanish | undefined",
+								"optional": true,
+								"jsdoc": "Indicates that user input is required on the element before a form may be submitted."
+							},
+							{
+								"name": "aria-roledescription",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Defines a human-readable, author-localized description for the role of an element."
+							},
+							{
+								"name": "aria-rowcount",
+								"type": "number | undefined",
+								"optional": true,
+								"jsdoc": "Defines the total number of rows in a table, grid, or treegrid."
+							},
+							{
+								"name": "aria-rowindex",
+								"type": "number | undefined",
+								"optional": true,
+								"jsdoc": "Defines an element's row index or position with respect to the total number of rows within a table, grid, or treegrid."
+							},
+							{
+								"name": "aria-rowindextext",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Defines a human readable text alternative of aria-rowindex."
+							},
+							{
+								"name": "aria-rowspan",
+								"type": "number | undefined",
+								"optional": true,
+								"jsdoc": "Defines the number of rows spanned by a cell or gridcell within a table, grid, or treegrid."
+							},
+							{
+								"name": "aria-selected",
+								"type": "Booleanish | undefined",
+								"optional": true,
+								"jsdoc": "Indicates the current \"selected\" state of various widgets."
+							},
+							{
+								"name": "aria-setsize",
+								"type": "number | undefined",
+								"optional": true,
+								"jsdoc": "Defines the number of items in the current set of listitems or treeitems. Not required if all elements in the set are present in the DOM."
+							},
+							{
+								"name": "aria-sort",
+								"type": "\"none\" | \"ascending\" | \"descending\" | \"other\" | undefined",
+								"optional": true,
+								"jsdoc": "Indicates if items in a table or grid are sorted in ascending or descending order."
+							},
+							{
+								"name": "aria-valuemax",
+								"type": "number | undefined",
+								"optional": true,
+								"jsdoc": "Defines the maximum allowed value for a range widget."
+							},
+							{
+								"name": "aria-valuemin",
+								"type": "number | undefined",
+								"optional": true,
+								"jsdoc": "Defines the minimum allowed value for a range widget."
+							},
+							{
+								"name": "aria-valuenow",
+								"type": "number | undefined",
+								"optional": true,
+								"jsdoc": "Defines the current value for a range widget."
+							},
+							{
+								"name": "aria-valuetext",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Defines the human readable text alternative of aria-valuenow for a range widget."
+							},
+							{
+								"name": "ascent",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "attributeName",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "attributeType",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "autoReverse",
+								"type": "Booleanish | undefined",
+								"optional": true
+							},
+							{
+								"name": "azimuth",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "baseFrequency",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "baselineShift",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "baseProfile",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "bbox",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "begin",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "bias",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "by",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "calcMode",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "capHeight",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "className",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "clip",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "clipPath",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "clipPathUnits",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "clipRule",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "color",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "colorInterpolation",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "colorInterpolationFilters",
+								"type": "\"auto\" | \"inherit\" | \"sRGB\" | \"linearRGB\" | undefined",
+								"optional": true
+							},
+							{
+								"name": "colorProfile",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "colorRendering",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "contentScriptType",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "contentStyleType",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "crossOrigin",
+								"type": "CrossOrigin",
+								"optional": true
+							},
+							{
+								"name": "cursor",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "cx",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "cy",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "d",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "dangerouslySetInnerHTML",
+								"type": "{ __html: string | TrustedHTML; } | undefined",
+								"optional": true
+							},
+							{
+								"name": "decelerate",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "descent",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "diffuseConstant",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "direction",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "display",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "divisor",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "dominantBaseline",
+								"type": "\"alphabetic\" | \"hanging\" | \"ideographic\" | \"mathematical\" | \"auto\" | \"text-before-edge\" | \"middle\" | \"central\" | \"text-after-edge\" | \"inherit\" | \"use-script\" | \"no-change\" | \"reset-size\" | undefined",
+								"optional": true
+							},
+							{
+								"name": "dur",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "dx",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "dy",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "edgeMode",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "elevation",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "enableBackground",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "end",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "exponent",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "externalResourcesRequired",
+								"type": "Booleanish | undefined",
+								"optional": true
+							},
+							{
+								"name": "fill",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "fillOpacity",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "fillRule",
+								"type": "\"inherit\" | \"nonzero\" | \"evenodd\" | undefined",
+								"optional": true
+							},
+							{
+								"name": "filter",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "filterRes",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "filterUnits",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "floodColor",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "floodOpacity",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "focusable",
+								"type": "Booleanish | \"auto\" | undefined",
+								"optional": true
+							},
+							{
+								"name": "fontFamily",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "fontSize",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "fontSizeAdjust",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "fontStretch",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "fontStyle",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "fontVariant",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "fontWeight",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "format",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "fr",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "from",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "fx",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "fy",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "g1",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "g2",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "glyphName",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "glyphOrientationHorizontal",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "glyphOrientationVertical",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "glyphRef",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "gradientTransform",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "gradientUnits",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "hanging",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "height",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "horizAdvX",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "horizOriginX",
+								"type": "string | number | undefined",
+								"optional": true
 							},
 							{
 								"name": "href",
@@ -1175,8 +1941,1193 @@
 								"jsdoc": "URL to an SVG symbol (e.g. from `@stratakit/icons` or a custom `.svg` file).\n\nThe URL should include a hash pointing to a specific symbol within the SVG (e.g. `#icon`, `#icon-large`).\nBy default, the `#icon` symbol is appended if no hash is provided.\n\nNote: The `.svg` must be an external HTTP resource for it to be processed by\nthe `<use>` element. As a fallback, JS will be used to `fetch` the SVG from non-supported URLs;\nthe fetched SVG content will be sanitized automatically in supported browsers."
 							},
 							{
+								"name": "id",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "ideographic",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "imageRendering",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "in",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "in2",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "intercept",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "k",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "k1",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "k2",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "k3",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "k4",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "kernelMatrix",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "kernelUnitLength",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "kerning",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
 								"name": "key",
 								"type": "Key | null | undefined",
+								"optional": true
+							},
+							{
+								"name": "keyPoints",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "keySplines",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "keyTimes",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "lang",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "lengthAdjust",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "letterSpacing",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "lightingColor",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "limitingConeAngle",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "local",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "markerEnd",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "markerHeight",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "markerMid",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "markerStart",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "markerUnits",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "markerWidth",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "mask",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "maskContentUnits",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "maskUnits",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "mathematical",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "max",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "media",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "method",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "min",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "mode",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "name",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "nonce",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "numOctaves",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "offset",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "onAbort",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onAbortCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onAnimationEnd",
+								"type": "AnimationEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onAnimationEndCapture",
+								"type": "AnimationEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onAnimationIteration",
+								"type": "AnimationEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onAnimationIterationCapture",
+								"type": "AnimationEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onAnimationStart",
+								"type": "AnimationEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onAnimationStartCapture",
+								"type": "AnimationEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onAuxClick",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onAuxClickCapture",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onBeforeInput",
+								"type": "InputEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onBeforeInputCapture",
+								"type": "InputEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onBeforeToggle",
+								"type": "ToggleEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onBlur",
+								"type": "FocusEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onBlurCapture",
+								"type": "FocusEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onCanPlay",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onCanPlayCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onCanPlayThrough",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onCanPlayThroughCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onChange",
+								"type": "ChangeEventHandler<SVGSVGElement, Element> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onChangeCapture",
+								"type": "ChangeEventHandler<SVGSVGElement, Element> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onClick",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onClickCapture",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onCompositionEnd",
+								"type": "CompositionEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onCompositionEndCapture",
+								"type": "CompositionEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onCompositionStart",
+								"type": "CompositionEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onCompositionStartCapture",
+								"type": "CompositionEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onCompositionUpdate",
+								"type": "CompositionEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onCompositionUpdateCapture",
+								"type": "CompositionEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onContextMenu",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onContextMenuCapture",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onCopy",
+								"type": "ClipboardEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onCopyCapture",
+								"type": "ClipboardEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onCut",
+								"type": "ClipboardEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onCutCapture",
+								"type": "ClipboardEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDoubleClick",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDoubleClickCapture",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDrag",
+								"type": "DragEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDragCapture",
+								"type": "DragEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDragEnd",
+								"type": "DragEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDragEndCapture",
+								"type": "DragEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDragEnter",
+								"type": "DragEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDragEnterCapture",
+								"type": "DragEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDragExit",
+								"type": "DragEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDragExitCapture",
+								"type": "DragEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDragLeave",
+								"type": "DragEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDragLeaveCapture",
+								"type": "DragEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDragOver",
+								"type": "DragEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDragOverCapture",
+								"type": "DragEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDragStart",
+								"type": "DragEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDragStartCapture",
+								"type": "DragEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDrop",
+								"type": "DragEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDropCapture",
+								"type": "DragEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDurationChange",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDurationChangeCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onEmptied",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onEmptiedCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onEncrypted",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onEncryptedCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onEnded",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onEndedCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onError",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onErrorCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onFocus",
+								"type": "FocusEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onFocusCapture",
+								"type": "FocusEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onGotPointerCapture",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onGotPointerCaptureCapture",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onInput",
+								"type": "InputEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onInputCapture",
+								"type": "InputEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onInvalid",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onInvalidCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onKeyDown",
+								"type": "KeyboardEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onKeyDownCapture",
+								"type": "KeyboardEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onKeyPress",
+								"type": "KeyboardEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onKeyPressCapture",
+								"type": "KeyboardEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onKeyUp",
+								"type": "KeyboardEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onKeyUpCapture",
+								"type": "KeyboardEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onLoad",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onLoadCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onLoadedData",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onLoadedDataCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onLoadedMetadata",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onLoadedMetadataCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onLoadStart",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onLoadStartCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onLostPointerCapture",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onLostPointerCaptureCapture",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onMouseDown",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onMouseDownCapture",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onMouseEnter",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onMouseLeave",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onMouseMove",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onMouseMoveCapture",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onMouseOut",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onMouseOutCapture",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onMouseOver",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onMouseOverCapture",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onMouseUp",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onMouseUpCapture",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPaste",
+								"type": "ClipboardEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPasteCapture",
+								"type": "ClipboardEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPause",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPauseCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPlay",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPlayCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPlaying",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPlayingCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPointerCancel",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPointerCancelCapture",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPointerDown",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPointerDownCapture",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPointerEnter",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPointerLeave",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPointerMove",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPointerMoveCapture",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPointerOut",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPointerOutCapture",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPointerOver",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPointerOverCapture",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPointerUp",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPointerUpCapture",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onProgress",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onProgressCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onRateChange",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onRateChangeCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onReset",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onResetCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onScroll",
+								"type": "UIEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onScrollCapture",
+								"type": "UIEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onScrollEnd",
+								"type": "UIEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onScrollEndCapture",
+								"type": "UIEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onSeeked",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onSeekedCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onSeeking",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onSeekingCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onSelect",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onSelectCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onStalled",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onStalledCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onSubmit",
+								"type": "SubmitEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onSubmitCapture",
+								"type": "SubmitEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onSuspend",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onSuspendCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTimeUpdate",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTimeUpdateCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onToggle",
+								"type": "ToggleEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTouchCancel",
+								"type": "TouchEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTouchCancelCapture",
+								"type": "TouchEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTouchEnd",
+								"type": "TouchEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTouchEndCapture",
+								"type": "TouchEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTouchMove",
+								"type": "TouchEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTouchMoveCapture",
+								"type": "TouchEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTouchStart",
+								"type": "TouchEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTouchStartCapture",
+								"type": "TouchEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTransitionCancel",
+								"type": "TransitionEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTransitionCancelCapture",
+								"type": "TransitionEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTransitionEnd",
+								"type": "TransitionEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTransitionEndCapture",
+								"type": "TransitionEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTransitionRun",
+								"type": "TransitionEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTransitionRunCapture",
+								"type": "TransitionEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTransitionStart",
+								"type": "TransitionEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTransitionStartCapture",
+								"type": "TransitionEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onVolumeChange",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onVolumeChangeCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onWaiting",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onWaitingCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onWheel",
+								"type": "WheelEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onWheelCapture",
+								"type": "WheelEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "opacity",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "operator",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "order",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "orient",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "orientation",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "origin",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "overflow",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "overlinePosition",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "overlineThickness",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "paintOrder",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "panose1",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "part",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "path",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "pathLength",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "patternContentUnits",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "patternTransform",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "patternUnits",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "pointerEvents",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "points",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "pointsAtX",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "pointsAtY",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "pointsAtZ",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "preserveAlpha",
+								"type": "Booleanish | undefined",
+								"optional": true
+							},
+							{
+								"name": "preserveAspectRatio",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "primitiveUnits",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "r",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "radius",
+								"type": "string | number | undefined",
 								"optional": true
 							},
 							{
@@ -1186,16 +3137,541 @@
 								"jsdoc": "Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref)."
 							},
 							{
+								"name": "refX",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "refY",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
 								"name": "render",
 								"type": "(props: P) => React.ReactNode | React.ReactElement | undefined",
 								"optional": true,
 								"jsdoc": "Allows the component to be rendered as a different HTML element or React\ncomponent. The value can be a React element or a function that takes in the\noriginal component props and gives back a React element with the props\nmerged."
 							},
 							{
+								"name": "renderingIntent",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "repeatCount",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "repeatDur",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "requiredExtensions",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "requiredFeatures",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "restart",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "result",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "role",
+								"type": "AriaRole | undefined",
+								"optional": true
+							},
+							{
+								"name": "rotate",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "rx",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "ry",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "scale",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "seed",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "shapeRendering",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
 								"name": "size",
 								"type": "\"large\" | \"regular\" | undefined",
 								"optional": true,
 								"jsdoc": "Size of the icon. This only affects the icon's physical dimensions (not the SVG contents).\n\nDefaults to `\"regular\"` (16px) and can be optionally set to `\"large\"` (24px)."
+							},
+							{
+								"name": "slope",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "slot",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "spacing",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "specularConstant",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "specularExponent",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "speed",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "spreadMethod",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "startOffset",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "stdDeviation",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "stemh",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "stemv",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "stitchTiles",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "stopColor",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "stopOpacity",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "strikethroughPosition",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "strikethroughThickness",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "string",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "stroke",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "strokeDasharray",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "strokeDashoffset",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "strokeLinecap",
+								"type": "\"inherit\" | \"butt\" | \"round\" | \"square\" | undefined",
+								"optional": true
+							},
+							{
+								"name": "strokeLinejoin",
+								"type": "\"inherit\" | \"round\" | \"miter\" | \"bevel\" | undefined",
+								"optional": true
+							},
+							{
+								"name": "strokeMiterlimit",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "strokeOpacity",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "strokeWidth",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "style",
+								"type": "CSSProperties | undefined",
+								"optional": true
+							},
+							{
+								"name": "suppressHydrationWarning",
+								"type": "boolean | undefined",
+								"optional": true
+							},
+							{
+								"name": "surfaceScale",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "systemLanguage",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "tabIndex",
+								"type": "number | undefined",
+								"optional": true
+							},
+							{
+								"name": "tableValues",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "target",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "targetX",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "targetY",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "textAnchor",
+								"type": "\"end\" | \"middle\" | \"inherit\" | \"start\" | undefined",
+								"optional": true
+							},
+							{
+								"name": "textDecoration",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "textLength",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "textRendering",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "to",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "transform",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "type",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "u1",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "u2",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "underlinePosition",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "underlineThickness",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "unicode",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "unicodeBidi",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "unicodeRange",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "unitsPerEm",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "vAlphabetic",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "values",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "vectorEffect",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "version",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "vertAdvY",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "vertOriginX",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "vertOriginY",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "vHanging",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "vIdeographic",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "viewBox",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "viewTarget",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "visibility",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "vMathematical",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "width",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "widths",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "wordSpacing",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "writingMode",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "x",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "x1",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "x2",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "xChannelSelector",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "xHeight",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "xlinkActuate",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "xlinkArcrole",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "xlinkHref",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "xlinkRole",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "xlinkShow",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "xlinkTitle",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "xlinkType",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "xmlBase",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "xmlLang",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "xmlns",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "xmlnsXlink",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "xmlSpace",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "y",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "y1",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "y2",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "yChannelSelector",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "z",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "zoomAndPan",
+								"type": "string | undefined",
+								"optional": true
 							}
 						],
 						"baseElement": "svg",
@@ -1265,7 +3741,7 @@
 						},
 						{
 							"name": "type",
-							"type": "\"label\" | \"description\" | \"none\" | undefined",
+							"type": "\"label\" | \"none\" | \"description\" | undefined",
 							"optional": true,
 							"jsdoc": "Determines how ARIA attributes are applied to the tooltip for accessibility:\n\n- `\"description\"`: The tooltip provides additional information via `aria-describedby`.\n- `\"label\"`: The tooltip acts as a label for the trigger element via `aria-labelledby`.\n- `\"none\"`: No ARIA attributes are applied; the tooltip is only for visual assistance.",
 							"defaultValue": "\"description\""
@@ -1502,10 +3978,772 @@
 						"baseProps": [],
 						"props": [
 							{
+								"name": "accentHeight",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "accumulate",
+								"type": "\"none\" | \"sum\" | undefined",
+								"optional": true
+							},
+							{
+								"name": "additive",
+								"type": "\"sum\" | \"replace\" | undefined",
+								"optional": true
+							},
+							{
+								"name": "alignmentBaseline",
+								"type": "\"alphabetic\" | \"hanging\" | \"ideographic\" | \"mathematical\" | \"auto\" | \"baseline\" | \"before-edge\" | \"text-before-edge\" | \"middle\" | \"central\" | \"after-edge\" | \"text-after-edge\" | \"inherit\" | undefined",
+								"optional": true
+							},
+							{
+								"name": "allowReorder",
+								"type": "\"no\" | \"yes\" | undefined",
+								"optional": true
+							},
+							{
+								"name": "alphabetic",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
 								"name": "alt",
 								"type": "string | undefined",
 								"optional": true,
 								"jsdoc": "Alternative text describing the icon.\n\nWhen this prop is passed, the SVG gets rendered as `role=\"img\"` and labelled\nusing the provided text.\n\nThis prop is not required if the icon is purely decorative. By default, the icon\nwill be hidden from the accessibility tree."
+							},
+							{
+								"name": "amplitude",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "arabicForm",
+								"type": "\"initial\" | \"medial\" | \"terminal\" | \"isolated\" | undefined",
+								"optional": true
+							},
+							{
+								"name": "aria-activedescendant",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Identifies the currently active element when DOM focus is on a composite widget, textbox, group, or application."
+							},
+							{
+								"name": "aria-atomic",
+								"type": "Booleanish | undefined",
+								"optional": true,
+								"jsdoc": "Indicates whether assistive technologies will present all, or only parts of, the changed region based on the change notifications defined by the aria-relevant attribute."
+							},
+							{
+								"name": "aria-autocomplete",
+								"type": "\"list\" | \"none\" | \"inline\" | \"both\" | undefined",
+								"optional": true,
+								"jsdoc": "Indicates whether inputting text could trigger display of one or more predictions of the user's intended value for an input and specifies how predictions would be\npresented if they are made."
+							},
+							{
+								"name": "aria-braillelabel",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Indicates an element is being modified and that assistive technologies MAY want to wait until the modifications are complete before exposing them to the user."
+							},
+							{
+								"name": "aria-brailleroledescription",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Defines a human-readable, author-localized abbreviated description for the role of an element, which is intended to be converted into Braille."
+							},
+							{
+								"name": "aria-busy",
+								"type": "Booleanish | undefined",
+								"optional": true
+							},
+							{
+								"name": "aria-checked",
+								"type": "boolean | \"true\" | \"false\" | \"mixed\" | undefined",
+								"optional": true,
+								"jsdoc": "Indicates the current \"checked\" state of checkboxes, radio buttons, and other widgets."
+							},
+							{
+								"name": "aria-colcount",
+								"type": "number | undefined",
+								"optional": true,
+								"jsdoc": "Defines the total number of columns in a table, grid, or treegrid."
+							},
+							{
+								"name": "aria-colindex",
+								"type": "number | undefined",
+								"optional": true,
+								"jsdoc": "Defines an element's column index or position with respect to the total number of columns within a table, grid, or treegrid."
+							},
+							{
+								"name": "aria-colindextext",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Defines a human readable text alternative of aria-colindex."
+							},
+							{
+								"name": "aria-colspan",
+								"type": "number | undefined",
+								"optional": true,
+								"jsdoc": "Defines the number of columns spanned by a cell or gridcell within a table, grid, or treegrid."
+							},
+							{
+								"name": "aria-controls",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Identifies the element (or elements) whose contents or presence are controlled by the current element."
+							},
+							{
+								"name": "aria-current",
+								"type": "boolean | \"time\" | \"true\" | \"false\" | \"page\" | \"step\" | \"location\" | \"date\" | undefined",
+								"optional": true,
+								"jsdoc": "Indicates the element that represents the current item within a container or set of related elements."
+							},
+							{
+								"name": "aria-describedby",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Identifies the element (or elements) that describes the object."
+							},
+							{
+								"name": "aria-description",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Defines a string value that describes or annotates the current element."
+							},
+							{
+								"name": "aria-details",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Identifies the element that provides a detailed, extended description for the object."
+							},
+							{
+								"name": "aria-disabled",
+								"type": "Booleanish | undefined",
+								"optional": true,
+								"jsdoc": "Indicates that the element is perceivable but disabled, so it is not editable or otherwise operable."
+							},
+							{
+								"name": "aria-dropeffect",
+								"type": "\"link\" | \"none\" | \"copy\" | \"execute\" | \"move\" | \"popup\" | undefined",
+								"optional": true,
+								"jsdoc": "Indicates what functions can be performed when a dragged object is released on the drop target."
+							},
+							{
+								"name": "aria-errormessage",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Identifies the element that provides an error message for the object."
+							},
+							{
+								"name": "aria-expanded",
+								"type": "Booleanish | undefined",
+								"optional": true,
+								"jsdoc": "Indicates whether the element, or another grouping element it controls, is currently expanded or collapsed."
+							},
+							{
+								"name": "aria-flowto",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Identifies the next element (or elements) in an alternate reading order of content which, at the user's discretion,\nallows assistive technology to override the general default of reading in document source order."
+							},
+							{
+								"name": "aria-grabbed",
+								"type": "Booleanish | undefined",
+								"optional": true,
+								"jsdoc": "Indicates an element's \"grabbed\" state in a drag-and-drop operation."
+							},
+							{
+								"name": "aria-haspopup",
+								"type": "boolean | \"dialog\" | \"menu\" | \"grid\" | \"listbox\" | \"tree\" | \"true\" | \"false\" | undefined",
+								"optional": true,
+								"jsdoc": "Indicates the availability and type of interactive popup element, such as menu or dialog, that can be triggered by an element."
+							},
+							{
+								"name": "aria-hidden",
+								"type": "Booleanish | undefined",
+								"optional": true,
+								"jsdoc": "Indicates whether the element is exposed to an accessibility API."
+							},
+							{
+								"name": "aria-invalid",
+								"type": "boolean | \"true\" | \"false\" | \"grammar\" | \"spelling\" | undefined",
+								"optional": true,
+								"jsdoc": "Indicates the entered value does not conform to the format expected by the application."
+							},
+							{
+								"name": "aria-keyshortcuts",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Indicates keyboard shortcuts that an author has implemented to activate or give focus to an element."
+							},
+							{
+								"name": "aria-label",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Defines a string value that labels the current element."
+							},
+							{
+								"name": "aria-labelledby",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Identifies the element (or elements) that labels the current element."
+							},
+							{
+								"name": "aria-level",
+								"type": "number | undefined",
+								"optional": true,
+								"jsdoc": "Defines the hierarchical level of an element within a structure."
+							},
+							{
+								"name": "aria-live",
+								"type": "\"off\" | \"assertive\" | \"polite\" | undefined",
+								"optional": true,
+								"jsdoc": "Indicates that an element will be updated, and describes the types of updates the user agents, assistive technologies, and user can expect from the live region."
+							},
+							{
+								"name": "aria-modal",
+								"type": "Booleanish | undefined",
+								"optional": true,
+								"jsdoc": "Indicates whether an element is modal when displayed."
+							},
+							{
+								"name": "aria-multiline",
+								"type": "Booleanish | undefined",
+								"optional": true,
+								"jsdoc": "Indicates whether a text box accepts multiple lines of input or only a single line."
+							},
+							{
+								"name": "aria-multiselectable",
+								"type": "Booleanish | undefined",
+								"optional": true,
+								"jsdoc": "Indicates that the user may select more than one item from the current selectable descendants."
+							},
+							{
+								"name": "aria-orientation",
+								"type": "\"horizontal\" | \"vertical\" | undefined",
+								"optional": true,
+								"jsdoc": "Indicates whether the element's orientation is horizontal, vertical, or unknown/ambiguous."
+							},
+							{
+								"name": "aria-owns",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Identifies an element (or elements) in order to define a visual, functional, or contextual parent/child relationship\nbetween DOM elements where the DOM hierarchy cannot be used to represent the relationship."
+							},
+							{
+								"name": "aria-placeholder",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Defines a short hint (a word or short phrase) intended to aid the user with data entry when the control has no value.\nA hint could be a sample value or a brief description of the expected format."
+							},
+							{
+								"name": "aria-posinset",
+								"type": "number | undefined",
+								"optional": true,
+								"jsdoc": "Defines an element's number or position in the current set of listitems or treeitems. Not required if all elements in the set are present in the DOM."
+							},
+							{
+								"name": "aria-pressed",
+								"type": "boolean | \"true\" | \"false\" | \"mixed\" | undefined",
+								"optional": true,
+								"jsdoc": "Indicates the current \"pressed\" state of toggle buttons."
+							},
+							{
+								"name": "aria-readonly",
+								"type": "Booleanish | undefined",
+								"optional": true,
+								"jsdoc": "Indicates that the element is not editable, but is otherwise operable."
+							},
+							{
+								"name": "aria-relevant",
+								"type": "\"text\" | \"additions\" | \"additions removals\" | \"additions text\" | \"all\" | \"removals\" | \"removals additions\" | \"removals text\" | \"text additions\" | \"text removals\" | undefined",
+								"optional": true,
+								"jsdoc": "Indicates what notifications the user agent will trigger when the accessibility tree within a live region is modified."
+							},
+							{
+								"name": "aria-required",
+								"type": "Booleanish | undefined",
+								"optional": true,
+								"jsdoc": "Indicates that user input is required on the element before a form may be submitted."
+							},
+							{
+								"name": "aria-roledescription",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Defines a human-readable, author-localized description for the role of an element."
+							},
+							{
+								"name": "aria-rowcount",
+								"type": "number | undefined",
+								"optional": true,
+								"jsdoc": "Defines the total number of rows in a table, grid, or treegrid."
+							},
+							{
+								"name": "aria-rowindex",
+								"type": "number | undefined",
+								"optional": true,
+								"jsdoc": "Defines an element's row index or position with respect to the total number of rows within a table, grid, or treegrid."
+							},
+							{
+								"name": "aria-rowindextext",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Defines a human readable text alternative of aria-rowindex."
+							},
+							{
+								"name": "aria-rowspan",
+								"type": "number | undefined",
+								"optional": true,
+								"jsdoc": "Defines the number of rows spanned by a cell or gridcell within a table, grid, or treegrid."
+							},
+							{
+								"name": "aria-selected",
+								"type": "Booleanish | undefined",
+								"optional": true,
+								"jsdoc": "Indicates the current \"selected\" state of various widgets."
+							},
+							{
+								"name": "aria-setsize",
+								"type": "number | undefined",
+								"optional": true,
+								"jsdoc": "Defines the number of items in the current set of listitems or treeitems. Not required if all elements in the set are present in the DOM."
+							},
+							{
+								"name": "aria-sort",
+								"type": "\"none\" | \"ascending\" | \"descending\" | \"other\" | undefined",
+								"optional": true,
+								"jsdoc": "Indicates if items in a table or grid are sorted in ascending or descending order."
+							},
+							{
+								"name": "aria-valuemax",
+								"type": "number | undefined",
+								"optional": true,
+								"jsdoc": "Defines the maximum allowed value for a range widget."
+							},
+							{
+								"name": "aria-valuemin",
+								"type": "number | undefined",
+								"optional": true,
+								"jsdoc": "Defines the minimum allowed value for a range widget."
+							},
+							{
+								"name": "aria-valuenow",
+								"type": "number | undefined",
+								"optional": true,
+								"jsdoc": "Defines the current value for a range widget."
+							},
+							{
+								"name": "aria-valuetext",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Defines the human readable text alternative of aria-valuenow for a range widget."
+							},
+							{
+								"name": "ascent",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "attributeName",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "attributeType",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "autoReverse",
+								"type": "Booleanish | undefined",
+								"optional": true
+							},
+							{
+								"name": "azimuth",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "baseFrequency",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "baselineShift",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "baseProfile",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "bbox",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "begin",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "bias",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "by",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "calcMode",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "capHeight",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "className",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "clip",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "clipPath",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "clipPathUnits",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "clipRule",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "color",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "colorInterpolation",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "colorInterpolationFilters",
+								"type": "\"auto\" | \"inherit\" | \"sRGB\" | \"linearRGB\" | undefined",
+								"optional": true
+							},
+							{
+								"name": "colorProfile",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "colorRendering",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "contentScriptType",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "contentStyleType",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "crossOrigin",
+								"type": "CrossOrigin",
+								"optional": true
+							},
+							{
+								"name": "cursor",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "cx",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "cy",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "d",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "dangerouslySetInnerHTML",
+								"type": "{ __html: string | TrustedHTML; } | undefined",
+								"optional": true
+							},
+							{
+								"name": "decelerate",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "descent",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "diffuseConstant",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "direction",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "display",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "divisor",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "dominantBaseline",
+								"type": "\"alphabetic\" | \"hanging\" | \"ideographic\" | \"mathematical\" | \"auto\" | \"text-before-edge\" | \"middle\" | \"central\" | \"text-after-edge\" | \"inherit\" | \"use-script\" | \"no-change\" | \"reset-size\" | undefined",
+								"optional": true
+							},
+							{
+								"name": "dur",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "dx",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "dy",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "edgeMode",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "elevation",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "enableBackground",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "end",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "exponent",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "externalResourcesRequired",
+								"type": "Booleanish | undefined",
+								"optional": true
+							},
+							{
+								"name": "fill",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "fillOpacity",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "fillRule",
+								"type": "\"inherit\" | \"nonzero\" | \"evenodd\" | undefined",
+								"optional": true
+							},
+							{
+								"name": "filter",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "filterRes",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "filterUnits",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "floodColor",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "floodOpacity",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "focusable",
+								"type": "\"auto\" | Booleanish | undefined",
+								"optional": true
+							},
+							{
+								"name": "fontFamily",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "fontSize",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "fontSizeAdjust",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "fontStretch",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "fontStyle",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "fontVariant",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "fontWeight",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "format",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "fr",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "from",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "fx",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "fy",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "g1",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "g2",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "glyphName",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "glyphOrientationHorizontal",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "glyphOrientationVertical",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "glyphRef",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "gradientTransform",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "gradientUnits",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "hanging",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "height",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "horizAdvX",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "horizOriginX",
+								"type": "string | number | undefined",
+								"optional": true
 							},
 							{
 								"name": "href",
@@ -1514,8 +4752,1193 @@
 								"jsdoc": "URL to an SVG symbol (e.g. from `@stratakit/icons` or a custom `.svg` file).\n\nThe URL should include a hash pointing to a specific symbol within the SVG (e.g. `#icon`, `#icon-large`).\nBy default, the `#icon` symbol is appended if no hash is provided.\n\nNote: The `.svg` must be an external HTTP resource for it to be processed by\nthe `<use>` element. As a fallback, JS will be used to `fetch` the SVG from non-supported URLs;\nthe fetched SVG content will be sanitized automatically in supported browsers."
 							},
 							{
+								"name": "id",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "ideographic",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "imageRendering",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "in",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "in2",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "intercept",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "k",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "k1",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "k2",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "k3",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "k4",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "kernelMatrix",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "kernelUnitLength",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "kerning",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
 								"name": "key",
 								"type": "Key | null | undefined",
+								"optional": true
+							},
+							{
+								"name": "keyPoints",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "keySplines",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "keyTimes",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "lang",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "lengthAdjust",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "letterSpacing",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "lightingColor",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "limitingConeAngle",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "local",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "markerEnd",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "markerHeight",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "markerMid",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "markerStart",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "markerUnits",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "markerWidth",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "mask",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "maskContentUnits",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "maskUnits",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "mathematical",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "max",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "media",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "method",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "min",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "mode",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "name",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "nonce",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "numOctaves",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "offset",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "onAbort",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onAbortCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onAnimationEnd",
+								"type": "AnimationEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onAnimationEndCapture",
+								"type": "AnimationEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onAnimationIteration",
+								"type": "AnimationEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onAnimationIterationCapture",
+								"type": "AnimationEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onAnimationStart",
+								"type": "AnimationEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onAnimationStartCapture",
+								"type": "AnimationEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onAuxClick",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onAuxClickCapture",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onBeforeInput",
+								"type": "InputEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onBeforeInputCapture",
+								"type": "InputEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onBeforeToggle",
+								"type": "ToggleEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onBlur",
+								"type": "FocusEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onBlurCapture",
+								"type": "FocusEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onCanPlay",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onCanPlayCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onCanPlayThrough",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onCanPlayThroughCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onChange",
+								"type": "ChangeEventHandler<SVGSVGElement, Element> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onChangeCapture",
+								"type": "ChangeEventHandler<SVGSVGElement, Element> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onClick",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onClickCapture",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onCompositionEnd",
+								"type": "CompositionEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onCompositionEndCapture",
+								"type": "CompositionEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onCompositionStart",
+								"type": "CompositionEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onCompositionStartCapture",
+								"type": "CompositionEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onCompositionUpdate",
+								"type": "CompositionEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onCompositionUpdateCapture",
+								"type": "CompositionEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onContextMenu",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onContextMenuCapture",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onCopy",
+								"type": "ClipboardEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onCopyCapture",
+								"type": "ClipboardEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onCut",
+								"type": "ClipboardEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onCutCapture",
+								"type": "ClipboardEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDoubleClick",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDoubleClickCapture",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDrag",
+								"type": "DragEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDragCapture",
+								"type": "DragEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDragEnd",
+								"type": "DragEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDragEndCapture",
+								"type": "DragEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDragEnter",
+								"type": "DragEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDragEnterCapture",
+								"type": "DragEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDragExit",
+								"type": "DragEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDragExitCapture",
+								"type": "DragEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDragLeave",
+								"type": "DragEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDragLeaveCapture",
+								"type": "DragEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDragOver",
+								"type": "DragEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDragOverCapture",
+								"type": "DragEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDragStart",
+								"type": "DragEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDragStartCapture",
+								"type": "DragEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDrop",
+								"type": "DragEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDropCapture",
+								"type": "DragEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDurationChange",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onDurationChangeCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onEmptied",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onEmptiedCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onEncrypted",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onEncryptedCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onEnded",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onEndedCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onError",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onErrorCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onFocus",
+								"type": "FocusEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onFocusCapture",
+								"type": "FocusEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onGotPointerCapture",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onGotPointerCaptureCapture",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onInput",
+								"type": "InputEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onInputCapture",
+								"type": "InputEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onInvalid",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onInvalidCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onKeyDown",
+								"type": "KeyboardEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onKeyDownCapture",
+								"type": "KeyboardEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onKeyPress",
+								"type": "KeyboardEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onKeyPressCapture",
+								"type": "KeyboardEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onKeyUp",
+								"type": "KeyboardEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onKeyUpCapture",
+								"type": "KeyboardEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onLoad",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onLoadCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onLoadedData",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onLoadedDataCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onLoadedMetadata",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onLoadedMetadataCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onLoadStart",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onLoadStartCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onLostPointerCapture",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onLostPointerCaptureCapture",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onMouseDown",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onMouseDownCapture",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onMouseEnter",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onMouseLeave",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onMouseMove",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onMouseMoveCapture",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onMouseOut",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onMouseOutCapture",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onMouseOver",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onMouseOverCapture",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onMouseUp",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onMouseUpCapture",
+								"type": "MouseEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPaste",
+								"type": "ClipboardEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPasteCapture",
+								"type": "ClipboardEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPause",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPauseCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPlay",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPlayCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPlaying",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPlayingCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPointerCancel",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPointerCancelCapture",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPointerDown",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPointerDownCapture",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPointerEnter",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPointerLeave",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPointerMove",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPointerMoveCapture",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPointerOut",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPointerOutCapture",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPointerOver",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPointerOverCapture",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPointerUp",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onPointerUpCapture",
+								"type": "PointerEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onProgress",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onProgressCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onRateChange",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onRateChangeCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onReset",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onResetCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onScroll",
+								"type": "UIEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onScrollCapture",
+								"type": "UIEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onScrollEnd",
+								"type": "UIEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onScrollEndCapture",
+								"type": "UIEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onSeeked",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onSeekedCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onSeeking",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onSeekingCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onSelect",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onSelectCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onStalled",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onStalledCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onSubmit",
+								"type": "SubmitEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onSubmitCapture",
+								"type": "SubmitEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onSuspend",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onSuspendCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTimeUpdate",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTimeUpdateCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onToggle",
+								"type": "ToggleEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTouchCancel",
+								"type": "TouchEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTouchCancelCapture",
+								"type": "TouchEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTouchEnd",
+								"type": "TouchEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTouchEndCapture",
+								"type": "TouchEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTouchMove",
+								"type": "TouchEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTouchMoveCapture",
+								"type": "TouchEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTouchStart",
+								"type": "TouchEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTouchStartCapture",
+								"type": "TouchEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTransitionCancel",
+								"type": "TransitionEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTransitionCancelCapture",
+								"type": "TransitionEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTransitionEnd",
+								"type": "TransitionEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTransitionEndCapture",
+								"type": "TransitionEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTransitionRun",
+								"type": "TransitionEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTransitionRunCapture",
+								"type": "TransitionEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTransitionStart",
+								"type": "TransitionEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onTransitionStartCapture",
+								"type": "TransitionEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onVolumeChange",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onVolumeChangeCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onWaiting",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onWaitingCapture",
+								"type": "ReactEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onWheel",
+								"type": "WheelEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "onWheelCapture",
+								"type": "WheelEventHandler<SVGSVGElement> | undefined",
+								"optional": true
+							},
+							{
+								"name": "opacity",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "operator",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "order",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "orient",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "orientation",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "origin",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "overflow",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "overlinePosition",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "overlineThickness",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "paintOrder",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "panose1",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "part",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "path",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "pathLength",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "patternContentUnits",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "patternTransform",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "patternUnits",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "pointerEvents",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "points",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "pointsAtX",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "pointsAtY",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "pointsAtZ",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "preserveAlpha",
+								"type": "Booleanish | undefined",
+								"optional": true
+							},
+							{
+								"name": "preserveAspectRatio",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "primitiveUnits",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "r",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "radius",
+								"type": "string | number | undefined",
 								"optional": true
 							},
 							{
@@ -1525,16 +5948,541 @@
 								"jsdoc": "Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref)."
 							},
 							{
+								"name": "refX",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "refY",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
 								"name": "render",
 								"type": "(props: P) => React.ReactNode | React.ReactElement | undefined",
 								"optional": true,
 								"jsdoc": "Allows the component to be rendered as a different HTML element or React\ncomponent. The value can be a React element or a function that takes in the\noriginal component props and gives back a React element with the props\nmerged."
 							},
 							{
+								"name": "renderingIntent",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "repeatCount",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "repeatDur",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "requiredExtensions",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "requiredFeatures",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "restart",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "result",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "role",
+								"type": "AriaRole | undefined",
+								"optional": true
+							},
+							{
+								"name": "rotate",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "rx",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "ry",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "scale",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "seed",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "shapeRendering",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
 								"name": "size",
 								"type": "\"regular\" | \"large\" | undefined",
 								"optional": true,
 								"jsdoc": "Size of the icon. This only affects the icon's physical dimensions (not the SVG contents).\n\nDefaults to `\"regular\"` (16px) and can be optionally set to `\"large\"` (24px)."
+							},
+							{
+								"name": "slope",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "slot",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "spacing",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "specularConstant",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "specularExponent",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "speed",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "spreadMethod",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "startOffset",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "stdDeviation",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "stemh",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "stemv",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "stitchTiles",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "stopColor",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "stopOpacity",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "strikethroughPosition",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "strikethroughThickness",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "string",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "stroke",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "strokeDasharray",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "strokeDashoffset",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "strokeLinecap",
+								"type": "\"inherit\" | \"butt\" | \"round\" | \"square\" | undefined",
+								"optional": true
+							},
+							{
+								"name": "strokeLinejoin",
+								"type": "\"inherit\" | \"round\" | \"miter\" | \"bevel\" | undefined",
+								"optional": true
+							},
+							{
+								"name": "strokeMiterlimit",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "strokeOpacity",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "strokeWidth",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "style",
+								"type": "CSSProperties | undefined",
+								"optional": true
+							},
+							{
+								"name": "suppressHydrationWarning",
+								"type": "boolean | undefined",
+								"optional": true
+							},
+							{
+								"name": "surfaceScale",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "systemLanguage",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "tabIndex",
+								"type": "number | undefined",
+								"optional": true
+							},
+							{
+								"name": "tableValues",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "target",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "targetX",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "targetY",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "textAnchor",
+								"type": "\"end\" | \"middle\" | \"inherit\" | \"start\" | undefined",
+								"optional": true
+							},
+							{
+								"name": "textDecoration",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "textLength",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "textRendering",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "to",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "transform",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "type",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "u1",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "u2",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "underlinePosition",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "underlineThickness",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "unicode",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "unicodeBidi",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "unicodeRange",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "unitsPerEm",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "vAlphabetic",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "values",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "vectorEffect",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "version",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "vertAdvY",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "vertOriginX",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "vertOriginY",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "vHanging",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "vIdeographic",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "viewBox",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "viewTarget",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "visibility",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "vMathematical",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "width",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "widths",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "wordSpacing",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "writingMode",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "x",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "x1",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "x2",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "xChannelSelector",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "xHeight",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "xlinkActuate",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "xlinkArcrole",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "xlinkHref",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "xlinkRole",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "xlinkShow",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "xlinkTitle",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "xlinkType",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "xmlBase",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "xmlLang",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "xmlns",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "xmlnsXlink",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "xmlSpace",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "y",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "y1",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "y2",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "yChannelSelector",
+								"type": "string | undefined",
+								"optional": true
+							},
+							{
+								"name": "z",
+								"type": "string | number | undefined",
+								"optional": true
+							},
+							{
+								"name": "zoomAndPan",
+								"type": "string | undefined",
+								"optional": true
 							}
 						],
 						"baseElement": "svg",
@@ -2430,13 +7378,65 @@
 						"name": "Table",
 						"baseProps": [],
 						"props": []
+					},
+					{
+						"name": "CustomTable",
+						"baseProps": [],
+						"props": [],
+						"jsdoc": "A table is a grid of rows and columns that displays data in a structured format.\n\n`Table.CustomTable` implements the [WAI-ARIA table pattern](https://www.w3.org/WAI/ARIA/apg/patterns/table/) using\ndivs + appropriate roles for the table root *and its descendants*.\n\nE.g. `<div role=\"table\">`, `<div role=\"row\">`, `<div role=\"columnheader\">`, and `<div role=\"cell\">`.\n\nRelated: `Table.HtmlTable`\n\nExample:\n```tsx\n<Table.CustomTable> // <div role=\"table\">\n  <Table.Caption>Table Caption</Table.Caption> // <div role=\"caption\">\n\n  <Table.Header> // <div role=\"rowgroup\">\n\t   <Table.Row> // <div role=\"row\">\n\t     <Table.Cell>Header 1</Table.Cell> // <div role=\"columnheader\">\n\t \t   <Table.Cell>Header 2</Table.Cell> // <div role=\"columnheader\">\n\t   </Table.Row>\n  </Table.Header>\n\n  <Table.Body>\n\t   <Table.Row> // <div role=\"row\">\n\t\t   <Table.Cell>Cell 1.1</Table.Cell> // <div role=\"cell\">\n\t\t   <Table.Cell>Cell 1.2</Table.Cell> // <div role=\"cell\">\n\t   </Table.Row>\n\t   <Table.Row> // <div role=\"row\">\n\t\t   <Table.Cell>Cell 2.1</Table.Cell> // <div role=\"cell\">\n\t\t   <Table.Cell>Cell 2.2</Table.Cell> // <div role=\"cell\">\n\t   </Table.Row>\n  </Table.Body>\n</Table.CustomTable>\n```",
+						"deprecated": true,
+						"barrelName": "Table.CustomTable"
+					},
+					{
+						"name": "HtmlTable",
+						"baseProps": [],
+						"props": [],
+						"jsdoc": "A table is a grid of rows and columns that displays data in a structured format.\n\n`Table.HtmlTable` uses native HTML table elements for the table root *and its descendants*.\n\nE.g. `<table>`, `<thead>`, `<tbody>`, `<tr>`, `<th>`, and `<td>`.\n\nRelated: `Table.CustomTable`\n\nExample:\n```tsx\n<Table.HtmlTable> // <table>\n  <Table.Caption>Table Caption</Table.Caption> // <caption>\n\n  <Table.Header> // <thead>\n\t   <Table.Row> // <tr>\n\t     <Table.Cell>Header 1</Table.Cell> // <th>\n\t \t   <Table.Cell>Header 2</Table.Cell> // <th>\n\t   </Table.Row>\n  </Table.Header>\n\n  <Table.Body> // <tbody>\n\t   <Table.Row> // <tr>\n\t\t   <Table.Cell>Cell 1.1</Table.Cell> // <td>\n\t\t   <Table.Cell>Cell 1.2</Table.Cell> // <td>\n\t   </Table.Row>\n\t   <Table.Row> // <tr>\n\t\t   <Table.Cell>Cell 2.1</Table.Cell> // <td>\n\t\t   <Table.Cell>Cell 2.2</Table.Cell> // <td>\n\t   </Table.Row>\n  </Table.Body>\n</Table.HtmlTable>\n```",
+						"deprecated": true,
+						"barrelName": "Table.HtmlTable"
+					},
+					{
+						"name": "Body",
+						"baseProps": [],
+						"props": [],
+						"jsdoc": "`Table.Body` is a component that contains the rows of table data.\nMultiple `Table.Row`s and `Table.Cell`s can be nested inside a `Table.Body` to create a table body.\n\nIf within a `Table.HtmlTable`: it will render a `<tbody>` element.\nIf within a `Table.CustomTable`: it will render a `<div>` element.\n\nExample:\n```tsx\n<Table.Body>\n\t<Table.Row>\n\t\t<Table.Cell>Cell 1.1</Table.Cell>\n\t\t<Table.Cell>Cell 1.2</Table.Cell>\n\t</Table.Row>\n\t<Table.Row>\n\t\t<Table.Cell>Cell 2.1</Table.Cell>\n\t\t<Table.Cell>Cell 2.2</Table.Cell>\n\t</Table.Row>\n</Table.Body>\n```",
+						"deprecated": true,
+						"barrelName": "Table.Body"
+					},
+					{
+						"name": "Caption",
+						"baseProps": [],
+						"props": [],
+						"jsdoc": "`Table.Caption` is a component that contains the caption of a table.\n\nIf within a `Table.HtmlTable`: it will render a `<caption>` element.\nIf within a `Table.CustomTable`: it will render a `<div role=\"caption\">` element.\n\nExample:\n```tsx\n<Table.CustomTable> // Or <Table.HtmlTable>\n\t <Table.Caption>Table Caption</Table.Caption>\n\t …\n</Table.CustomTable> // Or </Table.HtmlTable>\n```",
+						"deprecated": true,
+						"barrelName": "Table.Caption"
+					},
+					{
+						"name": "Cell",
+						"baseProps": [],
+						"props": [],
+						"jsdoc": "`Table.Cell` is a component that contains the data of a table cell.\n\n- If within a `Table.HtmlTable`: it will render a `<th>` element if also within a `Table.Header`, or a `<td>` element\nif also within a `Table.Body`.\n- If within a `Table.CustomTable`: it will render a `<div role=\"columnheader\">` element if also within a\n`Table.Header`, or a `<div role=\"cell\">` element if also within a `Table.Body`.\n\nExample:\n```tsx\n<Table.Cell>Cell 1.1</Table.Cell>\n```",
+						"deprecated": true,
+						"barrelName": "Table.Cell"
+					},
+					{
+						"name": "Header",
+						"baseProps": [],
+						"props": [],
+						"jsdoc": "`Table.Header` is a column component of cells that labels the columns of a table.\n`Table.Row` and `Table.Cell` can be nested inside a `Table.Header` to create a header row.\n\nIf within a `Table.HtmlTable`: it will render a `<thead>` element.\nIf within a `Table.CustomTable`: it will render a `<div role=\"rowgroup\">` element.\n\nExample:\n```tsx\n<Table.Header>\n\t<Table.Row>\n\t\t<Table.Cell>Header 1</Table.Cell>\n\t\t\t<Table.Cell>Header 2</Table.Cell>\n\t</Table.Row>\n</Table.Header>\n```",
+						"deprecated": true,
+						"barrelName": "Table.Header"
+					},
+					{
+						"name": "Row",
+						"baseProps": [],
+						"props": [],
+						"jsdoc": "`Table.Row` is a component that contains the cells of a table row.\n\nIf within a `Table.HtmlTable`: it will render a `<tr>` element.\nIf within a `Table.CustomTable`: it will render a `<div role=\"row\">` element.\n\nExample:\n```tsx\n<Table.Row>\n\t<Table.Cell>Cell 1.1</Table.Cell>\n\t<Table.Cell>Cell 1.2</Table.Cell>\n</Table.Row>\n```\n\nRows that contain checked checkboxes are considered selected.\nThe `Checkbox` component can be rendered to add selection functionality for the table rows.\n\nExample:\n```tsx\n<Table.Row>\n  <Table.Cell><Checkbox /><Table.Cell>\n  <Table.Cell>Cell 1.1</Table.Cell>\n  <Table.Cell>Cell 1.2</Table.Cell>\n</Table.Row\n```",
+						"deprecated": true,
+						"barrelName": "Table.Row"
 					}
 				],
-				"exportName": "Table",
-				"reexport": {
-					"packageName": "bricks",
-					"apiName": "Table"
-				}
+				"exportName": "Table"
 			},
 			{
 				"name": "Tabs",
@@ -2602,19 +7602,25 @@
 				"composition": [
 					{
 						"name": "Root",
-						"baseProps": ["BaseProps.render"],
+						"baseProps": [],
 						"props": [
 							{
 								"name": "aria-label",
 								"type": "string | undefined",
 								"optional": true,
-								"jsdoc": "Accessible name for the tree control."
+								"jsdoc": "Accessible name for the tree control. Exactly one of `aria-label` or `aria-labelledby` is required."
 							},
 							{
 								"name": "aria-labelledby",
 								"type": "string | undefined",
 								"optional": true,
-								"jsdoc": "Id of element containing the accessible name of the element."
+								"jsdoc": "Id of element containing the accessible name of the element. Exactly one of `aria-label` or `aria-labelledby` is required."
+							},
+							{
+								"name": "render",
+								"type": "(props: P) => React.ReactNode | React.ReactElement | undefined",
+								"optional": true,
+								"jsdoc": "Allows the component to be rendered as a different HTML element or React\ncomponent. The value can be a React element or a function that takes in the\noriginal component props and gives back a React element with the props\nmerged."
 							},
 							{
 								"name": "size",

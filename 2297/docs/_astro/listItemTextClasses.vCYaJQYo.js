@@ -1,1 +1,0 @@
-import{Q as e,Z as t}from"./_utils.oMk6a8Yc.js";function n(t){return e(`MuiListItemText`,t)}var r=t(`MuiListItemText`,[`root`,`multiline`,`dense`,`inset`,`primary`,`secondary`]);export{r as n,n as t};

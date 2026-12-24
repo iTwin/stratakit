@@ -1,1 +1,0 @@
-import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{st as t}from"./jsx-runtime-B5D6rtQP.js";import{S as n,x as r}from"./DefaultPropsProvider-DdyQFlM8.js";var i=e(t(),1).createContext({});function a(e){return n(`MuiList`,e)}var o=r(`MuiList`,[`root`,`padding`,`dense`,`subheader`]);export{o as n,i as r,a as t};

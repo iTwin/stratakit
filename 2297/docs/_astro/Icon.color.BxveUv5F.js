@@ -1,1 +1,0 @@
-import{t as e}from"./error.C8lxz4wA.js";import{Et as t,gr as n}from"./_utils.oMk6a8Yc.js";var r={icon:`_icon_18p5z_6`},i=n(),a=()=>(0,i.jsx)(t,{className:r.icon,href:e});export{a as default};

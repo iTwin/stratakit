@@ -1,0 +1,1 @@
+import{t as e}from"./Link.BIV7_pBo.js";import{t}from"./Stack.CCYlj64W.js";import{gr as n}from"./_utils.DDvKAaQw.js";var r=n(),i=[`primary`,`error`,`info`,`success`,`warning`],a=()=>(0,r.jsx)(t,{direction:`row`,spacing:2,sx:{flexWrap:`wrap`},children:i.map(t=>(0,r.jsxs)(e,{color:t,href:`#${t}`,children:[t.charAt(0).toUpperCase(),t.slice(1)]},t))});export{a as default};

@@ -1,0 +1,1 @@
+import{t as e}from"./Button.BFesrIP1.js";import{gr as t}from"./_utils.Bj_kdKKn.js";var n=t(),r=()=>(0,n.jsx)(e,{loading:!0,children:`Create new`});export{r as default};

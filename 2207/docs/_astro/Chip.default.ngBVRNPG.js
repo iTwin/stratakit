@@ -1,0 +1,1 @@
+import{t as e}from"./Chip.pcsBP4oF.js";import{gr as t}from"./_utils.Bj_kdKKn.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Default Chip`});export{r as default};

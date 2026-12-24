@@ -1,0 +1,1 @@
+import{t as e}from"./Avatar.sEJs-8Sg.js";import{gr as t}from"./_utils.jfgSeDOB.js";var n=t(),r=()=>(0,n.jsx)(e,{initials:`WW`,alt:`Willow Winters`});export{r as default};

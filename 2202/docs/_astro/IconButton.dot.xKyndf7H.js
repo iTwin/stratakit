@@ -1,0 +1,1 @@
+import{t as e}from"./IconButton.MZr-gMt4.js";import{t}from"./notifications.C_BwewsX.js";import{gr as n}from"./_utils.jfgSeDOB.js";var r=n(),i=()=>(0,r.jsx)(e,{label:`Notifications`,dot:`You have unread notifications`,icon:t});export{i as default};

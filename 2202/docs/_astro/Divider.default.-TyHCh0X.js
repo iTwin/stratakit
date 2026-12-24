@@ -1,0 +1,1 @@
+import{t as e}from"./Divider.DSGDEbs8.js";import{gr as t}from"./_utils.jfgSeDOB.js";var n=t(),r=()=>(0,n.jsx)(e,{});export{r as default};

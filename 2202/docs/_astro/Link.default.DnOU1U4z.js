@@ -1,1 +1,0 @@
-import{t as e}from"./Link.DLBwswup.js";import{hr as t}from"./_utils.BpAXFKuh.js";var n=t(),r=()=>(0,n.jsx)(e,{href:`/`,children:`Home`});export{r as default};

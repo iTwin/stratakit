@@ -5,14 +5,19 @@
 
 import * as React from "react";
 import { useHref, useLocation } from "react-router";
-import { Button, Divider, IconButton } from "@stratakit/bricks";
-import { Icon } from "@stratakit/foundations";
+import Button from "@mui/material/Button";
+import Divider from "@mui/material/Divider";
+import Drawer from "@mui/material/Drawer";
+import IconButton from "@mui/material/IconButton";
 import { svgComponentsLarge } from "@stratakit/icons/components";
+import { svgDismissLarge } from "@stratakit/icons/dismiss";
 import { svgDocumentationLarge } from "@stratakit/icons/documentation";
 import { svgSettingsLarge } from "@stratakit/icons/settings";
+import { Icon } from "@stratakit/mui";
 import { unstable_NavigationRail as NavigationRail } from "@stratakit/structures";
-import { SettingsDialog } from "./~settings.tsx";
-import { isProduction, useIsWideScreen, useLocalStorage } from "./~utils.tsx";
+import { SettingsDialog, useSettingsStore } from "./~settings.tsx";
+import { isProduction } from "./~utils.tsx";
+import { SvgBentleyLogo } from "./assets/SvgBentleyLogo.tsx";
 import { SvgStrataKitLogo } from "./assets/SvgStrataKitLogo.tsx";
 
 import styles from "./~navigation.module.css";
@@ -28,7 +33,7 @@ const navItems = [
 	[
 		{ path: "/tokens", label: "Tokens", icon: `${svgTokens}#icon` },
 		{ path: "/icons", label: "Icons", icon: `${svgIcons}#icon` },
-		{ path: "/mui", label: "MUI Theme", icon: `${svgMui}#icon` },
+		{ path: "/mui", label: "MUI components", icon: `${svgMui}#icon` },
 		{
 			path: "/tests",
 			label: "StrataKit components",
@@ -53,103 +58,123 @@ const navItems = [
 
 // ----------------------------------------------------------------------------
 
+/** Provides the main content's `id` that the skip link points to. */
 export const SkipLinkContext = React.createContext<{ id: string } | null>(null);
+
+/** Provided by the layout on narrow viewports, where the Drawer is rendered. */
+export const NavigationDrawerContext = React.createContext<{
+	open: boolean;
+	setOpen: (open: boolean) => void;
+} | null>(null);
 
 // ----------------------------------------------------------------------------
 
-interface AppNavigationRailProps {
-	mainContent: React.ReactNode;
-}
-
-export function AppNavigationRail(props: AppNavigationRailProps) {
-	const { mainContent } = props;
-
-	const [open, setOpen] = React.useState(false);
-	const location = useLocation();
-	const isWideScreen = useIsWideScreen();
-
-	const showNavigation =
-		useLocalStorage("🥝:show-navigation") !== "false" && isWideScreen;
-
-	const mainContentId = React.useId();
-	const deferredMainContent = React.useDeferredValue(mainContent, null); // Defer rendering main content
-
-	// Hide navigation rail if localStorage flag is set
-	if (!showNavigation) {
-		return <>{deferredMainContent}</>;
-	}
+/** Must be rendered inside `NavigationDrawerContext`. */
+export function AppNavigationDrawer() {
+	const { open = false, setOpen } = React.use(NavigationDrawerContext) ?? {};
 
 	return (
-		<div className={styles.layout}>
-			<NavigationRail.Root className={styles.appNav}>
-				<NavigationRail.Header>
+		<Drawer open={open} onClose={() => setOpen?.(false)}>
+			<AppNavigationRail
+				className={styles.drawerNav}
+				expanded // Stay expanded inside the Drawer
+			/>
+		</Drawer>
+	);
+}
+
+// ----------------------------------------------------------------------------
+
+interface AppNavigationRailProps
+	extends Omit<React.ComponentProps<"nav">, "children">,
+		Pick<React.ComponentProps<typeof NavigationRail.Root>, "expanded"> {}
+
+export function AppNavigationRail(props: AppNavigationRailProps) {
+	const skipLink = React.use(SkipLinkContext);
+	const drawer = React.use(NavigationDrawerContext);
+
+	const [settingsOpen, setSettingsOpen] = React.useState(false);
+	const location = useLocation();
+	const debugMode = useSettingsStore((state) => state.debugMode);
+
+	return (
+		<NavigationRail.Root {...props}>
+			<NavigationRail.Header>
+				{skipLink && (
 					<Button
 						className={styles.skipLink}
-						render={<a href={`#${mainContentId}`} />}
+						render={<a href={`#${skipLink.id}`} />}
 					>
 						Skip to content
 					</Button>
+				)}
+				<IconButton
+					label="Home"
+					labelPlacement="right"
+					render={<RegularLink to="/" />}
+					edge="both"
+				>
+					<Icon
+						size="large"
+						className={styles.logo}
+						render={debugMode ? <SvgStrataKitLogo /> : <SvgBentleyLogo />}
+					/>
+				</IconButton>
+				{drawer ? (
 					<IconButton
-						label="Home"
-						icon={
-							<Icon
-								size="large"
-								className={styles.strataLogo}
-								render={<SvgStrataKitLogo />}
-							/>
-						}
-						render={<RegularLink to="/" />}
-						variant="ghost"
-						className={styles.homeLink}
-					/>
+						label="Close navigation"
+						labelPlacement="right"
+						onClick={() => drawer.setOpen(false)}
+						className={styles.dismissButton}
+						edge="end"
+					>
+						<Icon href={svgDismissLarge} size="large" />
+					</IconButton>
+				) : (
 					<NavigationRail.ToggleButton />
-				</NavigationRail.Header>
+				)}
+			</NavigationRail.Header>
 
-				<NavigationRail.Content>
-					{navItems.length > 0 &&
-						navItems.map((group, groupIndex) => (
-							<React.Fragment key={group.map((item) => item.path).join(",")}>
-								<NavigationRail.List>
-									{group.map((item) => {
-										const isActive = location.pathname.startsWith(item.path);
+			<NavigationRail.Content>
+				{navItems.length > 0 &&
+					navItems.map((group, groupIndex) => (
+						<React.Fragment key={group.map((item) => item.path).join(",")}>
+							<NavigationRail.List
+								items={group.map((item) => {
+									const isActive = location.pathname.startsWith(item.path);
 
-										return (
-											<NavigationRail.ListItem key={item.path}>
-												<NavigationRail.Link
-													icon={item.icon}
-													label={item.label}
-													active={isActive}
-													render={
-														<RegularLink to={item.startingPath || item.path} />
-													}
-												/>
-											</NavigationRail.ListItem>
-										);
-									})}
-								</NavigationRail.List>
-								{groupIndex < navItems.length - 1 && <Divider presentational />}
-							</React.Fragment>
-						))}
-				</NavigationRail.Content>
+									return (
+										<NavigationRail.Link
+											key={item.path}
+											icon={item.icon}
+											label={item.label}
+											active={isActive}
+											render={
+												<RegularLink to={item.startingPath || item.path} />
+											}
+										/>
+									);
+								})}
+							/>
+							{groupIndex < navItems.length - 1 && (
+								<Divider role="presentation" />
+							)}
+						</React.Fragment>
+					))}
+			</NavigationRail.Content>
 
-				<NavigationRail.Footer>
-					<NavigationRail.Button
-						label="Settings"
-						icon={svgSettingsLarge}
-						onClick={() => setOpen(true)}
-					/>
-					<SettingsDialog open={open} onClose={() => setOpen(false)} />
-				</NavigationRail.Footer>
-			</NavigationRail.Root>
-
-			<div className={styles.mainContent}>
-				<SkipLinkContext value={{ id: mainContentId }}>
-					{/* Prevent focus outline from getting clipped */}
-					<style>{`[id=${mainContentId}] { outline-offset: -4px; }`}</style>{" "}
-					{deferredMainContent}
-				</SkipLinkContext>
-			</div>
-		</div>
+			<NavigationRail.Footer>
+				<NavigationRail.Button
+					label="Settings"
+					icon={svgSettingsLarge}
+					onClick={() => setSettingsOpen(true)}
+				/>
+				<SettingsDialog
+					open={settingsOpen}
+					onClose={() => setSettingsOpen(false)}
+				/>
+			</NavigationRail.Footer>
+		</NavigationRail.Root>
 	);
 }
 

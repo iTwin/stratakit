@@ -1838,6 +1838,7 @@
 							}
 						],
 						"jsdoc": "A dropdown menu displays a list of actions or commands when the menu button is clicked.\n\n`DropdownMenu` is a compound component with subcomponents exposed for different parts.\n\nExample:\n```tsx\n<DropdownMenu.Provider>\n  <DropdownMenu.Button>Actions</DropdownMenu.Button>\n\n  <DropdownMenu.Content>\n    <DropdownMenu.Item label=\"Add\" />\n    <DropdownMenu.Item label=\"Edit\" />\n    <DropdownMenu.Item label=\"Delete\" />\n  </DropdownMenu.Content>\n</DropdownMenu.Provider>\n```\n\n**Note**: `DropdownMenu` should not be used for navigation; it is only intended for actions.",
+						"deprecated": true,
 						"barrelName": "DropdownMenu.Provider"
 					},
 					{
@@ -1851,6 +1852,7 @@
 						"props": [],
 						"baseElement": "div",
 						"jsdoc": "The actual \"menu\" portion containing the items shown within the dropdown.\n\nShould be used as a child of `DropdownMenu.Provider`.\n\nShould include one or more of `DropdownMenu.Item`, `DropdownMenu.CheckboxItem` and `DropdownMenu.Group` as direct descendants.",
+						"deprecated": true,
 						"barrelName": "DropdownMenu.Content"
 					},
 					{
@@ -1864,6 +1866,7 @@
 						"props": [],
 						"baseElement": "button",
 						"jsdoc": "The button that triggers the dropdown menu to open. Should be used as a child of `DropdownMenu.Provider`.\n\nExample:\n```tsx\n<DropdownMenu.Button>Actions</DropdownMenu.Button>\n```\n\nBy default it will render a solid `Button` with a disclosure arrow. This can be\ncustomized by passing a `render` prop.\n\n```tsx\n<DropdownMenu.Button\n  render={<IconButton variant=\"ghost\" label=\"More\" icon={<Icon href={…} />} />}\n/>\n```",
+						"deprecated": true,
 						"barrelName": "DropdownMenu.Button"
 					},
 					{
@@ -1908,6 +1911,7 @@
 						],
 						"baseElement": "button",
 						"jsdoc": "A single menu item within the dropdown menu. Should be used as a child of `DropdownMenu.Content` and `DropdownMenu.Submenu`.\n\nExample:\n```tsx\n<DropdownMenu.Item label=\"Add\" />\n<DropdownMenu.Item label=\"Edit\" />\n```\n\nUse the `submenu` prop to display a submenu.\n\nExample:\n```tsx\n<DropdownMenu.Item\n  label=\"More\"\n  submenu={\n    <DropdownMenu.Submenu>\n      <DropdownMenu.Item label=\"Add\" />\n      <DropdownMenu.Item label=\"Edit\" />\n    </DropdownMenu.Submenu>\n  }\n/>\n```",
+						"deprecated": true,
 						"barrelName": "DropdownMenu.Item"
 					},
 					{
@@ -1964,6 +1968,7 @@
 						],
 						"baseElement": "button",
 						"jsdoc": "A single checkbox menu item within the dropdown menu. Should be used as a child of `DropdownMenu.Content` and `DropdownMenu.Submenu`.\n\nExample:\n```tsx\n<DropdownMenu.CheckboxItem name=\"add\" label=\"Add\" />\n<DropdownMenu.CheckboxItem name=\"edit\" label=\"Edit\" />\n```",
+						"deprecated": true,
 						"barrelName": "DropdownMenu.CheckboxItem"
 					},
 					{
@@ -1977,6 +1982,7 @@
 						"props": [],
 						"baseElement": "div",
 						"jsdoc": "The submenu portion containing the nested submenu items.\n\nShould be passed into the `submenu` prop of `DropdownMenu.Item`.\n\nShould include one or more of `DropdownMenu.Item`, `DropdownMenu.CheckboxItem` and `DropdownMenu.Group` as direct descendants.",
+						"deprecated": true,
 						"barrelName": "DropdownMenu.Submenu"
 					},
 					{
@@ -1998,6 +2004,7 @@
 						],
 						"baseElement": "div",
 						"jsdoc": "A group of menu items within the dropdown menu. Should be used as a child of `DropdownMenu.Content` and `DropdownMenu.Submenu`.\n\nExample:\n```tsx\n<DropdownMenu.Group\n\tlabel=\"Manage\"\n\titems={[\n  <DropdownMenu.Item key=\"add\" label=\"Add\" />,\n  <DropdownMenu.Item key=\"edit\" label=\"Edit\" />\n\t]}\n/>\n```",
+						"deprecated": true,
 						"barrelName": "DropdownMenu.Group"
 					}
 				],
@@ -2097,6 +2104,7 @@
 						],
 						"baseElement": "div",
 						"jsdoc": "A navigation list displays a collection of navigation links, one of which can be \"active\".\n\nBasic example:\n```tsx\n<NavigationList.Root\n  items={[\n    <NavigationList.Anchor key={1} href=\"/page1\" label=\"Item 1\" />,\n    <NavigationList.Anchor key={2} href=\"/page2\" label=\"Item 2\" active />,\n  ]}\n/>\n```\n\nExample with subgroups:\n```tsx\n<NavigationList.Root\n  items={[\n    <NavigationList.Anchor key={1} href=\"/page1\" label=\"Item 1\" />,\n    <NavigationList.Anchor key={2} href=\"/page2\" label=\"Item 2\" />,\n    <NavigationList.Subgroup\n      key={3}\n      label=\"Subgroup\"\n      items={[\n        <NavigationList.Anchor key={1} href=\"/page3-1\" label=\"Item 3.1\" />,\n        <NavigationList.Anchor key={2} href=\"/page3-2\" label=\"Item 3.2\" />,\n      ]}\n    />,\n  ]}\n/>\n```",
+						"deprecated": true,
 						"barrelName": "unstable_NavigationList.Root"
 					},
 					{
@@ -2129,6 +2137,7 @@
 						],
 						"baseElement": "a",
 						"jsdoc": "An individual anchor within the navigation list. This should perform a navigation\nto a different view, page or section. (Make sure to use proper routing/navigation)\n\nShould be used as an element within the `items` array of `NavigationList.Root`.\n\nExample:\n```tsx\n<NavigationList.Anchor href=\"/profile\"> label=\"Profile\" />\n```",
+						"deprecated": true,
 						"barrelName": "unstable_NavigationList.Anchor"
 					},
 					{
@@ -2162,6 +2171,7 @@
 						],
 						"baseElement": "div",
 						"jsdoc": "A subgroup within the navigation list, used to group related navigation items.\n\nShould be used as an element within the `items` array of `NavigationList.Root`.\n\nExample:\n```tsx\n<NavigationList.Subgroup label=\"Management\" items={[ … ]} />\n```",
+						"deprecated": true,
 						"barrelName": "unstable_NavigationList.Subgroup"
 					}
 				],
@@ -2407,6 +2417,7 @@
 					],
 					"baseElement": "div",
 					"jsdoc": "A component used to display content in a non-modal window overlay that is placed relative to a trigger element.\n\nExample:\n```tsx\n<Popover\n  content={<>Content</>}\n>\n  <Button>Open</Button>\n</Popover>\n```",
+					"deprecated": true,
 					"barrelName": "unstable_Popover"
 				},
 				"composition": [],
@@ -2465,6 +2476,7 @@
 							}
 						],
 						"jsdoc": "A set of tabs that can be used to switch between different views.\n\n`Tabs` is a compound component with subcomponents exposed for different parts.\n\nExample:\n```tsx\n<Tabs.Provider>\n  <Tabs.TabList>\n    <Tabs.Tab id=\"tab-1\">Tab 1</Tabs.Tab>\n    <Tabs.Tab id=\"tab-2\">Tab 2</Tabs.Tab>\n    <Tabs.Tab id=\"tab-3\">Tab 3</Tabs.Tab>\n  </Tabs.TabList>\n\n  <Tabs.TabPanel tabId=\"tab-1\">Tab 1 content</Tabs.TabPanel>\n  <Tabs.TabPanel tabId=\"tab-2\">Tab 2 content</Tabs.TabPanel>\n  <Tabs.TabPanel tabId=\"tab-3\">Tab 3 content</Tabs.TabPanel>\n</Tabs.Provider>\n```\n\nThe tabs and their panels are connected by matching the `id` prop on the `Tabs.Tab` component with\nthe `tabId` prop on the `Tabs.TabPanel` component.\n\nThe `Tabs` component automatically manages the selected tab state. The initially selected tab can be set using `defaultSelectedId`.\nTo take full control the selected tab state, use the `selectedId` and `setSelectedId` props together.\n\n**Note**: `Tabs` should _not_ be used for navigation; it is only intended for switching smaller views within an existing page.",
+						"deprecated": true,
 						"barrelName": "Tabs.Provider"
 					},
 					{
@@ -2480,6 +2492,7 @@
 						],
 						"baseElement": "div",
 						"jsdoc": "A simple container for the tab buttons.\nShould be used as a child of `Tabs.Provider` and consist of the individual `Tabs.Tab` components.\n\nExample:\n```tsx\n<Tabs.TabList>\n  <Tabs.Tab id=\"tab-1\">Tab 1</Tabs.Tab>\n  <Tabs.Tab id=\"tab-2\">Tab 2</Tabs.Tab>\n  <Tabs.Tab id=\"tab-3\">Tab 3</Tabs.Tab>\n</Tabs.TabList>\n```",
+						"deprecated": true,
 						"barrelName": "Tabs.TabList"
 					},
 					{
@@ -2500,6 +2513,7 @@
 						],
 						"baseElement": "button",
 						"jsdoc": "An individual tab button that switches the selected tab panel when clicked.\n\nShould be used as a child of `Tabs.TabList` and be paired with a `Tabs.TabPanel`,\nconnected using an id.\n\nExample:\n```tsx\n<Tabs.Tab id=\"tab-1\">Tab 1</Tabs.Tab>\n```\n\nStart and end icons can be added by passing `Icon` as children.\n\n```tsx\n<Tabs.Tab id=\"tab-1\">\n  <Icon href={…} />\n  Tab 1\n  <Icon href={…} />\n</Tabs.Tab>\n```",
+						"deprecated": true,
 						"barrelName": "Tabs.Tab"
 					},
 					{
@@ -2534,6 +2548,7 @@
 						],
 						"baseElement": "div",
 						"jsdoc": "The actual content of a tab, shown when the tab is selected. Should be used as a child of `Tabs.Provider`.\nThe `tabId` prop should match the `id` prop of the corresponding `Tabs.Tab` component.\n\nExample:\n```tsx\n<Tabs.TabPanel tabId=\"tab-1\">Tab 1 content</Tabs.TabPanel>\n```",
+						"deprecated": true,
 						"barrelName": "Tabs.TabPanel"
 					}
 				],
@@ -2644,7 +2659,7 @@
 								"name": "visible",
 								"type": "boolean | undefined",
 								"optional": true,
-								"jsdoc": "Controls the visibility of the action (only when the action is displayed as icon-button).\n\nIf `true`, the action is always visible.\nIf `false`, the action is hidden and becomes inaccessible, but still occupies space.\n\nBy default, the action is shown only when the treeitem receives hover/focus. When the\ntreeitem has an `error`, the action will become always visible (i.e. it will default\nto `true` when `error` is set)."
+								"jsdoc": "Controls the visibility of the action (only when the action is displayed as icon-button).\n\nIf `true`, the action is always visible.\nIf `false`, the action is hidden and becomes inaccessible, but still occupies space.\n\nBy default, the action is shown only when the treeitem receives hover/focus. When the\ntreeitem has an `error`, the action will become always visible (i.e. it will default\nto `true` when `error` is set).\n\nVisible actions are included in the tab order only while their treeitem is active."
 							}
 						],
 						"baseElement": "button",

@@ -2,49 +2,14 @@
  * Copyright (c) Bentley Systems, Incorporated. All rights reserved.
  * See LICENSE.md in the project root for license terms and full copyright notice.
  *--------------------------------------------------------------------------------------------*/
-.🥝TreeItem {
-	@layer base {
-		position: relative;
-		min-inline-size: max-content;
-	}
-
-	@layer states {
-		&:focus-visible {
-			outline: none !important;
-			isolation: isolate;
-
-			&::before {
-				content: "";
-				position: absolute;
-				inset: 0;
-				z-index: 1; /* Ensure the outline appears above the actions */
-				pointer-events: none;
-				outline: var(--🥝focus-outline);
-				outline-offset: -2px;
-			}
-		}
-
-		@media (any-hover: hover) {
-			&:where(:not(:hover, :focus-visible, :has(:focus-visible), :has([data-has-popover-open]))) {
-				/** Hide every action unless one of these conditions match. */
-				--🥝TreeItem-action-visibility: hidden;
-			}
-
-			/* Without :has, we can't easily detect complex conditions, so unconditionally show actions. */
-			@supports not selector(:has(+ *)) {
-				--🥝TreeItem-action-visibility: visible;
-			}
-		}
-	}
-}
-
-.🥝TreeItemNode:is(.🥝ListItem) {
+.🥝TreeItem:is(.🥝ListItem) {
 	--✨first-level-indent: var(--stratakit-space-200);
 	--✨subsequent-level-indent: var(--stratakit-space-150);
 
 	@layer base {
 		position: relative;
 		isolation: isolate;
+		min-inline-size: max-content;
 
 		padding-inline-start: calc(
 			var(--✨first-level-indent) +
@@ -64,21 +29,47 @@
 	}
 
 	@layer states {
-		&:where([data-_sk-selected="true"]) {
+		&:focus-visible {
+			outline: none !important;
+
+			&::before {
+				content: "";
+				position: absolute;
+				inset: 0;
+				z-index: 2; /* Ensure the outline appears above the actions and the expander */
+				pointer-events: none;
+				outline: var(--🥝focus-outline);
+				outline-offset: -2px;
+			}
+		}
+
+		@media (any-hover: hover) {
+			&:where(:not(:hover, :focus-visible, :has(:focus-visible), :has([data-has-popover-open]))) {
+				/** Hide every action unless one of these conditions match. */
+				--🥝TreeItem-action-visibility: hidden;
+			}
+
+			/* Without :has, we can't easily detect complex conditions, so unconditionally show actions. */
+			@supports not selector(:has(+ *)) {
+				--🥝TreeItem-action-visibility: visible;
+			}
+		}
+
+		&:where([aria-selected="true"]) {
 			--🌀ListItem-state: var(--🌀ListItem-state--active);
 		}
 
 		@media (any-hover: hover) {
-			&:where(:hover[data-_sk-selected="true"]) {
+			&:where(:hover[aria-selected="true"]) {
 				--🌀ListItem-state: var(--🌀ListItem-state--active-hover);
 			}
 		}
 
-		&:where([data-_sk-expanded="false"]) {
+		&:where([aria-expanded="false"]) {
 			--🥝ChevronDown-rotate: -0.25turn;
 		}
 
-		&:where(:not([data-_sk-expanded])) {
+		&:where(:not([aria-expanded])) {
 			--🥝TreeItem-expander-visibility: hidden;
 		}
 	}
@@ -161,11 +152,11 @@
 }
 
 @media (forced-colors: active) {
-	.🥝TreeItemNode:is(.🥝ListItem) {
+	.🥝TreeItem:is(.🥝ListItem) {
 		--🥝ListItem-background-color: Canvas;
 		--🥝TreeItem-color: CanvasText;
 
-		&:where([data-_sk-error="true"], [data-_sk-selected="true"]) {
+		&:where([data-_sk-error="true"], [aria-selected="true"]) {
 			forced-color-adjust: none;
 		}
 
@@ -177,7 +168,7 @@
 			}
 		}
 
-		&:where([data-_sk-selected="true"]) {
+		&:where([aria-selected="true"]) {
 			--🥝ListItem-background-color: SelectedItem;
 			--🥝TreeItem-color: SelectedItemText;
 		}

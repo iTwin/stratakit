@@ -1,0 +1,1 @@
+import{t as e}from"./Badge.ZQl867U9.js";import{gr as t}from"./_utils.BSUpDDHr.js";var n=t(),r=()=>(0,n.jsx)(e,{badgeContent:`Pending`,variant:`inline`});export{r as default};

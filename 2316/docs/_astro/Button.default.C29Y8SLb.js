@@ -1,0 +1,1 @@
+import{t as e}from"./Button.Dmj-XpYE.js";import{gr as t}from"./_utils.BSUpDDHr.js";var n=t(),r=()=>(0,n.jsx)(e,{children:`Create new`});export{r as default};

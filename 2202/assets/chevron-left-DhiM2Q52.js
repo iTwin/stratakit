@@ -1,0 +1,1 @@
+import{t as e}from"./chevron-left-B1l8G3Dc.js";var t=`${e}#icon`;`${e}`;export{t};

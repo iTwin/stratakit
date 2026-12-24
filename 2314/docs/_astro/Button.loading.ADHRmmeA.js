@@ -1,1 +1,0 @@
-import{t as e}from"./Button.CONySmeb.js";import{gr as t}from"./_utils.C9zHV85B.js";var n=t(),r=()=>(0,n.jsx)(e,{loading:!0,children:`Create new`});export{r as default};

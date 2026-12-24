@@ -1,0 +1,1 @@
+import{t as e}from"./error.BffceoTM.js";import{Et as t,gr as n}from"./_utils.BO6mwWZn.js";var r={icon:`_icon_18p5z_6`},i=n(),a=()=>(0,i.jsx)(t,{className:r.icon,href:e});export{a as default};

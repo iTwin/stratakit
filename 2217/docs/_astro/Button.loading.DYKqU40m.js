@@ -1,1 +1,0 @@
-import{t as e}from"./Button.ZPF8Tf45.js";import{pr as t}from"./chevron-down.DnLjiVy4.js";var n=t(),r=()=>(0,n.jsx)(e,{loading:!0,children:`Create new`});export{r as default};

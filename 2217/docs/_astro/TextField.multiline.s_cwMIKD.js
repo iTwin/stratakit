@@ -1,0 +1,1 @@
+import{t as e}from"./TextField.BmIBHxxp.js";import{gr as t}from"./_utils.BO6mwWZn.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Description`,multiline:!0});export{r as default};

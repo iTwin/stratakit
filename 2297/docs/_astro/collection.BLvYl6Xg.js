@@ -1,0 +1,1 @@
+import{Gt as e,Ht as t,Ut as n,gr as r,ln as i}from"./_utils.oMk6a8Yc.js";import{a,s as o}from"./collection-store.BPzy4grc.js";var s=r(),c=`div`,l=n(function({store:e,...t}){let n=o();return e||=n,t=i(t,t=>(0,s.jsx)(a,{value:e,children:t}),[e]),t}),u=e(function(e){let n=l(e);return t(c,n)});export{u as t};

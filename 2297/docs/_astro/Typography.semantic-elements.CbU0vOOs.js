@@ -1,0 +1,1 @@
+import{t as e}from"./Stack.B-yeEckw.js";import{t}from"./Typography.jSkK6t5l.js";import{gr as n}from"./_utils.oMk6a8Yc.js";var r=n(),i=()=>(0,r.jsxs)(e,{spacing:2,sx:{alignItems:`start`},children:[(0,r.jsx)(t,{variant:`body-md`,render:(0,r.jsx)(`kbd`,{}),children:`Kbd`}),(0,r.jsx)(t,{variant:`body-md`,render:(0,r.jsx)(`code`,{}),children:`Code`})]});export{i as default};

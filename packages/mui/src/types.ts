@@ -811,7 +811,30 @@ declare module "@mui/material/IconButton" {
 		 */
 		variant?: "icon" | "outlined";
 	}
+
+	// @ts-expect-error -- Default exports cannot be augmented, but the prop types still take effect.
+	export default function IconButton(
+		props: { href: string } & Omit<IconButtonProps<"a">, "edge"> &
+			IconButtonEdgeProps,
+	): React.JSX.Element;
+	// @ts-expect-error -- Default exports cannot be augmented, but the prop types still take effect.
+	export default function IconButton(
+		props: Omit<IconButtonProps, "edge"> & IconButtonEdgeProps,
+	): React.JSX.Element;
 }
+
+// Adding `edge="both"` through the `IconButton` default export above.
+// Existing props cannot be widened through type augmentation, so this is defined separately.
+type IconButtonEdgeProps = {
+	/**
+	 * If given, uses a negative margin to counteract the padding on one or both sides.
+	 * This is often helpful for aligning the left or right side of the icon with content above or below,
+	 * without ruining the border size and shape.
+	 *
+	 * @default false
+	 */
+	edge?: IconButtonProps["edge"] | "both";
+};
 
 declare module "@mui/material/Input" {
 	interface InputProps {

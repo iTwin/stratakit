@@ -2,33 +2,15 @@
  * Copyright (c) Bentley Systems, Incorporated. All rights reserved.
  * See LICENSE.md in the project root for license terms and full copyright notice.
  *--------------------------------------------------------------------------------------------*/
+
+html:has(.appLayout) {
+	background-color: var(--stratakit-color-bg-page-base);
+}
+
 .appLayout {
 	--_splitter-width: 12px;
 
-	block-size: 100dvb;
-	display: grid;
-	grid-template-areas:
-		"header"
-		"content";
-	grid-template-rows: auto 1fr;
-	grid-template-columns: 1fr;
-}
-
-.header {
-	--_header-height: 56px;
-	grid-area: header;
-	background-color: var(--stratakit-color-bg-page-base);
-	border-block-end: 1px solid var(--stratakit-color-border-neutral-base);
-
-	min-block-size: var(--_header-height);
-	display: flex;
-	align-items: center;
-	gap: var(--stratakit-space-300);
-	padding-inline: var(--stratakit-space-300);
-}
-
-.content {
-	grid-area: content;
+	block-size: calc(100dvb - var(--_Header-block-size, 0px));
 }
 
 .leftPanel {

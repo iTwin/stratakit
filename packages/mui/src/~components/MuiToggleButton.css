@@ -33,6 +33,7 @@
 
 			:where(.MuiToggleButtonGroup-root.MuiToggleButtonGroup-vertical) & {
 				border-block-start-color: transparent;
+				margin-block-start: -1px;
 			}
 		}
 	}
@@ -51,6 +52,13 @@
 		@media (any-hover: hover) {
 			&:where(:hover) {
 				--_MuiToggleButton-bg--selected: var(--✨bg--selected-hover);
+			}
+		}
+
+		/* Reduce double borders. */
+		:where(&) + & {
+			:where(.MuiToggleButtonGroup-root.MuiToggleButtonGroup-horizontal) & {
+				border-inline-start: none;
 			}
 		}
 	}

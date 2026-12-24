@@ -31,6 +31,7 @@ Make sure the **IconButton** is suitable for your use case. There may be other, 
 - The `title` prop is automatically mapped to `label` as a fallback, providing better compatibility with external components that use the native `title` attribute.
 - A `labelPlacement` prop has been added to control the placement of a tooltip that is shown when the `label` prop is specified.
 - Added [`variant`](#variants) prop.
+- The `edge` prop accepts `"both"`, in addition to `"start"` and `"end"`, to apply a negative margin on both sides.
 
 ## Examples
 
@@ -43,6 +44,8 @@ Use a [**Badge**](/components/badge) component to indicate the functionality beh
 Make sure to provide an accessible description in the form of a visually hidden text explaining the significance of the badge's presence. In this case, the value is _"You have 4 unread notifications"_.
 
 ### Sizes
+
+The [`size`](https://mui.com/material-ui/api/icon-button/#icon-button-prop-size) prop can be used to control the overall size of the **IconButton**. The size of the [**Icon**](/components/icon) must be set separately.
 
 - **Small:** Use in compact interfaces where space is limited.
 - **Medium:** Default size, suitable for most use cases.

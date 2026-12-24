@@ -24,7 +24,7 @@ export default () => {
 			</IconButton>
 
 			<IconButton size="large" label="Large">
-				<Icon href={svgPlaceholder} />
+				<Icon href={svgPlaceholder} size="large" />
 			</IconButton>
 		</Stack>
 	);

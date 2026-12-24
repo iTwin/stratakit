@@ -4,6 +4,9 @@
  *--------------------------------------------------------------------------------------------*/
 
 .MuiList-root {
+	--_MuiListItem-padding-inline: var(--stratakit-space-200);
+	--_MuiList-indent-inset: calc(var(--_MuiListItem-padding-inline) + (1rem * 0.5));
+
 	&:where(.MuiList-padding) {
 		padding-block-start: var(--stratakit-space-100);
 		padding-block-end: var(--stratakit-space-100);
@@ -14,7 +17,7 @@
 		&::before {
 			content: "";
 			position: absolute;
-			inset-inline-start: var(--stratakit-space-500);
+			inset-inline-start: var(--_MuiList-indent-inset);
 			inset-block: 0;
 			border-inline-start: 1px solid var(--stratakit-color-border-page-base);
 			border-radius: var(--stratakit-radius-sm);
@@ -35,13 +38,13 @@
 	line-height: unset;
 	min-block-size: var(--stratakit-size-control-listitem-height-large);
 
-	border-block: 1px solid transparent;
+	border: 1px solid transparent;
 	margin-block-end: -1px; /* prevent double border */
 
 	padding-block-start: var(--stratakit-space-100);
 	padding-block-end: var(--stratakit-space-100);
-	padding-inline-start: var(--stratakit-space-300);
-	padding-inline-end: var(--stratakit-space-300);
+	padding-inline-start: var(--_MuiListItem-padding-inline);
+	padding-inline-end: var(--_MuiListItem-padding-inline);
 
 	&:where(.MuiListSubheader-sticky) {
 		background-color: var(--stratakit-color-bg-page-base);
@@ -49,7 +52,7 @@
 	}
 
 	:where(.MuiList-root.MuiList-dense) & {
-		min-block-size: var(--stratakit-size-control-listitem-height-small);
+		min-block-size: var(--stratakit-size-control-listitem-height-medium);
 		font-size: var(--stratakit-font-size-body-sm);
 		line-height: var(--stratakit-line-height-body-sm);
 	}
@@ -61,8 +64,8 @@
 		);
 	}
 
-	&:where(.Mui-selected) {
-		border-block: 1px solid var(--stratakit-color-border-accent-strong);
+	&:where(.Mui-selected:not(.Mui-disabled)) {
+		border-color: var(--stratakit-color-border-accent-strong);
 		background-color: var(--stratakit-color-bg-glow-on-surface-accent-pressed);
 		color: var(--stratakit-color-text-accent-strong);
 		--🥝Icon-color: var(--stratakit-color-icon-accent-strong);
@@ -84,8 +87,16 @@
 }
 
 .MuiListItemButton-root {
+	border-radius: var(--stratakit-radius-sm);
+
 	&:where([aria-expanded="true"]) {
 		--🥝MuiListItemButtonChevron-rotate: 180deg;
+	}
+
+	&:where(.Mui-disabled) {
+		--🥝Icon-color: var(--stratakit-color-icon-neutral-disabled);
+		color: var(--stratakit-color-text-neutral-disabled);
+		opacity: 1;
 	}
 }
 
@@ -106,6 +117,12 @@
 	gap: var(--stratakit-space-100);
 }
 
+:is(.MuiListItemText-primary, .MuiListItemText-secondary) {
+	:where(.MuiListItemButton-root):where(.Mui-selected, .Mui-disabled) & {
+		color: inherit;
+	}
+}
+
 .MuiListItem-secondaryAction {
 	inset-inline-end: var(--stratakit-space-300);
 }
@@ -117,11 +134,21 @@
 				content: "";
 				position: absolute;
 				border-radius: var(--stratakit-radius-sm);
-				inset-inline-start: var(--stratakit-space-500);
-				transform: translateX(-0.5px); /* Place on top of the faint indentation line */
-				inline-size: 2px;
+				inset-inline-start: calc(
+					var(--_MuiList-indent-inset) -
+					1px
+				); /* Counteract the `ListItemButton` border */
+				transform: translate(-25%); /* Place on top of the faint indentation line */
+				inline-size: var(--stratakit-space-50);
 				block-size: 1rem;
-				background-color: var(--stratakit-color-border-accent-strong);
+				background-color: var(
+					--_MuiListItem-active-stripe-color,
+					var(--stratakit-color-border-accent-strong)
+				);
+			}
+
+			&:where(.Mui-disabled) {
+				--_MuiListItem-active-stripe-color: var(--stratakit-color-border-page-base);
 			}
 		}
 	}

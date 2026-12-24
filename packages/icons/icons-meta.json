@@ -232,6 +232,31 @@
 		],
 		"symbols": ["icon", "icon-large"]
 	},
+	"annotation-restore": {
+		"aliases": [
+			"annotation",
+			"markup",
+			"restore",
+			"reset",
+			"undo",
+			"recover",
+			"revert"
+		],
+		"symbols": ["icon", "icon-large"]
+	},
+	"annotation-visibility": {
+		"aliases": [
+			"annotation",
+			"markup",
+			"visibility",
+			"show",
+			"hide",
+			"toggle visibility",
+			"eye",
+			"view"
+		],
+		"symbols": ["icon", "icon-large"]
+	},
 	"apply-down": {
 		"aliases": [
 			"arrow-down",
@@ -1316,6 +1341,19 @@
 			"arrange",
 			"tune",
 			"preferences"
+		],
+		"symbols": ["icon", "icon-large"]
+	},
+	"connection-point": {
+		"aliases": [
+			"connection",
+			"point",
+			"connector",
+			"anchor",
+			"node",
+			"attachment",
+			"snap",
+			"port"
 		],
 		"symbols": ["icon", "icon-large"]
 	},
@@ -4192,6 +4230,20 @@
 		],
 		"symbols": ["icon", "icon-large"]
 	},
+	"parcelling-tools": {
+		"aliases": [
+			"parcel",
+			"parcelling",
+			"parceling",
+			"land",
+			"lot",
+			"plot",
+			"boundary",
+			"subdivision",
+			"tools"
+		],
+		"symbols": ["icon", "icon-large"]
+	},
 	"parking-row": {
 		"aliases": ["alignment", "line", "space", "stalls", "vehicle"],
 		"symbols": ["icon", "icon-large"]
@@ -5097,6 +5149,33 @@
 		],
 		"symbols": ["icon", "icon-large"]
 	},
+	"select-all-edges": {
+		"aliases": [
+			"select",
+			"select all",
+			"edges",
+			"boundary",
+			"outline",
+			"geometry",
+			"mesh",
+			"modeling"
+		],
+		"symbols": ["icon", "icon-large"]
+	},
+	"select-all-vertices": {
+		"aliases": [
+			"select",
+			"select all",
+			"vertices",
+			"vertex",
+			"points",
+			"corners",
+			"geometry",
+			"mesh",
+			"modeling"
+		],
+		"symbols": ["icon", "icon-large"]
+	},
 	"selection-all": {
 		"aliases": ["choose", "group", "highlight", "pick", "select"],
 		"symbols": ["icon", "icon-large"]
@@ -5778,6 +5857,32 @@
 		"aliases": ["hide", "remove", "eliminate", "conceal", "gavel"],
 		"symbols": ["icon", "icon-large"]
 	},
+	"surface-link": {
+		"aliases": [
+			"surface",
+			"link",
+			"connect",
+			"attach",
+			"associate",
+			"chain",
+			"geometry",
+			"model"
+		],
+		"symbols": ["icon", "icon-large"]
+	},
+	"surface-unlink": {
+		"aliases": [
+			"surface",
+			"unlink",
+			"disconnect",
+			"detach",
+			"remove link",
+			"break link",
+			"geometry",
+			"model"
+		],
+		"symbols": ["icon", "icon-large"]
+	},
 	"swap": {
 		"aliases": ["exchange", "switch", "trade", "alternate", "interchange"],
 		"symbols": ["icon", "icon-large"]
@@ -5828,6 +5933,17 @@
 	},
 	"tag": {
 		"aliases": ["label", "mark", "identify", "categorize", "classify"],
+		"symbols": ["icon", "icon-large"]
+	},
+	"target-switch": {
+		"aliases": [
+			"target",
+			"switch",
+			"change target",
+			"swap",
+			"selection",
+			"active target"
+		],
 		"symbols": ["icon", "icon-large"]
 	},
 	"technical-preview-badge": {

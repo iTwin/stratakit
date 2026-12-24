@@ -43,12 +43,9 @@ export default defineConfig({
 		starlight({
 			title: "StrataKit Docs",
 			titleDelimiter: " – ",
-			logo: {
-				light: "./src/assets/stratakit-logo.svg",
-				dark: "./src/assets/stratakit-logo-dark.svg",
-			},
 			pagination: false,
 			components: {
+				SiteTitle: "./src/components/SiteTitle.astro",
 				PageTitle: "./src/components/PageTitle.astro",
 				Head: "./src/components/Head.astro",
 				ThemeProvider: "./src/components/ThemeProvider.astro",

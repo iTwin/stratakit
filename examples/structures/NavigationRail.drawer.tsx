@@ -8,6 +8,7 @@ import Divider from "@mui/material/Divider";
 import Drawer from "@mui/material/Drawer";
 import IconButton from "@mui/material/IconButton";
 import { svgBrandBentleySystemsFilledLarge } from "@stratakit/icons/brand-bentley-systems";
+import { svgDismissLarge } from "@stratakit/icons/dismiss";
 import { svgHomeLarge } from "@stratakit/icons/home";
 import { svgMenuLarge } from "@stratakit/icons/menu";
 import { svgReportLarge } from "@stratakit/icons/report";
@@ -43,11 +44,15 @@ export default () => {
 							href={svgBrandBentleySystemsFilledLarge}
 							size="large"
 						/>
-						<NavigationRail.ToggleButton
+						<IconButton
 							label="Close navigation"
-							aria-pressed={undefined} // remove default semantics since this controls the Drawer, not the NavigationRail
+							labelPlacement="right"
 							onClick={() => setOpen(false)}
-						/>
+							className={styles.dismissButton}
+							edge="end"
+						>
+							<Icon href={svgDismissLarge} size="large" />
+						</IconButton>
 					</NavigationRail.Header>
 
 					<NavigationRail.Content>

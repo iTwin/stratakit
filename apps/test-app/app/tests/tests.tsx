@@ -31,18 +31,14 @@ export default function Page() {
 
 	return (
 		<>
-			<title>{`${title} – StrataKit components`}</title>
+			<title>{`${title} – StrataKit`}</title>
 			<VariantsListProvider>
 				<div className={styles.page}>
 					{showNavigation ? (
 						<SecondaryNavigation currentPath={currentPath} />
 					) : null}
 
-					<main
-						className={styles.main}
-						tabIndex={-1}
-						id={React.use(SkipLinkContext)?.id}
-					>
+					<main className={styles.main} id={React.use(SkipLinkContext)?.id}>
 						<VisuallyHidden render={(props) => <h1 {...props} />}>
 							{title}
 						</VisuallyHidden>
@@ -69,16 +65,9 @@ function SecondaryNavigation({ currentPath }: { currentPath: string }) {
 
 	return (
 		<nav className={cx(styles.secondaryNav)} aria-labelledby={headingId}>
-			<div className={styles.secondaryNavHeader}>
-				<Text
-					variant="body-lg"
-					render={<h2 />}
-					className={styles.h2}
-					id={headingId}
-				>
-					StrataKit components
-				</Text>
-			</div>
+			<VisuallyHidden render={<h2 />} id={headingId}>
+				StrataKit components
+			</VisuallyHidden>
 
 			{packages.map((packageName) => {
 				const componentList = components[packageName];

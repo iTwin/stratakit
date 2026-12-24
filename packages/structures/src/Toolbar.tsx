@@ -18,8 +18,7 @@ import type { BaseProps } from "@stratakit/internal-utils/props";
 // ----------------------------------------------------------------------------
 
 interface ToolbarGroupProps extends BaseProps {
-	/** Must be set to `"solid"` for now. */
-	variant: "solid";
+	variant: "solid" | "emphasis";
 	/**
 	 * The orientation of the toolbar.
 	 * @default "horizontal"
@@ -56,7 +55,7 @@ const ToolbarGroup = forwardRef<"div", ToolbarGroupProps>(
 	(props, forwardedRef) => {
 		useInit();
 
-		const { variant: _, ...rest } = props;
+		const { variant, ...rest } = props;
 
 		return (
 			<IconButtonContext.Provider
@@ -72,6 +71,8 @@ const ToolbarGroup = forwardRef<"div", ToolbarGroupProps>(
 				>
 					<Toolbar.Toolbar
 						{...rest}
+						data-color-scheme={variant === "emphasis" ? "dark" : undefined} // force dark mode for emphasis variant
+						data-_sk-variant={variant}
 						className={cx("🥝Toolbar", props.className)}
 						ref={forwardedRef}
 					/>

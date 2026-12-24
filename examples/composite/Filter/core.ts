@@ -6,9 +6,12 @@ import type * as React from "react";
 
 type KeyableValue = string | boolean | number | { id: string };
 
+export type ValueRange<T> = [T | undefined, T | undefined];
+
 interface OperatorType<T> {
 	equals: T;
 	"one-of": T[];
+	range: ValueRange<T>;
 }
 
 type Operator = keyof OperatorType<unknown>;
@@ -27,6 +30,7 @@ export function defaultKeyFunction(value: KeyableValue) {
 }
 
 export interface PropertyValuePickerProps<T> {
+	label: string;
 	value: T | undefined;
 	onValueChange: (value: T | undefined) => void;
 	valueLabelComponent?: React.ComponentType<{ value: T }>;
@@ -50,6 +54,8 @@ export function isMultipleValue<T>(value: unknown): value is MultipleValue<T> {
 
 type SingleOrMultiple<T> = { operator?: "equals" } | MultipleValue<T>;
 
+type RangeMinimumMaximum<T> = { minimum?: T; maximum?: T };
+
 export interface CustomProperty<T> extends BaseProperty<T> {
 	type: "custom";
 	pickerComponent: React.ComponentType<PropertyValuePickerProps<T>>;
@@ -57,6 +63,20 @@ export interface CustomProperty<T> extends BaseProperty<T> {
 
 export interface TextProperty extends BaseProperty<string> {
 	type: "text";
+}
+
+export interface OrderedProperty<T>
+	extends BaseProperty<T>,
+		RangeMinimumMaximum<T> {
+	operator?: "range";
+}
+
+export interface DateProperty extends OrderedProperty<Date> {
+	type: "date";
+}
+
+export interface NumberProperty extends OrderedProperty<number> {
+	type: "number";
 }
 
 type KeyAccessor<T> = [T] extends [KeyableValue]
@@ -83,13 +103,20 @@ export type ShortListProperty<T> = BaseProperty<T> &
 	};
 
 export function operatorForProperty<T>(property: Property<T>) {
-	return property.operator ?? "equals";
+	return (
+		property.operator ??
+		(property.type === "date" || property.type === "number"
+			? "range"
+			: "equals")
+	);
 }
 
-type Property<T> =
+export type Property<T> =
 	| CustomProperty<T>
 	| LongListProperty<T>
 	| ShortListProperty<T>
+	| DateProperty
+	| NumberProperty
 	| TextProperty;
 
 type DefaultOperator<O> = O extends undefined ? "equals" : Extract<O, Operator>;
@@ -174,4 +201,11 @@ export function isLongListProperty<T>(
 		typed.type === "long-list" &&
 		typeof typed.values === "function"
 	);
+}
+
+export function isOrderedProperty<T>(
+	value: unknown,
+): value is OrderedProperty<T> {
+	const typed = value as Property<T>;
+	return typed.type === "number" || typed.type === "date";
 }

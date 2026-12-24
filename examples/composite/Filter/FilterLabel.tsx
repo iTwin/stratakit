@@ -6,12 +6,29 @@ import * as React from "react";
 import Stack from "@mui/material/Stack";
 import {
 	defaultKeyFunction,
-	type Filter,
-	type FilterTypesForProperties,
+	type FilterArrayForProperties,
 	isMultipleValue,
+	operatorForProperty,
 	type Properties,
+	type ValueRange,
 } from "./core.ts";
 import { DefaultValueLabel } from "./DefaultValueLabel.tsx";
+
+export function FilterLabel<P extends Properties<P>>({
+	filter,
+	properties,
+}: {
+	filter: FilterArrayForProperties<P>[number];
+	properties: Properties<P>;
+}) {
+	const property = properties[filter.property];
+	return (
+		<Stack direction="row" spacing={1}>
+			<span>{property.label}: </span>
+			<FilterValue filter={filter} properties={properties} />
+		</Stack>
+	);
+}
 
 function DefaultMultipleValueList<T>(props: {
 	values: T[];
@@ -28,11 +45,52 @@ function DefaultMultipleValueList<T>(props: {
 	));
 }
 
+interface RangeLabelProps<T> {
+	value: ValueRange<T> | undefined;
+	labelComponent: React.ComponentType<{ value: T }>;
+}
+
+function RangeLabel<T>(props: RangeLabelProps<T>) {
+	const { value, labelComponent: Label } = props;
+	const startValue = value ? value[0] : undefined;
+	const endValue = value ? value[1] : undefined;
+	const hasStart = typeof startValue !== "undefined";
+	const hasEnd = typeof endValue !== "undefined";
+
+	if (hasStart && hasEnd) {
+		if (Object.is(startValue, endValue)) {
+			return <Label value={startValue} />;
+		}
+
+		return (
+			<>
+				<Label value={startValue} /> - <Label value={endValue} />
+			</>
+		);
+	}
+
+	if (hasStart) {
+		return (
+			<>
+				&gt; <Label value={startValue} />
+			</>
+		);
+	}
+
+	if (hasEnd) {
+		return (
+			<>
+				&lt; <Label value={endValue} />
+			</>
+		);
+	}
+}
+
 function FilterValue<P extends Properties<P>>({
 	filter,
 	properties,
 }: {
-	filter: Filter<FilterTypesForProperties<P>>;
+	filter: FilterArrayForProperties<P>[number];
 	properties: Properties<P>;
 }) {
 	const property = properties[filter.property];
@@ -40,6 +98,10 @@ function FilterValue<P extends Properties<P>>({
 		DefaultValueLabel) as React.ComponentType<{
 		value: unknown;
 	}>;
+
+	if (operatorForProperty(property) === "range") {
+		return <RangeLabel value={filter.value} labelComponent={ValueLabel} />;
+	}
 
 	if (!isMultipleValue(property)) {
 		return <ValueLabel value={filter.value} />;
@@ -58,21 +120,5 @@ function FilterValue<P extends Properties<P>>({
 			keyFunction={keyFunction}
 			valueLabelComponent={ValueLabel}
 		/>
-	);
-}
-
-export function FilterLabel<P extends Properties<P>>({
-	filter,
-	properties,
-}: {
-	filter: Filter<FilterTypesForProperties<P>>;
-	properties: Properties<P>;
-}) {
-	const property = properties[filter.property];
-	return (
-		<Stack direction="row" spacing={1}>
-			<span>{property.label}: </span>
-			<FilterValue filter={filter} properties={properties} />
-		</Stack>
 	);
 }

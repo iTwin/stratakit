@@ -74,6 +74,8 @@ const properties = {
 			</>
 		),
 	},
+	opened: { type: "date" as const, label: "Opened" },
+	usersAffected: { type: "number" as const, label: "Users affected" },
 };
 
 const startingFilters: FilterArrayForProperties<typeof properties> = [

@@ -35,7 +35,7 @@ export function FilterBar<F>(props: FilterBarProps<F>) {
 	}
 
 	return (
-		<Stack direction="row" spacing={2}>
+		<Stack direction="row" spacing={2} sx={{ flexWrap: "wrap" }}>
 			{filters.map((filter) => (
 				<Chip
 					key={filter.id}

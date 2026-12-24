@@ -5,6 +5,7 @@
 import Typography from "@mui/material/Typography";
 import { operatorForProperty } from "./core.ts";
 import { LongListSinglePicker } from "./LongListPicker.tsx";
+import { isRangePickerProps, RangePicker } from "./RangePicker.tsx";
 import {
 	ShortListMultiplePicker,
 	ShortListSinglePicker,
@@ -101,6 +102,10 @@ function ValuePicker<P extends Properties<P>, Name extends PropertyName<P>>(
 
 	if (isTextPickerProps(props)) {
 		return <TextPicker {...props} />;
+	}
+
+	if (isRangePickerProps(props)) {
+		return <RangePicker {...props} />;
 	}
 
 	throw new Error("Unknown filter value picker");

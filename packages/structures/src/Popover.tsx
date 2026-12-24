@@ -156,6 +156,9 @@ interface PopoverProps
  *   <Button>Open</Button>
  * </Popover>
  * ```
+ *
+ * @deprecated Use MUI [`Popover`](https://mui.com/material-ui/api/popover/) component instead.
+ * See [migration guide](https://stratakit.bentley.com/docs/getting-started/migration-from-legacy-stratakit/#popover).
  */
 const Popover = forwardRef<"div", PopoverProps>((props, forwardedRef) => {
 	useInit();

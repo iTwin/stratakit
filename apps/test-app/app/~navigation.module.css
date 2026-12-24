@@ -3,11 +3,6 @@
  * See LICENSE.md in the project root for license terms and full copyright notice.
  *--------------------------------------------------------------------------------------------*/
 
-.layout {
-	display: flex;
-	block-size: 100%;
-}
-
 .skipLink {
 	position: fixed;
 	inset-block-start: var(--stratakit-space-200);
@@ -38,23 +33,14 @@
 	}
 }
 
-.homeLink {
-	margin-inline: -3.5px; /* for optical alignment */
-}
-
-.strataLogo {
+.logo {
 	filter: var(--stratakit-shadow-brand-logo-base);
 }
 
-.appNav {
-	flex-shrink: 0;
-
-	position: sticky;
-	inset-block-start: 0;
-	block-size: 100dvb;
-	z-index: 1; /* To allow the toggle/expander to float above other content */
+.dismissButton {
+	margin-inline-start: auto;
 }
 
-.mainContent {
-	flex: 1;
+.drawerNav {
+	border-inline-end: none; /* the Drawer already has a border */
 }

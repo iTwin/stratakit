@@ -55,6 +55,12 @@ To group related menu items together, wrap them in an element with [`role="group
 
 ::example{src="mui/Menu.group"}
 
+### Submenu
+
+The **Menu** component does not support nested submenus out of the box. To build a submenu, use a third-party library such as [Ariakit](https://ariakit.com/examples/menu-nested), which implements nested submenus accessibly, and style it to match the **Menu**.
+
+::example{src="mui/Menu.submenu"}
+
 ## ✅ Do
 
 - Consider adding a chevron icon to the element that triggers a **Menu**. This helps indicate to users that the element reveals additional actions, rather than performing an immediate action itself.

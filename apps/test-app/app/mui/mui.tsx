@@ -30,7 +30,7 @@ import styles from "./mui.module.css";
 export const handle = { density: "loose" } as const;
 
 export const meta: MetaFunction = () => {
-	return [{ title: "StrataKit MUI theme" }];
+	return [{ title: "MUI components – StrataKit" }];
 };
 
 const repoBaseUrl = "https://github.com/iTwin/stratakit";
@@ -118,26 +118,19 @@ export default function Page() {
 		<div className={styles.page}>
 			{isWideScreen && (
 				<aside className={styles.sidebar}>
-					<Typography
-						variant="body1"
-						render={<h2 />}
-						sx={{ ml: 2, mb: 4, fontWeight: 500 }}
-					>
-						MUI components
-					</Typography>
 					<NavigationList.Root items={navigationItems} />
 				</aside>
 			)}
 
-			<Container
-				maxWidth="md"
-				render={<main />}
-				className={styles.main}
-				tabIndex={-1}
-				id={React.use(SkipLinkContext)?.id}
-			>
-				<Typography variant="headline-lg" render={<h1 />} className={styles.h1}>
-					StrataKit MUI theme
+			<Container maxWidth="md" render={<main />} className={styles.main}>
+				<Typography
+					variant="headline-lg"
+					render={<h1 />}
+					className={styles.h1}
+					id={React.use(SkipLinkContext)?.id}
+					tabIndex={-1}
+				>
+					MUI components
 				</Typography>
 
 				{Object.entries(components).map(

@@ -245,6 +245,8 @@ test.describe("keyboard", () => {
 		await expect(page.getByRole("tree")).toBeVisible();
 
 		await page.keyboard.press("Tab");
+		// Wait for actions toolbar to become visible before tabbing to it.
+		await expect(page.getByRole("toolbar")).toBeVisible();
 		await page.keyboard.press("Tab");
 		await expect(page.getByRole("button", { name: "Action 1" })).toBeFocused();
 		await page.keyboard.press("ArrowRight");
@@ -292,18 +294,37 @@ test.describe("keyboard", () => {
 		// ⬇️ focus Item 1.1
 		await page.keyboard.press("ArrowDown");
 		await expect(item1_1).toBeFocused();
+		await expect(toolbar1_1).toBeVisible();
+		await expect(toolbar1_1Actions).toHaveCount(2);
 
 		// Tab: focus first action within Item 1.1
 		await page.keyboard.press("Tab");
-		await page.waitForTimeout(100);
-		await expect(toolbar1_1).toBeVisible();
-		await page.waitForTimeout(100);
-		await expect(toolbar1_1Actions).toHaveCount(2);
 		await expect(toolbar1_1Actions.first()).toBeFocused();
 
 		// ➡️ focus next action within Item 1.1
 		await page.keyboard.press("ArrowRight");
 		await expect(toolbar1_1Actions.last()).toBeFocused();
+	});
+
+	test("visible actions focus", async ({ page }) => {
+		await page.goto("/tests/tree?visible=true");
+
+		const item1_1 = page.getByRole("treeitem", { name: "Item 1.1" });
+		const item1_2 = page.getByRole("treeitem", { name: "Item 1.2" });
+		await expect(item1_1.getByRole("button").first()).toBeVisible();
+		await expect(item1_2.getByRole("button").first()).toBeVisible();
+
+		await page.keyboard.press("Tab");
+		await page.keyboard.press("ArrowDown");
+		await expect(item1_1).toBeFocused();
+
+		// Tab: focus the actions within the active item
+		await page.keyboard.press("Tab");
+		await expect(item1_1.getByRole("button").first()).toBeFocused();
+
+		// Tab: skips past the visible actions of the next item
+		await page.keyboard.press("Tab");
+		await expect(item1_2.getByRole("button").first()).not.toBeFocused();
 	});
 
 	test("action tooltip", async ({ page }) => {

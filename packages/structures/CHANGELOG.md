@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.0
+
+### Major Changes
+
+- [#2297](https://github.com/iTwin/stratakit/pull/2297): Added a top border to `NavigationRail.Footer`. This means you must remove any existing `Divider` rendered at the start of `NavigationRail.Footer`.
+
+### Patch Changes
+
+- [#2297](https://github.com/iTwin/stratakit/pull/2297): Added a bottom border to `NavigationRail.Header`.
+
 ## 0.6.7
 
 - [#2117](https://github.com/iTwin/stratakit/pull/2117): Added `items` prop to `NavigationRail.List` component, as the recommended alternative to `children`. Each item is automatically wrapped in a `NavigationRail.ListItem`.

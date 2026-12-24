@@ -55,7 +55,7 @@ export interface CustomProperty<T> extends BaseProperty<T> {
 	pickerComponent: React.ComponentType<PropertyValuePickerProps<T>>;
 }
 
-interface TextProperty extends BaseProperty<string> {
+export interface TextProperty extends BaseProperty<string> {
 	type: "text";
 }
 

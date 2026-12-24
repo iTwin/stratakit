@@ -39,6 +39,10 @@ const properties = {
 		valueLabelComponent: ({ value }: { value: Status }) =>
 			labelForStatus(value),
 	},
+	title: {
+		label: "Title",
+		type: "text" as const,
+	},
 	author: {
 		label: "Author",
 		type: "long-list" as const,

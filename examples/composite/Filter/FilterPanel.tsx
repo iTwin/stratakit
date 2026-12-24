@@ -9,6 +9,7 @@ import {
 	ShortListMultiplePicker,
 	ShortListSinglePicker,
 } from "./ShortListPicker.tsx";
+import { TextPicker } from "./TextPicker.tsx";
 
 import type {
 	CustomProperty,
@@ -19,26 +20,8 @@ import type {
 	PropertyName,
 	PropertyValuePickerProps,
 	ShortListProperty,
+	TextProperty,
 } from "./core.ts";
-
-// type OperatorField<O extends Operator> = O extends "equals" ? { operator?: O } : { operator: O };
-
-// type PickerFilter<K extends PropertyKey, D, O extends PropertyOperator<D>> = Extract<
-// 	Filter<{ [Name in K]: PropertyFilterType<D> }, K>,
-// 	OperatorField<O>
-// >;
-
-// type PickerPropsFor<PropertyName extends PropertyKey, D> = D extends unknown
-// 	? {
-// 			[O in PropertyOperator<D>]: {
-// 				name: PropertyName;
-// 				operator: O;
-// 				property: D & OperatorField<O>;
-// 				filter?: PickerFilter<PropertyName, D, O>;
-// 				onFilterChange: (filter: PickerFilter<PropertyName, D, O> | undefined) => void;
-// 			};
-// 		}[PropertyOperator<D>]
-// 	: never;
 
 function isShortListSingleProps<T>(props: {
 	property: unknown;
@@ -80,6 +63,15 @@ function isCustomPickerProps<T>(props: {
 	return property.type === "custom" && operator === "equals";
 }
 
+function isTextPickerProps(props: {
+	property: unknown;
+}): props is PropertyValuePickerProps<string> & {
+	property: TextProperty;
+} {
+	const property = props.property as TextProperty;
+	return property.type === "text";
+}
+
 type ValuePickerProps<
 	P extends Properties<P>,
 	Name extends PropertyName<P>,
@@ -105,6 +97,10 @@ function ValuePicker<P extends Properties<P>, Name extends PropertyName<P>>(
 
 	if (isLongListSingleProps(props)) {
 		return <LongListSinglePicker {...props} />;
+	}
+
+	if (isTextPickerProps(props)) {
+		return <TextPicker {...props} />;
 	}
 
 	throw new Error("Unknown filter value picker");

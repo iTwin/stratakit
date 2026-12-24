@@ -1,0 +1,1 @@
+import{t as e}from"./Chip.BP3_a1i5.js";import{gr as t}from"./_utils.C3VZMIsy.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Outlined Chip`,variant:`outlined`});export{r as default};

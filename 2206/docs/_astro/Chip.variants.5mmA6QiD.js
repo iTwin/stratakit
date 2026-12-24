@@ -1,1 +1,0 @@
-import{t as e}from"./Chip.8La3K_Xo.js";import{pr as t}from"./chevron-down.BZ4Cx3R2.js";var n=t(),r=()=>(0,n.jsxs)(`div`,{style:{display:`flex`,gap:8},children:[(0,n.jsx)(e,{variant:`solid`,label:`Solid`}),(0,n.jsx)(e,{variant:`outline`,label:`Outline`})]});export{r as default};

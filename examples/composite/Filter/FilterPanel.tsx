@@ -37,11 +37,11 @@ function isShortListSingleProps<T>(props: {
 function isShortListMultipleProps<T>(props: {
 	property: unknown;
 }): props is PropertyValuePickerProps<T[]> & {
-	property: ShortListProperty<T> & { operator: "one-of" };
+	property: ShortListProperty<T> & { operator: "any-of" };
 } {
 	const property = props.property as ShortListProperty<T>;
 	const operator = operatorForProperty(property);
-	return property.type === "short-list" && operator === "one-of";
+	return property.type === "short-list" && operator === "any-of";
 }
 
 function isLongListSingleProps<T>(props: {

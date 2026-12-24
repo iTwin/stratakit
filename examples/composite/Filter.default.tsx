@@ -34,7 +34,7 @@ const properties = {
 	status: {
 		label: "Status",
 		type: "short-list" as const,
-		operator: "one-of" as const,
+		operator: "any-of" as const,
 		values: ["new", "in-progress", "complete", "rejected"] as Status[],
 		valueLabelComponent: ({ value }: { value: Status }) =>
 			labelForStatus(value),

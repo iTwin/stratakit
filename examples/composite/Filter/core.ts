@@ -10,7 +10,7 @@ export type ValueRange<T> = [T | undefined, T | undefined];
 
 interface OperatorType<T> {
 	equals: T;
-	"one-of": T[];
+	"any-of": T[];
 	range: ValueRange<T>;
 }
 
@@ -43,13 +43,13 @@ type BaseProperty<T> = {
 };
 
 type MultipleValue<T> = {
-	operator: "one-of";
+	operator: "any-of";
 	multipleValueLabelComponent?: React.ComponentType<{ values: T[] }>;
 };
 
 export function isMultipleValue<T>(value: unknown): value is MultipleValue<T> {
 	const typed = value as MultipleValue<T>;
-	return typed?.operator === "one-of";
+	return typed?.operator === "any-of";
 }
 
 type SingleOrMultiple<T> = { operator?: "equals" } | MultipleValue<T>;

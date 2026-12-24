@@ -1,0 +1,1 @@
+import{t as e}from"./arrow-down-pEtCH-ca.js";var t=`${e}#icon`;`${e}`;export{t};

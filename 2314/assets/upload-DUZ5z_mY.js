@@ -1,0 +1,1 @@
+import{t as e}from"./upload-C408R3dg.js";var t=`${e}#icon`;`${e}`;export{t};

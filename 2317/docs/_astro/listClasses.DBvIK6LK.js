@@ -1,0 +1,1 @@
+import{Q as e,Z as t}from"./_utils.BxOZA-VZ.js";import{t as n}from"./react.DX0R0gKF.js";import{n as r}from"./example-embed.astro_astro_type_script_index_0_lang.CB1imQ2m.js";var i=r(n(),1).createContext({});function a(t){return e(`MuiList`,t)}var o=t(`MuiList`,[`root`,`padding`,`dense`,`subheader`]);export{o as n,i as r,a as t};

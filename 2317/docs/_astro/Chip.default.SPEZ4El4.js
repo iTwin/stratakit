@@ -1,0 +1,1 @@
+import{t as e}from"./Chip.Dr95i3st.js";import{gr as t}from"./_utils.BxOZA-VZ.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Default Chip`});export{r as default};

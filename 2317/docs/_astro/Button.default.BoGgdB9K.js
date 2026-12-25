@@ -1,0 +1,1 @@
+import{t as e}from"./Button.kwolfoH1.js";import{gr as t}from"./_utils.BxOZA-VZ.js";var n=t(),r=()=>(0,n.jsx)(e,{onClick:()=>{},children:`Create new`});export{r as default};

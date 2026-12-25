@@ -1,0 +1,1 @@
+import{t as e}from"./chevron-right-Bi-CoOxL.js";var t=`${e}#icon`;`${e}`;export{t};

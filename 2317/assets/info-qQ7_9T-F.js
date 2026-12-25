@@ -1,0 +1,1 @@
+import{t as e}from"./info-B98avtJC.js";var t=`${e}#icon`;`${e}`;export{t};

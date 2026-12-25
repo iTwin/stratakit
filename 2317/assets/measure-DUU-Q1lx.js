@@ -1,0 +1,1 @@
+import{t as e}from"./measure-B0pcIGts.js";`${e}`;var t=`${e}#icon-large`;export{t};

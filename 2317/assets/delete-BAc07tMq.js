@@ -1,0 +1,1 @@
+import{t as e}from"./delete-FqBy-ecR.js";var t=`${e}#icon`,n=`${e}#icon-large`;export{n,t};

@@ -19,7 +19,7 @@ import { svgScriptLarge } from "@stratakit/icons/script";
 import { svgSettingsLarge } from "@stratakit/icons/settings";
 import { svgUser } from "@stratakit/icons/user";
 import { svgWindowPopout } from "@stratakit/icons/window-popout";
-import { unstable_NavigationRail as NavigationRail } from "@stratakit/structures";
+import { NavigationRail } from "@stratakit/structures";
 import { definePage, type VariantProps } from "~/~utils.tsx";
 
 export const handle = { title: "NavigationRail" };

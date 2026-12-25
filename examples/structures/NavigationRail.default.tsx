@@ -11,7 +11,7 @@ import { svgReportLarge } from "@stratakit/icons/report";
 import { svgSettingsLarge } from "@stratakit/icons/settings";
 import { svgWindowPopout } from "@stratakit/icons/window-popout";
 import { Icon } from "@stratakit/mui";
-import { unstable_NavigationRail as NavigationRail } from "@stratakit/structures";
+import { NavigationRail } from "@stratakit/structures";
 
 import styles from "./NavigationRail.comprehensive.module.css";
 

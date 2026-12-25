@@ -85,20 +85,26 @@ export default definePage(
 		);
 	},
 	{
-		visual: VisualTest,
+		visual: () => <VisualTest />,
 		vertical: () => <TestToolbar orientation="vertical" />,
+		emphasis: () => <TestToolbar orientation="horizontal" variant="emphasis" />,
 	},
 );
 
 interface TestToolbarProps {
 	orientation: "horizontal" | "vertical";
 	hasPopup?: boolean;
+	variant?: React.ComponentProps<typeof Toolbar.Group>["variant"];
 }
 
-function TestToolbar({ orientation, hasPopup }: TestToolbarProps) {
+function TestToolbar({
+	orientation,
+	hasPopup,
+	variant = "solid",
+}: TestToolbarProps) {
 	const labelPlacement = orientation === "vertical" ? "right" : undefined;
 	return (
-		<Toolbar.Group variant="solid" orientation={orientation}>
+		<Toolbar.Group variant={variant} orientation={orientation}>
 			<Toolbar.Item
 				render={
 					<IconButton label="Click me" labelPlacement={labelPlacement}>

@@ -24,6 +24,10 @@
 		&:where([aria-orientation="vertical"]) {
 			flex-direction: column;
 		}
+
+		&:where([data-_sk-variant="emphasis"]) {
+			background-color: var(--stratakit-color-bg-elevation-emphasis);
+		}
 	}
 }
 

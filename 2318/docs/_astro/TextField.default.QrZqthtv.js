@@ -1,0 +1,1 @@
+import{t as e}from"./TextField.CxjFeXa8.js";import{gr as t}from"./_utils.BpPK5lRl.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Name`});export{r as default};

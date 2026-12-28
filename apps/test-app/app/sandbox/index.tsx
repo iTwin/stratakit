@@ -33,7 +33,7 @@ import { svgVisibilityHide } from "@stratakit/icons/visibility-hide";
 import { svgVisibilityShow } from "@stratakit/icons/visibility-show";
 import {
 	DropdownMenu,
-	unstable_ErrorRegion as ErrorRegion,
+	ErrorRegion,
 	Tabs,
 	unstable_Toolbar as Toolbar,
 	Tree,
@@ -662,7 +662,7 @@ function SandboxTree({ data: treeData }: { data: TreeItemData[] }) {
 								</>
 							}
 							messageId={`${treeItemId}-message`}
-							actions={
+							actions={[
 								<Anchor
 									render={<button />}
 									key="retry"
@@ -673,8 +673,8 @@ function SandboxTree({ data: treeData }: { data: TreeItemData[] }) {
 									}}
 								>
 									Retry
-								</Anchor>
-							}
+								</Anchor>,
+							]}
 						/>
 					);
 				})}

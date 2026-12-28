@@ -1,1 +1,0 @@
-import{t as e}from"./Text.DB344V48.js";import{gr as t}from"./_utils.DT_WQhrH.js";var n=t(),r=()=>(0,n.jsx)(e,{variant:`body-sm`,children:`Basic text`});export{r as default};

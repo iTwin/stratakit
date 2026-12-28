@@ -1,0 +1,25 @@
+/*---------------------------------------------------------------------------------------------
+ * Copyright (c) Bentley Systems, Incorporated. All rights reserved.
+ * See LICENSE.md in the project root for license terms and full copyright notice.
+ *--------------------------------------------------------------------------------------------*/
+
+:where(html:has(.header)) {
+	--_Header-block-size: 56px;
+
+	scroll-padding-block-start: var(--_Header-block-size);
+}
+
+.header {
+	background-color: var(--stratakit-color-bg-page-depth);
+	border-block-end: 1px solid var(--stratakit-color-border-page-base);
+
+	position: sticky;
+	inset-block-start: 0;
+	z-index: 1;
+
+	block-size: var(--_Header-block-size);
+	display: flex;
+	align-items: center;
+	gap: var(--stratakit-space-200);
+	padding-inline: var(--stratakit-space-400);
+}

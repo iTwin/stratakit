@@ -50,6 +50,8 @@ Disclose any **Accordion's** content by default using the `defaultExpanded` prop
 
 ### Variants
 
+The `variant` prop can be used to control the visual look of the **Accordion**.
+
 - **Elevation:** Default accordion styling. Use in tight spaces, such as side panels or widgets, where the context provides an outline already.
 - **Outlined:** Adds a border around the accordion. Use in open layouts where you want to define the accordion's boundaries.
 

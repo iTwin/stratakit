@@ -13,13 +13,22 @@ import IconButtonSizes from "examples/mui/IconButton.sizes.tsx";
 import IconButtonVariants from "examples/mui/IconButton.variants.tsx";
 import { createKnob, DefaultPropsProvider } from "~/~utils.tsx";
 
+import type { IconButtonProps } from "@mui/material/IconButton";
 import type { KnobProps } from "~/~utils.tsx";
 
 export default function IconButtonExamples({
 	disabled,
+	edge,
 }: KnobProps<typeof knobs>) {
 	return (
-		<DefaultPropsProvider value={{ MuiIconButton: { disabled } }}>
+		<DefaultPropsProvider
+			value={{
+				MuiIconButton: {
+					disabled,
+					edge: edge as IconButtonProps["edge"],
+				},
+			}}
+		>
 			<Stack spacing={4} sx={{ alignItems: "start" }}>
 				<IconButtonDefault />
 				<IconButtonSizes />
@@ -36,6 +45,7 @@ export default function IconButtonExamples({
 
 export const knobs = {
 	disabled: createKnob({ type: "boolean" }),
+	edge: createKnob({ type: "select", options: ["start", "end", "both"] }),
 };
 
 export const InvalidColors = () => {

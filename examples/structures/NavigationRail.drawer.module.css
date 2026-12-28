@@ -12,3 +12,7 @@
 .navigationRail {
 	border-inline-end: none; /* the Drawer already has a border */
 }
+
+.dismissButton {
+	margin-inline-start: auto;
+}

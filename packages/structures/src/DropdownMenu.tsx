@@ -76,6 +76,9 @@ interface DropdownMenuProps
  * ```
  *
  * **Note**: `DropdownMenu` should not be used for navigation; it is only intended for actions.
+ *
+ * @deprecated Use MUI [`Menu`](https://mui.com/material-ui/api/menu/) component instead.
+ * See [migration guide](https://stratakit.bentley.com/docs/getting-started/migration-from-legacy-stratakit/#dropdownmenu).
  */
 function DropdownMenuProvider(props: DropdownMenuProps) {
 	useInit();
@@ -109,6 +112,9 @@ interface DropdownMenuContentProps extends FocusableProps {}
  * Should be used as a child of `DropdownMenu.Provider`.
  *
  * Should include one or more of `DropdownMenu.Item`, `DropdownMenu.CheckboxItem` and `DropdownMenu.Group` as direct descendants.
+ *
+ * @deprecated Use MUI [`Menu`](https://mui.com/material-ui/api/menu/) component instead.
+ * See [migration guide](https://stratakit.bentley.com/docs/getting-started/migration-from-legacy-stratakit/#dropdownmenu).
  */
 const DropdownMenuContent = forwardRef<"div", DropdownMenuContentProps>(
 	(props, forwardedRef) => {
@@ -162,6 +168,9 @@ interface DropdownMenuButtonProps extends FocusableProps<"button"> {}
  *   render={<IconButton variant="ghost" label="More" icon={<Icon href={…} />} />}
  * />
  * ```
+ *
+ * @deprecated Use MUI [`Menu`](https://mui.com/material-ui/api/menu/) component instead.
+ * See [migration guide](https://stratakit.bentley.com/docs/getting-started/migration-from-legacy-stratakit/#dropdownmenu).
  */
 const DropdownMenuButton = forwardRef<"button", DropdownMenuButtonProps>(
 	(props, forwardedRef) => {
@@ -233,6 +242,9 @@ interface DropdownMenuItemProps
  *   }
  * />
  * ```
+ *
+ * @deprecated Use MUI [`Menu`](https://mui.com/material-ui/api/menu/) component instead.
+ * See [migration guide](https://stratakit.bentley.com/docs/getting-started/migration-from-legacy-stratakit/#dropdownmenu).
  */
 const DropdownMenuItem = forwardRef<"button", DropdownMenuItemProps>(
 	(props, forwardedRef) => {
@@ -421,6 +433,9 @@ interface DropdownMenuCheckboxItemProps
  * <DropdownMenu.CheckboxItem name="add" label="Add" />
  * <DropdownMenu.CheckboxItem name="edit" label="Edit" />
  * ```
+ *
+ * @deprecated Use MUI [`Menu`](https://mui.com/material-ui/api/menu/) component instead.
+ * See [migration guide](https://stratakit.bentley.com/docs/getting-started/migration-from-legacy-stratakit/#dropdownmenu).
  */
 const DropdownMenuCheckboxItem = forwardRef<
 	"button",
@@ -485,6 +500,9 @@ interface DropdownMenuSubmenuProps extends FocusableProps {}
  * Should be passed into the `submenu` prop of `DropdownMenu.Item`.
  *
  * Should include one or more of `DropdownMenu.Item`, `DropdownMenu.CheckboxItem` and `DropdownMenu.Group` as direct descendants.
+ *
+ * @deprecated Use MUI [`Menu`](https://mui.com/material-ui/api/menu/) component instead.
+ * See [migration guide](https://stratakit.bentley.com/docs/getting-started/migration-from-legacy-stratakit/#dropdownmenu).
  */
 const DropdownMenuSubmenu = forwardRef<"div", DropdownMenuSubmenuProps>(
 	(props, forwardedRef) => {
@@ -549,6 +567,9 @@ interface DropdownMenuGroupProps extends Omit<BaseProps, "children"> {
  * 	]}
  * />
  * ```
+ *
+ * @deprecated Use MUI [`Menu`](https://mui.com/material-ui/api/menu/) component instead.
+ * See [migration guide](https://stratakit.bentley.com/docs/getting-started/migration-from-legacy-stratakit/#dropdownmenu).
  */
 const DropdownMenuGroup = forwardRef<"div", DropdownMenuGroupProps>(
 	(props, forwardedRef) => {

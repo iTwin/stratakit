@@ -1,1 +1,0 @@
-import{a as e,i as t,t as n}from"./Field-BCDA1ff-.js";import{t as r}from"./Switch-6KkcFj7G.js";import{t as i}from"./jsx-runtime-B5D6rtQP.js";var a=i(),o=()=>(0,a.jsxs)(e,{children:[(0,a.jsx)(n,{render:(0,a.jsx)(r,{})}),(0,a.jsx)(t,{children:`Dark mode`})]});export{o as default};

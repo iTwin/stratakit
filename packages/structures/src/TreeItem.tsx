@@ -138,8 +138,6 @@ interface TreeItemProps extends Omit<BaseProps, "content" | "children"> {
 	 * The inline actions are normally hidden until the treeitem is hovered or focused.
 	 * When the `error` prop is set, the actions will be made visible by default. The first
 	 * action slot should usually be used to display an error-related action.
-	 *
-	 * @experimental
 	 */
 	inlineActions?: React.ReactNode[];
 	/**
@@ -151,8 +149,6 @@ interface TreeItemProps extends Omit<BaseProps, "content" | "children"> {
 	 *   <Tree.ItemAction key={…} icon={…} label={…} />,
 	 * ]}
 	 * ```
-	 *
-	 * @experimental
 	 */
 	actions?: React.ReactNode[];
 	/**

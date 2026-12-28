@@ -3,12 +3,7 @@
  * See LICENSE.md in the project root for license terms and full copyright notice.
  *--------------------------------------------------------------------------------------------*/
 
-import * as React from "react";
 import * as Toolbar from "@ariakit/react/toolbar";
-import {
-	IconButtonContext,
-	TooltipContext,
-} from "@stratakit/bricks/secret-internals";
 import { forwardRef } from "@stratakit/internal-utils/react";
 import cx from "classnames";
 import { useInit } from "./~utils.useInit.js";
@@ -59,24 +54,11 @@ const ToolbarGroup = forwardRef<"div", ToolbarGroupProps>(
 		const { variant: _, ...rest } = props;
 
 		return (
-			<IconButtonContext.Provider
-				value={React.useMemo(() => ({ iconSize: "large" }), [])}
-			>
-				<TooltipContext.Provider
-					value={React.useMemo(
-						() => ({
-							placement: props.orientation === "vertical" ? "right" : "top",
-						}),
-						[props.orientation],
-					)}
-				>
-					<Toolbar.Toolbar
-						{...rest}
-						className={cx("🥝Toolbar", props.className)}
-						ref={forwardedRef}
-					/>
-				</TooltipContext.Provider>
-			</IconButtonContext.Provider>
+			<Toolbar.Toolbar
+				{...rest}
+				className={cx("🥝Toolbar", props.className)}
+				ref={forwardedRef}
+			/>
 		);
 	},
 );

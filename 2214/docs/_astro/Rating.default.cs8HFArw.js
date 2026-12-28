@@ -1,1 +1,0 @@
-import{n as e,t}from"./FormLabel.BTn-kEyo.js";import{t as n}from"./Rating.BIt5ij1Q.js";import{gr as r}from"./_utils.1HtoOh3S.js";var i=r(),a=()=>(0,i.jsxs)(e,{render:(0,i.jsx)(`fieldset`,{}),role:`radiogroup`,children:[(0,i.jsx)(t,{render:(0,i.jsx)(`legend`,{}),children:`Product rating`}),(0,i.jsx)(n,{name:`product-rating`,defaultValue:2})]});export{a as default};

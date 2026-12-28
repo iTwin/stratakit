@@ -351,21 +351,28 @@
 	}
 }
 
-.MuiTab-root {
+.🥝MuiTabWrapper {
 	background-color: ButtonFace;
 	border: 1px solid ButtonBorder;
 	color: ButtonText;
 
-	&:where(.Mui-selected) {
-		forced-color-adjust: none; /* removing the backplate */
+	&:where(:has(.MuiTab-root.Mui-selected)) {
 		background-color: SelectedItem;
 		color: SelectedItemText;
 	}
 
-	&:where(.Mui-disabled) {
+	&:where(:has(.MuiTab-root.Mui-disabled)) {
 		background-color: Canvas;
 		border-color: GrayText;
 		color: GrayText;
+	}
+}
+
+.MuiTab-root {
+	color: inherit;
+
+	&:where(.Mui-selected) {
+		forced-color-adjust: none; /* removing the backplate */
 	}
 }
 

@@ -57,10 +57,6 @@
 
 .MuiTab-root {
 	/* #region Variables */
-	--✨bg--default: transparent;
-	--✨bg--hover-neutral: var(--stratakit-color-bg-glow-on-surface-neutral-hover);
-	--✨bg--hover-accent: var(--stratakit-color-bg-glow-on-surface-accent-hover);
-
 	--✨color--default: var(--stratakit-color-text-neutral-secondary);
 	--✨color--selected-neutral: var(--stratakit-color-text-neutral-primary);
 	--✨color--selected-accent: var(--stratakit-color-text-accent-strong);
@@ -77,8 +73,8 @@
 	/* #region Structural */
 	font-size: var(--stratakit-font-size-body-md);
 	line-height: var(--stratakit-line-height-body-md);
-	background-color: var(--_MuiTab-background-color);
-	border-radius: var(--stratakit-radius-sm);
+	background-color: transparent;
+	border-radius: inherit;
 	color: var(--_MuiTab-color);
 	gap: var(--stratakit-space-100);
 	max-inline-size: var(--_MuiTab-max-width);
@@ -89,10 +85,8 @@
 	padding-block-end: var(--_MuiTab-padding-block);
 	padding-inline-start: var(--_MuiTab-padding-inline);
 	padding-inline-end: var(--_MuiTab-padding-inline);
-	position: relative;
-	transition:
-		background-color 150ms ease-out,
-		color 150ms ease-out;
+	position: unset;
+	transition: color 150ms ease-out;
 
 	:where(.MuiTabs-root[data-_sk-size="small"]) & {
 		font-size: var(--stratakit-font-size-body-sm);
@@ -110,22 +104,19 @@
 	}
 
 	:where(.MuiTabs-list:not(.MuiTabs-vertical)) & {
-		margin-block-end: var(--_MuiTabs-indicator-gap);
 		--_MuiTab-tap-target-inset-block: var(--✨inset);
 	}
 
 	:where(.MuiTabs-list.MuiTabs-vertical) & {
-		margin-inline-end: var(--_MuiTabs-indicator-gap);
 		--_MuiTab-tap-target-inset-inline: var(--✨inset);
 	}
 
-	&:where(:focus-visible) {
-		outline-offset: -2px;
+	&:where(.Mui-focusVisible) {
+		outline: none !important; /* Focus outline will be shown around `.🥝MuiTabWrapper` instead */
 	}
 	/* #endregion */
 
 	/* #region Visual styles */
-	--_MuiTab-background-color: var(--✨bg--default);
 	--_MuiTab-color: var(--✨color--default);
 	--🥝Icon-color: var(--✨icon--default);
 	--_MuiTab-selected-color: var(--✨color--default);
@@ -136,8 +127,7 @@
 		--_MuiTab-selected-icon-color: var(--✨icon--selected-accent);
 
 		@media (any-hover: hover) {
-			&:where(:not(.Mui-disabled):hover) {
-				--_MuiTab-background-color: var(--✨bg--hover-accent);
+			:where(.🥝MuiTabWrapper:hover) &:where(:not(.Mui-disabled)) {
 				--_MuiTab-color: var(--✨color--selected-accent);
 				--🥝Icon-color: var(--✨icon--selected-accent);
 			}
@@ -149,8 +139,7 @@
 		--_MuiTab-selected-icon-color: var(--✨icon--selected-neutral);
 
 		@media (any-hover: hover) {
-			&:where(:not(.Mui-disabled):hover) {
-				--_MuiTab-background-color: var(--✨bg--hover-neutral);
+			:where(.🥝MuiTabWrapper:hover) &:where(:not(.Mui-disabled)) {
 				--_MuiTab-color: var(--✨color--selected-neutral);
 				--🥝Icon-color: var(--✨icon--selected-neutral);
 			}
@@ -295,7 +284,42 @@
 	}
 }
 
-/* TODO: style as a "Tab" */
 .🥝MuiTabWrapper {
+	--✨bg--hover-neutral: var(--stratakit-color-bg-glow-on-surface-neutral-hover);
+	--✨bg--hover-accent: var(--stratakit-color-bg-glow-on-surface-accent-hover);
+
 	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	position: relative;
+	border-radius: var(--stratakit-radius-sm);
+	background-color: var(--_MuiTabWrapper-background-color, transparent);
+	transition: background-color 150ms ease-out;
+
+	@media (any-hover: hover) {
+		&:where(:has(.MuiTab-root.MuiTab-textColorPrimary:not(.Mui-disabled)):hover) {
+			--_MuiTabWrapper-background-color: var(--✨bg--hover-accent);
+		}
+
+		&:where(:has(.MuiTab-root.MuiTab-textColorSecondary:not(.Mui-disabled)):hover) {
+			--_MuiTabWrapper-background-color: var(--✨bg--hover-neutral);
+		}
+	}
+
+	&:where(:has(.MuiTab-root.Mui-focusVisible)) {
+		outline: var(--🥝focus-outline);
+		outline-offset: -2px;
+	}
+
+	:where(.MuiTabs-list:not(.MuiTabs-vertical)) & {
+		margin-block-end: var(--_MuiTabs-indicator-gap);
+	}
+
+	:where(.MuiTabs-list.MuiTabs-vertical) & {
+		margin-inline-end: var(--_MuiTabs-indicator-gap);
+	}
+}
+
+.🥝MuiTabActions {
+	margin-inline-end: var(--stratakit-space-100);
 }

@@ -15,7 +15,11 @@ export default () => {
 				<ErrorRegion.Item
 					key={errorItem}
 					message={<>Failed to create hierarchy for Item {errorItem}</>}
-					actions={<Link render={<button />}>Retry</Link>}
+					actions={[
+						<Link render={<button />} key="retry">
+							Retry
+						</Link>,
+					]}
 				/>
 			))}
 		/>

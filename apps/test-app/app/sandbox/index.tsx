@@ -662,7 +662,7 @@ function SandboxTree({ data: treeData }: { data: TreeItemData[] }) {
 								</>
 							}
 							messageId={`${treeItemId}-message`}
-							actions={
+							actions={[
 								<Anchor
 									render={<button />}
 									key="retry"
@@ -673,8 +673,8 @@ function SandboxTree({ data: treeData }: { data: TreeItemData[] }) {
 									}}
 								>
 									Retry
-								</Anchor>
-							}
+								</Anchor>,
+							]}
 						/>
 					);
 				})}

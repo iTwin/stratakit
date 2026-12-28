@@ -251,7 +251,7 @@ interface ErrorRegionItemProps extends Omit<BaseProps, "children"> {
 	/**
 	 * The actions available for this item. Must be a list of links, each rendered as a button using `<Link render={<button />} />`.
 	 */
-	actions?: React.ReactNode;
+	actions?: React.ReactNode[];
 }
 
 /**

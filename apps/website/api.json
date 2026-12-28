@@ -2064,7 +2064,7 @@
 						"props": [
 							{
 								"name": "actions",
-								"type": "ReactNode",
+								"type": "ReactNode[] | undefined",
 								"optional": true,
 								"jsdoc": "The actions available for this item. Must be a list of links, each rendered as a button using `<Link render={<button />} />`."
 							},

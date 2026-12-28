@@ -56,7 +56,6 @@ export default () => {
 				</NavigationRail.Content>
 
 				<NavigationRail.Footer>
-					<Divider margin />
 					<NavigationRail.Button icon={svgSettingsLarge} label="Settings" />
 				</NavigationRail.Footer>
 			</NavigationRail.Root>

@@ -64,6 +64,7 @@
 		align-items: center;
 
 		background-color: var(--stratakit-color-bg-page-depth);
+		border-block-end: 1px solid var(--stratakit-color-border-page-base);
 
 		padding-block-start: var(--stratakit-space-200);
 		padding-block-end: var(--stratakit-space-200);
@@ -305,14 +306,28 @@
 }
 
 .🥝NavigationRailFooter {
+	--✨padding-start: var(--stratakit-space-300); /* to create visual separation from content */
+
 	@layer base {
 		position: relative;
+
 		margin-block-start: auto;
 
-		padding-block-start: var(--stratakit-space-300); /* create visual separation from content */
+		padding-block-start: var(--✨padding-start);
 		padding-block-end: var(--stratakit-space-100);
 		padding-inline-start: var(--stratakit-space-200);
 		padding-inline-end: var(--stratakit-space-200);
+
+		/* adds a top border in the middle of the padding area */
+		&::before {
+			content: "";
+			pointer-events: none;
+
+			position: absolute;
+			inset-block-end: calc(100% - var(--✨padding-start) / 2);
+			inset-inline: 0;
+			border-block-end: 1px solid var(--stratakit-color-border-page-base);
+		}
 	}
 
 	@layer modifiers {
@@ -327,15 +342,8 @@
 			background-color: var(--stratakit-color-bg-page-depth);
 
 			/* adds a scroll fade above the footer when the content is overflowing */
-			&::before {
-				content: "";
-				pointer-events: none;
-
-				position: absolute;
-				inset-block-end: 100%;
-				inset-inline: var(--stratakit-space-200);
-
-				@container style(--🥝NavigationRail-overflow-end: true) {
+			@container style(--🥝NavigationRail-overflow-end: true) {
+				&::before {
 					mask-image: linear-gradient(to bottom, transparent 0%, #000 100%);
 					block-size: 32px;
 					background-color: var(--stratakit-color-bg-page-depth);

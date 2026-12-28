@@ -10,7 +10,7 @@ import {
 	isMultipleValue,
 	operatorForProperty,
 	type Properties,
-	type ValueRange,
+	type RangeValue,
 } from "./core.ts";
 import { DefaultValueLabel } from "./DefaultValueLabel.tsx";
 
@@ -46,7 +46,7 @@ function DefaultMultipleValueList<T>(props: {
 }
 
 interface RangeLabelProps<T> {
-	value: ValueRange<T> | undefined;
+	value: RangeValue<T> | undefined;
 	labelComponent: React.ComponentType<{ value: T }>;
 }
 

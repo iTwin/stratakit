@@ -4,55 +4,27 @@
  *--------------------------------------------------------------------------------------------*/
 import Typography from "@mui/material/Typography";
 import { operatorForProperty } from "./core.ts";
-import { LongListSinglePicker } from "./LongListPicker.tsx";
+import {
+	isLongListSingleProps,
+	LongListSinglePicker,
+} from "./LongListPicker.tsx";
 import { isRangePickerProps, RangePicker } from "./RangePicker.tsx";
 import {
+	isShortListMultipleProps,
+	isShortListSingleProps,
 	ShortListMultiplePicker,
 	ShortListSinglePicker,
 } from "./ShortListPicker.tsx";
-import { TextPicker } from "./TextPicker.tsx";
+import { isTextPickerProps, TextPicker } from "./TextPicker.tsx";
 
 import type {
 	CustomProperty,
 	FilterArrayForProperties,
-	LongListProperty,
 	Properties,
 	PropertyFilterValue,
 	PropertyName,
 	PropertyValuePickerProps,
-	ShortListProperty,
-	TextProperty,
 } from "./core.ts";
-
-function isShortListSingleProps<T>(props: {
-	property: unknown;
-}): props is PropertyValuePickerProps<T> & {
-	property: ShortListProperty<T> & { operator?: "equals" };
-} {
-	const property = props.property as ShortListProperty<T>;
-	const operator = operatorForProperty(property);
-	return property.type === "short-list" && operator === "equals";
-}
-
-function isShortListMultipleProps<T>(props: {
-	property: unknown;
-}): props is PropertyValuePickerProps<T[]> & {
-	property: ShortListProperty<T> & { operator: "any-of" };
-} {
-	const property = props.property as ShortListProperty<T>;
-	const operator = operatorForProperty(property);
-	return property.type === "short-list" && operator === "any-of";
-}
-
-function isLongListSingleProps<T>(props: {
-	property: unknown;
-}): props is PropertyValuePickerProps<T> & {
-	property: LongListProperty<T> & { operator?: "equals" };
-} {
-	const property = props.property as LongListProperty<T>;
-	const operator = operatorForProperty(property);
-	return property.type === "long-list" && operator === "equals";
-}
 
 function isCustomPickerProps<T>(props: {
 	property: unknown;
@@ -62,15 +34,6 @@ function isCustomPickerProps<T>(props: {
 	const property = props.property as CustomProperty<T>;
 	const operator = operatorForProperty(property);
 	return property.type === "custom" && operator === "equals";
-}
-
-function isTextPickerProps(props: {
-	property: unknown;
-}): props is PropertyValuePickerProps<string> & {
-	property: TextProperty;
-} {
-	const property = props.property as TextProperty;
-	return property.type === "text";
 }
 
 type ValuePickerProps<
@@ -108,7 +71,9 @@ function ValuePicker<P extends Properties<P>, Name extends PropertyName<P>>(
 		return <RangePicker {...props} />;
 	}
 
-	throw new Error("Unknown filter value picker");
+	throw new Error(
+		`Unknown filter value picker , property=${props.property.label}`,
+	);
 }
 
 export function FilterPanel<P extends Properties<P>>(props: {
@@ -139,6 +104,7 @@ export function FilterPanel<P extends Properties<P>>(props: {
 							{property.label}
 						</Typography>
 						<ValuePicker
+							label={property.label}
 							property={property}
 							value={appliedFilter?.value}
 							onValueChange={(newValue) => {

@@ -10,7 +10,7 @@ import type {
 	NumberProperty,
 	OrderedProperty,
 	PropertyValuePickerProps,
-	ValueRange,
+	RangeValue,
 } from "./core.ts";
 
 interface RangeMinimumMaximum<T> {
@@ -26,8 +26,8 @@ export interface RangeValuePickerProps<T>
 
 interface RangeProps<T, P extends OrderedProperty<T>> {
 	property: P;
-	value: ValueRange<T> | undefined;
-	onValueChange: (value: ValueRange<T> | undefined) => void;
+	value: RangeValue<T> | undefined;
+	onValueChange: (value: RangeValue<T> | undefined) => void;
 }
 
 interface CustomRangeProperty<T> extends OrderedProperty<T> {

@@ -46,7 +46,7 @@ const properties = {
 	author: {
 		label: "Author",
 		type: "long-list" as const,
-		getKeyFunction: (value: Person) => value.email,
+		keyFunction: (value: Person) => value.email,
 		toString: (value: Person) => value.name,
 		values: searchPeople,
 		valueLabelComponent: ({ value }: { value: Person }) => (
@@ -79,7 +79,7 @@ const properties = {
 };
 
 const startingFilters: FilterArrayForProperties<typeof properties> = [
-	{ id: "1", property: "status", operator: "one-of", value: ["new" as Status] },
+	{ id: "1", property: "status", operator: "any-of", value: ["new" as Status] },
 	{
 		id: "2",
 		property: "author",

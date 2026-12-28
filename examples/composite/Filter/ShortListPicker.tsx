@@ -8,7 +8,7 @@ import FormControlLabel from "@mui/material/FormControlLabel";
 import Radio from "@mui/material/Radio";
 import RadioGroup from "@mui/material/RadioGroup";
 import { visuallyHidden } from "@mui/utils";
-import { defaultKeyFunction } from "./core.ts";
+import { defaultKeyFunction, operatorForProperty } from "./core.ts";
 import { DefaultValueLabel } from "./DefaultValueLabel.tsx";
 
 import type { PropertyValuePickerProps, ShortListProperty } from "./core.ts";
@@ -87,4 +87,24 @@ export function ShortListMultiplePicker<T>(props: ShortListMultipleProps<T>) {
 			})}
 		</FormControl>
 	);
+}
+
+export function isShortListSingleProps<T>(props: {
+	property: unknown;
+}): props is PropertyValuePickerProps<T> & {
+	property: ShortListProperty<T> & { operator?: "equals" };
+} {
+	const property = props.property as ShortListProperty<T>;
+	const operator = operatorForProperty(property);
+	return property.type === "short-list" && operator === "equals";
+}
+
+export function isShortListMultipleProps<T>(props: {
+	property: unknown;
+}): props is PropertyValuePickerProps<T[]> & {
+	property: ShortListProperty<T> & { operator: "any-of" };
+} {
+	const property = props.property as ShortListProperty<T>;
+	const operator = operatorForProperty(property);
+	return property.type === "short-list" && operator === "any-of";
 }

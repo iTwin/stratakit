@@ -6,12 +6,12 @@ import type * as React from "react";
 
 type KeyableValue = string | boolean | number | { id: string };
 
-export type ValueRange<T> = [T | undefined, T | undefined];
+export type RangeValue<T> = [T | undefined, T | undefined];
 
 interface OperatorType<T> {
 	equals: T;
 	"any-of": T[];
-	range: ValueRange<T>;
+	range: RangeValue<T>;
 }
 
 type Operator = keyof OperatorType<unknown>;

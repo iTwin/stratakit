@@ -43,3 +43,12 @@ export function TextPicker(
 		/>
 	);
 }
+
+export function isTextPickerProps(props: {
+	property: unknown;
+}): props is PropertyValuePickerProps<string> & {
+	property: TextProperty;
+} {
+	const property = props.property as TextProperty;
+	return property.type === "text";
+}

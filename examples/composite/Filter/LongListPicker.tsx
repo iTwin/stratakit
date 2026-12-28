@@ -7,7 +7,7 @@ import Autocomplete from "@mui/material/Autocomplete";
 import CircularProgress from "@mui/material/CircularProgress";
 import TextField from "@mui/material/TextField";
 import { visuallyHidden } from "@mui/utils";
-import { defaultKeyFunction } from "./core.ts";
+import { defaultKeyFunction, operatorForProperty } from "./core.ts";
 import { DefaultValueLabel } from "./DefaultValueLabel.tsx";
 
 import type { LongListProperty, PropertyValuePickerProps } from "./core.ts";
@@ -118,4 +118,14 @@ export function LongListSinglePicker<T>(props: LongListSingleProps<T>) {
 			)}
 		/>
 	);
+}
+
+export function isLongListSingleProps<T>(props: {
+	property: unknown;
+}): props is PropertyValuePickerProps<T> & {
+	property: LongListProperty<T> & { operator?: "equals" };
+} {
+	const property = props.property as LongListProperty<T>;
+	const operator = operatorForProperty(property);
+	return property.type === "long-list" && operator === "equals";
 }

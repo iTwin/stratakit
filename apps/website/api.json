@@ -2098,7 +2098,7 @@
 						"barrelName": "ErrorRegion.Item"
 					}
 				],
-				"exportName": "unstable_ErrorRegion"
+				"exportName": "ErrorRegion"
 			},
 			{
 				"name": "NavigationList",

@@ -1,0 +1,1 @@
+import{t as e}from"./status-warning-jcRNdi5Y.js";var t=`${e}#icon`;`${e}`;export{t};

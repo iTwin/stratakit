@@ -1,0 +1,1 @@
+import{t as e}from"./chat-Cfb53-Lj.js";var t=`${e}#icon`;`${e}`;export{t};

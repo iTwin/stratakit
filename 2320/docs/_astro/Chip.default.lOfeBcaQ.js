@@ -1,0 +1,1 @@
+import{t as e}from"./Chip.yBumeTId.js";import{pr as t}from"./chevron-down.IXVt-g-4.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Default Chip`});export{r as default};

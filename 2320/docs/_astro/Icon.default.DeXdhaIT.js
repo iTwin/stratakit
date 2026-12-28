@@ -1,0 +1,1 @@
+import{pr as e,wt as t}from"./chevron-down.IXVt-g-4.js";var n=`/2320/docs/_astro/layers.C_Rs9pWi.svg`,r=`${n}#icon`;`${n}`;var i=e(),a=()=>(0,i.jsx)(t,{href:r,alt:`Layers`});export{a as default};

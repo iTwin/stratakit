@@ -1,1 +1,0 @@
-import{t as e}from"./menu-CMd-W8t_.js";`${e}`;var t=`${e}#icon-large`;export{t};

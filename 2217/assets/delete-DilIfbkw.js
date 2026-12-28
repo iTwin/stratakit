@@ -1,1 +1,0 @@
-import{t as e}from"./delete-C9P0oQWv.js";var t=`${e}#icon`,n=`${e}#icon-large`;export{n,t};

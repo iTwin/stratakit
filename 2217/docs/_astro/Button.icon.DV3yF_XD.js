@@ -1,1 +1,0 @@
-import{t as e}from"./Button.CfFmDlyx.js";import{Et as t,gr as n}from"./_utils.CiyLsPs9.js";import{t as r}from"./arrow-right.BohyPndb.js";var i=n(),a=()=>(0,i.jsxs)(e,{onClick:()=>{},children:[`Create new`,(0,i.jsx)(t,{href:r})]});export{a as default};

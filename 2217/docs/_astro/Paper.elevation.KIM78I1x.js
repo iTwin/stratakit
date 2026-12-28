@@ -1,1 +1,0 @@
-import{t as e}from"./Paper.Dm3uoHmr.js";import{t}from"./Stack.EuFKNE4-.js";import{gr as n}from"./_utils.CiyLsPs9.js";var r={stack:`_stack_1pdxo_6`,paper:`_paper_1pdxo_11`},i=n(),a=()=>(0,i.jsx)(t,{spacing:2,direction:`row`,className:r.stack,children:[0,1,4,8,16,24].map(t=>(0,i.jsx)(e,{className:r.paper,elevation:t,children:t},t))});export{a as default};

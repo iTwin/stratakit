@@ -105,8 +105,6 @@ interface TreeItemProps extends Omit<BaseProps, "content" | "children"> {
 	 * display multiple icons or other decorations before the label.
 	 *
 	 * Note: This should _not_ be used together with the `icon` prop.
-	 *
-	 * @experimental
 	 */
 	unstable_decorations?: React.ReactNode;
 	/**

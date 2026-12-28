@@ -2,4 +2,4 @@
 "@stratakit/structures": patch
 ---
 
-Removed `@experimental` tags from `actions` and `inlineActions` props of `Tree.Item`.
+Removed `@experimental` tags from props of `Tree.Item`. `unstable_` prefix indicates experimental features.

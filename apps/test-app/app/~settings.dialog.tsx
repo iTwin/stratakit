@@ -4,11 +4,17 @@
  *--------------------------------------------------------------------------------------------*/
 import * as React from "react";
 import Button from "@mui/material/Button";
+import Dialog from "@mui/material/Dialog";
+import DialogActions from "@mui/material/DialogActions";
+import DialogContent from "@mui/material/DialogContent";
+import DialogTitle from "@mui/material/DialogTitle";
 import FormControl from "@mui/material/FormControl";
+import IconButton from "@mui/material/IconButton";
 import InputLabel from "@mui/material/InputLabel";
 import NativeSelect from "@mui/material/NativeSelect";
 import Switch from "@mui/material/Switch";
-import * as Dialog from "@stratakit/structures/unstable_Dialog";
+import { svgDismiss } from "@stratakit/icons/dismiss";
+import { Icon } from "@stratakit/mui";
 import { useSettingsStore } from "./~settings.tsx";
 
 import type { ColorSchemeSetting } from "internal/color-scheme-storage.ts";
@@ -37,11 +43,16 @@ export default function SettingsDialog(props: SettingsDialogProps) {
 	const setDebugMode = useSettingsStore((state) => state.setDebugMode);
 
 	return (
-		<Dialog.Root open={open} onClose={onClose} modal>
-			<Dialog.Header>
-				<Dialog.Heading>Settings</Dialog.Heading>
-				<Dialog.CloseButton />
-			</Dialog.Header>
+		<Dialog open={open} onClose={onClose}>
+			<DialogTitle
+				actions={[
+					<IconButton key="dismiss" label="Dismiss" onClick={onClose}>
+						<Icon href={svgDismiss} />
+					</IconButton>,
+				]}
+			>
+				Settings
+			</DialogTitle>
 			<form
 				action={(data) => {
 					const newColorScheme = data.get("color-scheme") as ColorSchemeSetting;
@@ -54,7 +65,7 @@ export default function SettingsDialog(props: SettingsDialogProps) {
 					onClose();
 				}}
 			>
-				<Dialog.Content className={styles.dialogContent}>
+				<DialogContent className={styles.dialogContent}>
 					<FormControl className={styles.formControl} size="small">
 						<InputLabel className={styles.label} htmlFor={`${id}-color-scheme`}>
 							Color scheme
@@ -97,20 +108,16 @@ export default function SettingsDialog(props: SettingsDialogProps) {
 							size="small"
 						/>
 					</FormControl>
-				</Dialog.Content>
-				<Dialog.Footer>
-					<Dialog.ActionList
-						actions={[
-							<Button key="discard" size="small" onClick={() => onClose()}>
-								Discard
-							</Button>,
-							<Button key="apply" color="primary" size="small" type="submit">
-								Apply
-							</Button>,
-						]}
-					/>
-				</Dialog.Footer>
+				</DialogContent>
+				<DialogActions>
+					<Button size="small" onClick={() => onClose()}>
+						Discard
+					</Button>
+					<Button color="primary" size="small" type="submit">
+						Apply
+					</Button>
+				</DialogActions>
 			</form>
-		</Dialog.Root>
+		</Dialog>
 	);
 }

@@ -4,12 +4,16 @@
  *--------------------------------------------------------------------------------------------*/
 
 import * as React from "react";
+import Accordion from "@mui/material/Accordion";
+import AccordionDetails from "@mui/material/AccordionDetails";
+import AccordionSummary from "@mui/material/AccordionSummary";
 import Container from "@mui/material/Container";
+import Table from "@mui/material/Table";
+import TableBody from "@mui/material/TableBody";
+import TableCell from "@mui/material/TableCell";
+import TableHead from "@mui/material/TableHead";
+import TableRow from "@mui/material/TableRow";
 import { Text } from "@stratakit/bricks";
-import {
-	unstable_AccordionItem as AccordionItem,
-	Table,
-} from "@stratakit/structures";
 import { parseTokens } from "internal/lightningcss.tokens.js";
 import { useColorScheme } from "~/~utils.tsx";
 import { SkipLinkContext } from "./~navigation.tsx";
@@ -100,18 +104,12 @@ export default function Page() {
 				});
 
 				return (
-					<AccordionItem.Root key={key} defaultOpen>
-						<AccordionItem.Header>
-							<AccordionItem.Marker />
-							<AccordionItem.Button>
-								<AccordionItem.Label>{value}</AccordionItem.Label>
-							</AccordionItem.Button>
-						</AccordionItem.Header>
-
-						<AccordionItem.Content className={styles.accordionItemContent}>
+					<Accordion key={key} defaultExpanded>
+						<AccordionSummary markerPlacement="start">{value}</AccordionSummary>
+						<AccordionDetails>
 							<Tokens tokens={relevantTokens} kind="color" />
-						</AccordionItem.Content>
-					</AccordionItem.Root>
+						</AccordionDetails>
+					</Accordion>
 				);
 			})}
 
@@ -119,35 +117,25 @@ export default function Page() {
 				Shadows
 			</Text>
 
-			<AccordionItem.Root defaultOpen>
-				<AccordionItem.Header>
-					<AccordionItem.Marker />
-					<AccordionItem.Button>
-						<AccordionItem.Label>All shadows</AccordionItem.Label>
-					</AccordionItem.Button>
-				</AccordionItem.Header>
-
-				<AccordionItem.Content className={styles.accordionItemContent}>
+			<Accordion defaultExpanded>
+				<AccordionSummary markerPlacement="start">All shadows</AccordionSummary>
+				<AccordionDetails>
 					<Tokens tokens={shadowTokens} kind="shadow" />
-				</AccordionItem.Content>
-			</AccordionItem.Root>
+				</AccordionDetails>
+			</Accordion>
 
 			<Text variant="body-lg" render={<h2 />} className={styles.h2}>
 				Typography
 			</Text>
 
-			<AccordionItem.Root defaultOpen>
-				<AccordionItem.Header>
-					<AccordionItem.Marker />
-					<AccordionItem.Button>
-						<AccordionItem.Label>All typography variants</AccordionItem.Label>
-					</AccordionItem.Button>
-				</AccordionItem.Header>
-
-				<AccordionItem.Content className={styles.accordionItemContent}>
+			<Accordion defaultExpanded>
+				<AccordionSummary markerPlacement="start">
+					All typography variants
+				</AccordionSummary>
+				<AccordionDetails>
 					<TypographyVariants variants={typographyVariants} />
-				</AccordionItem.Content>
-			</AccordionItem.Root>
+				</AccordionDetails>
+			</Accordion>
 		</Container>
 	);
 }
@@ -160,60 +148,60 @@ function Tokens({
 	kind: "color" | "shadow";
 }) {
 	return (
-		<Table.HtmlTable>
-			<Table.Header>
-				<Table.Row>
-					<Table.Cell>Variable</Table.Cell>
-					<Table.Cell>Preview</Table.Cell>
-				</Table.Row>
-			</Table.Header>
+		<Table>
+			<TableHead>
+				<TableRow>
+					<TableCell>Variable</TableCell>
+					<TableCell>Preview</TableCell>
+				</TableRow>
+			</TableHead>
 
-			<Table.Body>
+			<TableBody>
 				{tokens.map((token) => {
 					const variableName = `--stratakit-${kind}-${token}`;
 					return (
-						<Table.Row key={token}>
-							<Table.Cell>
+						<TableRow key={token}>
+							<TableCell>
 								<code>{variableName}</code>
-							</Table.Cell>
-							<Table.Cell>
+							</TableCell>
+							<TableCell>
 								<Swatch variable={variableName} kind={kind} />
-							</Table.Cell>
-						</Table.Row>
+							</TableCell>
+						</TableRow>
 					);
 				})}
-			</Table.Body>
-		</Table.HtmlTable>
+			</TableBody>
+		</Table>
 	);
 }
 
 function TypographyVariants({ variants }: { variants: readonly string[] }) {
 	return (
-		<Table.HtmlTable>
-			<Table.Header>
-				<Table.Row>
-					<Table.Cell>Variant</Table.Cell>
-					<Table.Cell>Preview</Table.Cell>
-				</Table.Row>
-			</Table.Header>
+		<Table>
+			<TableHead>
+				<TableRow>
+					<TableCell>Variant</TableCell>
+					<TableCell>Preview</TableCell>
+				</TableRow>
+			</TableHead>
 
-			<Table.Body>
+			<TableBody>
 				{variants.map((variant) => {
 					return (
-						<Table.Row key={variant}>
-							<Table.Cell>
+						<TableRow key={variant}>
+							<TableCell>
 								<code>{variant}</code>
-							</Table.Cell>
-							<Table.Cell>
+							</TableCell>
+							<TableCell>
 								<Text variant={variant as (typeof typographyVariants)[number]}>
 									The quick brown fox jumped over the lazy dog
 								</Text>
-							</Table.Cell>
-						</Table.Row>
+							</TableCell>
+						</TableRow>
 					);
 				})}
-			</Table.Body>
-		</Table.HtmlTable>
+			</TableBody>
+		</Table>
 	);
 }
 

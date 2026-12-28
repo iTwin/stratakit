@@ -6,6 +6,10 @@
 import * as React from "react";
 import * as ReactDOM from "react-dom";
 import { useSearchParams } from "react-router";
+import Menu from "@mui/material/Menu";
+import MenuItem from "@mui/material/MenuItem";
+import Tab from "@mui/material/Tab";
+import Tabs from "@mui/material/Tabs";
 import {
 	Anchor,
 	Button,
@@ -32,9 +36,7 @@ import { svgSearch } from "@stratakit/icons/search";
 import { svgVisibilityHide } from "@stratakit/icons/visibility-hide";
 import { svgVisibilityShow } from "@stratakit/icons/visibility-show";
 import {
-	DropdownMenu,
 	unstable_ErrorRegion as ErrorRegion,
-	Tabs,
 	unstable_Toolbar as Toolbar,
 	Tree,
 } from "@stratakit/structures";
@@ -348,6 +350,7 @@ function PanelContent(props: { data: { [key: string]: TreeItemData[] } }) {
 	const [selectedTreeId, setSelectedTreeId] = React.useState<
 		string | undefined | null
 	>(trees[0]?.name);
+	const selectedTabRef = React.useRef<HTMLDivElement>(null);
 
 	const allFilters = React.useMemo(() => {
 		if (!selectedTreeId) return trees[0].filters;
@@ -364,30 +367,34 @@ function PanelContent(props: { data: { [key: string]: TreeItemData[] } }) {
 
 	return (
 		<TreeFilteringProvider allFilters={allFilters}>
-			<Tabs.Provider selectOnMove={false} setSelectedId={setSelectedTreeId}>
-				<Subheader
-					tabs={trees.map((tree) => (
-						<Tabs.Tab key={tree.name} id={tree.name}>
-							{toUpperCamelCase(tree.name)}
-						</Tabs.Tab>
-					))}
-				/>
-				{trees.map((tree) => {
-					return (
-						<Tabs.TabPanel
-							key={tree.name}
-							role={isSearchboxVisible ? "group" : "tabpanel"}
-							aria-label={isSearchboxVisible ? tree.name : undefined}
-							tabId={tree.name}
-							className={styles.tabPanel}
-							focusable={false}
-							unmountOnHide
-						>
-							{tree.content}
-						</Tabs.TabPanel>
-					);
-				})}
-			</Tabs.Provider>
+			<Subheader
+				selectedTabId={selectedTreeId}
+				setSelectedTabId={setSelectedTreeId}
+				selectedTabRef={selectedTabRef}
+				tabs={trees.map((tree) => (
+					<Tab
+						key={tree.name}
+						ref={tree.name === selectedTreeId ? selectedTabRef : undefined}
+						id={tree.name}
+						value={tree.name}
+						label={toUpperCamelCase(tree.name)}
+					/>
+				))}
+			/>
+			{trees.map((tree) => {
+				if (tree.name !== selectedTreeId) return null;
+				return (
+					<div
+						key={tree.name}
+						role={isSearchboxVisible ? "group" : "tabpanel"}
+						aria-label={isSearchboxVisible ? tree.name : undefined}
+						aria-labelledby={isSearchboxVisible ? undefined : tree.name}
+						className={styles.tabPanel}
+					>
+						{tree.content}
+					</div>
+				);
+			})}
 		</TreeFilteringProvider>
 	);
 }
@@ -792,7 +799,17 @@ function VisibilityAction({ item, onClick }: VisibilityActionProps) {
 	);
 }
 
-function Subheader({ tabs }: { tabs?: React.ReactNode }) {
+function Subheader({
+	tabs,
+	selectedTabId,
+	setSelectedTabId,
+	selectedTabRef,
+}: {
+	tabs?: React.ReactNode;
+	selectedTabId?: string | null;
+	setSelectedTabId?: (id: string) => void;
+	selectedTabRef?: React.RefObject<HTMLDivElement | null>;
+}) {
 	const { itemCount, isFiltered, search, setSearch } =
 		React.useContext(TreeFilteringContext);
 
@@ -800,7 +817,6 @@ function Subheader({ tabs }: { tabs?: React.ReactNode }) {
 		React.useContext(SearchboxContext);
 
 	const searchInputRef = React.useRef<HTMLInputElement>(null);
-	const tabsRef = React.useRef<HTMLHeadingElement>(null);
 
 	const filterOrSearchActive = isFiltered || !!search;
 
@@ -815,7 +831,7 @@ function Subheader({ tabs }: { tabs?: React.ReactNode }) {
 					variant="ghost"
 					onClick={() => {
 						ReactDOM.flushSync(() => setIsSearchboxVisible(false));
-						tabsRef.current?.focus();
+						selectedTabRef?.current?.focus();
 					}}
 				/>
 			) : null}
@@ -847,9 +863,14 @@ function Subheader({ tabs }: { tabs?: React.ReactNode }) {
 			</VisuallyHidden>
 
 			{tabs && !isSearchboxVisible ? (
-				<Tabs.TabList className={styles.tabList} tone="accent" ref={tabsRef}>
+				<Tabs
+					className={styles.tabList}
+					textColor="primary"
+					value={selectedTabId}
+					onChange={(_, id) => setSelectedTabId?.(id)}
+				>
 					{tabs}
-				</Tabs.TabList>
+				</Tabs>
 			) : null}
 
 			{isSearchboxVisible ? (
@@ -870,39 +891,42 @@ function Subheader({ tabs }: { tabs?: React.ReactNode }) {
 
 function FiltersMenu() {
 	const context = React.useContext(TreeFilteringContext);
+	const [anchorEl, setAnchorEl] = React.useState<HTMLElement | null>(null);
+	const open = Boolean(anchorEl);
 
 	const filtersApplied = context.appliedFilters.length > 0;
 
 	return (
-		<DropdownMenu.Provider>
-			<DropdownMenu.Button
-				render={
-					<IconButton
-						icon={svgFilter}
-						label="Filter"
-						dot={filtersApplied ? "Some filters applied" : undefined}
-						variant="ghost"
-						disabled={context.allFilters.length === 0}
-					/>
-				}
+		<>
+			<IconButton
+				aria-haspopup="true"
+				aria-expanded={open}
+				icon={svgFilter}
+				label="Filter"
+				dot={filtersApplied ? "Some filters applied" : undefined}
+				variant="ghost"
+				disabled={context.allFilters.length === 0}
+				onClick={(event) => setAnchorEl(event.currentTarget)}
 			/>
-			<DropdownMenu.Content>
+			<Menu anchorEl={anchorEl} open={open} onClose={() => setAnchorEl(null)}>
 				{context.allFilters.map((filter) => {
 					const checked = context.appliedFilters.includes(filter);
 					return (
-						<DropdownMenu.CheckboxItem
+						<MenuItem
 							key={filter}
-							name={filter}
-							label={filter}
-							checked={checked}
-							onChange={() => {
+							role="menuitemcheckbox"
+							aria-checked={checked}
+							selected={checked}
+							onClick={() => {
 								context.toggleFilter(filter);
 							}}
-						/>
+						>
+							{filter}
+						</MenuItem>
 					);
 				})}
-			</DropdownMenu.Content>
-		</DropdownMenu.Provider>
+			</Menu>
+		</>
 	);
 }
 

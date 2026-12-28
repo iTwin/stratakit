@@ -5,8 +5,11 @@
 
 import * as React from "react";
 import { Link, Outlet, useMatches } from "react-router";
+import List from "@mui/material/List";
+import ListItem from "@mui/material/ListItem";
+import ListItemButton from "@mui/material/ListItemButton";
+import ListItemText from "@mui/material/ListItemText";
 import { Text, VisuallyHidden } from "@stratakit/bricks";
-import { unstable_NavigationList as NavigationList } from "@stratakit/structures";
 import cx from "classnames";
 import { components } from "~/~meta.ts";
 import { SkipLinkContext } from "~/~navigation.tsx";
@@ -77,9 +80,8 @@ function SecondaryNavigation({ currentPath }: { currentPath: string }) {
 						<Text variant="body-md" render={<h3 />} className={styles.h3}>
 							{packageName}
 						</Text>
-						<NavigationList.Root
-							className={styles.navList}
-							items={componentList
+						<List className={styles.navList} disablePadding dense>
+							{componentList
 								.filter(
 									(componentName) => !isPrivate(packageName, componentName),
 								)
@@ -90,34 +92,47 @@ function SecondaryNavigation({ currentPath }: { currentPath: string }) {
 									// Display variants for the current component
 									if (isActive && variants.length > 0) {
 										return (
-											<NavigationList.Subgroup
+											<ListItem
 												key={componentName}
-												label={componentName}
-												defaultOpen
-												items={variants.map((variant) => (
-													<NavigationList.Anchor
-														key={variant.name}
-														label={variant.name}
-														active={variant.isCurrent}
-														render={
-															<Link to={{ search: variant.url }} replace />
-														}
-													/>
-												))}
-											/>
+												disablePadding
+												defaultExpanded
+											>
+												<ListItemButton>
+													<ListItemText primary={componentName} />
+												</ListItemButton>
+												<List disablePadding dense indented>
+													{variants.map((variant) => (
+														<ListItem key={variant.name} disablePadding>
+															<ListItemButton
+																selected={variant.isCurrent}
+																nativeButton={false}
+																render={
+																	<Link to={{ search: variant.url }} replace />
+																}
+															>
+																<ListItemText primary={variant.name} />
+															</ListItemButton>
+														</ListItem>
+													))}
+												</List>
+											</ListItem>
 										);
 									}
 
 									return (
-										<NavigationList.Anchor
-											key={componentName}
-											label={componentName}
-											active={isActive}
-											render={<Link to={href} />}
-										/>
+										<ListItem key={componentName} disablePadding>
+											<ListItemButton
+												selected={isActive}
+												nativeButton={false}
+												href={href}
+												render={<Link to={href} />}
+											>
+												<ListItemText primary={componentName} />
+											</ListItemButton>
+										</ListItem>
 									);
 								})}
-						/>
+						</List>
 					</React.Fragment>
 				);
 			})}

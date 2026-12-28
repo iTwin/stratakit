@@ -42,6 +42,8 @@ Modifications to `Select`:
 
 ### Variants
 
+The [`variant`](https://mui.com/material-ui/api/select/#select-prop-variant) prop can be used to control the visual look of the **Select**.
+
 - **Contained:** Default select styling. If you're not sure what variant to use, use this one.
 - **Outlined:** Reduce the visual weight with a transparent background. Use for secondary controls or to unclutter the UI.
 

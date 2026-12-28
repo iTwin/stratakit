@@ -12,7 +12,8 @@
 
 	:where(html:has(&)) {
 		scrollbar-gutter: stable;
-		scroll-padding-block: var(--stratakit-space-700);
+		scroll-padding-block: calc(var(--_Header-block-size, 0px) + var(--stratakit-space-700))
+			var(--stratakit-space-700);
 
 		@media (prefers-reduced-motion: no-preference) {
 			&:focus-within {
@@ -27,25 +28,27 @@
 	border-inline-end: 1px solid var(--stratakit-color-border-neutral-muted);
 
 	position: sticky;
-	inset-block-start: 0;
+	inset-block-start: var(--_Header-block-size, 0px);
 
 	flex-shrink: 0;
 	min-inline-size: 256px;
-	block-size: 100dvb;
+	block-size: calc(100dvb - var(--_Header-block-size, 0px));
 	overflow: auto;
 	scrollbar-color: var(--stratakit-color-bg-control-scrollbar-surface)
 		var(--stratakit-color-bg-page-depth);
 
-	padding-block: var(--stratakit-space-400);
+	padding-block: var(--stratakit-space-200);
 	padding-inline: var(--stratakit-space-200);
 }
 
 .main {
-	padding: var(--stratakit-space-900);
+	min-inline-size: 0;
+	padding-block: var(--stratakit-space-600);
+	padding-inline: var(--stratakit-space-400);
 	content-visibility: auto;
 	contain-intrinsic-size: auto 300px;
 }
 
 .h1 {
-	margin-block-end: var(--stratakit-space-1000);
+	margin-block-end: var(--stratakit-space-600);
 }

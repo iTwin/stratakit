@@ -1,5 +1,47 @@
 # Changelog
 
+## 0.6.7
+
+- [#2117](https://github.com/iTwin/stratakit/pull/2117): Added `items` prop to `NavigationRail.List` component, as the recommended alternative to `children`. Each item is automatically wrapped in a `NavigationRail.ListItem`.
+
+  <details>
+  <summary>Example</summary>
+
+  ```tsx
+  <NavigationRail.List
+  	items={[
+  		<NavigationRail.Link key="home" label="Home" icon={svgHomeLarge} href="/" />,
+  		<NavigationRail.Link
+  			key="projects"
+  			label="Projects"
+  			icon={svgProjectLarge}
+  			href="/projects"
+  		/>,
+  	]}
+  />
+  ```
+
+  </details>
+
+- [#2197](https://github.com/iTwin/stratakit/pull/2197): Added a `size` prop to `Tree.Root`. This must be set to `"small"` for now.
+- [#2195](https://github.com/iTwin/stratakit/pull/2195): Added `onOpenChange` prop to `unstable_ErrorRegion.Root`. The `setOpen` prop is now _deprecated_.
+- [#2192](https://github.com/iTwin/stratakit/pull/2192): Added `onExpandedChange` prop to `NavigationRail.Root`. The `setExpanded` prop is now _deprecated_.
+- [#2192](https://github.com/iTwin/stratakit/pull/2192): Removed the requirement for `setExpanded` and `expanded` to be passed together in `NavigationRail.Root`.
+- [#2282](https://github.com/iTwin/stratakit/pull/2282), [#2155](https://github.com/iTwin/stratakit/pull/2155): Updated semantics and styling of `NavigationRail.ToggleButton`. It no longer uses `aria-pressed`.
+- [#2310](https://github.com/iTwin/stratakit/pull/2310): Reduced the number of tab stops in `Tree`. Focusing a visible `Tree.ItemAction` now requires focusing its associated `Tree.Item` first.
+- [#2309](https://github.com/iTwin/stratakit/pull/2309): Removed an internal wrapper element from the `Tree.Item` component. The root element is now styled directly and contains all its contents.
+- [#2203](https://github.com/iTwin/stratakit/pull/2203): Removed unneeded `variant` attribute from `<div>` rendered by `Toolbar.Group`
+- [#2194](https://github.com/iTwin/stratakit/pull/2194): Fixed a bug in `Tree` where hidden actions was not skipped over in focus order.
+- [#2296](https://github.com/iTwin/stratakit/pull/2296): Increased border contrast for `NavigationRail`.
+- [#2219](https://github.com/iTwin/stratakit/pull/2219): Fixed focus outlines being clipped on `Tree.Item` and `Tree.ItemAction`.
+- [#2300](https://github.com/iTwin/stratakit/pull/2300): _Deprecated_ `DropdownMenu` components in favor of MUI [`Menu`](https://mui.com/material-ui/api/menu/). See [migration documentation](https://stratakit.bentley.com/docs/getting-started/migration-from-legacy-stratakit/#dropdownmenu) for additional details.
+- [#2306](https://github.com/iTwin/stratakit/pull/2306): _Deprecated_ `unstable_Popover` component in favor of MUI [`Popover`](https://mui.com/material-ui/api/popover/). See [migration documentation](https://stratakit.bentley.com/docs/getting-started/migration-from-legacy-stratakit/#popover) for additional details.
+- [#2299](https://github.com/iTwin/stratakit/pull/2299): _Deprecated_ `unstable_NavigationList` components in favor of MUI [`List`](https://mui.com/material-ui/api/list/). See [migration documentation](https://stratakit.bentley.com/docs/getting-started/migration-from-legacy-stratakit/#navigationlist) for additional details.
+- [#2312](https://github.com/iTwin/stratakit/pull/2312): _Deprecated_ `Tabs` components in favor of MUI [`Tabs`](https://mui.com/material-ui/api/tabs/). See [migration documentation](https://stratakit.bentley.com/docs/getting-started/migration-from-legacy-stratakit/#tabs) for additional details.
+- Updated dependencies:
+  - @stratakit/foundations@1.2.2
+  - @stratakit/bricks@0.6.3
+
 ## 0.6.6
 
 - [#2116](https://github.com/iTwin/stratakit/pull/2116): Renamed `NavigationRail.Anchor` to `NavigationRail.Link`. The old `NavigationRail.Anchor` has been deprecated.

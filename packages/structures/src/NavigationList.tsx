@@ -60,6 +60,9 @@ interface NavigationListRootProps extends Omit<BaseProps<"div">, "children"> {
  *   ]}
  * />
  * ```
+ *
+ * @deprecated Use MUI [`List`](https://mui.com/material-ui/api/list/) component instead.
+ * See [migration guide](https://stratakit.bentley.com/docs/getting-started/migration-from-legacy-stratakit/#navigationlist).
  */
 const NavigationListRoot = forwardRef<"div", NavigationListRootProps>(
 	(props, forwardedRef) => {
@@ -156,6 +159,9 @@ interface NavigationListAnchorProps
  * ```tsx
  * <NavigationList.Anchor href="/profile"> label="Profile" />
  * ```
+ *
+ * @deprecated Use MUI [`List`](https://mui.com/material-ui/api/list/) component instead.
+ * See [migration guide](https://stratakit.bentley.com/docs/getting-started/migration-from-legacy-stratakit/#navigationlist).
  */
 const NavigationListAnchor = forwardRef<"a", NavigationListAnchorProps>(
 	(props, forwardedRef) => {
@@ -208,6 +214,9 @@ interface NavigationListSubgroupProps
  * ```tsx
  * <NavigationList.Subgroup label="Management" items={[ … ]} />
  * ```
+ *
+ * @deprecated Use MUI [`List`](https://mui.com/material-ui/api/list/) component instead.
+ * See [migration guide](https://stratakit.bentley.com/docs/getting-started/migration-from-legacy-stratakit/#navigationlist).
  */
 const NavigationListSubgroup = forwardRef<"div", NavigationListSubgroupProps>(
 	(props, forwardedRef) => {

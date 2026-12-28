@@ -69,7 +69,7 @@ type ErrorRegionRootExtraProps =
 			 *
 			 * This label should remain stable throughout the lifetime of the region.
 			 *
-			 * Exactly one of `aria-label` or `aria-labelled` by is required.
+			 * Exactly one of `aria-label` or `aria-labelledby` is required.
 			 */
 			"aria-label": string;
 			/**
@@ -77,7 +77,7 @@ type ErrorRegionRootExtraProps =
 			 *
 			 * This label should remain stable throughout the lifetime of the region.
 			 *
-			 * Exactly one of `aria-label` or `aria-labelled` by is required.
+			 * Exactly one of `aria-label` or `aria-labelledby` is required.
 			 */
 			"aria-labelledby"?: undefined;
 	  }

@@ -39,6 +39,7 @@ import type {
 } from "@mui/material/OverridableComponent";
 import type { PaginationProps as MuiPaginationProps } from "@mui/material/Pagination";
 import type { PaperOwnProps } from "@mui/material/Paper";
+import type { PopoverProps } from "@mui/material/Popover";
 import type { RadioProps } from "@mui/material/Radio";
 import type { SelectProps } from "@mui/material/Select";
 import type {} from "@mui/material/Slide";
@@ -951,12 +952,23 @@ declare module "@mui/material/ListSubheader" {
 }
 
 declare module "@mui/material/Menu" {
-	interface MenuProps {
+	interface MenuProps extends MenuDeprecatedProps {
 		/** @deprecated StrataKit does not support this prop. */
 		autoFocus?: MuiMenuProps["autoFocus"];
 		/** @deprecated StrataKit does not support this prop. */
 		disableAutoFocusItem?: MuiMenuProps["disableAutoFocusItem"];
 	}
+
+	export default function Menu(
+		props: Omit<MenuProps, keyof MenuDeprecatedProps> & MenuDeprecatedProps,
+	): React.JSX.Element;
+}
+
+interface MenuDeprecatedProps extends PopoverDeprecatedProps {
+	/** @deprecated StrataKit does not support this prop. */
+	autoFocus?: MuiMenuProps["autoFocus"];
+	/** @deprecated StrataKit does not support this prop. */
+	disableAutoFocusItem?: MuiMenuProps["disableAutoFocusItem"];
 }
 
 declare module "@mui/material/MenuItem" {
@@ -1053,12 +1065,19 @@ declare module "@mui/material/PaginationItem" {
 }
 
 declare module "@mui/material/Popover" {
-	interface PopoverProps {
+	interface PopoverProps extends PopoverDeprecatedProps {
 		/** @deprecated StrataKit does not support this prop. */
-		elevation?: number | undefined;
+		elevation?: PopoverProps["elevation"];
 		/** @deprecated StrataKit does not support this prop. */
-		marginThreshold?: number | null | undefined;
+		marginThreshold?: PopoverProps["marginThreshold"];
 	}
+}
+
+interface PopoverDeprecatedProps {
+	/** @deprecated StrataKit does not support this prop. */
+	elevation?: PopoverProps["elevation"];
+	/** @deprecated StrataKit does not support this prop. */
+	marginThreshold?: PopoverProps["marginThreshold"];
 }
 
 declare module "@mui/material/Radio" {

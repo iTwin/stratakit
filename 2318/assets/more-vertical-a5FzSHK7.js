@@ -1,0 +1,1 @@
+import{t as e}from"./more-vertical-CuFOnX2P.js";var t=`${e}#icon`;`${e}`;export{t};

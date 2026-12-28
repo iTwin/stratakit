@@ -1,0 +1,1 @@
+import{t as e}from"./save-C-2y8ZlW.js";`${e}`;var t=`${e}#icon-large`;export{t};

@@ -1,0 +1,1 @@
+import{t as e}from"./Link.Cymu6htG.js";import{gr as t}from"./_utils.CLq0E8Ba.js";var n=t(),r=()=>(0,n.jsx)(e,{href:`/`,children:`Home`});export{r as default};

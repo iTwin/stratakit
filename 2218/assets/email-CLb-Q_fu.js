@@ -1,1 +1,0 @@
-import{t as e}from"./email-C20ME3Ni.js";`${e}`;var t=`${e}#icon-large`;export{t};

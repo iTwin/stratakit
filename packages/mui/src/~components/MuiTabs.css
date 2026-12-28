@@ -293,26 +293,22 @@
 	align-items: center;
 	position: relative;
 	border-radius: var(--stratakit-radius-sm);
-	background: var(--_MuiTabWrapper-background-color, transparent);
+	background-color: var(--_MuiTabWrapper-background-color, transparent);
 	transition: background-color 150ms ease-out;
 
 	@media (any-hover: hover) {
-		&:where(:has(.MuiTab-root:not(.Mui-disabled)):hover) {
-			--_MuiTabWrapper-background-color: var(--_MuiTabWrapper-active-background-color);
+		&:where(:has(.MuiTab-root.MuiTab-textColorPrimary:not(.Mui-disabled)):hover) {
+			--_MuiTabWrapper-background-color: var(--✨bg--hover-accent);
+		}
+
+		&:where(:has(.MuiTab-root.MuiTab-textColorSecondary:not(.Mui-disabled)):hover) {
+			--_MuiTabWrapper-background-color: var(--✨bg--hover-neutral);
 		}
 	}
 
 	&:where(:has(.MuiTab-root.Mui-focusVisible)) {
 		outline: var(--🥝focus-outline);
 		outline-offset: -2px;
-	}
-
-	&:where(:has(.MuiTab-root.MuiTab-textColorPrimary)) {
-		--_MuiTabWrapper-active-background-color: var(--✨bg--hover-accent);
-	}
-
-	&:where(:has(.MuiTab-root.MuiTab-textColorSecondary)) {
-		--_MuiTabWrapper-active-background-color: var(--✨bg--hover-neutral);
 	}
 
 	:where(.MuiTabs-list:not(.MuiTabs-vertical)) & {

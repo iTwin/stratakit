@@ -1,0 +1,1 @@
+import{t as e}from"./error-DiX03hgm.js";var t=`${e}#icon`;`${e}`;export{t};

@@ -1,1 +1,0 @@
-import{t as e}from"./more-vertical-CKGK4jb_.js";var t=`${e}#icon`;`${e}`;export{t};

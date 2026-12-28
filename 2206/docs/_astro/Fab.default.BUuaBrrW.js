@@ -1,1 +1,0 @@
-import{t as e}from"./Fab.BYi9CnUo.js";import{t}from"./Tooltip.tn7gsQwg.js";import{t as n}from"./add.FcLedRRf.js";import{Et as r,gr as i}from"./_utils.CmnaR9q8.js";var a=i(),o=()=>(0,a.jsx)(t,{title:`Add documents`,describeChild:!1,children:(0,a.jsx)(e,{children:(0,a.jsx)(r,{href:n})})});export{o as default};

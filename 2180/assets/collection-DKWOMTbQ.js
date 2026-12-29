@@ -1,0 +1,1 @@
+import{B as e,S as t,b as n,y as r}from"./Root.internal-jNk4aexM.js";import{a as i,s as a}from"./collection-store-DPBRiMTG.js";import{t as o}from"./jsx-runtime-B5D6rtQP.js";var s=o(),c=`div`,l=n(function({store:t,...n}){let r=a();return t||=r,n=e(n,e=>(0,s.jsx)(i,{value:t,children:e}),[t]),n}),u=t(function(e){let t=l(e);return r(c,t)});export{u as t};

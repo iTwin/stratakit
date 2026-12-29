@@ -4,7 +4,6 @@
  *--------------------------------------------------------------------------------------------*/
 
 import * as React from "react";
-import Divider from "@mui/material/Divider";
 import Drawer from "@mui/material/Drawer";
 import IconButton from "@mui/material/IconButton";
 import { svgBrandBentleySystemsFilledLarge } from "@stratakit/icons/brand-bentley-systems";
@@ -76,7 +75,6 @@ export default () => {
 					</NavigationRail.Content>
 
 					<NavigationRail.Footer>
-						<Divider role="presentation" margin />
 						<NavigationRail.Button icon={svgSettingsLarge} label="Settings" />
 					</NavigationRail.Footer>
 				</NavigationRail.Root>

@@ -1,0 +1,1 @@
+import{t as e}from"./Chip.DbAaTnkg.js";import{gr as t}from"./_utils.DPt8hoBW.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Clickable and deletable Chip`,onClick:()=>{console.log(`Clicked`)},onDelete:()=>{console.log(`Deleted`)}});export{r as default};

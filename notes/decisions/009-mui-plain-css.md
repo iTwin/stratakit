@@ -8,4 +8,4 @@ Related links: [#1117](https://github.com/iTwin/stratakit/pull/1117), [#1123](ht
 
 ## Updates
 
-- 2026-03-19: StrataKit now uses a custom Emotion `CacheProvider` for injecting default MUI styles. Its `speedy` mode is enabled to work around the content security policy (CSP) in Studio apps. ([#1312](https://github.com/iTwin/stratakit/pull/1312))
+- 2026-03-19: StrataKit now uses a custom Emotion `CacheProvider` for injecting default MUI styles. Its `speedy` mode is enabled to work around the content security policy (CSP) in Electron apps built using Studio. ([#1312](https://github.com/iTwin/stratakit/pull/1312))

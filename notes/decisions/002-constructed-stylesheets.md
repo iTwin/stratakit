@@ -8,5 +8,5 @@ Related links: [#6](https://github.com/iTwin/stratakit/pull/6), [#640 (comment)]
 
 ## Updates
 
-- 2025-10-02: `Root` [no longer detects](https://github.com/iTwin/stratakit/pull/958) popup windows and shadow roots automatically. Consumers must pass the `rootNode` prop instead.
-- 2025-12-03: Each package now contains its own CSS, using a `useInit()` hook in its components.
+- 2025-10-02: `Root` no longer detects popup windows and shadow roots automatically. Consumers must pass the `rootNode` prop instead. ([#958](https://github.com/iTwin/stratakit/pull/958))
+- 2025-12-03: Each package now contains its own CSS, using a `useInit()` hook in its components. ([#1085](https://github.com/iTwin/stratakit/pull/1085), [#1108](https://github.com/iTwin/stratakit/pull/1108))

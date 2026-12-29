@@ -50,6 +50,7 @@ import { MuiMenuList, MuiMenuListSlot } from "./~components/MuiMenu.js";
 import { MuiPopoverPaperSlot } from "./~components/MuiPopover.js";
 import { MuiSelectInput } from "./~components/MuiSelect.js";
 import { MuiSnackbar } from "./~components/MuiSnackbar.js";
+import { MuiStack } from "./~components/MuiStack.js";
 import { MuiStepIcon } from "./~components/MuiStepper.js";
 import {
 	MuiTableBody,
@@ -624,7 +625,7 @@ function createTheme() {
 			MuiSnackbarContent: { defaultProps: { component: Role.div } },
 			MuiStack: {
 				defaultProps: {
-					component: Role.div,
+					component: MuiStack,
 					useFlexGap: true,
 				},
 			},

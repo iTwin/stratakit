@@ -3,6 +3,6 @@
  * See LICENSE.md in the project root for license terms and full copyright notice.
  *--------------------------------------------------------------------------------------------*/
 
-import { reactRouterConfig } from "./vite.config.js";
+import { reactRouterConfig } from "./vite.config.ts";
 
 export default reactRouterConfig;

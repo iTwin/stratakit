@@ -35,10 +35,14 @@ type NavigationRailState = {
 
 function createNavigationRailStore(
 	initialState: Pick<NavigationRailState, "expanded">,
+	onExpandedChange: (expanded: boolean) => void,
 ) {
 	return createStore(
 		combine(initialState, (set) => ({
-			setExpanded: (expanded: boolean) => set({ expanded }),
+			setExpanded: (expanded: boolean) => {
+				set({ expanded });
+				onExpandedChange(expanded);
+			},
 		})),
 	);
 }
@@ -49,32 +53,27 @@ const NavigationRailContext = React.createContext<
 
 type NavigationRailProviderProps = React.PropsWithChildren<
 	Required<Pick<NavigationRailRootProps, "defaultExpanded">> &
-		Pick<NavigationRailRootProps, "expanded" | "setExpanded">
+		Pick<NavigationRailRootProps, "expanded" | "onExpandedChange">
 >;
 
 function NavigationRailProvider(props: NavigationRailProviderProps) {
-	const { defaultExpanded, expanded, setExpanded: setExpandedProp } = props;
+	const { defaultExpanded, expanded } = props;
 
-	DEV: {
-		if (expanded !== undefined && !setExpandedProp) {
-			throw new Error(
-				"If you provide the `expanded` prop, you must also provide the `setExpanded` prop.",
-			);
-		}
-	}
+	const onExpandedChange = useStableCallback(props.onExpandedChange);
 
 	const [store] = React.useState(() =>
-		createNavigationRailStore({ expanded: expanded ?? defaultExpanded }),
+		createNavigationRailStore(
+			{ expanded: expanded ?? defaultExpanded },
+			onExpandedChange,
+		),
 	);
-
-	const setExpanded = useStableCallback(setExpandedProp ?? (() => {}));
 
 	React.useEffect(
 		function synchronizeWithProps() {
 			if (expanded === undefined) return; // Uncontrolled
-			store.setState({ expanded, setExpanded }); // Controlled
+			store.setState({ expanded, setExpanded: onExpandedChange }); // Controlled
 		},
-		[store, expanded, setExpanded],
+		[store, expanded, onExpandedChange],
 	);
 
 	return (
@@ -116,7 +115,7 @@ interface NavigationRailRootProps extends NavigationRailRootInnerProps {
 	 *
 	 * This prop is optional; if not provided, the `NavigationRail` will manage its own state internally.
 	 *
-	 * This should be used in conjunction with the `setExpanded` prop to reflect internal state changes.
+	 * This should be used in conjunction with the `onExpandedChange` prop to reflect internal state changes.
 	 */
 	expanded?: boolean;
 
@@ -125,7 +124,7 @@ interface NavigationRailRootProps extends NavigationRailRootInnerProps {
 	 *
 	 * This is useful for syncing the internal state of the `NavigationRail` with external state.
 	 */
-	setExpanded?: (expanded: boolean) => void;
+	onExpandedChange?: (expanded: boolean) => void;
 }
 
 /**
@@ -136,38 +135,29 @@ interface NavigationRailRootProps extends NavigationRailRootInnerProps {
  * <NavigationRail.Root>
  *   <NavigationRail.Header>
  *     <IconButton label="Home" render={<a href="/" />}>
- *       <Icon href={applicationIcon} />
+ *       <Icon href={svgBrandBentleySystemsFilled} />
  *     </IconButton>
  *     <NavigationRail.ToggleButton />
  *   </NavigationRail.Header>
  *
  *   <NavigationRail.Content>
- *     <NavigationRail.List>
- *       <NavigationRail.ListItem>
- *         <NavigationRail.Link label="Dashboard" icon={dashboardIcon} href="/dashboard" />
- *       </NavigationRail.ListItem>
- *       <NavigationRail.ListItem>
- *         <NavigationRail.Link label="Projects" icon={projectsIcon} href="/projects" />
- *       </NavigationRail.ListItem>
- *       <NavigationRail.ListItem>
- *         <NavigationRail.Link label="Reports" icon={reportsIcon} href="/reports" />
- *       </NavigationRail.ListItem>
- *     </NavigationRail.List>
- *
+ *     <NavigationRail.List
+ *       items={[
+ *         <NavigationRail.Link key="dashboard" label="Dashboard" icon={svgDashboardLarge} href="/dashboard" />,
+ *         <NavigationRail.Link key="projects" label="Projects" icon={svgProjectLarge} href="/projects" />,
+ *         <NavigationRail.Link key="reports" label="Reports" icon={svgReportLarge} href="/reports" />,
+ *       ]}
+ *     />
  *   </NavigationRail.Content>
  *
  *   <NavigationRail.Footer>
- *     <NavigationRail.List>
- *       <NavigationRail.ListItem>
- *         <NavigationRail.Button label="Help" icon={helpIcon} onClick={…} />
- *       </NavigationRail.ListItem>
- *       <NavigationRail.ListItem>
- *         <NavigationRail.Button label="Settings" icon={settingsIcon} onClick={…} />
- *       </NavigationRail.ListItem>
- *       <NavigationRail.ListItem>
- *         <NavigationRail.Button label="Profile" icon={userIcon} onClick={…} />
- *       </NavigationRail.ListItem>
- *     </NavigationRail.List>
+ *     <NavigationRail.List
+ *       items={[
+ *         <NavigationRail.Button key="help" label="Help" icon={svgHelpLarge} onClick={…} />,
+ *         <NavigationRail.Button key="settings" label="Settings" icon={svgSettingsLarge} onClick={…} />,
+ *         <NavigationRail.Button key="profile" label="Profile" icon={svgUserLarge} onClick={…} />,
+ *       ]}
+ *     />
  *   </NavigationRail.Footer>
  * </NavigationRail.Root>
  * ```
@@ -176,13 +166,18 @@ const NavigationRailRoot = forwardRef<"nav", NavigationRailRootProps>(
 	(props, forwardedRef) => {
 		useInit();
 
-		const { defaultExpanded = false, expanded, setExpanded, ...rest } = props;
+		const {
+			defaultExpanded = false,
+			expanded,
+			onExpandedChange,
+			...rest
+		} = props;
 
 		return (
 			<NavigationRailProvider
 				defaultExpanded={defaultExpanded}
 				expanded={expanded}
-				setExpanded={setExpanded}
+				onExpandedChange={onExpandedChange}
 			>
 				<NavigationRailRootInner {...rest} ref={forwardedRef} />
 			</NavigationRailProvider>
@@ -238,9 +233,9 @@ DEV: NavigationRailHeader.displayName = "NavigationRail.Header";
 interface NavigationRailToggleButtonProps
 	extends Omit<FocusableProps<"button">, "children"> {
 	/**
-	 * Customize the accessible label of the toggle button.
+	 * Customize the accessible label and tooltip text of the toggle button.
 	 *
-	 * @default "Expand navigation".
+	 * By default, it is "Expand navigation" when the rail is collapsed and "Collapse navigation" when the rail is expanded.
 	 */
 	label?: string;
 }
@@ -250,33 +245,42 @@ interface NavigationRailToggleButtonProps
  * It is typically placed inside `NavigationRail.Header`, next to the logo.
  *
  * When this button is clicked, it toggles the internal expanded state of the `NavigationRail`,
- * and also calls the `setExpanded` callback prop if provided, to allow syncing with external state.
+ * and also calls the `onExpandedChange` callback prop if provided, to allow syncing with external state.
  */
 const NavigationRailToggleButton = forwardRef<
 	"button",
 	NavigationRailToggleButtonProps
 >((props, forwardedRef) => {
-	const { label = "Expand navigation", ...rest } = props;
-
 	const expanded = useNavigationRailState((state) => state.expanded);
 	const setExpanded = useNavigationRailState((state) => state.setExpanded);
 
+	const {
+		label = expanded ? "Collapse navigation" : "Expand navigation",
+		...rest
+	} = props;
+
 	return (
-		<Button
-			aria-pressed={expanded ? "true" : "false"}
-			{...rest}
-			className={cx("🥝NavigationRailToggleButton", props.className)}
-			ref={forwardedRef}
-			onClick={useEventHandlers(props.onClick, () => setExpanded(!expanded))}
-		>
-			<svg width="12" height="12" fill="none" aria-hidden="true">
-				<path
-					fill="currentColor"
-					d="M5.405 2.845a.75.75 0 1 0-1.06 1.06L6.439 6 4.345 8.095a.75.75 0 0 0 1.06 1.06L8.03 6.53a.75.75 0 0 0 0-1.06L5.405 2.845Z"
-				/>
-			</svg>
-			<VisuallyHidden>{label}</VisuallyHidden>
-		</Button>
+		<Tooltip content={label} type="label" placement="right">
+			<Button
+				{...rest}
+				className={cx("🥝NavigationRailToggleButton", props.className)}
+				ref={forwardedRef}
+				onClick={useEventHandlers(props.onClick, () => setExpanded(!expanded))}
+			>
+				<svg
+					width="12"
+					height="12"
+					fill="none"
+					aria-hidden="true"
+					className="🥝NavigationRailToggleButtonIcon"
+				>
+					<path
+						fill="currentColor"
+						d="M5.405 2.845a.75.75 0 1 0-1.06 1.06L6.439 6 4.345 8.095a.75.75 0 0 0 1.06 1.06L8.03 6.53a.75.75 0 0 0 0-1.06L5.405 2.845Z"
+					/>
+				</svg>
+			</Button>
+		</Tooltip>
 	);
 });
 DEV: NavigationRailToggleButton.displayName = "NavigationRail.ToggleButton";
@@ -292,7 +296,7 @@ interface NavigationRailContentProps extends BaseProps {}
  * Example:
  * ```tsx
  * <NavigationRail.Content>
- *   <NavigationRail.List>…</NavigationRail.List>
+ *   <NavigationRail.List items={[…]} />
  * </NavigationRail.Content>
  * ```
  */
@@ -311,34 +315,69 @@ DEV: NavigationRailContent.displayName = "NavigationRail.Content";
 
 // ----------------------------------------------------------------------------
 
-interface NavigationRailListProps extends BaseProps<"div"> {}
+type NavigationRailListProps = Omit<BaseProps<"div">, "children"> &
+	(
+		| {
+				/**
+				 * List of the navigation items. Each item should be a `NavigationRail.Link` or `NavigationRail.Button`,
+				 * and will be automatically wrapped in a `NavigationRail.ListItem`.
+				 *
+				 * This is the recommended alternative to the `children` prop.
+				 */
+				items?: React.ReactNode[];
+				children?: never;
+		  }
+		| {
+				/**
+				 * The navigation items as `children`. Each child should be a `NavigationRail.ListItem`,
+				 * containing a `NavigationRail.Link` or `NavigationRail.Button`.
+				 *
+				 * This is an alternative to the `items` prop.
+				 */
+				children?: React.ReactNode;
+				items?: never;
+		  }
+	);
 
 /**
  * The `NavigationRail.List` represents a list of top-level navigation items.
  *
- * It should be used within `NavigationRail.Content` and should contain `NavigationRail.ListItem` elements,
- * which in turn can contain `NavigationRail.Link` or `NavigationRail.Button`.
+ * It should be used within `NavigationRail.Content` or `NavigationRail.Footer`.
+ *
+ * Pass the navigation items (`NavigationRail.Link` or `NavigationRail.Button`) to the `items` prop.
+ * Each item will be automatically wrapped in a `NavigationRail.ListItem`.
  *
  * Example (with `NavigationRail.Link`):
  * ```tsx
- * <NavigationRail.List>
- *   <NavigationRail.ListItem>
- *     <NavigationRail.Link label="Home" icon={homeIcon} href="/" />
- *   </NavigationRail.ListItem>
- *   <NavigationRail.ListItem>
- *     <NavigationRail.Link label="Projects" icon={projectsIcon} href="/projects" />
- *   </NavigationRail.ListItem>
- * </NavigationRail.List>
+ * <NavigationRail.List
+ *   items={[
+ *     <NavigationRail.Link key="home" label="Home" icon={svgHomeLarge} href="/" />,
+ *     <NavigationRail.Link key="projects" label="Projects" icon={svgProjectLarge} href="/projects" />,
+ *   ]}
+ * />
  * ```
  *
  * Example (with `NavigationRail.Button`):
  * ```tsx
+ * <NavigationRail.List
+ *   items={[
+ *     <NavigationRail.Button key="help" label="Help" icon={svgHelpLarge} onClick={…} />,
+ *     <NavigationRail.Button key="settings" label="Settings" icon={svgSettingsLarge} onClick={…} />,
+ *   ]}
+ * />
+ * ```
+ *
+ * Alternatively, use `children` instead of the `items` prop.
+ * When using `children`, each item must be manually wrapped in a `NavigationRail.ListItem`.
+ *
+ * Example (with `children`):
+ * ```tsx
  * <NavigationRail.List>
  *   <NavigationRail.ListItem>
- *     <NavigationRail.Button label="Help" icon={helpIcon} onClick={…} />
+ *     <NavigationRail.Link label="Home" icon={svgHomeLarge} href="/" />
  *   </NavigationRail.ListItem>
  *   <NavigationRail.ListItem>
- *     <NavigationRail.Button label="Settings" icon={settingsIcon} onClick={…}  />
+ *     <NavigationRail.Link label="Projects" icon={svgProjectLarge} href="/projects" />
  *   </NavigationRail.ListItem>
  * </NavigationRail.List>
  * ```
@@ -347,13 +386,21 @@ interface NavigationRailListProps extends BaseProps<"div"> {}
  */
 const NavigationRailList = forwardRef<"div", NavigationRailListProps>(
 	(props, forwardedRef) => {
+		const { items, children, ...rest } = props;
+
 		return (
 			<Role
 				role="list"
-				{...props}
+				{...rest}
 				className={cx("🥝NavigationRailList", props.className)}
 				ref={forwardedRef}
-			/>
+			>
+				{children ??
+					React.Children.map(items, (item) => {
+						if (item == null) return null;
+						return <NavigationRailListItem>{item}</NavigationRailListItem>;
+					})}
+			</Role>
 		);
 	},
 );
@@ -364,18 +411,22 @@ DEV: NavigationRailList.displayName = "NavigationRail.List";
 interface NavigationRailListItemProps extends BaseProps<"div"> {}
 
 /**
- * The `NavigationRail.Item` represents a single navigation list item, which should contain
+ * The `NavigationRail.ListItem` represents a single navigation list item, which should contain
  * either a `NavigationRail.Link` or a `NavigationRail.Button`.
+ *
+ * This component only needs to be used when passing `children` to `NavigationRail.List`.
+ * When using the `items` prop, each item is automatically wrapped in a `NavigationRail.ListItem`.
  *
  * Example:
  * ```tsx
- * <NavigationRail.ListItem>
- *   <NavigationRail.Link label="Home" icon={homeIcon} href="/" />
- * </NavigationRail.ListItem>
- * // or
- * <NavigationRail.ListItem>
- *   <NavigationRail.Button label="Settings" icon={settingsIcon} onClick={…} />
- * </NavigationRail.ListItem>
+ * <NavigationRail.List>
+ *   <NavigationRail.ListItem>
+ *     <NavigationRail.Link label="Home" icon={svgHomeLarge} href="/" />
+ *   </NavigationRail.ListItem>
+ *   <NavigationRail.ListItem>
+ *     <NavigationRail.Button label="Settings" icon={svgSettingsLarge} onClick={…} />
+ *   </NavigationRail.ListItem>
+ * </NavigationRail.List>
  * ```
  *
  * **Note:** This is a non-interactive wrapper element and should not directly handle user interactions.
@@ -649,14 +700,16 @@ interface NavigationRailLinkProps
 /**
  * `NavigationRail.Link` is used for top-level navigation items that link to major pages.
  *
- * Should be used inside `NavigationRail.ListItem` and must have a short `label` and a recognizable `icon`.
- * The `label` will be shown as a tooltip when the `NavigationRail` is collapsed.
+ * - Should be passed to the `items` prop of `NavigationRail.List` (or as a child of `NavigationRail.ListItem`).
+ * - Must have a short `label` and a recognizable `icon`. The `label` will be shown as a tooltip when collapsed.
  *
  * Example:
  * ```tsx
- * <NavigationRail.ListItem>
- *   <NavigationRail.Link label="Home" icon={homeIcon} href="/" />
- * </NavigationRail.ListItem>
+ * <NavigationRail.List
+ *   items={[
+ *     <NavigationRail.Link key="home" label="Home" icon={svgHomeLarge} href="/" />,
+ *   ]}
+ * />
  * ```
  */
 const NavigationRailLink = forwardRef<"a", NavigationRailLinkProps>(
@@ -676,7 +729,10 @@ const NavigationRailLink = forwardRef<"a", NavigationRailLinkProps>(
 );
 DEV: NavigationRailLink.displayName = "NavigationRail.Link";
 
-/** @deprecated Use `NavigationRail.Link` instead. */
+/**
+ * Alias for `NavigationRailLink`.
+ * @deprecated Use `NavigationRail.Link` instead.
+ */
 const NavigationRailAnchor = NavigationRailLink;
 
 // ----------------------------------------------------------------------------
@@ -689,14 +745,16 @@ interface NavigationRailButtonProps
  * `NavigationRail.Button` is used for actions that do not navigate to a new page, but rather perform
  * an in-page action, such as opening a dialog or menu.
  *
- * Should be used inside `NavigationRail.ListItem` and must have a short `label` and a recognizable `icon`.
- * The `label` will be shown as a tooltip when the `NavigationRail` is collapsed.
+ * - Should be passed to the `items` prop of `NavigationRail.List` (or as a child of `NavigationRail.ListItem`).
+ * - Must have a short `label` and a recognizable `icon`. The `label` will be shown as a tooltip when collapsed.
  *
  * Example:
  * ```tsx
- * <NavigationRail.ListItem>
- *   <NavigationRail.Button label="Notifications" icon={notificationsIcon} onClick={showNotificationsDialog} />
- * </NavigationRail.ListItem>
+ * <NavigationRail.List
+ *   items={[
+ *     <NavigationRail.Button key="notifications" label="Notifications" icon={svgNotificationsLarge} onClick={showNotificationsDialog} />,
+ *   ]}
+ * />
  * ```
  */
 const NavigationRailButton = forwardRef<"button", NavigationRailButtonProps>(
@@ -726,7 +784,7 @@ interface NavigationRailFooterProps extends BaseProps<"footer"> {}
  * Example:
  * ```tsx
  * <NavigationRail.Footer>
- *   <NavigationRail.List>…</NavigationRail.List>
+ *   <NavigationRail.List items={[…]} />
  * </NavigationRail.Footer>
  * ```
  */

@@ -1,6 +1,6 @@
 FROM mcr.microsoft.com/playwright:v1.64.0-noble
 RUN --mount=type=cache,target=/root/.npm \
-    npm install -g pnpm@11.18.0
+    npm install -g pnpm@12.26.0
 
 # Remap the existing ubuntu user to the Linux host UID/GID so that files written
 # to bind-mounted directories are owned by the correct host user. Calling script

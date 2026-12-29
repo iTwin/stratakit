@@ -16,7 +16,11 @@ export default () => {
 	);
 
 	return (
-		<Tree.Root className={styles.tree} aria-label="Engineering Departments">
+		<Tree.Root
+			size="small"
+			className={styles.tree}
+			aria-label="Engineering Departments"
+		>
 			{flatData.map((item) => {
 				const ancestorCollapsed = item.parentIds.some(
 					(parentId) => !expandedItems.includes(parentId),

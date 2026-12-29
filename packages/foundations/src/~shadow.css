@@ -35,8 +35,8 @@
 		0px 12px 12px -6px --primitive("color.black.4"),
 		0px 24px 24px -12px --primitive("color.black.4");
 
-	--stratakit-shadow-brand-logo-base:
-		0px 2px 4px 0px --primitive("color.black.4"), 0px 1px 2px 0px --primitive("color.black.24");
+	--stratakit-shadow-brand-logo-base: drop-shadow(0px 2px 4px --primitive("color.black.4"))
+		drop-shadow(0px 1px 2px --primitive("color.black.24"));
 }
 
 [data-color-scheme="dark"],
@@ -77,6 +77,6 @@
 		0px 12px 12px -6px --primitive("color.black.16"),
 		0px 24px 24px -12px --primitive("color.black.16");
 
-	--stratakit-shadow-brand-logo-base:
-		0px 0.5px 0px 0px --primitive("color.black.56"), 0px 1px 2px 0px --primitive("color.black.40");
+	--stratakit-shadow-brand-logo-base: drop-shadow(0px 0.5px 0px --primitive("color.black.56"))
+		drop-shadow(0px 1px 2px --primitive("color.black.40"));
 }

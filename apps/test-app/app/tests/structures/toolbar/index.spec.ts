@@ -105,3 +105,8 @@ test.describe("@a11y", () => {
 		});
 	}
 });
+
+test("does not set variant in the DOM", async ({ page }) => {
+	await page.goto("/tests/toolbar");
+	await expect(page.getByRole("toolbar")).not.toHaveAttribute("variant");
+});

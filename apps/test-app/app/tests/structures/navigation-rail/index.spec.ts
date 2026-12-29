@@ -12,9 +12,11 @@ test("default", async ({ page }) => {
 	const navigationRail = page.getByRole("navigation");
 	await expect(navigationRail).toBeVisible();
 
-	const activeItem = navigationRail.getByRole("link", {
-		name: "Administration",
-	});
+	const list = navigationRail.getByRole("list").first();
+	const listItems = list.getByRole("listitem");
+	await expect(listItems).toHaveCount(5);
+
+	const activeItem = list.getByRole("link", { name: "Administration" });
 	await expect(activeItem).toHaveAttribute("aria-current");
 
 	const marketplaceItem = navigationRail.getByRole("link", {
@@ -33,25 +35,20 @@ test.describe("expansion", () => {
 			page.on("console", (msg) => {
 				consoleText += `${msg.text()}\n`;
 			});
-			expect(consoleText).not.toContain("setExpanded");
+			expect(consoleText).not.toContain("onExpandedChange");
 
-			const toggleButton = page.getByRole("button", {
-				name: "Expand navigation",
-				exact: true,
-			});
-			await expect(toggleButton).toHaveAttribute("aria-pressed", "false");
+			const toggleButton = page.getByRole("button").first();
+			await expect(toggleButton).toHaveAccessibleName("Expand navigation");
 
 			// Expand
 			await toggleButton.click();
-			await expect(toggleButton).toHaveAttribute("aria-pressed", "true");
-			if (type === "controlled")
-				expect(consoleText).toContain("setExpanded: true");
+			await expect(toggleButton).toHaveAccessibleName("Collapse navigation");
+			expect(consoleText).toContain("onExpandedChange: true");
 
 			// Collapse
 			await toggleButton.click();
-			await expect(toggleButton).toHaveAttribute("aria-pressed", "false");
-			if (type === "controlled")
-				expect(consoleText).toContain("setExpanded: false");
+			await expect(toggleButton).toHaveAccessibleName("Expand navigation");
+			expect(consoleText).toContain("onExpandedChange: false");
 		});
 
 		test(`defaultExpanded (${type})`, async ({ page }) => {
@@ -59,11 +56,9 @@ test.describe("expansion", () => {
 			if (type === "controlled") params += "&_controlled";
 			await page.goto(`/tests/navigation-rail${params}`);
 
-			const toggleButton = page.getByRole("button", {
-				name: "Expand navigation",
-				exact: true,
-			});
-			await expect(toggleButton).toHaveAttribute("aria-pressed", "true");
+			await expect(
+				page.getByRole("button", { name: "Collapse navigation" }),
+			).toBeVisible();
 		});
 	}
 });

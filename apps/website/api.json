@@ -1838,6 +1838,7 @@
 							}
 						],
 						"jsdoc": "A dropdown menu displays a list of actions or commands when the menu button is clicked.\n\n`DropdownMenu` is a compound component with subcomponents exposed for different parts.\n\nExample:\n```tsx\n<DropdownMenu.Provider>\n  <DropdownMenu.Button>Actions</DropdownMenu.Button>\n\n  <DropdownMenu.Content>\n    <DropdownMenu.Item label=\"Add\" />\n    <DropdownMenu.Item label=\"Edit\" />\n    <DropdownMenu.Item label=\"Delete\" />\n  </DropdownMenu.Content>\n</DropdownMenu.Provider>\n```\n\n**Note**: `DropdownMenu` should not be used for navigation; it is only intended for actions.",
+						"deprecated": true,
 						"barrelName": "DropdownMenu.Provider"
 					},
 					{
@@ -1851,6 +1852,7 @@
 						"props": [],
 						"baseElement": "div",
 						"jsdoc": "The actual \"menu\" portion containing the items shown within the dropdown.\n\nShould be used as a child of `DropdownMenu.Provider`.\n\nShould include one or more of `DropdownMenu.Item`, `DropdownMenu.CheckboxItem` and `DropdownMenu.Group` as direct descendants.",
+						"deprecated": true,
 						"barrelName": "DropdownMenu.Content"
 					},
 					{
@@ -1864,6 +1866,7 @@
 						"props": [],
 						"baseElement": "button",
 						"jsdoc": "The button that triggers the dropdown menu to open. Should be used as a child of `DropdownMenu.Provider`.\n\nExample:\n```tsx\n<DropdownMenu.Button>Actions</DropdownMenu.Button>\n```\n\nBy default it will render a solid `Button` with a disclosure arrow. This can be\ncustomized by passing a `render` prop.\n\n```tsx\n<DropdownMenu.Button\n  render={<IconButton variant=\"ghost\" label=\"More\" icon={<Icon href={…} />} />}\n/>\n```",
+						"deprecated": true,
 						"barrelName": "DropdownMenu.Button"
 					},
 					{
@@ -1908,6 +1911,7 @@
 						],
 						"baseElement": "button",
 						"jsdoc": "A single menu item within the dropdown menu. Should be used as a child of `DropdownMenu.Content` and `DropdownMenu.Submenu`.\n\nExample:\n```tsx\n<DropdownMenu.Item label=\"Add\" />\n<DropdownMenu.Item label=\"Edit\" />\n```\n\nUse the `submenu` prop to display a submenu.\n\nExample:\n```tsx\n<DropdownMenu.Item\n  label=\"More\"\n  submenu={\n    <DropdownMenu.Submenu>\n      <DropdownMenu.Item label=\"Add\" />\n      <DropdownMenu.Item label=\"Edit\" />\n    </DropdownMenu.Submenu>\n  }\n/>\n```",
+						"deprecated": true,
 						"barrelName": "DropdownMenu.Item"
 					},
 					{
@@ -1964,6 +1968,7 @@
 						],
 						"baseElement": "button",
 						"jsdoc": "A single checkbox menu item within the dropdown menu. Should be used as a child of `DropdownMenu.Content` and `DropdownMenu.Submenu`.\n\nExample:\n```tsx\n<DropdownMenu.CheckboxItem name=\"add\" label=\"Add\" />\n<DropdownMenu.CheckboxItem name=\"edit\" label=\"Edit\" />\n```",
+						"deprecated": true,
 						"barrelName": "DropdownMenu.CheckboxItem"
 					},
 					{
@@ -1977,6 +1982,7 @@
 						"props": [],
 						"baseElement": "div",
 						"jsdoc": "The submenu portion containing the nested submenu items.\n\nShould be passed into the `submenu` prop of `DropdownMenu.Item`.\n\nShould include one or more of `DropdownMenu.Item`, `DropdownMenu.CheckboxItem` and `DropdownMenu.Group` as direct descendants.",
+						"deprecated": true,
 						"barrelName": "DropdownMenu.Submenu"
 					},
 					{
@@ -1998,6 +2004,7 @@
 						],
 						"baseElement": "div",
 						"jsdoc": "A group of menu items within the dropdown menu. Should be used as a child of `DropdownMenu.Content` and `DropdownMenu.Submenu`.\n\nExample:\n```tsx\n<DropdownMenu.Group\n\tlabel=\"Manage\"\n\titems={[\n  <DropdownMenu.Item key=\"add\" label=\"Add\" />,\n  <DropdownMenu.Item key=\"edit\" label=\"Edit\" />\n\t]}\n/>\n```",
+						"deprecated": true,
 						"barrelName": "DropdownMenu.Group"
 					}
 				],
@@ -2011,6 +2018,18 @@
 						"baseProps": [],
 						"props": [
 							{
+								"name": "aria-label",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Name of the region navigational landmark.\n\nThis label should remain stable throughout the lifetime of the region.\n\nExactly one of `aria-label` or `aria-labelledby` is required."
+							},
+							{
+								"name": "aria-labelledby",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Identifies the element that labels the region navigational landmark.\n\nThis label should remain stable throughout the lifetime of the region.\n\nExactly one of `aria-label` or `aria-labelledby` is required."
+							},
+							{
 								"name": "items",
 								"type": "ReactNode[] | undefined",
 								"optional": true,
@@ -2021,6 +2040,12 @@
 								"type": "ReactNode",
 								"optional": true,
 								"jsdoc": "Label for the error header, usually indicating the number of errors displayed.\n\nChanges to the `label` prop will be communicated\nusing a [live region](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions)."
+							},
+							{
+								"name": "onOpenChange",
+								"type": "((open: boolean) => void) | undefined",
+								"optional": true,
+								"jsdoc": "Callback fired when the open state of the region changes.\n\nCan be used with the `open` prop to fully control the open state."
 							},
 							{
 								"name": "open",
@@ -2043,7 +2068,7 @@
 						],
 						"baseElement": "div",
 						"jsdoc": "A collapsible region that displays a list of error messages, which might originate from another\ncomponent, such as `Tree`.\n\nThis component is rendered as a [region landmark](https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/region.html)\nand should be labelled using `aria-label` or `aria-labelledby`.\n\nThis component should not be rendered conditionally, instead use the `items` prop to control the visibility.\n\nExample:\n```tsx\n<ErrorRegion.Root\n  aria-label=\"Issues\"\n  label=\"3 issues found\"\n  items={[\n    <ErrorRegion.Item key={…} message=\"…\" />\n    <ErrorRegion.Item key={…} message=\"…\" />\n    <ErrorRegion.Item key={…} message=\"…\" />\n  ]}\n/>",
-						"barrelName": "unstable_ErrorRegion.Root"
+						"barrelName": "ErrorRegion.Root"
 					},
 					{
 						"name": "Item",
@@ -2051,7 +2076,7 @@
 						"props": [
 							{
 								"name": "actions",
-								"type": "ReactNode",
+								"type": "ReactNode[] | undefined",
 								"optional": true,
 								"jsdoc": "The actions available for this item. Must be a list of links, each rendered as a button using `<Link render={<button />} />`."
 							},
@@ -2070,10 +2095,10 @@
 						],
 						"baseElement": "div",
 						"jsdoc": "An individual error item within the `ErrorRegion` component. It displays an error message and optional actions.\n\nThe `messageId` prop can be used to semantically associate the error item with the related UI item, such as a `Tree.Item`.\n\nExample:\n```tsx\n<ErrorRegion.Item\n  message={<>Something went wrong with <Link href=\"item-10001\">Item 10001</Link>.</>}\n  messageId=\"item-10001-error\"\n  actions={<Link render={<button />}>Retry</Link>}\n/>\n\n<Tree.Item\n  id=\"item-10001\"\n  label=\"Item 10001\"\n  error=\"item-10001-error\"\n/>\n```",
-						"barrelName": "unstable_ErrorRegion.Item"
+						"barrelName": "ErrorRegion.Item"
 					}
 				],
-				"exportName": "unstable_ErrorRegion"
+				"exportName": "ErrorRegion"
 			},
 			{
 				"name": "NavigationList",
@@ -2091,6 +2116,7 @@
 						],
 						"baseElement": "div",
 						"jsdoc": "A navigation list displays a collection of navigation links, one of which can be \"active\".\n\nBasic example:\n```tsx\n<NavigationList.Root\n  items={[\n    <NavigationList.Anchor key={1} href=\"/page1\" label=\"Item 1\" />,\n    <NavigationList.Anchor key={2} href=\"/page2\" label=\"Item 2\" active />,\n  ]}\n/>\n```\n\nExample with subgroups:\n```tsx\n<NavigationList.Root\n  items={[\n    <NavigationList.Anchor key={1} href=\"/page1\" label=\"Item 1\" />,\n    <NavigationList.Anchor key={2} href=\"/page2\" label=\"Item 2\" />,\n    <NavigationList.Subgroup\n      key={3}\n      label=\"Subgroup\"\n      items={[\n        <NavigationList.Anchor key={1} href=\"/page3-1\" label=\"Item 3.1\" />,\n        <NavigationList.Anchor key={2} href=\"/page3-2\" label=\"Item 3.2\" />,\n      ]}\n    />,\n  ]}\n/>\n```",
+						"deprecated": true,
 						"barrelName": "unstable_NavigationList.Root"
 					},
 					{
@@ -2123,6 +2149,7 @@
 						],
 						"baseElement": "a",
 						"jsdoc": "An individual anchor within the navigation list. This should perform a navigation\nto a different view, page or section. (Make sure to use proper routing/navigation)\n\nShould be used as an element within the `items` array of `NavigationList.Root`.\n\nExample:\n```tsx\n<NavigationList.Anchor href=\"/profile\"> label=\"Profile\" />\n```",
+						"deprecated": true,
 						"barrelName": "unstable_NavigationList.Anchor"
 					},
 					{
@@ -2156,6 +2183,7 @@
 						],
 						"baseElement": "div",
 						"jsdoc": "A subgroup within the navigation list, used to group related navigation items.\n\nShould be used as an element within the `items` array of `NavigationList.Root`.\n\nExample:\n```tsx\n<NavigationList.Subgroup label=\"Management\" items={[ … ]} />\n```",
+						"deprecated": true,
 						"barrelName": "unstable_NavigationList.Subgroup"
 					}
 				],
@@ -2179,23 +2207,23 @@
 								"name": "expanded",
 								"type": "boolean | undefined",
 								"optional": true,
-								"jsdoc": "Control whether the `NavigationRail` is expanded or collapsed.\n\nWhen `true`, the `NavigationRail` shows both icons and labels for its items.\nWhen `false`, it shows only icons, with labels available as tooltips.\n\nThis prop is optional; if not provided, the `NavigationRail` will manage its own state internally.\n\nThis should be used in conjunction with the `setExpanded` prop to reflect internal state changes."
+								"jsdoc": "Control whether the `NavigationRail` is expanded or collapsed.\n\nWhen `true`, the `NavigationRail` shows both icons and labels for its items.\nWhen `false`, it shows only icons, with labels available as tooltips.\n\nThis prop is optional; if not provided, the `NavigationRail` will manage its own state internally.\n\nThis should be used in conjunction with the `onExpandedChange` prop to reflect internal state changes."
+							},
+							{
+								"name": "onExpandedChange",
+								"type": "((expanded: boolean) => void) | undefined",
+								"optional": true,
+								"jsdoc": "Callback that is called when the expanded state of the `NavigationRail` changes.\n\nThis is useful for syncing the internal state of the `NavigationRail` with external state."
 							},
 							{
 								"name": "render",
 								"type": "(props: P) => React.ReactNode | React.ReactElement | undefined",
 								"optional": true,
 								"jsdoc": "Allows the component to be rendered as a different HTML element or React\ncomponent. The value can be a React element or a function that takes in the\noriginal component props and gives back a React element with the props\nmerged."
-							},
-							{
-								"name": "setExpanded",
-								"type": "((expanded: boolean) => void) | undefined",
-								"optional": true,
-								"jsdoc": "Callback that is called when the expanded state of the `NavigationRail` changes.\n\nThis is useful for syncing the internal state of the `NavigationRail` with external state."
 							}
 						],
 						"baseElement": "nav",
-						"jsdoc": "The `NavigationRail` presents top-level navigation items in a vertical orientation.\n\nExample:\n```tsx\n<NavigationRail.Root>\n  <NavigationRail.Header>\n    <IconButton label=\"Home\" render={<a href=\"/\" />}>\n      <Icon href={applicationIcon} />\n    </IconButton>\n    <NavigationRail.ToggleButton />\n  </NavigationRail.Header>\n\n  <NavigationRail.Content>\n    <NavigationRail.List>\n      <NavigationRail.ListItem>\n        <NavigationRail.Link label=\"Dashboard\" icon={dashboardIcon} href=\"/dashboard\" />\n      </NavigationRail.ListItem>\n      <NavigationRail.ListItem>\n        <NavigationRail.Link label=\"Projects\" icon={projectsIcon} href=\"/projects\" />\n      </NavigationRail.ListItem>\n      <NavigationRail.ListItem>\n        <NavigationRail.Link label=\"Reports\" icon={reportsIcon} href=\"/reports\" />\n      </NavigationRail.ListItem>\n    </NavigationRail.List>\n\n  </NavigationRail.Content>\n\n  <NavigationRail.Footer>\n    <NavigationRail.List>\n      <NavigationRail.ListItem>\n        <NavigationRail.Button label=\"Help\" icon={helpIcon} onClick={…} />\n      </NavigationRail.ListItem>\n      <NavigationRail.ListItem>\n        <NavigationRail.Button label=\"Settings\" icon={settingsIcon} onClick={…} />\n      </NavigationRail.ListItem>\n      <NavigationRail.ListItem>\n        <NavigationRail.Button label=\"Profile\" icon={userIcon} onClick={…} />\n      </NavigationRail.ListItem>\n    </NavigationRail.List>\n  </NavigationRail.Footer>\n</NavigationRail.Root>\n```",
+						"jsdoc": "The `NavigationRail` presents top-level navigation items in a vertical orientation.\n\nExample:\n```tsx\n<NavigationRail.Root>\n  <NavigationRail.Header>\n    <IconButton label=\"Home\" render={<a href=\"/\" />}>\n      <Icon href={svgBrandBentleySystemsFilled} />\n    </IconButton>\n    <NavigationRail.ToggleButton />\n  </NavigationRail.Header>\n\n  <NavigationRail.Content>\n    <NavigationRail.List\n      items={[\n        <NavigationRail.Link key=\"dashboard\" label=\"Dashboard\" icon={svgDashboardLarge} href=\"/dashboard\" />,\n        <NavigationRail.Link key=\"projects\" label=\"Projects\" icon={svgProjectLarge} href=\"/projects\" />,\n        <NavigationRail.Link key=\"reports\" label=\"Reports\" icon={svgReportLarge} href=\"/reports\" />,\n      ]}\n    />\n  </NavigationRail.Content>\n\n  <NavigationRail.Footer>\n    <NavigationRail.List\n      items={[\n        <NavigationRail.Button key=\"help\" label=\"Help\" icon={svgHelpLarge} onClick={…} />,\n        <NavigationRail.Button key=\"settings\" label=\"Settings\" icon={svgSettingsLarge} onClick={…} />,\n        <NavigationRail.Button key=\"profile\" label=\"Profile\" icon={svgUserLarge} onClick={…} />,\n      ]}\n    />\n  </NavigationRail.Footer>\n</NavigationRail.Root>\n```",
 						"barrelName": "unstable_NavigationRail.Root"
 					},
 					{
@@ -2219,12 +2247,11 @@
 								"name": "label",
 								"type": "string | undefined",
 								"optional": true,
-								"jsdoc": "Customize the accessible label of the toggle button.",
-								"defaultValue": "\"Expand navigation\"."
+								"jsdoc": "Customize the accessible label and tooltip text of the toggle button.\n\nBy default, it is \"Expand navigation\" when the rail is collapsed and \"Collapse navigation\" when the rail is expanded."
 							}
 						],
 						"baseElement": "button",
-						"jsdoc": "`NavigationRail.ToggleButton` toggles the expanded/collapsed state of the `NavigationRail`.\nIt is typically placed inside `NavigationRail.Header`, next to the logo.\n\nWhen this button is clicked, it toggles the internal expanded state of the `NavigationRail`,\nand also calls the `setExpanded` callback prop if provided, to allow syncing with external state.",
+						"jsdoc": "`NavigationRail.ToggleButton` toggles the expanded/collapsed state of the `NavigationRail`.\nIt is typically placed inside `NavigationRail.Header`, next to the logo.\n\nWhen this button is clicked, it toggles the internal expanded state of the `NavigationRail`,\nand also calls the `onExpandedChange` callback prop if provided, to allow syncing with external state.",
 						"barrelName": "unstable_NavigationRail.ToggleButton"
 					},
 					{
@@ -2232,15 +2259,33 @@
 						"baseProps": ["BaseProps.render"],
 						"props": [],
 						"baseElement": "div",
-						"jsdoc": "`NavigationRail.Content` wraps the main content of the `NavigationRail`, including\nthe primary navigation list.\n\nExample:\n```tsx\n<NavigationRail.Content>\n  <NavigationRail.List>…</NavigationRail.List>\n</NavigationRail.Content>\n```",
+						"jsdoc": "`NavigationRail.Content` wraps the main content of the `NavigationRail`, including\nthe primary navigation list.\n\nExample:\n```tsx\n<NavigationRail.Content>\n  <NavigationRail.List items={[…]} />\n</NavigationRail.Content>\n```",
 						"barrelName": "unstable_NavigationRail.Content"
 					},
 					{
 						"name": "List",
-						"baseProps": ["BaseProps.render"],
-						"props": [],
+						"baseProps": [],
+						"props": [
+							{
+								"name": "children",
+								"type": "ReactNode",
+								"optional": true
+							},
+							{
+								"name": "items",
+								"type": "ReactNode[] | undefined",
+								"optional": true,
+								"jsdoc": "List of the navigation items. Each item should be a `NavigationRail.Link` or `NavigationRail.Button`,\nand will be automatically wrapped in a `NavigationRail.ListItem`.\n\nThis is the recommended alternative to the `children` prop."
+							},
+							{
+								"name": "render",
+								"type": "(props: P) => React.ReactNode | React.ReactElement | undefined",
+								"optional": true,
+								"jsdoc": "Allows the component to be rendered as a different HTML element or React\ncomponent. The value can be a React element or a function that takes in the\noriginal component props and gives back a React element with the props\nmerged."
+							}
+						],
 						"baseElement": "div",
-						"jsdoc": "The `NavigationRail.List` represents a list of top-level navigation items.\n\nIt should be used within `NavigationRail.Content` and should contain `NavigationRail.ListItem` elements,\nwhich in turn can contain `NavigationRail.Link` or `NavigationRail.Button`.\n\nExample (with `NavigationRail.Link`):\n```tsx\n<NavigationRail.List>\n  <NavigationRail.ListItem>\n    <NavigationRail.Link label=\"Home\" icon={homeIcon} href=\"/\" />\n  </NavigationRail.ListItem>\n  <NavigationRail.ListItem>\n    <NavigationRail.Link label=\"Projects\" icon={projectsIcon} href=\"/projects\" />\n  </NavigationRail.ListItem>\n</NavigationRail.List>\n```\n\nExample (with `NavigationRail.Button`):\n```tsx\n<NavigationRail.List>\n  <NavigationRail.ListItem>\n    <NavigationRail.Button label=\"Help\" icon={helpIcon} onClick={…} />\n  </NavigationRail.ListItem>\n  <NavigationRail.ListItem>\n    <NavigationRail.Button label=\"Settings\" icon={settingsIcon} onClick={…}  />\n  </NavigationRail.ListItem>\n</NavigationRail.List>\n```\n\nMultiple `NavigationRail.List` elements can be used together and be separated by a [`Divider`](https://stratakit.bentley.com/docs/components/divider/).",
+						"jsdoc": "The `NavigationRail.List` represents a list of top-level navigation items.\n\nIt should be used within `NavigationRail.Content` or `NavigationRail.Footer`.\n\nPass the navigation items (`NavigationRail.Link` or `NavigationRail.Button`) to the `items` prop.\nEach item will be automatically wrapped in a `NavigationRail.ListItem`.\n\nExample (with `NavigationRail.Link`):\n```tsx\n<NavigationRail.List\n  items={[\n    <NavigationRail.Link key=\"home\" label=\"Home\" icon={svgHomeLarge} href=\"/\" />,\n    <NavigationRail.Link key=\"projects\" label=\"Projects\" icon={svgProjectLarge} href=\"/projects\" />,\n  ]}\n/>\n```\n\nExample (with `NavigationRail.Button`):\n```tsx\n<NavigationRail.List\n  items={[\n    <NavigationRail.Button key=\"help\" label=\"Help\" icon={svgHelpLarge} onClick={…} />,\n    <NavigationRail.Button key=\"settings\" label=\"Settings\" icon={svgSettingsLarge} onClick={…} />,\n  ]}\n/>\n```\n\nAlternatively, use `children` instead of the `items` prop.\nWhen using `children`, each item must be manually wrapped in a `NavigationRail.ListItem`.\n\nExample (with `children`):\n```tsx\n<NavigationRail.List>\n  <NavigationRail.ListItem>\n    <NavigationRail.Link label=\"Home\" icon={svgHomeLarge} href=\"/\" />\n  </NavigationRail.ListItem>\n  <NavigationRail.ListItem>\n    <NavigationRail.Link label=\"Projects\" icon={svgProjectLarge} href=\"/projects\" />\n  </NavigationRail.ListItem>\n</NavigationRail.List>\n```\n\nMultiple `NavigationRail.List` elements can be used together and be separated by a [`Divider`](https://stratakit.bentley.com/docs/components/divider/).",
 						"barrelName": "unstable_NavigationRail.List"
 					},
 					{
@@ -2248,7 +2293,7 @@
 						"baseProps": ["BaseProps.render"],
 						"props": [],
 						"baseElement": "div",
-						"jsdoc": "The `NavigationRail.Item` represents a single navigation list item, which should contain\neither a `NavigationRail.Link` or a `NavigationRail.Button`.\n\nExample:\n```tsx\n<NavigationRail.ListItem>\n  <NavigationRail.Link label=\"Home\" icon={homeIcon} href=\"/\" />\n</NavigationRail.ListItem>\n// or\n<NavigationRail.ListItem>\n  <NavigationRail.Button label=\"Settings\" icon={settingsIcon} onClick={…} />\n</NavigationRail.ListItem>\n```\n\n**Note:** This is a non-interactive wrapper element and should not directly handle user interactions.",
+						"jsdoc": "The `NavigationRail.ListItem` represents a single navigation list item, which should contain\neither a `NavigationRail.Link` or a `NavigationRail.Button`.\n\nThis component only needs to be used when passing `children` to `NavigationRail.List`.\nWhen using the `items` prop, each item is automatically wrapped in a `NavigationRail.ListItem`.\n\nExample:\n```tsx\n<NavigationRail.List>\n  <NavigationRail.ListItem>\n    <NavigationRail.Link label=\"Home\" icon={svgHomeLarge} href=\"/\" />\n  </NavigationRail.ListItem>\n  <NavigationRail.ListItem>\n    <NavigationRail.Button label=\"Settings\" icon={svgSettingsLarge} onClick={…} />\n  </NavigationRail.ListItem>\n</NavigationRail.List>\n```\n\n**Note:** This is a non-interactive wrapper element and should not directly handle user interactions.",
 						"barrelName": "unstable_NavigationRail.ListItem"
 					},
 					{
@@ -2281,8 +2326,16 @@
 							}
 						],
 						"baseElement": "a",
-						"jsdoc": "`NavigationRail.Link` is used for top-level navigation items that link to major pages.\n\nShould be used inside `NavigationRail.ListItem` and must have a short `label` and a recognizable `icon`.\nThe `label` will be shown as a tooltip when the `NavigationRail` is collapsed.\n\nExample:\n```tsx\n<NavigationRail.ListItem>\n  <NavigationRail.Link label=\"Home\" icon={homeIcon} href=\"/\" />\n</NavigationRail.ListItem>\n```",
+						"jsdoc": "`NavigationRail.Link` is used for top-level navigation items that link to major pages.\n\n- Should be passed to the `items` prop of `NavigationRail.List` (or as a child of `NavigationRail.ListItem`).\n- Must have a short `label` and a recognizable `icon`. The `label` will be shown as a tooltip when collapsed.\n\nExample:\n```tsx\n<NavigationRail.List\n  items={[\n    <NavigationRail.Link key=\"home\" label=\"Home\" icon={svgHomeLarge} href=\"/\" />,\n  ]}\n/>\n```",
 						"barrelName": "unstable_NavigationRail.Link"
+					},
+					{
+						"name": "Anchor",
+						"baseProps": [],
+						"props": [],
+						"jsdoc": "Alias for `NavigationRailLink`.",
+						"deprecated": true,
+						"barrelName": "unstable_NavigationRail.Anchor"
 					},
 					{
 						"name": "Button",
@@ -2308,7 +2361,7 @@
 							}
 						],
 						"baseElement": "button",
-						"jsdoc": "`NavigationRail.Button` is used for actions that do not navigate to a new page, but rather perform\nan in-page action, such as opening a dialog or menu.\n\nShould be used inside `NavigationRail.ListItem` and must have a short `label` and a recognizable `icon`.\nThe `label` will be shown as a tooltip when the `NavigationRail` is collapsed.\n\nExample:\n```tsx\n<NavigationRail.ListItem>\n  <NavigationRail.Button label=\"Notifications\" icon={notificationsIcon} onClick={showNotificationsDialog} />\n</NavigationRail.ListItem>\n```",
+						"jsdoc": "`NavigationRail.Button` is used for actions that do not navigate to a new page, but rather perform\nan in-page action, such as opening a dialog or menu.\n\n- Should be passed to the `items` prop of `NavigationRail.List` (or as a child of `NavigationRail.ListItem`).\n- Must have a short `label` and a recognizable `icon`. The `label` will be shown as a tooltip when collapsed.\n\nExample:\n```tsx\n<NavigationRail.List\n  items={[\n    <NavigationRail.Button key=\"notifications\" label=\"Notifications\" icon={svgNotificationsLarge} onClick={showNotificationsDialog} />,\n  ]}\n/>\n```",
 						"barrelName": "unstable_NavigationRail.Button"
 					},
 					{
@@ -2316,7 +2369,7 @@
 						"baseProps": ["BaseProps.render"],
 						"props": [],
 						"baseElement": "footer",
-						"jsdoc": "`NavigationRail.Footer` is typically used for grouping secondary actions list near the bottom\nof the `NavigationRail`, away from the main navigation items.\n\nExample:\n```tsx\n<NavigationRail.Footer>\n  <NavigationRail.List>…</NavigationRail.List>\n</NavigationRail.Footer>\n```",
+						"jsdoc": "`NavigationRail.Footer` is typically used for grouping secondary actions list near the bottom\nof the `NavigationRail`, away from the main navigation items.\n\nExample:\n```tsx\n<NavigationRail.Footer>\n  <NavigationRail.List items={[…]} />\n</NavigationRail.Footer>\n```",
 						"barrelName": "unstable_NavigationRail.Footer"
 					}
 				],
@@ -2370,6 +2423,7 @@
 					],
 					"baseElement": "div",
 					"jsdoc": "A component used to display content in a non-modal window overlay that is placed relative to a trigger element.\n\nExample:\n```tsx\n<Popover\n  content={<>Content</>}\n>\n  <Button>Open</Button>\n</Popover>\n```",
+					"deprecated": true,
 					"barrelName": "unstable_Popover"
 				},
 				"composition": [],
@@ -2428,6 +2482,7 @@
 							}
 						],
 						"jsdoc": "A set of tabs that can be used to switch between different views.\n\n`Tabs` is a compound component with subcomponents exposed for different parts.\n\nExample:\n```tsx\n<Tabs.Provider>\n  <Tabs.TabList>\n    <Tabs.Tab id=\"tab-1\">Tab 1</Tabs.Tab>\n    <Tabs.Tab id=\"tab-2\">Tab 2</Tabs.Tab>\n    <Tabs.Tab id=\"tab-3\">Tab 3</Tabs.Tab>\n  </Tabs.TabList>\n\n  <Tabs.TabPanel tabId=\"tab-1\">Tab 1 content</Tabs.TabPanel>\n  <Tabs.TabPanel tabId=\"tab-2\">Tab 2 content</Tabs.TabPanel>\n  <Tabs.TabPanel tabId=\"tab-3\">Tab 3 content</Tabs.TabPanel>\n</Tabs.Provider>\n```\n\nThe tabs and their panels are connected by matching the `id` prop on the `Tabs.Tab` component with\nthe `tabId` prop on the `Tabs.TabPanel` component.\n\nThe `Tabs` component automatically manages the selected tab state. The initially selected tab can be set using `defaultSelectedId`.\nTo take full control the selected tab state, use the `selectedId` and `setSelectedId` props together.\n\n**Note**: `Tabs` should _not_ be used for navigation; it is only intended for switching smaller views within an existing page.",
+						"deprecated": true,
 						"barrelName": "Tabs.Provider"
 					},
 					{
@@ -2443,6 +2498,7 @@
 						],
 						"baseElement": "div",
 						"jsdoc": "A simple container for the tab buttons.\nShould be used as a child of `Tabs.Provider` and consist of the individual `Tabs.Tab` components.\n\nExample:\n```tsx\n<Tabs.TabList>\n  <Tabs.Tab id=\"tab-1\">Tab 1</Tabs.Tab>\n  <Tabs.Tab id=\"tab-2\">Tab 2</Tabs.Tab>\n  <Tabs.Tab id=\"tab-3\">Tab 3</Tabs.Tab>\n</Tabs.TabList>\n```",
+						"deprecated": true,
 						"barrelName": "Tabs.TabList"
 					},
 					{
@@ -2463,6 +2519,7 @@
 						],
 						"baseElement": "button",
 						"jsdoc": "An individual tab button that switches the selected tab panel when clicked.\n\nShould be used as a child of `Tabs.TabList` and be paired with a `Tabs.TabPanel`,\nconnected using an id.\n\nExample:\n```tsx\n<Tabs.Tab id=\"tab-1\">Tab 1</Tabs.Tab>\n```\n\nStart and end icons can be added by passing `Icon` as children.\n\n```tsx\n<Tabs.Tab id=\"tab-1\">\n  <Icon href={…} />\n  Tab 1\n  <Icon href={…} />\n</Tabs.Tab>\n```",
+						"deprecated": true,
 						"barrelName": "Tabs.Tab"
 					},
 					{
@@ -2497,6 +2554,7 @@
 						],
 						"baseElement": "div",
 						"jsdoc": "The actual content of a tab, shown when the tab is selected. Should be used as a child of `Tabs.Provider`.\nThe `tabId` prop should match the `id` prop of the corresponding `Tabs.Tab` component.\n\nExample:\n```tsx\n<Tabs.TabPanel tabId=\"tab-1\">Tab 1 content</Tabs.TabPanel>\n```",
+						"deprecated": true,
 						"barrelName": "Tabs.TabPanel"
 					}
 				],
@@ -2563,10 +2621,16 @@
 								"type": "string | undefined",
 								"optional": true,
 								"jsdoc": "Id of element containing the accessible name of the element."
+							},
+							{
+								"name": "size",
+								"type": "\"small\" | undefined",
+								"optional": true,
+								"jsdoc": "Size of the tree. Only `\"small\"` is supported currently."
 							}
 						],
 						"baseElement": "div",
-						"jsdoc": "A tree is a hierarchical list of items that can be expanded or collapsed, or optionally selected.\n\n`Tree.Root` is the root component for a tree. `Tree.Item`s are rendered as a flat list in the `Tree.Root` component to create a hierarchical tree structure.\n\nExample:\n```tsx\n<Tree.Root aria-label=\"Example Tree\">\n  <Tree.Item label=\"Parent 1\" aria-level={1} aria-posinset={1} aria-setsize={2} />\n  <Tree.Item label=\"Child 1.1\" aria-level={2} aria-posinset={1} aria-setsize={2} />\n  <Tree.Item label=\"Child 1.2\" aria-level={2} aria-posinset={2} aria-setsize={2} />\n  <Tree.Item label=\"Parent 2\" aria-level={1} aria-posinset={2} aria-setsize={2} />\n  <Tree.Item label=\"Child 2.1\" aria-level={2} aria-posinset={1} aria-setsize={1} />\n</Tree.Root>\n```",
+						"jsdoc": "A tree is a hierarchical list of items that can be expanded or collapsed, or optionally selected.\n\n`Tree.Root` is the root component for a tree. `Tree.Item`s are rendered as a flat list in the `Tree.Root` component to create a hierarchical tree structure.\n\nExample:\n```tsx\n<Tree.Root size=\"small\" aria-label=\"Example Tree\">\n  <Tree.Item label=\"Parent 1\" aria-level={1} aria-posinset={1} aria-setsize={2} />\n  <Tree.Item label=\"Child 1.1\" aria-level={2} aria-posinset={1} aria-setsize={2} />\n  <Tree.Item label=\"Child 1.2\" aria-level={2} aria-posinset={2} aria-setsize={2} />\n  <Tree.Item label=\"Parent 2\" aria-level={1} aria-posinset={2} aria-setsize={2} />\n  <Tree.Item label=\"Child 2.1\" aria-level={2} aria-posinset={1} aria-setsize={1} />\n</Tree.Root>\n```",
 						"barrelName": "Tree.Root"
 					},
 					{
@@ -2601,7 +2665,7 @@
 								"name": "visible",
 								"type": "boolean | undefined",
 								"optional": true,
-								"jsdoc": "Controls the visibility of the action (only when the action is displayed as icon-button).\n\nIf `true`, the action is always visible.\nIf `false`, the action is hidden and becomes inaccessible, but still occupies space.\n\nBy default, the action is shown only when the treeitem receives hover/focus. When the\ntreeitem has an `error`, the action will become always visible (i.e. it will default\nto `true` when `error` is set)."
+								"jsdoc": "Controls the visibility of the action (only when the action is displayed as icon-button).\n\nIf `true`, the action is always visible.\nIf `false`, the action is hidden and becomes inaccessible, but still occupies space.\n\nBy default, the action is shown only when the treeitem receives hover/focus. When the\ntreeitem has an `error`, the action will become always visible (i.e. it will default\nto `true` when `error` is set).\n\nVisible actions are included in the tab order only while their treeitem is active."
 							}
 						],
 						"baseElement": "button",
@@ -2707,7 +2771,7 @@
 							}
 						],
 						"baseElement": "div",
-						"jsdoc": "A treeitem is a node in a tree structure that may be expanded or collapsed to reveal or hide its descendants.\n\n`Tree.Item`s can be rendered inside a `Tree.Root`. Additional properties are specified to the `Tree.Item`s to create a hierarchical tree structure.\n\nExample:\n```tsx\n<Tree.Root>\n  <Tree.Item label=\"Parent\" aria-level={1} aria-posinset={1} aria-setsize={1} />\n  <Tree.Item label=\"Child 1\" aria-level={2} aria-posinset={1} aria-setsize={2} />\n  <Tree.Item label=\"Child 2\" aria-level={2} aria-posinset={2} aria-setsize={2}  />\n</Tree.Root>\n```\n\nThe `label` and `icon` props can be used to specify the treeitem's own content.\n\nThe `aria-level` prop is used to specify the nesting level of the treeitem. Nesting levels start at 1.\n\nThe `aria-posinset` and `aria-setsize` props are used to define the treeitem's position in the current level of tree items.\n\nThe `expanded` and `onExpandedChange` props can be used to control the expansion state of a treeitem.\n\nThe `selected` and `onSelectedChange` props can be used to control the selection state of a treeitem.\n\nSecondary actions can be passed into the `actions` prop.",
+						"jsdoc": "A treeitem is a node in a tree structure that may be expanded or collapsed to reveal or hide its descendants.\n\n`Tree.Item`s can be rendered inside a `Tree.Root`. Additional properties are specified to the `Tree.Item`s to create a hierarchical tree structure.\n\nExample:\n```tsx\n<Tree.Root size=\"small\">\n  <Tree.Item label=\"Parent\" aria-level={1} aria-posinset={1} aria-setsize={1} />\n  <Tree.Item label=\"Child 1\" aria-level={2} aria-posinset={1} aria-setsize={2} />\n  <Tree.Item label=\"Child 2\" aria-level={2} aria-posinset={2} aria-setsize={2}  />\n</Tree.Root>\n```\n\nThe `label` and `icon` props can be used to specify the treeitem's own content.\n\nThe `aria-level` prop is used to specify the nesting level of the treeitem. Nesting levels start at 1.\n\nThe `aria-posinset` and `aria-setsize` props are used to define the treeitem's position in the current level of tree items.\n\nThe `expanded` and `onExpandedChange` props can be used to control the expansion state of a treeitem.\n\nThe `selected` and `onSelectedChange` props can be used to control the selection state of a treeitem.\n\nSecondary actions can be passed into the `actions` prop.",
 						"barrelName": "Tree.Item"
 					}
 				],

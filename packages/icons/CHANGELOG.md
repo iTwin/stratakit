@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.2.0
+
+### Minor Changes
+
+- [#2301](https://github.com/iTwin/stratakit/pull/2301): Added new icons:
+
+  - `annotation-restore.svg`
+  - `annotation-visibility.svg`
+  - `connection-point.svg`
+  - `parcelling-tools.svg`
+  - `select-all-edges.svg`
+  - `select-all-vertices.svg`
+  - `surface-link.svg`
+  - `surface-unlink.svg`
+  - `target-switch.svg`
+
+- [#2281](https://github.com/iTwin/stratakit/pull/2281): Added new `review.svg` icon.
+
 ## 1.1.0
 
 ### Minor Changes

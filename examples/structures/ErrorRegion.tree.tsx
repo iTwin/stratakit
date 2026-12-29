@@ -5,10 +5,7 @@
 
 import * as React from "react";
 import Link from "@mui/material/Link";
-import {
-	unstable_ErrorRegion as ErrorRegion,
-	Tree,
-} from "@stratakit/structures";
+import { ErrorRegion, Tree } from "@stratakit/structures";
 
 import svgRetry from "@stratakit/icons/retry.svg";
 import styles from "./ErrorRegion.tree.module.css";
@@ -32,8 +29,9 @@ export default () => {
 								<Link href={`#${error.itemId}`}>{error.itemLabel}</Link>
 							</>
 						}
-						actions={
+						actions={[
 							<Link
+								key="retry"
 								render={<button />}
 								onClick={() => {
 									setErrors((prevErrors) =>
@@ -42,8 +40,8 @@ export default () => {
 								}}
 							>
 								Retry
-							</Link>
-						}
+							</Link>,
+						]}
 					/>
 				))}
 			/>
@@ -77,7 +75,7 @@ function RepositoryTree(props: RepositoryTreeProps) {
 	const { errors, onError, onRetry } = props;
 	const [expandedItems, setExpandedItems] = React.useState(["features"]);
 	return (
-		<Tree.Root className={styles.tree}>
+		<Tree.Root size="small" className={styles.tree}>
 			{flatRepositoryData.map((item) => {
 				const ancestorCollapsed = item.parentIds.some(
 					(parentId) => !expandedItems.includes(parentId),

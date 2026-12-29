@@ -33,7 +33,7 @@ import { svgVisibilityHide } from "@stratakit/icons/visibility-hide";
 import { svgVisibilityShow } from "@stratakit/icons/visibility-show";
 import {
 	DropdownMenu,
-	unstable_ErrorRegion as ErrorRegion,
+	ErrorRegion,
 	Tabs,
 	unstable_Toolbar as Toolbar,
 	Tree,
@@ -86,21 +86,19 @@ async function fetchModelsData(
 
 // ----------------------------------------------------------------------------
 
-const title = "StrataKit sandbox";
+const title = "Sandbox";
 
 export const meta: MetaFunction = () => {
-	return [{ title }];
+	return [{ title: `${title} – StrataKit` }];
 };
 
 export default function Page() {
 	return (
 		<div className={styles.appLayout} id={React.use(SkipLinkContext)?.id}>
-			<Header />
-			<PanelGroup
-				direction="horizontal"
-				className={styles.content}
-				keyboardResizeBy={2.5}
-			>
+			<VisuallyHidden render={(props) => <h1 {...props} />}>
+				{title}
+			</VisuallyHidden>
+			<PanelGroup direction="horizontal" keyboardResizeBy={2.5}>
 				<nav aria-label="Left panel" style={{ display: "contents" }}>
 					<Panel
 						defaultSize={20}
@@ -121,16 +119,6 @@ export default function Page() {
 }
 
 // ----------------------------------------------------------------------------
-
-function Header() {
-	return (
-		<header className={styles.header}>
-			<Text render={<h1 />} variant="body-md">
-				{title}
-			</Text>
-		</header>
-	);
-}
 
 function Canvas() {
 	return (
@@ -674,7 +662,7 @@ function SandboxTree({ data: treeData }: { data: TreeItemData[] }) {
 								</>
 							}
 							messageId={`${treeItemId}-message`}
-							actions={
+							actions={[
 								<Anchor
 									render={<button />}
 									key="retry"
@@ -685,13 +673,13 @@ function SandboxTree({ data: treeData }: { data: TreeItemData[] }) {
 									}}
 								>
 									Retry
-								</Anchor>
-							}
+								</Anchor>,
+							]}
 						/>
 					);
 				})}
 			/>
-			<Tree.Root className={styles.tree}>
+			<Tree.Root size="small" className={styles.tree}>
 				{deferredItems.map((item) => {
 					const hasError = errorItems.find(
 						(errorItem) => errorItem.id === item.id,

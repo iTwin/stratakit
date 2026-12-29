@@ -31,6 +31,7 @@ Make sure the **IconButton** is suitable for your use case. There may be other, 
 - The `title` prop is automatically mapped to `label` as a fallback, providing better compatibility with external components that use the native `title` attribute.
 - A `labelPlacement` prop has been added to control the placement of a tooltip that is shown when the `label` prop is specified.
 - Added [`variant`](#variants) prop.
+- The `edge` prop accepts `"both"`, in addition to `"start"` and `"end"`, to apply a negative margin on both sides.
 
 ## Examples
 
@@ -44,6 +45,8 @@ Make sure to provide an accessible description in the form of a visually hidden 
 
 ### Sizes
 
+The [`size`](https://mui.com/material-ui/api/icon-button/#icon-button-prop-size) prop can be used to control the overall size of the **IconButton**. The size of the [**Icon**](/components/icon) must be set separately.
+
 - **Small:** Use in compact interfaces where space is limited.
 - **Medium:** Default size, suitable for most use cases.
 - **Large:** Use in spacious layouts where a more prominent button is needed.
@@ -52,7 +55,7 @@ Make sure to provide an accessible description in the form of a visually hidden 
 
 ### Variants
 
-The `variant` prop can be used to control the visual look of the `IconButton`.
+The `variant` prop can be used to control the visual look of the **IconButton**.
 
 - **Icon:** Default variant, suitable for most cases.
 - **Outlined:** Adds a border for greater emphasis. Use when a standalone icon button needs more visual weight to clearly convey that it's interactive.

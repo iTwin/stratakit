@@ -19,7 +19,7 @@ function routesForPackage(folder: string, components: string[]) {
 
 export default [
 	index("./index.tsx"),
-	layout("./~navigation.layout.tsx", [
+	layout("./~layout.tsx", [
 		route("sandbox", "./sandbox/index.tsx"),
 		route("tokens", "./tokens.tsx"),
 		route("icons", "./icons.tsx"),

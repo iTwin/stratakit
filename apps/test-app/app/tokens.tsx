@@ -61,7 +61,7 @@ const categories = {
 } as const;
 
 export const meta: MetaFunction = () => {
-	return [{ title: "StrataKit tokens" }];
+	return [{ title: "Tokens – StrataKit" }];
 };
 
 // ----------------------------------------------------------------------------
@@ -73,14 +73,14 @@ export default function Page() {
 		colorScheme === "dark" ? darkColorTokens : lightColorTokens;
 
 	return (
-		<Container
-			maxWidth="md"
-			render={<main />}
-			className={styles.main}
-			tabIndex={-1}
-			id={React.use(SkipLinkContext)?.id}
-		>
-			<Text variant="headline-md" render={<h1 />} className={styles.h1}>
+		<Container maxWidth="md" render={<main />} className={styles.main}>
+			<Text
+				variant="headline-md"
+				render={<h1 />}
+				className={styles.h1}
+				tabIndex={-1}
+				id={React.use(SkipLinkContext)?.id}
+			>
 				Tokens
 			</Text>
 
@@ -224,9 +224,17 @@ function Swatch({
 	variable: string;
 	kind: "color" | "shadow";
 }) {
+	// --stratakit-shadow-brand-logo uses filter instead of box-shadow
+	const isFilter = kind === "shadow" && variable.includes("brand-logo");
+	const isBoxShadow = kind === "shadow" && !isFilter;
+
 	const style = {
 		...(kind === "color" && { "--_swatch-color": `var(${variable})` }),
-		...(kind === "shadow" && { "--_swatch-shadow": `var(${variable})` }),
+		...(isBoxShadow && { "--_swatch-shadow": `var(${variable})` }),
+		...(isFilter && {
+			"--_swatch-filter": `var(${variable})`,
+			"--_swatch-shadow": "none",
+		}),
 	};
 
 	return <div className={styles.swatch} style={style as React.CSSProperties} />;

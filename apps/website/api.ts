@@ -444,9 +444,11 @@ function getBaseProperties({
 	);
 	if (!componentStatement) return [];
 
-	const forwardRef = componentStatement.getFirstDescendantByKindOrThrow(
+	const forwardRef = componentStatement.getFirstDescendantByKind(
 		SyntaxKind.CallExpression,
 	);
+	if (!forwardRef) return [];
+
 	const propsNode = forwardRef
 		.getTypeArguments()
 		.at(1)

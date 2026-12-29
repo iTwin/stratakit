@@ -3,9 +3,7 @@
  * See LICENSE.md in the project root for license terms and full copyright notice.
  *--------------------------------------------------------------------------------------------*/
 
-.MuiCard-root {
-	background-color: var(--stratakit-color-bg-elevation-base);
-
+.MuiCard-root:is(.MuiPaper-root) {
 	&:where([data-_sk-actionable]) {
 		cursor: pointer;
 		transition: background-color 150ms ease-out;
@@ -14,7 +12,7 @@
 			&:where(:hover) {
 				background-color: color-mix(
 					in oklch,
-					var(--stratakit-color-bg-elevation-base) 100%,
+					var(--_MuiPaper-background-color) 100%,
 					var(--stratakit-color-glow-hue) var(--stratakit-color-bg-glow-base-hover-\%)
 				);
 			}

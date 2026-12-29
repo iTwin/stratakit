@@ -98,6 +98,9 @@ declare module "@mui/material/Accordion" {
 	interface AccordionOwnProps {
 		/** @deprecated StrataKit does not support this prop. */
 		disableGutters?: boolean | undefined;
+
+		/** @deprecated StrataKit does not support this prop. */
+		elevation?: PaperOwnProps["elevation"];
 	}
 }
 
@@ -147,6 +150,9 @@ declare module "@mui/material/Alert" {
 		 * @deprecated Color is determined by severity
 		 */
 		color?: AlertProps["color"];
+
+		/** @deprecated StrataKit does not support this prop. */
+		elevation?: PaperOwnProps["elevation"];
 	}
 }
 
@@ -381,7 +387,7 @@ declare module "@mui/material/BottomNavigationAction" {
 
 declare module "@mui/material/Card" {
 	interface CardOwnProps {
-		/** @deprecated StrataKit does not support this prop. */
+		/** @deprecated StrataKit does not support this prop. `variant="elevation"` uses a fixed elevation. */
 		elevation?: PaperOwnProps["elevation"];
 
 		/** @deprecated StrataKit does not support this prop. */
@@ -389,14 +395,6 @@ declare module "@mui/material/Card" {
 
 		/** @deprecated StrataKit does not support this prop. */
 		square?: PaperOwnProps["square"];
-
-		/**
-		 * The default variant with `@stratakit/mui` is `"outlined"`.
-		 *
-		 * @default 'outlined'
-		 * @deprecated StrataKit does not support this prop.
-		 */
-		variant?: PaperOwnProps["variant"];
 	}
 }
 
@@ -813,7 +811,30 @@ declare module "@mui/material/IconButton" {
 		 */
 		variant?: "icon" | "outlined";
 	}
+
+	// @ts-expect-error -- Default exports cannot be augmented, but the prop types still take effect.
+	export default function IconButton(
+		props: { href: string } & Omit<IconButtonProps<"a">, "edge"> &
+			IconButtonEdgeProps,
+	): React.JSX.Element;
+	// @ts-expect-error -- Default exports cannot be augmented, but the prop types still take effect.
+	export default function IconButton(
+		props: Omit<IconButtonProps, "edge"> & IconButtonEdgeProps,
+	): React.JSX.Element;
 }
+
+// Adding `edge="both"` through the `IconButton` default export above.
+// Existing props cannot be widened through type augmentation, so this is defined separately.
+type IconButtonEdgeProps = {
+	/**
+	 * If given, uses a negative margin to counteract the padding on one or both sides.
+	 * This is often helpful for aligning the left or right side of the icon with content above or below,
+	 * without ruining the border size and shape.
+	 *
+	 * @default false
+	 */
+	edge?: IconButtonProps["edge"] | "both";
+};
 
 declare module "@mui/material/Input" {
 	interface InputProps {
@@ -890,6 +911,29 @@ declare module "@mui/material/List" {
 	interface ListOwnProps {
 		/** @deprecated StrataKit does not support this prop.  Use `ListSubheader` component instead. */
 		subheader?: ListOwnProps["subheader"];
+		/**
+		 * If `true`, the list and lists nested within it will have an indented style.
+		 *
+		 * @default false
+		 */
+		indented?: boolean;
+	}
+}
+
+declare module "@mui/material/ListItem" {
+	interface ListItemOwnProps {
+		/**
+		 * The initial expanded state of the nested list.
+		 */
+		defaultExpanded?: boolean;
+		/**
+		 * Used to control the expanded state of the nested list.
+		 */
+		expanded?: boolean;
+		/**
+		 * Callback fired when the expanded state changes.
+		 */
+		onExpandedChange?: (expanded: boolean) => void;
 	}
 }
 
@@ -954,6 +998,13 @@ declare module "@mui/material/OutlinedInput" {
 interface OutlinedInputDeprecatedProps extends InputBaseDeprecatedProps {
 	/** @deprecated StrataKit does not support this prop. */
 	notched?: OutlinedInputProps["notched"];
+}
+
+declare module "@mui/material/MobileStepper" {
+	interface MobileStepperProps {
+		/** @deprecated StrataKit does not support this prop. */
+		elevation?: PaperOwnProps["elevation"];
+	}
 }
 
 declare module "@mui/material/Pagination" {
@@ -1146,6 +1197,13 @@ declare module "@mui/material/SwipeableDrawer" {
 
 		/** @deprecated StrataKit does not support this prop. */
 		hideBackdrop?: boolean;
+	}
+}
+
+declare module "@mui/material/SnackbarContent" {
+	interface SnackbarContentProps {
+		/** @deprecated StrataKit does not support this prop. */
+		elevation?: PaperOwnProps["elevation"];
 	}
 }
 

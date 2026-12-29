@@ -5,6 +5,8 @@
 
 .skipLink {
 	position: fixed;
+	inset-block-start: var(--stratakit-space-200);
+	inset-inline-start: var(--stratakit-space-200);
 	z-index: 9999;
 
 	@media (prefers-reduced-motion: no-preference) {

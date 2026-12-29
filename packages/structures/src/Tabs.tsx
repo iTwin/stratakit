@@ -66,6 +66,9 @@ interface TabsProviderProps
  * To take full control the selected tab state, use the `selectedId` and `setSelectedId` props together.
  *
  * **Note**: `Tabs` should _not_ be used for navigation; it is only intended for switching smaller views within an existing page.
+ *
+ * @deprecated Use MUI [`Tabs`](https://mui.com/material-ui/api/tabs/) component instead.
+ * See [migration guide](https://stratakit.bentley.com/docs/getting-started/migration-from-legacy-stratakit/#tabs).
  */
 function TabsProvider(props: TabsProviderProps) {
 	useInit();
@@ -154,6 +157,9 @@ interface TabListProps extends BaseProps {
  *   <Tabs.Tab id="tab-3">Tab 3</Tabs.Tab>
  * </Tabs.TabList>
  * ```
+ *
+ * @deprecated Use MUI [`Tabs`](https://mui.com/material-ui/api/tabs/) component instead.
+ * See [migration guide](https://stratakit.bentley.com/docs/getting-started/migration-from-legacy-stratakit/#tabs).
  */
 const TabList = forwardRef<"div", TabListProps>((props, forwardedRef) => {
 	const { tone = "neutral", ...rest } = props;
@@ -201,6 +207,9 @@ interface TabProps extends Omit<FocusableProps<"button">, "id"> {
  *   <Icon href={…} />
  * </Tabs.Tab>
  * ```
+ *
+ * @deprecated Use MUI [`Tabs`](https://mui.com/material-ui/api/tabs/) component instead.
+ * See [migration guide](https://stratakit.bentley.com/docs/getting-started/migration-from-legacy-stratakit/#tabs).
  */
 const Tab = forwardRef<"button", TabProps>((props, forwardedRef) => {
 	return (
@@ -229,6 +238,9 @@ interface TabPanelProps
  * ```tsx
  * <Tabs.TabPanel tabId="tab-1">Tab 1 content</Tabs.TabPanel>
  * ```
+ *
+ * @deprecated Use MUI [`Tabs`](https://mui.com/material-ui/api/tabs/) component instead.
+ * See [migration guide](https://stratakit.bentley.com/docs/getting-started/migration-from-legacy-stratakit/#tabs).
  */
 const TabPanel = forwardRef<"div", TabPanelProps>((props, forwardedRef) => {
 	return (

@@ -2,7 +2,23 @@
  * Copyright (c) Bentley Systems, Incorporated. All rights reserved.
  * See LICENSE.md in the project root for license terms and full copyright notice.
  *--------------------------------------------------------------------------------------------*/
+
 .🥝Toolbar {
+	@layer base {
+		display: flex;
+		gap: var(--stratakit-space-300);
+		align-items: center;
+	}
+
+	@layer modifiers {
+		&:where([aria-orientation="vertical"]) {
+			flex-direction: column;
+		}
+	}
+}
+
+.🥝ToolbarGroup,
+.🥝Toolbar:where(:not(:has(.🥝ToolbarGroup))) {
 	@layer base {
 		display: inline-flex;
 		gap: var(--stratakit-space-100);
@@ -19,9 +35,11 @@
 		--🥝Divider-main-axis-margin: var(--stratakit-space-200);
 		--🥝Divider-cross-axis-margin: var(--stratakit-space-100);
 	}
+}
 
+.🥝ToolbarGroup {
 	@layer modifiers {
-		&:where([aria-orientation="vertical"]) {
+		:where(.🥝Toolbar[aria-orientation="vertical"]) & {
 			flex-direction: column;
 		}
 	}

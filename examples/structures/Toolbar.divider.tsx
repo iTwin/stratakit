@@ -14,7 +14,7 @@ import { unstable_Toolbar as Toolbar } from "@stratakit/structures";
 
 export default () => {
 	return (
-		<Toolbar.Group variant="solid">
+		<Toolbar.Root variant="solid">
 			<Toolbar.Item
 				render={
 					<IconButton label="Add">
@@ -44,6 +44,6 @@ export default () => {
 					</IconButton>
 				}
 			/>
-		</Toolbar.Group>
+		</Toolbar.Root>
 	);
 };

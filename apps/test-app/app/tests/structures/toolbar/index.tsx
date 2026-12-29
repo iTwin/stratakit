@@ -26,7 +26,7 @@ export default definePage(
 			setAnchorEl(null);
 		};
 		return (
-			<Toolbar.Group variant="solid">
+			<Toolbar.Root variant="solid">
 				<Toolbar.Item
 					render={
 						<ToggleButton
@@ -81,7 +81,7 @@ export default definePage(
 						</ToggleButton>
 					}
 				/>
-			</Toolbar.Group>
+			</Toolbar.Root>
 		);
 	},
 	{
@@ -98,7 +98,7 @@ interface TestToolbarProps {
 function TestToolbar({ orientation, hasPopup }: TestToolbarProps) {
 	const labelPlacement = orientation === "vertical" ? "right" : undefined;
 	return (
-		<Toolbar.Group variant="solid" orientation={orientation}>
+		<Toolbar.Root variant="solid" orientation={orientation}>
 			<Toolbar.Item
 				render={
 					<IconButton label="Click me" labelPlacement={labelPlacement}>
@@ -135,7 +135,7 @@ function TestToolbar({ orientation, hasPopup }: TestToolbarProps) {
 					</IconButton>
 				}
 			/>
-		</Toolbar.Group>
+		</Toolbar.Root>
 	);
 }
 

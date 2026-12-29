@@ -123,7 +123,7 @@ export default function Page() {
 function Canvas() {
 	return (
 		<div className={styles.canvas}>
-			<Toolbar.Group variant="solid">
+			<Toolbar.Root variant="solid">
 				<Toolbar.Item
 					render={
 						<IconButton label="Select" icon={svgCursorLarge} variant="ghost" />
@@ -152,7 +152,7 @@ function Canvas() {
 						/>
 					}
 				/>
-			</Toolbar.Group>
+			</Toolbar.Root>
 		</div>
 	);
 }

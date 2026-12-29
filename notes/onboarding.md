@@ -12,11 +12,12 @@ Read these resources in order:
 1. [README](../README.md): what StrataKit is and how the monorepo is organized.
 2. [Documentation site](https://stratakit.bentley.com/): the public-facing docs. Familiarize yourself with StrataKit from a consumer's perspective.
 3. [Engineering principles](./principles.md): the values that guide every decision.
-4. [Contributing guide](../CONTRIBUTING.md): environment setup, commands, and workflow.
-5. [Style guide](./STYLEGUIDE.md): project coding conventions and best practices.
-6. [PR guidelines](./PR-guidelines.md): how we author and review pull requests.
-7. [Support policy](./SUPPORT_POLICY.md): versioning and breaking-change expectations.
-8. [Code of conduct](../CODE_OF_CONDUCT.md).
+4. [Architectural decision records](./decisions/): key decisions and their rationale.
+5. [Contributing guide](../CONTRIBUTING.md): environment setup, commands, and workflow.
+6. [Style guide](./STYLEGUIDE.md): project coding conventions and best practices.
+7. [PR guidelines](./PR-guidelines.md): how we author and review pull requests.
+8. [Support policy](./SUPPORT_POLICY.md): versioning and breaking-change expectations.
+9. [Code of conduct](../CODE_OF_CONDUCT.md).
 
 ## Access and accounts
 

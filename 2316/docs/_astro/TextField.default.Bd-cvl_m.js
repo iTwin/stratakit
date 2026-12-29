@@ -1,1 +1,0 @@
-import{t as e}from"./TextField.dUN5_Dpa.js";import{gr as t}from"./_utils.haMCwCW4.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Name`});export{r as default};

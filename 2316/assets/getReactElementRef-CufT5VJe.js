@@ -1,1 +1,0 @@
-import"./rolldown-runtime-BLXQ4ufn.js";import{st as e}from"./jsx-runtime-B5D6rtQP.js";e();function t(e){return e?.props?.ref||null}export{t};

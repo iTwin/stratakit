@@ -1,1 +1,0 @@
-import{A as e}from"./DefaultPropsProvider-DdyQFlM8.js";var t=e;export{t};

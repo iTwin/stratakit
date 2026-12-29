@@ -1,1 +1,0 @@
-import{t as e}from"./Chip-BRi74VsY.js";import{t}from"./jsx-runtime-B5D6rtQP.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Deletable Chip`,onDelete:()=>{console.log(`Deleted`)}});export{r as default};

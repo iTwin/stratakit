@@ -1,1 +1,0 @@
-import{i as e}from"./Anchor.Q8M2PSr1.js";import{gr as t}from"./_utils.nvTJ0k10.js";var n=t(),r=()=>(0,n.jsx)(e,{href:`/getting-started`,children:`Getting started`});export{r as default};

@@ -1,1 +1,0 @@
-var e=`/2319/docs/_astro/user.Wbw_BW94.svg`;export{e as t};

@@ -105,8 +105,6 @@ interface TreeItemProps extends Omit<BaseProps, "content" | "children"> {
 	 * display multiple icons or other decorations before the label.
 	 *
 	 * Note: This should _not_ be used together with the `icon` prop.
-	 *
-	 * @experimental
 	 */
 	unstable_decorations?: React.ReactNode;
 	/**
@@ -138,8 +136,6 @@ interface TreeItemProps extends Omit<BaseProps, "content" | "children"> {
 	 * The inline actions are normally hidden until the treeitem is hovered or focused.
 	 * When the `error` prop is set, the actions will be made visible by default. The first
 	 * action slot should usually be used to display an error-related action.
-	 *
-	 * @experimental
 	 */
 	inlineActions?: React.ReactNode[];
 	/**
@@ -151,8 +147,6 @@ interface TreeItemProps extends Omit<BaseProps, "content" | "children"> {
 	 *   <Tree.ItemAction key={…} icon={…} label={…} />,
 	 * ]}
 	 * ```
-	 *
-	 * @experimental
 	 */
 	actions?: React.ReactNode[];
 	/**

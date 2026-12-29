@@ -125,15 +125,6 @@ interface NavigationRailRootProps extends NavigationRailRootInnerProps {
 	 * This is useful for syncing the internal state of the `NavigationRail` with external state.
 	 */
 	onExpandedChange?: (expanded: boolean) => void;
-
-	/**
-	 * Callback that is called when the expanded state of the `NavigationRail` changes.
-	 *
-	 * This prop will be ignored if the `onExpandedChange` prop is provided.
-	 *
-	 * @deprecated Use `onExpandedChange` instead.
-	 */
-	setExpanded?: (expanded: boolean) => void;
 }
 
 /**
@@ -178,8 +169,7 @@ const NavigationRailRoot = forwardRef<"nav", NavigationRailRootProps>(
 		const {
 			defaultExpanded = false,
 			expanded,
-			setExpanded,
-			onExpandedChange = setExpanded,
+			onExpandedChange,
 			...rest
 		} = props;
 

@@ -1,0 +1,1 @@
+import{t as e}from"./chevron-right-BvP8ohTM.js";var t=`${e}#icon`;`${e}`;export{t};

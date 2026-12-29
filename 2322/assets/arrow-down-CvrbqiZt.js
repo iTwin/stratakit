@@ -1,0 +1,1 @@
+import{t as e}from"./arrow-down-DcjbI7t0.js";var t=`${e}#icon`;`${e}`;export{t};

@@ -1,0 +1,1 @@
+import{t as e}from"./status-warning-Booz7qTo.js";var t=`${e}#icon`;`${e}`;export{t};

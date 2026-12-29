@@ -1,0 +1,1 @@
+import{t as e}from"./error-Db8_0LcL.js";var t=`${e}#icon`;`${e}`;export{t};

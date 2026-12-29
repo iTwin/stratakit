@@ -1,0 +1,1 @@
+import{Et as e,gr as t,i as n}from"./_utils.C_Nbr0QZ.js";import{t as r}from"./download.CUw0ye61.js";var i=`${r}#icon`;`${r}`;var a=t(),o=()=>(0,a.jsx)(n,{label:`Download`,children:(0,a.jsx)(e,{href:i})});export{o as default};

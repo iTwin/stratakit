@@ -5,7 +5,7 @@
 
 import * as React from "react";
 import { Anchor, Button } from "@stratakit/bricks";
-import { unstable_ErrorRegion as ErrorRegion } from "@stratakit/structures";
+import { ErrorRegion } from "@stratakit/structures";
 import { definePage } from "~/~utils.tsx";
 
 export const handle = { title: "Error Region" };
@@ -49,7 +49,7 @@ export default definePage(function Page({ items = 2, controls, height }) {
 									<Anchor href="#">Item {error}</Anchor>
 								</>
 							}
-							actions={
+							actions={[
 								<Anchor
 									render={<button />}
 									key="retry"
@@ -58,8 +58,8 @@ export default definePage(function Page({ items = 2, controls, height }) {
 									}
 								>
 									Retry
-								</Anchor>
-							}
+								</Anchor>,
+							]}
 						/>
 					);
 				})}

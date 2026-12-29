@@ -26,7 +26,7 @@ export default () => {
 	const fontFamilyLabelId = React.useId();
 
 	return (
-		<Toolbar.Group variant="solid">
+		<Toolbar.Root variant="solid">
 			<Toolbar.Item
 				render={
 					<IconButton label="Copy">
@@ -102,6 +102,6 @@ export default () => {
 					<ListItemText>Monospace</ListItemText>
 				</MenuItem>
 			</Menu>
-		</Toolbar.Group>
+		</Toolbar.Root>
 	);
 };

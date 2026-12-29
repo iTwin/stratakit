@@ -15,7 +15,7 @@ import { unstable_Toolbar as Toolbar } from "@stratakit/structures";
 export default () => {
 	const [autoSave, setAutoSave] = React.useState(true);
 	return (
-		<Toolbar.Group variant="solid">
+		<Toolbar.Root variant="solid">
 			<Toolbar.Item
 				render={
 					<IconButton label="Add">
@@ -42,6 +42,6 @@ export default () => {
 					</ToggleButton>
 				}
 			/>
-		</Toolbar.Group>
+		</Toolbar.Root>
 	);
 };

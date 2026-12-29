@@ -42,8 +42,9 @@ const TreeItemIconContext =
 const TreeItemDecorationIdContext = React.createContext<string | undefined>(
 	undefined,
 );
-const TreeItemLabelContext =
-	React.createContext<TreeItemProps["label"]>(undefined);
+const TreeItemLabelContext = React.createContext<
+	TreeItemProps["label"] | undefined
+>(undefined);
 const TreeItemLabelIdContext = React.createContext<string | undefined>(
 	undefined,
 );
@@ -112,7 +113,7 @@ interface TreeItemProps extends Omit<BaseProps, "content" | "children"> {
 	/**
 	 * The primary label that identifies the tree item and is displayed inside it.
 	 */
-	label?: React.ReactNode;
+	label: NonNullable<React.ReactNode>;
 	/** Secondary line of text to display additional information about the tree item. */
 	description?: React.ReactNode;
 	/**

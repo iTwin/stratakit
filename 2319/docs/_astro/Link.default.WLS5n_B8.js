@@ -1,0 +1,1 @@
+import{t as e}from"./Link.DAIa-OrQ.js";import{gr as t}from"./_utils.nvTJ0k10.js";var n=t(),r=()=>(0,n.jsx)(e,{href:`/`,children:`Home`});export{r as default};

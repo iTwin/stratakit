@@ -1,0 +1,1 @@
+import{t as e}from"./Kbd.CSS1JHrc.js";import{gr as t}from"./_utils.nvTJ0k10.js";var n=t(),r=()=>(0,n.jsx)(e,{children:`A`});export{r as default};

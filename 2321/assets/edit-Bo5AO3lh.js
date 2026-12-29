@@ -1,0 +1,1 @@
+import{t as e}from"./edit-BNWc5v3D.js";var t=`${e}#icon`,n=`${e}#icon-large`;export{n,t};

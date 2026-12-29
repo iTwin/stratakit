@@ -1,0 +1,1 @@
+import{t as e}from"./upload-BYXo80z0.js";var t=`${e}#icon`;`${e}`;export{t};

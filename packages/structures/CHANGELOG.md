@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.0.0
+
+### Major Changes
+
+- [#2214](https://github.com/iTwin/stratakit/pull/2214): Removed `@stratakit/bricks` context from `Toolbar`. Update to use components from `@material/mui` instead of `@stratakit/bricks` in `Toolbar`.
+- [#2218](https://github.com/iTwin/stratakit/pull/2218): Renamed `unstable_ErrorRegion` to `ErrorRegion`. The `ErrorRegion` component is now stable.
+- [#2297](https://github.com/iTwin/stratakit/pull/2297): Added a top border to `NavigationRail.Footer`. This means you must remove any existing `Divider` rendered at the start of `NavigationRail.Footer`.
+- [#2217](https://github.com/iTwin/stratakit/pull/2217): `ErrorRegion.Root` now requires a label (either `aria-label` or `aria-labelledby` prop).
+- [#2206](https://github.com/iTwin/stratakit/pull/2206): Changed `ErrorRegion.Item`'s `actions` prop from `React.Node` to `React.Node[]`.
+- [#2211](https://github.com/iTwin/stratakit/pull/2211): Removed deprecated `setExpanded` prop from `NavigationRail.Root`. Use `onExpandedChange` instead.
+
+### Patch Changes
+
+- [#2319](https://github.com/iTwin/stratakit/pull/2319): Removed `@experimental` tags from props of `Tree.Item`. `unstable_` prefix indicates experimental features.
+- [#2297](https://github.com/iTwin/stratakit/pull/2297): Added a bottom border to `NavigationRail.Header`.
+
 ## 0.6.7
 
 - [#2117](https://github.com/iTwin/stratakit/pull/2117): Added `items` prop to `NavigationRail.List` component, as the recommended alternative to `children`. Each item is automatically wrapped in a `NavigationRail.ListItem`.

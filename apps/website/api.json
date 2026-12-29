@@ -2018,6 +2018,18 @@
 						"baseProps": [],
 						"props": [
 							{
+								"name": "aria-label",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Name of the region navigational landmark.\n\nThis label should remain stable throughout the lifetime of the region.\n\nExactly one of `aria-label` or `aria-labelledby` is required."
+							},
+							{
+								"name": "aria-labelledby",
+								"type": "string | undefined",
+								"optional": true,
+								"jsdoc": "Identifies the element that labels the region navigational landmark.\n\nThis label should remain stable throughout the lifetime of the region.\n\nExactly one of `aria-label` or `aria-labelledby` is required."
+							},
+							{
 								"name": "items",
 								"type": "ReactNode[] | undefined",
 								"optional": true,
@@ -2056,7 +2068,7 @@
 						],
 						"baseElement": "div",
 						"jsdoc": "A collapsible region that displays a list of error messages, which might originate from another\ncomponent, such as `Tree`.\n\nThis component is rendered as a [region landmark](https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/region.html)\nand should be labelled using `aria-label` or `aria-labelledby`.\n\nThis component should not be rendered conditionally, instead use the `items` prop to control the visibility.\n\nExample:\n```tsx\n<ErrorRegion.Root\n  aria-label=\"Issues\"\n  label=\"3 issues found\"\n  items={[\n    <ErrorRegion.Item key={…} message=\"…\" />\n    <ErrorRegion.Item key={…} message=\"…\" />\n    <ErrorRegion.Item key={…} message=\"…\" />\n  ]}\n/>",
-						"barrelName": "unstable_ErrorRegion.Root"
+						"barrelName": "ErrorRegion.Root"
 					},
 					{
 						"name": "Item",
@@ -2064,7 +2076,7 @@
 						"props": [
 							{
 								"name": "actions",
-								"type": "ReactNode",
+								"type": "ReactNode[] | undefined",
 								"optional": true,
 								"jsdoc": "The actions available for this item. Must be a list of links, each rendered as a button using `<Link render={<button />} />`."
 							},
@@ -2083,10 +2095,10 @@
 						],
 						"baseElement": "div",
 						"jsdoc": "An individual error item within the `ErrorRegion` component. It displays an error message and optional actions.\n\nThe `messageId` prop can be used to semantically associate the error item with the related UI item, such as a `Tree.Item`.\n\nExample:\n```tsx\n<ErrorRegion.Item\n  message={<>Something went wrong with <Link href=\"item-10001\">Item 10001</Link>.</>}\n  messageId=\"item-10001-error\"\n  actions={<Link render={<button />}>Retry</Link>}\n/>\n\n<Tree.Item\n  id=\"item-10001\"\n  label=\"Item 10001\"\n  error=\"item-10001-error\"\n/>\n```",
-						"barrelName": "unstable_ErrorRegion.Item"
+						"barrelName": "ErrorRegion.Item"
 					}
 				],
-				"exportName": "unstable_ErrorRegion"
+				"exportName": "ErrorRegion"
 			},
 			{
 				"name": "NavigationList",
@@ -2208,12 +2220,6 @@
 								"type": "(props: P) => React.ReactNode | React.ReactElement | undefined",
 								"optional": true,
 								"jsdoc": "Allows the component to be rendered as a different HTML element or React\ncomponent. The value can be a React element or a function that takes in the\noriginal component props and gives back a React element with the props\nmerged."
-							},
-							{
-								"name": "setExpanded",
-								"type": "((expanded: boolean) => void) | undefined",
-								"optional": true,
-								"jsdoc": "Callback that is called when the expanded state of the `NavigationRail` changes.\n\nThis prop will be ignored if the `onExpandedChange` prop is provided."
 							}
 						],
 						"baseElement": "nav",

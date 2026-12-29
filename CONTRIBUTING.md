@@ -2,7 +2,7 @@
 
 This guide explains how to set up your development environment and contribute code to StrataKit.
 
-We follow our [engineering principles](./notes/principles.md) when working on StrataKit.
+We follow our [engineering principles](./notes/principles.md) when working on StrataKit. Important architectural decisions are recorded under [`notes/decisions/`](./notes/decisions/).
 
 ---
 

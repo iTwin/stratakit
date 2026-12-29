@@ -7,19 +7,16 @@ on:
         description: "Which npm dist tag to publish to"
         required: true
         type: string
-    secrets:
-      NPMJS_PUBLISH_ITWIN:
-        required: true
 
 jobs:
-  # This job has access to the npm token, so it must not check out the repo or install deps.
+  # This job calls `npm publish` (via OIDC auth), so it must not check out the repo or install deps.
   # It will publish the `npm-tarballs` artifact uploaded by an earlier job in the same workflow run.
   publish:
     name: Publish package tarballs
     runs-on: ubuntu-latest
     environment: publish
     permissions:
-      id-token: write # for npm provenance
+      id-token: write # for npm trusted publishing
 
     steps:
       - name: Download package tarballs
@@ -36,9 +33,7 @@ jobs:
 
       - name: Publish package tarballs
         working-directory: release
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPMJS_PUBLISH_ITWIN }}
         run: |
           for tarball in *.tgz; do
-            npm publish "./$tarball" --provenance --access public --tag ${{ inputs.tag }}
+            npm publish "./$tarball" --access public --tag ${{ inputs.tag }}
           done

@@ -1,1 +1,0 @@
-import{t as e}from"./Divider.DWV_tcuE.js";import{gr as t}from"./_utils.Bs6MtoCI.js";var n=t(),r=()=>(0,n.jsx)(e,{});export{r as default};

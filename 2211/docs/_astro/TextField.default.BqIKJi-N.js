@@ -1,1 +1,0 @@
-import{t as e}from"./TextField.BbpyxVSB.js";import{gr as t}from"./_utils.Bs6MtoCI.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Name`});export{r as default};

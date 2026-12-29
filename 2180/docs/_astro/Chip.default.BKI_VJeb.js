@@ -1,0 +1,1 @@
+import{t as e}from"./Chip.HWyFKpOC.js";import{gr as t}from"./_utils.CDGC7048.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Default Chip`});export{r as default};

@@ -1,0 +1,1 @@
+import{t as e}from"./Avatar.DT7Uws-G.js";import{gr as t}from"./_utils.CDGC7048.js";var n=t(),r=()=>(0,n.jsx)(e,{"aria-label":`Kit Stratan`,role:`img`,children:(0,n.jsx)(`abbr`,{"aria-hidden":`true`,children:`K`})});export{r as default};

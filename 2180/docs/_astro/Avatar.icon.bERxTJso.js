@@ -1,0 +1,1 @@
+import{t as e}from"./Avatar.uBHG5QbH.js";import{Et as t,gr as n}from"./_utils.CDGC7048.js";import{t as r}from"./user.SRWn9jf2.js";var i=n(),a=()=>(0,i.jsx)(e,{initials:`WW`,alt:`Willow Winters`,image:(0,i.jsx)(t,{href:r})});export{a as default};

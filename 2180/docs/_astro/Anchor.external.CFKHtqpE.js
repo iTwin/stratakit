@@ -1,0 +1,1 @@
+import{n as e,r as t,t as n}from"./Anchor.Be38w1f9.js";import{gr as r}from"./_utils.CDGC7048.js";var i=r(),a=()=>(0,i.jsxs)(e,{href:`https://youtu.be/dQw4w9WgXcQ`,target:`_blank`,children:[(0,i.jsx)(t,{children:`Rick Astley’s biggest hit`}),(0,i.jsx)(n,{alt:`opens in new tab`})]});export{a as default};

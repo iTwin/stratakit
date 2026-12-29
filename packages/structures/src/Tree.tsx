@@ -20,7 +20,7 @@ interface TreeProps extends BaseProps {
 	/** Id of element containing the accessible name of the element. */
 	"aria-labelledby"?: string;
 	/** Size of the tree. Only `"small"` is supported currently. */
-	size?: "small";
+	size: "small";
 }
 
 /**

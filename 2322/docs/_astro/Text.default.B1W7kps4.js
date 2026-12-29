@@ -1,1 +1,0 @@
-import{t as e}from"./Text.Zoa_-F1i.js";import{gr as t}from"./_utils.C_V5IyYw.js";var n=t(),r=()=>(0,n.jsx)(e,{variant:`body-sm`,children:`Basic text`});export{r as default};

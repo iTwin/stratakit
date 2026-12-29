@@ -1,1 +1,0 @@
-import{i as e}from"./Anchor.D0SmmgcP.js";import{gr as t}from"./_utils.C_V5IyYw.js";var n=t(),r=()=>(0,n.jsxs)(`div`,{style:{display:`flex`,gap:8},children:[(0,n.jsx)(e,{tone:`accent`,href:`https://www.example.com/`,children:`Accent`}),(0,n.jsx)(e,{tone:`neutral`,href:`https://www.example.com/`,children:`Neutral`})]});export{r as default};

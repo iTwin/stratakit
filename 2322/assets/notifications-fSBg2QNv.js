@@ -1,1 +1,0 @@
-import{t as e}from"./notifications-Dhi6_aLf.js";var t=`${e}#icon`,n=`${e}#icon-large`;export{n,t};

@@ -14,7 +14,7 @@ import { svgDismissLarge } from "@stratakit/icons/dismiss";
 import { svgDocumentationLarge } from "@stratakit/icons/documentation";
 import { svgSettingsLarge } from "@stratakit/icons/settings";
 import { Icon } from "@stratakit/mui";
-import { unstable_NavigationRail as NavigationRail } from "@stratakit/structures";
+import { NavigationRail } from "@stratakit/structures";
 import { SettingsDialog, useSettingsStore } from "./~settings.tsx";
 import { isProduction } from "./~utils.tsx";
 import { SvgBentleyLogo } from "./assets/SvgBentleyLogo.tsx";

@@ -55,7 +55,7 @@
 			"development": "./dist/DEV/NavigationList.js",
 			"default": "./dist/NavigationList.js"
 		},
-		"./unstable_NavigationRail": {
+		"./NavigationRail": {
 			"@stratakit/source": "./src/NavigationRail.tsx",
 			"types": "./dist/NavigationRail.d.ts",
 			"development": "./dist/DEV/NavigationRail.js",

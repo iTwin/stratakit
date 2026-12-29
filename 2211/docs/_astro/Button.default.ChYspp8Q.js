@@ -1,1 +1,0 @@
-import{t as e}from"./Button.Yj_joYsW.js";import{gr as t}from"./_utils.BaPQpODg.js";var n=t(),r=()=>(0,n.jsx)(e,{children:`Create new`});export{r as default};

@@ -1,1 +1,0 @@
-import{t as e}from"./chevron-right-B9aOeeUi.js";var t=`${e}#icon`;`${e}`;export{t};

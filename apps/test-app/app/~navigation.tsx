@@ -43,18 +43,17 @@ const navItems = [
 		{ path: "/sandbox", label: "Sandbox", icon: `${svgSandbox}#icon` },
 	],
 	[
-		isProduction && {
-			path: "/docs",
-			label: "Documentation",
-			icon: svgDocumentationLarge,
-		},
-	].filter(Boolean),
-] as {
-	path: string;
-	label: string;
-	icon: React.JSX.Element | string;
-	startingPath?: string;
-}[][];
+		...(isProduction
+			? [
+					{
+						path: "/docs",
+						label: "Documentation",
+						icon: svgDocumentationLarge,
+					},
+				]
+			: []),
+	],
+].filter((group) => group.length > 0);
 
 // ----------------------------------------------------------------------------
 
@@ -157,7 +156,7 @@ export function AppNavigationRail(props: AppNavigationRailProps) {
 								})}
 							/>
 							{groupIndex < navItems.length - 1 && (
-								<Divider role="presentation" />
+								<Divider role="presentation" margin />
 							)}
 						</React.Fragment>
 					))}

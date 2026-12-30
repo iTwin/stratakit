@@ -17,30 +17,30 @@ export default () => {
 		<Toolbar.Group variant="solid" orientation="vertical">
 			<Toolbar.Item
 				render={
-					<IconButton label="Add" labelPlacement="right">
-						<Icon href={svgAddLarge} size="large" />
+					<IconButton label="Add">
+						<Icon href={svgAddLarge} />
 					</IconButton>
 				}
 			/>
 			<Toolbar.Item
 				render={
-					<IconButton label="Edit" labelPlacement="right">
-						<Icon href={svgEditLarge} size="large" />
+					<IconButton label="Edit">
+						<Icon href={svgEditLarge} />
 					</IconButton>
 				}
 			/>
 			<Divider flexItem margin variant="middle" />
 			<Toolbar.Item
 				render={
-					<IconButton label="Save" labelPlacement="right">
-						<Icon href={svgSaveLarge} size="large" />
+					<IconButton label="Save">
+						<Icon href={svgSaveLarge} />
 					</IconButton>
 				}
 			/>
 			<Toolbar.Item
 				render={
-					<IconButton label="Delete" labelPlacement="right">
-						<Icon href={svgDeleteLarge} size="large" />
+					<IconButton label="Delete">
+						<Icon href={svgDeleteLarge} />
 					</IconButton>
 				}
 			/>

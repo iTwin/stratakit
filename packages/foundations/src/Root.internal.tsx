@@ -29,6 +29,9 @@ interface RootContextValue {
 
 	/** Element to customize the portal provider. */
 	portalProvider?: React.ReactElement | undefined;
+
+	/** Element to customize the context provider. */
+	contextProvider?: React.ReactElement | undefined;
 }
 
 // ----------------------------------------------------------------------------

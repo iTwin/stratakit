@@ -19,14 +19,14 @@ export default () => {
 			<Toolbar.Item
 				render={
 					<IconButton label="Add">
-						<Icon href={svgAddLarge} size="large" />
+						<Icon href={svgAddLarge} />
 					</IconButton>
 				}
 			/>
 			<Toolbar.Item
 				render={
 					<IconButton label="Edit">
-						<Icon href={svgEditLarge} size="large" />
+						<Icon href={svgEditLarge} />
 					</IconButton>
 				}
 			/>
@@ -38,7 +38,7 @@ export default () => {
 						selected={autoSave}
 						onChange={() => setAutoSave((prev) => !prev)}
 					>
-						<Icon href={svgSaveSettingsLarge} size="large" />
+						<Icon href={svgSaveSettingsLarge} />
 					</ToggleButton>
 				}
 			/>

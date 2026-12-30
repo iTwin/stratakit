@@ -87,6 +87,11 @@ interface RootProps extends BaseProps {
 	 * Allows to customize the portal provider.
 	 */
 	unstable_portalProvider?: React.ReactElement;
+
+	/**
+	 * Allows to customize the context provider.
+	 */
+	unstable_contextProvider?: React.ReactElement;
 }
 
 /**
@@ -109,13 +114,17 @@ const Root = forwardRef<"div", RootProps>((props, forwardedRef) => {
 		children,
 		synchronizeColorScheme = true,
 		unstable_portalProvider,
+		unstable_contextProvider,
 		portalContainer: portalContainerProp,
 		...rest
 	} = props;
 
 	return (
 		<RootInternal {...rest} ref={forwardedRef}>
-			<RootProvider portalProvider={unstable_portalProvider}>
+			<RootProvider
+				portalProvider={unstable_portalProvider}
+				contextProvider={unstable_contextProvider}
+			>
 				<Styles />
 				<Fonts />
 				<InlineSpriteSheet />
@@ -142,6 +151,7 @@ DEV: Root.displayName = "Root";
 interface RootProviderProps {
 	children?: React.ReactNode;
 	portalProvider?: RootProps["unstable_portalProvider"];
+	contextProvider?: RootProps["unstable_contextProvider"];
 }
 
 const RootProvider = (props: RootProviderProps) => {
@@ -154,6 +164,7 @@ const RootProvider = (props: RootProviderProps) => {
 				rootNode,
 				loadStyles,
 				portalProvider: props.portalProvider,
+				contextProvider: props.contextProvider,
 			}}
 		>
 			{props.children}

@@ -11,6 +11,7 @@ import { useSafeContext } from "@stratakit/internal-utils/hooks";
 import { forwardRef } from "@stratakit/internal-utils/react";
 import cx from "classnames";
 import { createTheme } from "./~createTheme.js";
+import { ContextThemeProvider } from "./ContextProvider.internal.js";
 import { PortalThemeProvider } from "./PortalProvider.internal.js";
 import { StyledEngineProvider } from "./Root.internal.js";
 import css from "./styles.css.js";
@@ -98,6 +99,7 @@ const RootInner = forwardRef<"div", RootInnerProps>((props, forwardedRef) => {
 			colorScheme={colorScheme}
 			unstable_accentColor={unstable_accentColor}
 			unstable_portalProvider={<PortalThemeProvider />}
+			unstable_contextProvider={<ContextThemeProvider />}
 			rootNode={rootNode}
 			synchronizeColorScheme
 			ref={forwardedRef}

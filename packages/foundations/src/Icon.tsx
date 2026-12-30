@@ -8,6 +8,7 @@ import { Role } from "@ariakit/react/role";
 import { getOwnerDocument } from "@stratakit/internal-utils/dom";
 import { forwardRef } from "@stratakit/internal-utils/react";
 import cx from "classnames";
+import { IconContext } from "./Icon.internal.js";
 import { spriteSheetId, useRootNode } from "./Root.internal.js";
 
 import type { BaseProps } from "@stratakit/internal-utils/props";
@@ -77,6 +78,8 @@ interface IconProps extends Omit<BaseProps<"svg">, "children"> {
 export const Icon = forwardRef<"svg", IconProps>((props, forwardedRef) => {
 	const { href: hrefProp, size, alt, ...rest } = props;
 
+	const ctx = React.useContext(IconContext);
+
 	const isDecorative = !alt;
 	const hrefBase = useNormalizedHrefBase(hrefProp);
 
@@ -86,7 +89,7 @@ export const Icon = forwardRef<"svg", IconProps>((props, forwardedRef) => {
 			role={isDecorative ? undefined : "img"}
 			aria-label={isDecorative ? undefined : alt}
 			{...rest}
-			data-_sk-size={size}
+			data-_sk-size={size ?? ctx?.size}
 			className={cx("🥝Icon", props.className)}
 			ref={forwardedRef}
 		>

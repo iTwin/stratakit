@@ -30,14 +30,14 @@ export default () => {
 			<Toolbar.Item
 				render={
 					<IconButton label="Copy">
-						<Icon href={svgCopyLarge} size="large" />
+						<Icon href={svgCopyLarge} />
 					</IconButton>
 				}
 			/>
 			<Toolbar.Item
 				render={
 					<IconButton label="Paste">
-						<Icon href={svgClipboardLarge} size="large" />
+						<Icon href={svgClipboardLarge} />
 					</IconButton>
 				}
 			/>
@@ -47,7 +47,7 @@ export default () => {
 						aria-haspopup="true"
 						aria-expanded={open ? "true" : "false"}
 						onClick={(event) => setAnchorEl(event.currentTarget)}
-						endIcon={<Icon href={svgChevronDown} />}
+						endIcon={<Icon href={svgChevronDown} size="regular" />}
 						size="small"
 					>
 						<span id={fontFamilyLabelId} style={visuallyHidden}>

@@ -15,21 +15,21 @@ export default () => {
 			<Toolbar.Item
 				render={
 					<IconButton label="Add">
-						<Icon href={svgAddLarge} size="large" />
+						<Icon href={svgAddLarge} />
 					</IconButton>
 				}
 			/>
 			<Toolbar.Item
 				render={
 					<IconButton label="Edit">
-						<Icon href={svgEditLarge} size="large" />
+						<Icon href={svgEditLarge} />
 					</IconButton>
 				}
 			/>
 			<Toolbar.Item
 				render={
 					<IconButton label="Delete">
-						<Icon href={svgDeleteLarge} size="large" />
+						<Icon href={svgDeleteLarge} />
 					</IconButton>
 				}
 			/>

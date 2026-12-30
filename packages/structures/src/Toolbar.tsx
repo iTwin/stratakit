@@ -3,7 +3,16 @@
  * See LICENSE.md in the project root for license terms and full copyright notice.
  *--------------------------------------------------------------------------------------------*/
 
+import * as React from "react";
+import { Role } from "@ariakit/react/role";
 import * as Toolbar from "@ariakit/react/toolbar";
+import {
+	DividerContext,
+	IconContext,
+	RootContext,
+	TooltipContext,
+} from "@stratakit/foundations/secret-internals";
+import { useSafeContext } from "@stratakit/internal-utils/hooks";
 import { forwardRef } from "@stratakit/internal-utils/react";
 import cx from "classnames";
 import { useInit } from "./~utils.useInit.js";
@@ -37,11 +46,12 @@ interface ToolbarGroupProps extends BaseProps {
  * ```
  *
  * A divider can be displayed between items by rendering the [`Divider`](https://stratakit.bentley.com/docs/components/divider/) component.
+ * The divider is perpendicular to the toolbar by default.
  *
  * ```jsx
  * <Toolbar.Group variant="solid">
  *   <Toolbar.Item render={…} />
- *   <Divider orientation="vertical" />
+ *   <Divider />
  *   <Toolbar.Item render={…} />
  *   <Toolbar.Item render={…} />
  * </Toolbar.Group>
@@ -51,14 +61,37 @@ const ToolbarGroup = forwardRef<"div", ToolbarGroupProps>(
 	(props, forwardedRef) => {
 		useInit();
 
-		const { variant: _, ...rest } = props;
+		const { variant: _, orientation = "horizontal", children, ...rest } = props;
+
+		const { contextProvider = <React.Fragment /> } =
+			useSafeContext(RootContext);
 
 		return (
-			<Toolbar.Toolbar
-				{...rest}
-				className={cx("🥝Toolbar", props.className)}
-				ref={forwardedRef}
-			/>
+			<IconContext.Provider value={{ size: "large" }}>
+				<DividerContext.Provider
+					value={{
+						orientation:
+							orientation === "horizontal" ? "vertical" : "horizontal",
+					}}
+				>
+					<TooltipContext.Provider
+						value={{
+							placement: orientation === "vertical" ? "right" : "top",
+						}}
+					>
+						<Role render={contextProvider}>
+							<Toolbar.Toolbar
+								orientation={orientation}
+								{...rest}
+								className={cx("🥝Toolbar", props.className)}
+								ref={forwardedRef}
+							>
+								{children}
+							</Toolbar.Toolbar>
+						</Role>
+					</TooltipContext.Provider>
+				</DividerContext.Provider>
+			</IconContext.Provider>
 		);
 	},
 );

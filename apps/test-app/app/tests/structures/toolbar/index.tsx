@@ -35,7 +35,7 @@ export default definePage(
 							onChange={() => setActive("1")}
 							value="1"
 						>
-							<Icon href={svgPlaceholderLarge} size="large" />
+							<Icon href={svgPlaceholderLarge} />
 						</ToggleButton>
 					}
 				/>
@@ -50,7 +50,7 @@ export default definePage(
 								aria-expanded={open ? "true" : "false"}
 								onClick={(event) => setAnchorEl(event.currentTarget)}
 							>
-								<Icon href={svgPlaceholderLarge} size="large" />
+								<Icon href={svgPlaceholderLarge} />
 							</IconButton>
 							<Menu
 								anchorEl={anchorEl}
@@ -77,7 +77,7 @@ export default definePage(
 							onChange={() => setActive("3")}
 							value="3"
 						>
-							<Icon href={svgPlaceholderLarge} size="large" />
+							<Icon href={svgPlaceholderLarge} />
 						</ToggleButton>
 					}
 				/>
@@ -96,31 +96,20 @@ interface TestToolbarProps {
 }
 
 function TestToolbar({ orientation, hasPopup }: TestToolbarProps) {
-	const labelPlacement = orientation === "vertical" ? "right" : undefined;
 	return (
 		<Toolbar.Group variant="solid" orientation={orientation}>
 			<Toolbar.Item
 				render={
-					<IconButton label="Click me" labelPlacement={labelPlacement}>
-						<Icon href={svgPlaceholderLarge} size="large" />
+					<IconButton label="Click me">
+						<Icon href={svgPlaceholderLarge} />
 					</IconButton>
 				}
 			/>
-			<Divider
-				orientation={orientation === "horizontal" ? "vertical" : "horizontal"}
-				flexItem
-				margin
-				variant="middle"
-			/>
+			<Divider flexItem margin variant="middle" />
 			<Toolbar.Item
 				render={
-					<ToggleButton
-						label="Click me"
-						selected
-						value="1"
-						labelPlacement={labelPlacement}
-					>
-						<Icon href={svgPlaceholderLarge} size="large" />
+					<ToggleButton label="Click me" selected value="1">
+						<Icon href={svgPlaceholderLarge} />
 					</ToggleButton>
 				}
 			/>
@@ -128,10 +117,9 @@ function TestToolbar({ orientation, hasPopup }: TestToolbarProps) {
 				render={
 					<IconButton
 						label="Click me"
-						labelPlacement={labelPlacement}
 						aria-haspopup={hasPopup ? "true" : undefined} // Just for visual test. Do not do this in real code.
 					>
-						<Icon href={svgPlaceholderLarge} size="large" />
+						<Icon href={svgPlaceholderLarge} />
 					</IconButton>
 				}
 			/>

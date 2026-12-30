@@ -2,6 +2,8 @@
  * Copyright (c) Bentley Systems, Incorporated. All rights reserved.
  * See LICENSE.md in the project root for license terms and full copyright notice.
  *--------------------------------------------------------------------------------------------*/
+
+import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 
 import type * as React from "react";
@@ -103,7 +105,7 @@ function RangeInputs<T>({
 	const startValue = value ? value[0] : undefined;
 	const endValue = value ? value[1] : undefined;
 	return (
-		<>
+		<Stack spacing={4} direction="row">
 			<ValuePicker
 				label="START"
 				minimum={property.minimum}
@@ -122,7 +124,7 @@ function RangeInputs<T>({
 					onValueChange(rangeValue(startValue, newValue))
 				}
 			/>
-		</>
+		</Stack>
 	);
 }
 

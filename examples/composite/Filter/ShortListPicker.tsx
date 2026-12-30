@@ -13,12 +13,19 @@ import { DefaultValueLabel } from "./DefaultValueLabel.tsx";
 
 import type { PropertyValuePickerProps, ShortListProperty } from "./core.ts";
 
+type MinimalShortListProperty<T> = Pick<
+	ShortListProperty<T>,
+	"values" | "valueLabelComponent" | "keyFunction" | "label"
+>;
+
 type ShortListMultipleProps<T> = PropertyValuePickerProps<T[]> & {
-	property: ShortListProperty<T>;
+	property: MinimalShortListProperty<T>;
 };
 type ShortListSingleProps<T> = PropertyValuePickerProps<T> & {
-	property: ShortListProperty<T>;
+	property: MinimalShortListProperty<T>;
 };
+
+const ANY_VALUE = "";
 
 export function ShortListSinglePicker<T>(props: ShortListSingleProps<T>) {
 	const { value, onValueChange, property } = props;
@@ -27,19 +34,24 @@ export function ShortListSinglePicker<T>(props: ShortListSingleProps<T>) {
 	const keyFor = property.keyFunction ?? defaultKeyFunction;
 	return (
 		<RadioGroup
-			value={typeof value !== "undefined" ? keyFor(value) : undefined}
+			value={typeof value === "undefined" ? ANY_VALUE : keyFor(value)}
 			onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
 				const newKey = event.target.value;
+				if (newKey === ANY_VALUE) {
+					onValueChange(undefined);
+					return;
+				}
 				const match = allValues.find((v) => keyFor(v) === newKey);
 				onValueChange(match);
 			}}
 		>
+			<FormControlLabel control={<Radio value={ANY_VALUE} />} label="ANY" />
 			{allValues.map((value) => {
 				const key = keyFor(value);
 				return (
 					<FormControlLabel
 						key={key}
-						control={<Radio />}
+						control={<Radio value={key} />}
 						label={<ValueLable value={value} />}
 					/>
 				);

@@ -1,0 +1,1 @@
+import{t as e}from"./chat-D8Fk-SSB.js";var t=`${e}#icon`;`${e}`;export{t};

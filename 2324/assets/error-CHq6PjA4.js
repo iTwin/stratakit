@@ -1,0 +1,1 @@
+import{t as e}from"./error-DF-As7xq.js";var t=`${e}#icon`;`${e}`;export{t};

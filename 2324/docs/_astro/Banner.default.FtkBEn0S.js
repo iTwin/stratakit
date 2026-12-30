@@ -1,1 +1,0 @@
-import{t as e}from"./Banner.lb8U_xVB.js";import{gr as t}from"./_utils.Br0EGS-X.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Update complete`,message:`Your settings have been saved successfully.`});export{r as default};

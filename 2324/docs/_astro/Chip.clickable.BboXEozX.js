@@ -1,0 +1,1 @@
+import{t as e}from"./Chip.ChC2XWcl.js";import{gr as t}from"./_utils.C8P_Jikv.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Clickable Chip`,onClick:()=>{console.log(`Clicked`)}});export{r as default};

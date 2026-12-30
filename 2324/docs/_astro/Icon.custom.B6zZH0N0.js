@@ -1,0 +1,1 @@
+import{Et as e,gr as t}from"./_utils.C8P_Jikv.js";var n=`/2324/docs/_astro/Icon.custom.QzTIDwip.svg`,r=t(),i=()=>(0,r.jsx)(e,{href:`${n}#icon`,alt:`Filled Circle`});export{i as default};

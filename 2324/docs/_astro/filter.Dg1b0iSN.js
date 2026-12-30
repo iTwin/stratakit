@@ -1,0 +1,1 @@
+var e=`/2324/docs/_astro/filter.CSM07u_7.svg`,t=`${e}#icon`,n=`${e}#icon-large`,r=`${e}#filled`;`${e}`;export{r as n,n as r,t};

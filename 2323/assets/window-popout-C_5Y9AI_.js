@@ -1,0 +1,1 @@
+import{t as e}from"./window-popout-DVC92vuc.js";var t=`${e}#icon`;`${e}`;export{t};

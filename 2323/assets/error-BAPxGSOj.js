@@ -1,0 +1,1 @@
+import{t as e}from"./error-Dskxbn7x.js";var t=`${e}#icon`;`${e}`;export{t};

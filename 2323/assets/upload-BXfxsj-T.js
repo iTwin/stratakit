@@ -1,0 +1,1 @@
+import{t as e}from"./upload-BITN2Qai.js";var t=`${e}#icon`;`${e}`;export{t};

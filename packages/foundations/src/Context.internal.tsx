@@ -28,3 +28,14 @@ export const TooltipContext = React.createContext<
 DEV: TooltipContext.displayName = "TooltipContext";
 
 // ----------------------------------------------------------------------------
+
+/** @private */
+export const IconButtonContext = React.createContext<
+	| {
+			iconSize: "regular" | "large";
+	  }
+	| undefined
+>(undefined);
+DEV: IconButtonContext.displayName = "IconButtonContext";
+
+// ----------------------------------------------------------------------------

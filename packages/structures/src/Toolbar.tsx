@@ -8,7 +8,7 @@ import { Role } from "@ariakit/react/role";
 import * as Toolbar from "@ariakit/react/toolbar";
 import {
 	DividerContext,
-	IconContext,
+	IconButtonContext,
 	RootContext,
 	TooltipContext,
 } from "@stratakit/foundations/secret-internals";
@@ -67,7 +67,7 @@ const ToolbarGroup = forwardRef<"div", ToolbarGroupProps>(
 			useSafeContext(RootContext);
 
 		return (
-			<IconContext.Provider value={{ size: "large" }}>
+			<IconButtonContext.Provider value={{ iconSize: "large" }}>
 				<DividerContext.Provider
 					value={{
 						orientation:
@@ -91,7 +91,7 @@ const ToolbarGroup = forwardRef<"div", ToolbarGroupProps>(
 						</Role>
 					</TooltipContext.Provider>
 				</DividerContext.Provider>
-			</IconContext.Provider>
+			</IconButtonContext.Provider>
 		);
 	},
 );

@@ -47,7 +47,7 @@ export default () => {
 						aria-haspopup="true"
 						aria-expanded={open ? "true" : "false"}
 						onClick={(event) => setAnchorEl(event.currentTarget)}
-						endIcon={<Icon href={svgChevronDown} size="regular" />}
+						endIcon={<Icon href={svgChevronDown} />}
 						size="small"
 					>
 						<span id={fontFamilyLabelId} style={visuallyHidden}>

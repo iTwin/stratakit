@@ -3,7 +3,12 @@
  * See LICENSE.md in the project root for license terms and full copyright notice.
  *--------------------------------------------------------------------------------------------*/
 
+import * as React from "react";
 import Tooltip from "@mui/material/Tooltip";
+import {
+	IconButtonContext,
+	IconContext,
+} from "@stratakit/foundations/secret-internals";
 import { forwardRef } from "@stratakit/internal-utils/react";
 import cx from "classnames";
 import { MuiButtonBase } from "./MuiButtonBase.js";
@@ -29,6 +34,8 @@ const MuiIconButton = forwardRef<"button", MuiIconButtonProps>(
 		} = props;
 		const forceSecondaryColor = !className?.includes("MuiIconButton-color");
 
+		const ctx = React.useContext(IconButtonContext);
+
 		return (
 			<Tooltip
 				title={label ?? ""}
@@ -42,7 +49,19 @@ const MuiIconButton = forwardRef<"button", MuiIconButtonProps>(
 					})}
 					data-_sk-variant={variant}
 					ref={forwardedRef}
-				/>
+				>
+					<IconContext.Provider
+						value={
+							ctx
+								? {
+										size: ctx.iconSize,
+									}
+								: undefined
+						}
+					>
+						{props.children}
+					</IconContext.Provider>
+				</MuiButtonBase>
 			</Tooltip>
 		);
 	},

@@ -269,7 +269,7 @@ export function buildMatcherForProperties<
 		PropertyName<P>,
 		Property<P>,
 	][]) {
-		accessors[name] = accessorForProperty(name, propertyDefinition);
+		accessors[name] = accessorForProperty(name);
 		converters[name] = converterForProperty(propertyDefinition) as Converters<
 			PropertiesFilterTypeMap<P>
 		>[typeof name];

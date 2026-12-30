@@ -18,21 +18,27 @@ interface OperatorType<T> {
 
 export type Operator = keyof OperatorType<unknown> & string;
 
-export function defaultKeyFunction(value: KeyableValue) {
+export function defaultKeyFunction(value: unknown) {
 	if (typeof value === "string") {
 		return value;
 	}
 	if (typeof value === "number" || typeof value === "boolean") {
 		return String(value);
 	}
-	if (typeof value.id !== "string") {
-		throw new Error();
+
+	if (
+		typeof value === "object" &&
+		value &&
+		"id" in value &&
+		typeof value.id === "string"
+	) {
+		return value.id;
 	}
-	return value.id;
+	throw new Error(`Cannot derive a key from this value "${value}"`);
 }
 
 export interface PropertyValuePickerProps<T> {
-	label: string;
+	label: React.ReactNode;
 	value: T | undefined;
 	onValueChange: (value: T | undefined) => void;
 	valueLabelComponent?: React.ComponentType<{ value: T }>;
@@ -52,11 +58,27 @@ type ConverterAccessor<T, CT> = [T] extends [ComparableValue & CT]
 			| RequiredConverterFunction<T>
 			| (RequiredKeyFunction<T> & Partial<RequiredConverterFunction<T>>);
 
-type BaseProperty<T, CompareType = T> = ConverterAccessor<T, CompareType> & {
-	label: React.ReactNode;
-	valueLabelComponent?: React.ComponentType<{ value: T }>;
-	operator?: keyof OperatorType<T>;
-};
+type WithOperator<T, O extends Operator, Default extends O> = {
+	[K in O]: K extends Default
+		? {
+				operator?: K;
+				filterLabelComponent?: React.ComponentType<{
+					filter: { value: OperatorType<T>[K]; operator: K };
+				}>;
+			}
+		: {
+				operator: K;
+				filterLabelComponent?: React.ComponentType<{
+					filter: { value: OperatorType<T>[K]; operator: K };
+				}>;
+			};
+}[O];
+
+type BaseProperty<T, CompareType = T> = ConverterAccessor<T, CompareType> &
+	WithOperator<T, Operator, "equals"> & {
+		label: React.ReactNode;
+		valueLabelComponent?: React.ComponentType<{ value: T }>;
+	};
 
 type MultipleValue<T> = {
 	operator: "any-of";
@@ -77,22 +99,22 @@ export type CustomProperty<T> = BaseProperty<T> & {
 	pickerComponent: React.ComponentType<PropertyValuePickerProps<T>>;
 };
 
-export interface TextProperty extends BaseProperty<string> {
+export type TextProperty = BaseProperty<string> & {
 	type: "text";
-}
+};
 
 export type OrderedProperty<T> = BaseProperty<T> &
 	RangeMinimumMaximum<T> & {
 		operator?: "range";
 	};
 
-export interface DateProperty extends OrderedProperty<Date> {
+export type DateProperty = OrderedProperty<Date> & {
 	type: "date";
-}
+};
 
-export interface NumberProperty extends OrderedProperty<number> {
+export type NumberProperty = OrderedProperty<number> & {
 	type: "number";
-}
+};
 
 export type LongListProperty<T> = BaseProperty<T> &
 	KeyAccessor<T> &
@@ -240,7 +262,7 @@ export function isFilterValueArray<T>(filter: {
 }
 
 export function isShortListProperty<T>(
-	value: unknown,
+	value: Property<T>,
 ): value is ShortListProperty<T> {
 	const typed = value as ShortListProperty<T>;
 	return (
@@ -251,7 +273,7 @@ export function isShortListProperty<T>(
 }
 
 export function isLongListProperty<T>(
-	value: unknown,
+	value: Property<T>,
 ): value is LongListProperty<T> {
 	const typed = value as LongListProperty<T>;
 	return (
@@ -266,4 +288,15 @@ export function isOrderedProperty<T>(
 ): value is OrderedProperty<T> {
 	const typed = value as Property<T>;
 	return typed.type === "number" || typed.type === "date";
+}
+
+export function isRangeFilter<T>(filter: {
+	operator: string;
+	value: unknown;
+}): filter is { operator: "range"; value: RangeValue<T> } {
+	return (
+		filter.operator === "range" &&
+		Array.isArray(filter.value) &&
+		filter.value.length === 2
+	);
 }

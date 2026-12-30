@@ -14,7 +14,7 @@ import visuallyHidden from "@mui/utils/visuallyHidden";
 import { Icon } from "@stratakit/foundations";
 import { svgFlag } from "@stratakit/icons/flag";
 
-import type { Issue, Person } from "./Data.ts";
+import type { Issue, Person, Status } from "./Data.ts";
 
 import style from "./UIHelpers.module.css";
 

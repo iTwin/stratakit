@@ -7,13 +7,17 @@ import Chip from "@mui/material/Chip";
 import Stack from "@mui/material/Stack";
 
 import type * as React from "react";
-import type { Filter } from "./core.ts";
+import type { BaseFilterPropertyOperatorTypeMap, Filter } from "./core.ts";
 
-function DefaultFilterLabel<F>({ filter }: { filter: Filter<F> }) {
+function DefaultFilterLabel<F extends BaseFilterPropertyOperatorTypeMap>({
+	filter,
+}: {
+	filter: Filter<F>;
+}) {
 	return `${String(filter.property)}: ${JSON.stringify(filter.value)}`;
 }
 
-interface FilterBarProps<F> {
+interface FilterBarProps<F extends BaseFilterPropertyOperatorTypeMap> {
 	filters: Filter<F>[];
 	onFiltersChange: (value: Filter<F>[]) => void;
 	localization?: {
@@ -22,7 +26,9 @@ interface FilterBarProps<F> {
 	filterLabelComponent?: React.ComponentType<{ filter: Filter<F> }>;
 }
 
-export function FilterBar<F>(props: FilterBarProps<F>) {
+export function FilterBar<F extends BaseFilterPropertyOperatorTypeMap>(
+	props: FilterBarProps<F>,
+) {
 	const {
 		filters,
 		onFiltersChange,

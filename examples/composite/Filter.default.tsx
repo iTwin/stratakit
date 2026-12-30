@@ -21,8 +21,14 @@ import {
 } from "./Filter/UIHelpers.tsx";
 
 import type {
+	CustomProperty,
+	DateProperty,
 	FilterArrayForProperties,
+	LongListProperty,
+	NumberProperty,
 	PropertyValuePickerProps,
+	ShortListProperty,
+	TextProperty,
 } from "./Filter/core.ts";
 import type { Issue, Person, Status } from "./Filter/Data.ts";
 
@@ -36,11 +42,11 @@ const properties = {
 		values: ["new", "in-progress", "complete", "rejected"] as Status[],
 		valueLabelComponent: ({ value }: { value: Status }) =>
 			labelForStatus(value),
-	},
+	} satisfies ShortListProperty<Status>,
 	title: {
 		label: "Title",
 		type: "text" as const,
-	},
+	} satisfies TextProperty,
 	assignedTo: {
 		label: "Assigned to",
 		type: "long-list" as const,
@@ -53,9 +59,12 @@ const properties = {
 		multipleValueLabelComponent: ({ values }: { values: Person[] }) => (
 			<AvatarsAndNames people={values} />
 		),
-	},
-	openDate: { type: "date" as const, label: "Opened" },
-	usersAffected: { type: "number" as const, label: "Users affected" },
+	} satisfies LongListProperty<Person>,
+	openDate: { type: "date" as const, label: "Opened" } satisfies DateProperty,
+	usersAffected: {
+		type: "number" as const,
+		label: "Users affected",
+	} satisfies NumberProperty,
 	highPriority: {
 		type: "custom" as const,
 		label: "High priority",
@@ -81,7 +90,7 @@ const properties = {
 				<Icon href={svgFlag} /> High Priority
 			</span>
 		),
-	},
+	} satisfies CustomProperty<boolean>,
 };
 
 const startingFilters: FilterArrayForProperties<typeof properties> = [

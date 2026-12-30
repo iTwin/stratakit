@@ -32,11 +32,11 @@ interface RangeProps<T, P extends OrderedProperty<T>> {
 	onValueChange: (value: RangeValue<T> | undefined) => void;
 }
 
-interface CustomRangeProperty<T> extends OrderedProperty<T> {
+type CustomRangeProperty<T> = OrderedProperty<T> & {
 	type: "custom";
 	operator: "range";
 	pickerComponent: React.ComponentType<RangeValuePickerProps<T>>;
-}
+};
 
 type NumberRangePickerProps = RangeProps<number, NumberProperty>;
 type DateRangePickerProps = RangeProps<Date, DateProperty>;

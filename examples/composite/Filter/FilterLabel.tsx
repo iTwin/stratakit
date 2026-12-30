@@ -8,8 +8,9 @@ import {
 	defaultKeyFunction,
 	type FilterArrayForProperties,
 	isMultipleValue,
-	operatorForProperty,
+	isRangeFilter,
 	type Properties,
+	type Property,
 	type RangeValue,
 } from "./core.ts";
 import { DefaultValueLabel } from "./DefaultValueLabel.tsx";
@@ -21,7 +22,14 @@ export function FilterLabel<P extends Properties<P>>({
 	filter: FilterArrayForProperties<P>[number];
 	properties: Properties<P>;
 }) {
-	const property = properties[filter.property];
+	const property = properties[filter.property] as Property<unknown>;
+	const FilterLabel = property.filterLabelComponent as
+		| React.ComponentType<{ filter: typeof filter }>
+		| undefined;
+	if (FilterLabel) {
+		return <FilterLabel filter={filter} />;
+	}
+
 	return (
 		<Stack direction="row" spacing={1}>
 			<span>{property.label}: </span>
@@ -93,13 +101,13 @@ function FilterValue<P extends Properties<P>>({
 	filter: FilterArrayForProperties<P>[number];
 	properties: Properties<P>;
 }) {
-	const property = properties[filter.property];
+	const property = properties[filter.property] as Property<unknown>;
 	const ValueLabel = (property.valueLabelComponent ??
 		DefaultValueLabel) as React.ComponentType<{
 		value: unknown;
 	}>;
 
-	if (operatorForProperty(property) === "range") {
+	if (isRangeFilter(filter)) {
 		return <RangeLabel value={filter.value} labelComponent={ValueLabel} />;
 	}
 

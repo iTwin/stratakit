@@ -21,6 +21,7 @@ import type {
 	CustomProperty,
 	FilterArrayForProperties,
 	Properties,
+	Property,
 	PropertyFilterValue,
 	PropertyName,
 	PropertyValuePickerProps,
@@ -71,9 +72,8 @@ function ValuePicker<P extends Properties<P>, Name extends PropertyName<P>>(
 		return <RangePicker {...props} />;
 	}
 
-	throw new Error(
-		`Unknown filter value picker , property=${props.property.label}`,
-	);
+	const property = props.property as Property<unknown>;
+	throw new Error(`Unknown filter value picker , property=${property.label}`);
 }
 
 export function FilterPanel<P extends Properties<P>>(props: {
@@ -88,6 +88,7 @@ export function FilterPanel<P extends Properties<P>>(props: {
 			{propertyNames.map((name) => {
 				const property = properties[name];
 				const operator = operatorForProperty(property);
+				const { label } = property as Property<unknown>;
 				const appliedFilterIndex = filters.findIndex(
 					(filter) => filter.property === name && filter.operator === operator,
 				);
@@ -101,10 +102,10 @@ export function FilterPanel<P extends Properties<P>>(props: {
 				return (
 					<div key={name}>
 						<Typography variant="body-md" color="textSecondary">
-							{property.label}
+							{label}
 						</Typography>
 						<ValuePicker
-							label={property.label}
+							label={label}
 							property={property}
 							value={appliedFilter?.value}
 							onValueChange={(newValue) => {

@@ -6,3 +6,7 @@
 	display: flex;
 	justify-content: flex-end;
 }
+
+.controls {
+	margin-top: var(--stratakit-space-400);
+}

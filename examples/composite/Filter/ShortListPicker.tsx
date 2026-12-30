@@ -24,7 +24,7 @@ export function ShortListSinglePicker<T>(props: ShortListSingleProps<T>) {
 	const { value, onValueChange, property } = props;
 	const allValues = property.values;
 	const ValueLable = property.valueLabelComponent ?? DefaultValueLabel;
-	const keyFor = property.getKeyFunction ?? defaultKeyFunction;
+	const keyFor = property.keyFunction ?? defaultKeyFunction;
 	return (
 		<RadioGroup
 			value={typeof value !== "undefined" ? keyFor(value) : undefined}
@@ -52,7 +52,7 @@ export function ShortListMultiplePicker<T>(props: ShortListMultipleProps<T>) {
 	const { value: currentValues, onValueChange, property } = props;
 	const allValues = property.values;
 	const ValueLable = property.valueLabelComponent ?? DefaultValueLabel;
-	const keyFor = property.getKeyFunction ?? defaultKeyFunction;
+	const keyFor = property.keyFunction ?? defaultKeyFunction;
 	const activeKeys = new Set(currentValues?.map(keyFor));
 	return (
 		<FormControl render={<fieldset />}>

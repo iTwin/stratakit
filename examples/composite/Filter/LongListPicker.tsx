@@ -20,7 +20,7 @@ export function LongListSinglePicker<T>(props: LongListSingleProps<T>) {
 	const { value, onValueChange, property } = props;
 	const { values, valueLabelComponent: ValueLabel = DefaultValueLabel } =
 		property;
-	const keyFor = property.getKeyFunction ?? defaultKeyFunction;
+	const keyFor = property.keyFunction ?? defaultKeyFunction;
 	const labelFor = property.toString ?? String;
 	const [open, setOpen] = React.useState(false);
 	const [search, setSearch] = React.useState({ text: "", delay: 0 });

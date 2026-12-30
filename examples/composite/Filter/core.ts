@@ -6,6 +6,8 @@ import type * as React from "react";
 
 type KeyableValue = string | boolean | number | { id: string };
 
+export type ComparableValue = string | boolean | number | Date | undefined;
+
 export type RangeValue<T> = [T | undefined, T | undefined];
 
 interface OperatorType<T> {
@@ -14,7 +16,7 @@ interface OperatorType<T> {
 	range: RangeValue<T>;
 }
 
-type Operator = keyof OperatorType<unknown>;
+export type Operator = keyof OperatorType<unknown> & string;
 
 export function defaultKeyFunction(value: KeyableValue) {
 	if (typeof value === "string") {
@@ -36,7 +38,21 @@ export interface PropertyValuePickerProps<T> {
 	valueLabelComponent?: React.ComponentType<{ value: T }>;
 }
 
-type BaseProperty<T> = {
+type RequiredKeyFunction<T> = { keyFunction: (value: T) => string };
+type KeyAccessor<T> = [T] extends [KeyableValue]
+	? Partial<RequiredKeyFunction<T>>
+	: RequiredKeyFunction<T>;
+
+type RequiredConverterFunction<T> = {
+	convertFunction: (value: T) => string | number;
+};
+type ConverterAccessor<T, CT> = [T] extends [ComparableValue & CT]
+	? Partial<RequiredConverterFunction<T>>
+	:
+			| RequiredConverterFunction<T>
+			| (RequiredKeyFunction<T> & Partial<RequiredConverterFunction<T>>);
+
+type BaseProperty<T, CompareType = T> = ConverterAccessor<T, CompareType> & {
 	label: React.ReactNode;
 	valueLabelComponent?: React.ComponentType<{ value: T }>;
 	operator?: keyof OperatorType<T>;
@@ -56,20 +72,19 @@ type SingleOrMultiple<T> = { operator?: "equals" } | MultipleValue<T>;
 
 type RangeMinimumMaximum<T> = { minimum?: T; maximum?: T };
 
-export interface CustomProperty<T> extends BaseProperty<T> {
+export type CustomProperty<T> = BaseProperty<T> & {
 	type: "custom";
 	pickerComponent: React.ComponentType<PropertyValuePickerProps<T>>;
-}
+};
 
 export interface TextProperty extends BaseProperty<string> {
 	type: "text";
 }
 
-export interface OrderedProperty<T>
-	extends BaseProperty<T>,
-		RangeMinimumMaximum<T> {
-	operator?: "range";
-}
+export type OrderedProperty<T> = BaseProperty<T> &
+	RangeMinimumMaximum<T> & {
+		operator?: "range";
+	};
 
 export interface DateProperty extends OrderedProperty<Date> {
 	type: "date";
@@ -78,12 +93,6 @@ export interface DateProperty extends OrderedProperty<Date> {
 export interface NumberProperty extends OrderedProperty<number> {
 	type: "number";
 }
-
-type KeyAccessor<T> = [T] extends [KeyableValue]
-	? {
-			getKeyFunction?: (value: T) => string;
-		}
-	: { getKeyFunction: (value: T) => string };
 
 export type LongListProperty<T> = BaseProperty<T> &
 	KeyAccessor<T> &
@@ -121,18 +130,29 @@ export type Property<T> =
 
 type DefaultOperator<O> = O extends undefined ? "equals" : Extract<O, Operator>;
 
-type PropertyOperator<P> = P extends unknown
-	? "operator" extends keyof P
-		? DefaultOperator<P["operator" & keyof P]>
-		: "equals"
-	: never;
+type PropertyOperator<P> = P extends DateProperty | NumberProperty
+	? "range"
+	: P extends unknown
+		? "operator" extends keyof P
+			? DefaultOperator<P["operator" & keyof P]>
+			: "equals"
+		: never;
 
-type PropertyType<P> = P extends Property<infer T> ? T : never;
+type PropertyType<P> = P extends TextProperty
+	? string
+	: P extends DateProperty
+		? Date
+		: P extends NumberProperty
+			? number
+			: P extends Property<infer T>
+				? T
+				: never;
 
 export type PropertyName<D> = keyof D & string;
 
-export type PropertyFilterValue<P> =
-	P extends Property<infer T> ? OperatorType<T>[PropertyOperator<P>] : never;
+export type PropertyFilterValue<P> = P extends unknown
+	? OperatorType<PropertyType<P>>[PropertyOperator<P>]
+	: never;
 
 type PropertyFilterType<Property> = Property extends unknown
 	? {
@@ -143,32 +163,56 @@ type PropertyFilterType<Property> = Property extends unknown
 	: never;
 
 export type Properties<D> = {
-	[K in keyof D]: D[K] extends Property<infer _T> ? D[K] : never;
+	[K in keyof D]: K extends string
+		? D[K] extends Property<infer _T>
+			? D[K]
+			: never
+		: never;
 };
 
-type PropertiesFilterType<P> = {
+export type BaseOperatorTypeMap<O extends string> = Record<O, unknown>;
+export type BaseFilterPropertyOperatorTypeMap<
+	P extends string = string,
+	O extends string = string,
+> = Record<P, BaseOperatorTypeMap<O>>;
+
+export type PropertiesFilterTypeMap<P> = {
 	[Name in keyof P]: PropertyFilterType<P[Name]>;
 };
 
-type FilterForOperators<
-	Name extends PropertyKey,
-	Operators,
-> = Operators extends unknown
+export type FilterOperatorValueOnly<
+	OperatorTypeMap extends Record<string, unknown>,
+> = OperatorTypeMap extends unknown
 	? {
-			[O in keyof Operators & string]: {
-				id: string;
-				property: Name;
+			[O in keyof OperatorTypeMap]: {
 				operator: O;
-				value: Operators[O];
+				value: OperatorTypeMap[O];
 			};
-		}[keyof Operators & string]
+		}[keyof OperatorTypeMap]
 	: never;
 
-export type Filter<FT, Name extends keyof FT = keyof FT> = {
-	[K in Name]: FilterForOperators<K, FT[K]>;
+export type FiltersForOperators<
+	PropertyName extends string,
+	OperandTypeMap extends Record<string, unknown>,
+> = OperandTypeMap extends unknown
+	? {
+			[O in keyof OperandTypeMap & string]: {
+				id: string;
+				property: PropertyName;
+				operator: O;
+				value: OperandTypeMap[O];
+			};
+		}[keyof OperandTypeMap & string]
+	: never;
+
+export type Filter<
+	FT extends Record<string, Record<string, unknown>>,
+	Name extends keyof FT & string = keyof FT & string,
+> = {
+	[K in Name]: FiltersForOperators<K, FT[K]>;
 }[Name];
 
-export type FilterArrayForProperties<P> = Filter<PropertiesFilterType<P>>[];
+export type FilterArrayForProperties<P> = Filter<PropertiesFilterTypeMap<P>>[];
 
 export function isCustomProperty<T>(
 	value: unknown,
@@ -179,6 +223,20 @@ export function isCustomProperty<T>(
 		typed.type === "custom" &&
 		typeof typed.pickerComponent === "function"
 	);
+}
+
+export type FilterValueAndOperator<
+	T,
+	Ops extends keyof OperatorType<T> = keyof OperatorType<T>,
+> = {
+	[O in Ops]: { operator: O; value: OperatorType<T>[O] };
+}[Ops];
+
+export function isFilterValueArray<T>(filter: {
+	operator: Operator;
+	value: T | T[];
+}): filter is { operator: Operator; value: T[] } {
+	return filter.operator === "any-of" || filter.operator === "range";
 }
 
 export function isShortListProperty<T>(

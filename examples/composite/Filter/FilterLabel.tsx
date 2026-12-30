@@ -113,7 +113,7 @@ function FilterValue<P extends Properties<P>>({
 
 	const Labels =
 		property.multipleValueLabelComponent ?? DefaultMultipleValueList;
-	const keyFunction = property.getKeyFunction ?? defaultKeyFunction;
+	const keyFunction = property.keyFunction ?? defaultKeyFunction;
 	return (
 		<Labels
 			values={filter.value}

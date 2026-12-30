@@ -3,32 +3,23 @@
  * See LICENSE.md in the project root for license terms and full copyright notice.
  *--------------------------------------------------------------------------------------------*/
 import * as React from "react";
-import Avatar from "@mui/material/Avatar";
-import AvatarGroup from "@mui/material/AvatarGroup";
 import Button from "@mui/material/Button";
-import Divider from "@mui/material/Divider";
-import { searchPeople, staticPeople } from "./Filter/Data.ts";
+import { issues, searchPeople, staticPeople } from "./Filter/Data.ts";
 import { FilterBar } from "./Filter/FilterBar.tsx";
 import { FilterButtonAndPanel } from "./Filter/FilterButtonAndPanel.tsx";
 import { FilterLabel } from "./Filter/FilterLabel.tsx";
+import { buildMatcherForProperties } from "./Filter/matcher.ts";
+import {
+	AvatarAndName,
+	AvatarsAndNames,
+	IssueTable,
+	labelForStatus,
+} from "./Filter/UIHelpers.tsx";
 
 import type { FilterArrayForProperties } from "./Filter/core.ts";
-import type { Person, Status } from "./Filter/Data.ts";
+import type { Issue, Person, Status } from "./Filter/Data.ts";
 
 import styles from "./Filter.default.module.css";
-
-function labelForStatus(status: Status) {
-	switch (status) {
-		case "new":
-			return "New";
-		case "in-progress":
-			return "In progress";
-		case "complete":
-			return "Complete";
-		case "rejected":
-			return "Rejected";
-	}
-}
 
 const properties = {
 	status: {
@@ -43,38 +34,20 @@ const properties = {
 		label: "Title",
 		type: "text" as const,
 	},
-	author: {
-		label: "Author",
+	assignedTo: {
+		label: "Assigned to",
 		type: "long-list" as const,
 		keyFunction: (value: Person) => value.email,
 		toString: (value: Person) => value.name,
 		values: searchPeople,
 		valueLabelComponent: ({ value }: { value: Person }) => (
-			<>
-				<Avatar sx={{ width: 24, height: 24 }} src={value.thumbnailUrl} />
-				{value.name}
-			</>
+			<AvatarAndName person={value} />
 		),
 		multipleValueLabelComponent: ({ values }: { values: Person[] }) => (
-			<>
-				<AvatarGroup max={3}>
-					{values.map((person) => (
-						<Avatar
-							key={person.email}
-							sx={{ width: 24, height: 24 }}
-							src={person.thumbnailUrl}
-						/>
-					))}
-				</AvatarGroup>
-				{values
-					.slice(0, 2)
-					.map((person) => person.name)
-					.join(", ")}
-				{values.length > 2 && `, and ${values.length - 2} more`}
-			</>
+			<AvatarsAndNames people={values} />
 		),
 	},
-	opened: { type: "date" as const, label: "Opened" },
+	openDate: { type: "date" as const, label: "Opened" },
 	usersAffected: { type: "number" as const, label: "Users affected" },
 };
 
@@ -82,7 +55,7 @@ const startingFilters: FilterArrayForProperties<typeof properties> = [
 	{ id: "1", property: "status", operator: "any-of", value: ["new" as Status] },
 	{
 		id: "2",
-		property: "author",
+		property: "assignedTo",
 		operator: "equals",
 		value: staticPeople[1],
 	},
@@ -90,6 +63,14 @@ const startingFilters: FilterArrayForProperties<typeof properties> = [
 
 export default function FilterExample() {
 	const [filters, setFilters] = React.useState(startingFilters);
+
+	const data = React.useMemo(() => {
+		const matcher = buildMatcherForProperties<typeof properties, Issue>(
+			filters,
+			properties,
+		);
+		return issues.filter(matcher);
+	}, [filters]);
 
 	return (
 		<div>
@@ -109,8 +90,11 @@ export default function FilterExample() {
 				)}
 			/>
 
-			<Divider margin />
-			<Button onClick={() => setFilters(startingFilters)}> reset</Button>
+			<IssueTable data={data} />
+
+			<div className={styles.controls}>
+				<Button onClick={() => setFilters(startingFilters)}> reset</Button>
+			</div>
 		</div>
 	);
 }

@@ -10,3 +10,9 @@
 .controls {
 	margin-top: var(--stratakit-space-400);
 }
+
+.highPriorityLabel {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--stratakit-space-100);
+}

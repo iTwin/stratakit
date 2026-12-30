@@ -4,6 +4,10 @@
  *--------------------------------------------------------------------------------------------*/
 import * as React from "react";
 import Button from "@mui/material/Button";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import Switch from "@mui/material/Switch";
+import { Icon } from "@stratakit/foundations";
+import { svgFlag } from "@stratakit/icons/flag";
 import { issues, searchPeople, staticPeople } from "./Filter/Data.ts";
 import { FilterBar } from "./Filter/FilterBar.tsx";
 import { FilterButtonAndPanel } from "./Filter/FilterButtonAndPanel.tsx";
@@ -16,7 +20,10 @@ import {
 	labelForStatus,
 } from "./Filter/UIHelpers.tsx";
 
-import type { FilterArrayForProperties } from "./Filter/core.ts";
+import type {
+	FilterArrayForProperties,
+	PropertyValuePickerProps,
+} from "./Filter/core.ts";
 import type { Issue, Person, Status } from "./Filter/Data.ts";
 
 import styles from "./Filter.default.module.css";
@@ -49,6 +56,32 @@ const properties = {
 	},
 	openDate: { type: "date" as const, label: "Opened" },
 	usersAffected: { type: "number" as const, label: "Users affected" },
+	highPriority: {
+		type: "custom" as const,
+		label: "High priority",
+		pickerComponent: ({
+			label,
+			value,
+			onValueChange,
+		}: PropertyValuePickerProps<boolean>) => (
+			<FormControlLabel
+				control={
+					<Switch
+						checked={!!value}
+						onChange={(event) => {
+							onValueChange(event.target.checked ? true : undefined);
+						}}
+					/>
+				}
+				label={label}
+			/>
+		),
+		filterLabelComponent: () => (
+			<span className={styles.highPriorityLabel}>
+				<Icon href={svgFlag} /> High Priority
+			</span>
+		),
+	},
 };
 
 const startingFilters: FilterArrayForProperties<typeof properties> = [

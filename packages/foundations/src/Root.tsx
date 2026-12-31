@@ -89,9 +89,15 @@ interface RootProps extends BaseProps {
 	unstable_portalProvider?: React.ReactElement;
 
 	/**
-	 * Allows to customize the context provider.
+	 * Allows to customize the default props providers.
 	 */
-	unstable_contextProvider?: React.ReactElement;
+	unstable_defaultPropsProviders?: {
+		/** Rendered inside the `DividerContext` provider. */
+		divider?: React.ReactElement | undefined;
+
+		/** Rendered inside the `TooltipContext` provider. */
+		tooltip?: React.ReactElement | undefined;
+	};
 }
 
 /**
@@ -114,7 +120,7 @@ const Root = forwardRef<"div", RootProps>((props, forwardedRef) => {
 		children,
 		synchronizeColorScheme = true,
 		unstable_portalProvider,
-		unstable_contextProvider,
+		unstable_defaultPropsProviders,
 		portalContainer: portalContainerProp,
 		...rest
 	} = props;
@@ -123,7 +129,7 @@ const Root = forwardRef<"div", RootProps>((props, forwardedRef) => {
 		<RootInternal {...rest} ref={forwardedRef}>
 			<RootProvider
 				portalProvider={unstable_portalProvider}
-				contextProvider={unstable_contextProvider}
+				defaultPropsProviders={unstable_defaultPropsProviders}
 			>
 				<Styles />
 				<Fonts />
@@ -151,7 +157,7 @@ DEV: Root.displayName = "Root";
 interface RootProviderProps {
 	children?: React.ReactNode;
 	portalProvider?: RootProps["unstable_portalProvider"];
-	contextProvider?: RootProps["unstable_contextProvider"];
+	defaultPropsProviders?: RootProps["unstable_defaultPropsProviders"];
 }
 
 const RootProvider = (props: RootProviderProps) => {
@@ -164,7 +170,7 @@ const RootProvider = (props: RootProviderProps) => {
 				rootNode,
 				loadStyles,
 				portalProvider: props.portalProvider,
-				contextProvider: props.contextProvider,
+				defaultPropsProviders: props.defaultPropsProviders,
 			}}
 		>
 			{props.children}

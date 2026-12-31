@@ -1,1 +1,0 @@
-import{t as e}from"./Button.AU2-u145.js";import{gr as t}from"./_utils.C8P_Jikv.js";var n=t(),r=()=>(0,n.jsx)(e,{onClick:()=>{},children:`Create new`});export{r as default};

@@ -1,1 +1,0 @@
-import{t as e}from"./Alert.orWPErxt.js";import{t}from"./AlertTitle.D4VPpujs.js";import{gr as n}from"./_utils.C8P_Jikv.js";var r=n(),i=()=>(0,r.jsxs)(e,{severity:`info`,children:[(0,r.jsx)(t,{children:`Connect billing required`}),`An organization administrator must connect a billing account if you want to continue using this feature.`]});export{i as default};

@@ -1,1 +1,0 @@
-import{t as e}from"./Button.AU2-u145.js";import{t}from"./Tooltip.CR5Kl5Hi.js";import{gr as n}from"./_utils.C8P_Jikv.js";var r=n(),i=()=>(0,r.jsx)(t,{content:`Save is disabled until you finish reading the documentation.`,type:`description`,children:(0,r.jsx)(e,{disabled:!0,children:`Save`})});export{i as default};

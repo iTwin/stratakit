@@ -1,1 +1,0 @@
-import{t as e}from"./Badge.MLzhyrMU.js";import{gr as t}from"./_utils.C8P_Jikv.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Pending`});export{r as default};

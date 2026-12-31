@@ -6,6 +6,7 @@
 import * as React from "react";
 import Button from "@mui/material/Button";
 import Popover from "@mui/material/Popover";
+import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 
 import styles from "./Popover._nested.module.css";
@@ -31,7 +32,7 @@ export default () => {
 			<Button
 				aria-haspopup="dialog"
 				aria-expanded={open}
-				onClick={() => setOpen(true)}
+				onClick={() => setOpen((prev) => !prev)}
 				ref={setAnchorEl}
 			>
 				Map layers
@@ -63,15 +64,18 @@ export default () => {
 					Toggle overlays for the current view or adjust how the base map is
 					projected.
 				</Typography>
-				<Button
-					variant="outlined"
-					aria-haspopup="dialog"
-					aria-expanded={coordinateOpen}
-					onClick={() => setCoordinateOpen(true)}
-					ref={setCoordinateAnchorEl}
-				>
-					Coordinate system
-				</Button>
+				<Stack direction="row" spacing={2}>
+					<Button onClick={() => setOpen(false)}>Cancel</Button>
+					<Button
+						variant="outlined"
+						aria-haspopup="dialog"
+						aria-expanded={coordinateOpen}
+						onClick={() => setCoordinateOpen(true)}
+						ref={setCoordinateAnchorEl}
+					>
+						Coordinate system
+					</Button>
+				</Stack>
 				<CoordinateSystemPopover
 					open={coordinateOpen}
 					anchorEl={coordinateAnchorEl}

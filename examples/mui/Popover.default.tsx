@@ -22,7 +22,7 @@ export default () => {
 			<Button
 				aria-haspopup="dialog"
 				aria-expanded={open}
-				onClick={() => setOpen(true)}
+				onClick={() => setOpen((prev) => !prev)}
 				ref={setAnchorEl}
 			>
 				About Coordinate System

@@ -65,17 +65,27 @@ type WithOperator<T, O extends Operator, Default extends O> = {
 				filterLabelComponent?: React.ComponentType<{
 					filter: { value: OperatorType<T>[K]; operator: K };
 				}>;
+				pickerComponent?: React.ComponentType<
+					PropertyValuePickerProps<OperatorType<T>[K]>
+				>;
 			}
 		: {
 				operator: K;
 				filterLabelComponent?: React.ComponentType<{
 					filter: { value: OperatorType<T>[K]; operator: K };
 				}>;
+				pickerComponent?: React.ComponentType<
+					PropertyValuePickerProps<OperatorType<T>[K]>
+				>;
 			};
 }[O];
 
-type BaseProperty<T, CompareType = T> = ConverterAccessor<T, CompareType> &
-	WithOperator<T, Operator, "equals"> & {
+type BaseProperty<
+	T,
+	CompareType = T,
+	DefaultOperator extends Operator = "equals",
+> = ConverterAccessor<T, CompareType> &
+	WithOperator<T, Operator, DefaultOperator> & {
 		label: React.ReactNode;
 		valueLabelComponent?: React.ComponentType<{ value: T }>;
 	};
@@ -96,14 +106,13 @@ type RangeMinimumMaximum<T> = { minimum?: T; maximum?: T };
 
 export type CustomProperty<T> = BaseProperty<T> & {
 	type: "custom";
-	pickerComponent: React.ComponentType<PropertyValuePickerProps<T>>;
-};
+} & Required<Pick<WithOperator<T, Operator, "equals">, "pickerComponent">>;
 
 export type TextProperty = BaseProperty<string> & {
 	type: "text";
 };
 
-export type OrderedProperty<T> = BaseProperty<T> &
+export type OrderedProperty<T> = BaseProperty<T, T, "range"> &
 	RangeMinimumMaximum<T> & {
 		operator?: "range";
 	};

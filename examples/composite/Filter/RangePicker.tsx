@@ -3,10 +3,15 @@
  * See LICENSE.md in the project root for license terms and full copyright notice.
  *--------------------------------------------------------------------------------------------*/
 
+import * as React from "react";
+import FormControl from "@mui/material/FormControl";
+import FormLabel from "@mui/material/FormLabel";
+import Slider from "@mui/material/Slider";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
+import { visuallyHidden } from "@mui/utils";
+import { DefaultValueLabel } from "./DefaultValueLabel.tsx";
 
-import type * as React from "react";
 import type {
 	DateProperty,
 	NumberProperty,
@@ -26,16 +31,16 @@ export interface RangeValuePickerProps<T>
 	label: string;
 }
 
-interface RangeProps<T, P extends OrderedProperty<T>> {
+interface RangeProps<T, P extends OrderedProperty<T>>
+	extends PropertyValuePickerProps<RangeValue<T>>,
+		RangeMinimumMaximum<T> {
 	property: P;
-	value: RangeValue<T> | undefined;
-	onValueChange: (value: RangeValue<T> | undefined) => void;
 }
 
 type CustomRangeProperty<T> = OrderedProperty<T> & {
 	type: "custom";
 	operator: "range";
-	pickerComponent: React.ComponentType<RangeValuePickerProps<T>>;
+	pickerComponent: React.ComponentType<PropertyValuePickerProps<RangeValue<T>>>;
 };
 
 type NumberRangePickerProps = RangeProps<number, NumberProperty>;
@@ -48,14 +53,25 @@ export type RangePickerProps<T> =
 
 export function RangePicker<T>(props: RangePickerProps<T>) {
 	if (isNumberRangeProps(props)) {
+		const Picker = props.property.pickerComponent;
+		if (Picker) {
+			return <Picker {...props} />;
+		}
+
 		return <RangeInputs {...props} valuePicker={NumberPicker} />;
 	}
+
 	if (isDateRangeProps(props)) {
+		const Picker = props.property.pickerComponent;
+		if (Picker) {
+			return <Picker {...props} />;
+		}
+
 		return <RangeInputs {...props} valuePicker={DatePicker} />;
 	}
-	return (
-		<RangeInputs {...props} valuePicker={props.property.pickerComponent} />
-	);
+
+	const Picker = props.property.pickerComponent;
+	return <Picker {...props} />;
 }
 
 export function isRangePickerProps<T>(props: {
@@ -168,5 +184,48 @@ function DatePicker(props: RangeValuePickerProps<Date>) {
 			}}
 			{...rest}
 		/>
+	);
+}
+
+interface SliderRangePickerProps
+	extends PropertyValuePickerProps<RangeValue<number>>,
+		Required<RangeMinimumMaximum<number>> {
+	label: React.ReactNode;
+}
+
+export function SliderRangePicker(props: SliderRangePickerProps) {
+	const id = React.useId();
+	const Value = DefaultValueLabel;
+	const { minimum, maximum, label, value = [] } = props;
+	const [start = minimum, end = maximum] = value;
+
+	return (
+		<FormControl fullWidth>
+			<FormLabel htmlFor={id} style={visuallyHidden}>
+				{label}
+			</FormLabel>
+			<Stack spacing={2} direction="row" sx={{ alignItems: "center", mb: 2 }}>
+				<Value aria-hidden="true" value={minimum} />
+				<Slider
+					slotProps={{ input: { id } }}
+					value={[start, end]}
+					min={minimum}
+					max={maximum}
+					onChange={(_event, newValue) => {
+						const [newStart, newEnd] = newValue as [number, number];
+						if (newStart === minimum && newEnd === maximum) {
+							props.onValueChange(undefined);
+							return;
+						}
+						const trimEnds = [
+							newStart === minimum ? undefined : newStart,
+							newEnd === maximum ? undefined : newEnd,
+						] as RangeValue<number>;
+						props.onValueChange(trimEnds);
+					}}
+				/>
+				<Value aria-hidden="true" value={maximum} />
+			</Stack>
+		</FormControl>
 	);
 }

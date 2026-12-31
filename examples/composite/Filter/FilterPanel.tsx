@@ -30,11 +30,11 @@ import type {
 function isCustomPickerProps<T>(props: {
 	property: unknown;
 }): props is PropertyValuePickerProps<T> & {
-	property: CustomProperty<T> & { operator?: "equals" };
+	property: CustomProperty<T>;
 } {
 	const property = props.property as CustomProperty<T>;
-	const operator = operatorForProperty(property);
-	return property.type === "custom" && operator === "equals";
+
+	return property.type === "custom";
 }
 
 type ValuePickerProps<

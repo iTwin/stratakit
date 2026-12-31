@@ -3,8 +3,10 @@
  * See LICENSE.md in the project root for license terms and full copyright notice.
  *--------------------------------------------------------------------------------------------*/
 import * as React from "react";
+import Drawer from "@mui/material/Drawer";
 import Popover from "@mui/material/Popover";
 import Typography from "@mui/material/Typography";
+import useMediaQuery from "@mui/material/useMediaQuery";
 import { FilterButton } from "./FilterButton.tsx";
 import { FilterPanel } from "./FilterPanel.tsx";
 
@@ -15,12 +17,16 @@ export function FilterButtonAndPanel<P extends Properties<P>>(props: {
 	filters: FilterArrayForProperties<P>;
 	onFiltersChange: (filters: FilterArrayForProperties<P>) => void;
 }) {
-	const { onFiltersChange, filters, properties } = props;
+	const { filters, properties, onFiltersChange } = props;
 	const headingId = React.useId();
 	const [open, setOpen] = React.useState(false);
 	const [anchorEl, setAnchorEl] = React.useState<HTMLButtonElement | null>(
 		null,
 	);
+
+	const isLarge = useMediaQuery("(min-width: 800px)");
+
+	const Container = isLarge ? PopoverContainer : DrawerContainer;
 
 	return (
 		<>
@@ -31,20 +37,11 @@ export function FilterButtonAndPanel<P extends Properties<P>>(props: {
 				aria-expanded={open}
 				onClick={() => setOpen(true)}
 			/>
-			<Popover
+			<Container
+				onOpenChange={setOpen}
 				open={open}
-				anchorEl={anchorEl}
-				onClose={() => setOpen(false)}
-				anchorOrigin={{
-					vertical: "bottom",
-					horizontal: "left",
-				}}
-				slotProps={{
-					paper: {
-						style: { padding: "var(--stratakit-space-400)" },
-						"aria-labelledby": headingId,
-					},
-				}}
+				headingId={headingId}
+				anchor={anchorEl}
 			>
 				<Typography
 					variant="headline-sm"
@@ -52,14 +49,65 @@ export function FilterButtonAndPanel<P extends Properties<P>>(props: {
 					id={headingId}
 					gutterBottom={true}
 				>
-					Filters
+					FILTERS
 				</Typography>
 				<FilterPanel
 					properties={properties}
 					filters={filters}
 					onFiltersChange={onFiltersChange}
 				/>
-			</Popover>
+			</Container>
 		</>
+	);
+}
+
+interface ContainerProps extends React.PropsWithChildren {
+	open: boolean;
+	onOpenChange: (value: boolean) => void;
+	headingId: string;
+	anchor: HTMLButtonElement | null;
+}
+
+function DrawerContainer(props: ContainerProps) {
+	const isPortrait = useMediaQuery("(orientation: portrait)");
+
+	const { open, onOpenChange, children, headingId } = props;
+	return (
+		<Drawer
+			open={open}
+			onClose={() => onOpenChange(false)}
+			anchor={isPortrait ? "bottom" : "left"}
+			slotProps={{
+				paper: {
+					style: { padding: "var(--stratakit-space-400)" },
+					"aria-labelledby": headingId,
+				},
+			}}
+		>
+			{children}
+		</Drawer>
+	);
+}
+
+function PopoverContainer(props: ContainerProps) {
+	const { open, onOpenChange, children, headingId, anchor } = props;
+	return (
+		<Popover
+			open={open}
+			anchorEl={anchor}
+			onClose={() => onOpenChange(false)}
+			anchorOrigin={{
+				vertical: "bottom",
+				horizontal: "left",
+			}}
+			slotProps={{
+				paper: {
+					style: { padding: "var(--stratakit-space-400)" },
+					"aria-labelledby": headingId,
+				},
+			}}
+		>
+			{children}
+		</Popover>
 	);
 }

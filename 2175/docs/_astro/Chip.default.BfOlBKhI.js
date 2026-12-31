@@ -1,0 +1,1 @@
+import{t as e}from"./Chip.CuSbxSXR.js";import{gr as t}from"./_utils.Rogo3xlO.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Default Chip`});export{r as default};

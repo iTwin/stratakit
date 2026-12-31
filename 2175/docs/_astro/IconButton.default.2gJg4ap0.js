@@ -1,0 +1,1 @@
+import{t as e}from"./IconButton.CiMlns0-.js";import{t}from"./download.CVR-UMfs.js";import{gr as n}from"./_utils.Rogo3xlO.js";var r=n(),i=()=>(0,r.jsx)(e,{label:`Download`,icon:t});export{i as default};

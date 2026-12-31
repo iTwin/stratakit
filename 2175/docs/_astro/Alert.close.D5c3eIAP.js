@@ -1,0 +1,1 @@
+import{t as e}from"./Alert.C9_DnkzS.js";import{gr as t}from"./_utils.Rogo3xlO.js";var n=t(),r=()=>(0,n.jsx)(e,{severity:`error`,onClose:()=>{},children:`The request was not approved.`});export{r as default};

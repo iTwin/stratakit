@@ -4,11 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 import * as React from "react";
 import Button from "@mui/material/Button";
-import FormControlLabel from "@mui/material/FormControlLabel";
-import Switch from "@mui/material/Switch";
-import { Icon } from "@stratakit/foundations";
-import { svgFlag } from "@stratakit/icons/flag";
-import { issues, searchPeople, staticPeople } from "./Filter/Data.ts";
+import { issues, searchPeople } from "./Filter/Data.ts";
 import { FilterBar } from "./Filter/FilterBar.tsx";
 import { FilterButtonAndPanel } from "./Filter/FilterButtonAndPanel.tsx";
 import { FilterLabel } from "./Filter/FilterLabel.tsx";

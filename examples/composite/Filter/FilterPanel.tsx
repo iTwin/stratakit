@@ -48,7 +48,9 @@ function ValuePicker<P extends Properties<P>, Name extends PropertyName<P>>(
 	props: ValuePickerProps<P, Name>,
 ) {
 	if (isCustomPickerProps(props)) {
-		const Picker = props.property.pickerComponent;
+		const Picker = props.property.pickerComponent as React.ComponentType<
+			PropertyValuePickerProps<PropertyFilterValue<P[Name]>>
+		>;
 		return <Picker {...props} />;
 	}
 

@@ -63,9 +63,9 @@ const MuiPopoverRootSlot = forwardRef<"div", MuiPopoverRootSlotProps>(
 
 		const { container: containerCtx } = React.useContext(PortalContext) ?? {};
 
-		const closeReason = React.useRef<"backdropClick" | "escapeKeyDown">(
-			"backdropClick",
-		);
+		const closeReason = React.useRef<
+			"backdropClick" | "escapeKeyDown" | undefined
+		>(undefined);
 
 		const store = AkPopover.usePopoverStore();
 		const contentElement = useStoreState(store, "contentElement");
@@ -112,7 +112,8 @@ const MuiPopoverRootSlot = forwardRef<"div", MuiPopoverRootSlotProps>(
 							return true;
 						}}
 						onClose={(e) => {
-							onClose?.(e, closeReason.current);
+							onClose?.(e, closeReason.current ?? "backdropClick");
+							closeReason.current = undefined;
 						}}
 						{...rest}
 						className={cx("🥝MuiPopoverRootSlot", props.className)}

@@ -1,0 +1,1 @@
+import{t as e}from"./Button.mnfuNdSh.js";import{t}from"./ButtonGroup.D0_DphnF.js";import{gr as n}from"./_utils.i9GHuhGj.js";var r=n(),i=()=>(0,r.jsxs)(t,{"aria-label":`File actions`,children:[(0,r.jsx)(e,{children:`Edit`}),(0,r.jsx)(e,{children:`Move`}),(0,r.jsx)(e,{children:`Delete`})]});export{i as default};

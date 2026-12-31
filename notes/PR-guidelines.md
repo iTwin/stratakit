@@ -27,6 +27,7 @@ We follow Google's engineering practices: [the reviewer guide](https://google.gi
 - Consider requesting additional reviews from individuals who may be interested in the change. This can even include non-maintainers (e.g. designers or consumers).
 - Before proposing _substantial_ changes (e.g. architectural changes or entirely new features), consider opening an [issue](https://github.com/iTwin/stratakit/issues) or [discussion](https://github.com/iTwin/stratakit/discussions) to get alignment and feedback.
   - If you have a specific solution in mind, you can present it in the form of a "request for comments" (RFC). (see [Rust's RFC process](https://rust-lang.github.io/rfcs/0002-rfc-process.html))
+  - Once a significant decision is made, add it to the repo as a short [architectural decision record](./decisions/) (ADR). A date, a brief summary, and a link to the discussion are often enough.
 - Keep your branch up-to-date and free of conflicts. Make sure CI checks are passing. If the PR state has deteriorated since it was opened, consider moving it back to draft. Don't leave open PRs hanging.
 
 See also: [Respectful Changes](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/docs/cl_respect.md)

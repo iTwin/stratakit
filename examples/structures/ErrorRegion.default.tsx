@@ -3,7 +3,7 @@
  * See LICENSE.md in the project root for license terms and full copyright notice.
  *--------------------------------------------------------------------------------------------*/
 import Link from "@mui/material/Link";
-import { unstable_ErrorRegion as ErrorRegion } from "@stratakit/structures";
+import { ErrorRegion } from "@stratakit/structures";
 
 export default () => {
 	const errors = [1, 2];
@@ -15,7 +15,11 @@ export default () => {
 				<ErrorRegion.Item
 					key={errorItem}
 					message={<>Failed to create hierarchy for Item {errorItem}</>}
-					actions={<Link render={<button />}>Retry</Link>}
+					actions={[
+						<Link render={<button />} key="retry">
+							Retry
+						</Link>,
+					]}
 				/>
 			))}
 		/>

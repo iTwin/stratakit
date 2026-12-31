@@ -1,0 +1,1 @@
+import{t as e}from"./Chip.BUdGU_y3.js";import{gr as t}from"./_utils.BRyGyhKW.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Clickable Chip`,onClick:()=>{console.log(`Clicked`)}});export{r as default};

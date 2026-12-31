@@ -1,0 +1,1 @@
+import{t as e}from"./Button.DBlWudER.js";import{gr as t}from"./_utils.BRyGyhKW.js";var n=t(),r=()=>(0,n.jsxs)(`div`,{style:{display:`flex`,gap:8},children:[(0,n.jsx)(e,{tone:`accent`,children:`Accent`}),(0,n.jsx)(e,{tone:`neutral`,children:`Neutral`})]});export{r as default};

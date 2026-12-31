@@ -1,0 +1,1 @@
+import{t as e}from"./Typography.nMRpb5kC.js";import{_r as t}from"./_utils.C0b01geo.js";var n=t(),r=()=>(0,n.jsx)(e,{variant:`headline-md`,render:(0,n.jsx)(`h2`,{}),children:`Heading text`});export{r as default};

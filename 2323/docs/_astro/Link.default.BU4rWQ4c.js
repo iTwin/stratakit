@@ -1,0 +1,1 @@
+import{t as e}from"./Link.BWPbjQNs.js";import{_r as t}from"./_utils.C0b01geo.js";var n=t(),r=()=>(0,n.jsx)(e,{href:`/`,children:`Home`});export{r as default};

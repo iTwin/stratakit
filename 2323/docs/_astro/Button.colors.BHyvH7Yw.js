@@ -1,0 +1,1 @@
+import{t as e}from"./Button.CaMyByB4.js";import{t}from"./Stack.DD_hTDc5.js";import{_r as n}from"./_utils.C0b01geo.js";var r=n(),i=()=>(0,r.jsxs)(t,{spacing:2,direction:`row`,sx:{flexWrap:`wrap`},children:[(0,r.jsx)(e,{color:`primary`,children:`Primary`}),(0,r.jsx)(e,{color:`secondary`,children:`Secondary`}),(0,r.jsx)(e,{color:`error`,children:`Error`})]});export{i as default};

@@ -1,0 +1,1 @@
+import{t as e}from"./Stack.DD_hTDc5.js";import{t}from"./Typography.nMRpb5kC.js";import{_r as n}from"./_utils.C0b01geo.js";var r=n(),i=()=>(0,r.jsxs)(e,{spacing:2,sx:{alignItems:`start`},children:[(0,r.jsx)(t,{variant:`body-md`,render:(0,r.jsx)(`kbd`,{}),children:`Kbd`}),(0,r.jsx)(t,{variant:`body-md`,render:(0,r.jsx)(`code`,{}),children:`Code`})]});export{i as default};

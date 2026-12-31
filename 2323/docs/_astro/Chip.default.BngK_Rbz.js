@@ -1,0 +1,1 @@
+import{t as e}from"./Chip.DDMdrepU.js";import{_r as t}from"./_utils.C0b01geo.js";var n=t(),r=()=>(0,n.jsxs)(`div`,{style:{display:`flex`,gap:8},children:[(0,n.jsx)(e,{label:`HTML`}),(0,n.jsx)(e,{label:`CSS`}),(0,n.jsx)(e,{label:`JS`})]});export{r as default};

@@ -1,0 +1,1 @@
+import{t as e}from"./Divider.Bt9qJX94.js";import{_r as t}from"./_utils.C0b01geo.js";var n=t(),r=()=>(0,n.jsx)(e,{});export{r as default};

@@ -1,0 +1,1 @@
+import{t as e}from"./Fab.t-KO_WaZ.js";import{t}from"./Tooltip.BdGTB6wp.js";import{t as n}from"./add.C_aFBcxR.js";import{Et as r,_r as i}from"./_utils.C0b01geo.js";var a=i(),o=()=>(0,a.jsx)(t,{title:`Add documents`,describeChild:!1,children:(0,a.jsx)(e,{children:(0,a.jsx)(r,{href:n})})});export{o as default};

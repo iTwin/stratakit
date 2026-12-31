@@ -1,0 +1,1 @@
+import{t as e}from"./Spinner.Bh3h84-p.js";import{_r as t}from"./_utils.C0b01geo.js";var n=t(),r=()=>(0,n.jsxs)(`div`,{style:{display:`flex`,gap:8},children:[(0,n.jsx)(e,{size:`small`}),(0,n.jsx)(e,{size:`medium`}),(0,n.jsx)(e,{size:`large`}),(0,n.jsx)(e,{size:`xlarge`})]});export{r as default};

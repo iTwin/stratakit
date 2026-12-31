@@ -1,0 +1,1 @@
+import{t as e}from"./TextField.B7CNK2re.js";import{_r as t}from"./_utils.C0b01geo.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Description`,multiline:!0});export{r as default};

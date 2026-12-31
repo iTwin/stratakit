@@ -1,0 +1,1 @@
+import{t as e}from"./Chip.D3G_sp_n.js";import{t}from"./Stack.DD_hTDc5.js";import{_r as n}from"./_utils.C0b01geo.js";var r=n(),i=()=>(0,r.jsxs)(t,{spacing:2,direction:`row`,sx:{alignItems:`center`,flexWrap:`wrap`},children:[(0,r.jsx)(e,{size:`small`,label:`Small`}),(0,r.jsx)(e,{label:`Medium`})]});export{i as default};

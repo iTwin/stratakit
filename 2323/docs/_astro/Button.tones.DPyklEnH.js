@@ -1,0 +1,1 @@
+import{t as e}from"./Button.DqbnHD_e.js";import{_r as t}from"./_utils.C0b01geo.js";var n=t(),r=()=>(0,n.jsxs)(`div`,{style:{display:`flex`,gap:8},children:[(0,n.jsx)(e,{tone:`accent`,children:`Accent`}),(0,n.jsx)(e,{tone:`neutral`,children:`Neutral`})]});export{r as default};

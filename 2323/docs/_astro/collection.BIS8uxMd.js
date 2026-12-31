@@ -1,0 +1,1 @@
+import{Kt as e,Ut as t,Wt as n,_r as r,un as i}from"./_utils.C0b01geo.js";import{a,s as o}from"./collection-store.Ck2xQiEC.js";var s=r(),c=`div`,l=n(function({store:e,...t}){let n=o();return e||=n,t=i(t,t=>(0,s.jsx)(a,{value:e,children:t}),[e]),t}),u=e(function(e){let n=l(e);return t(c,n)});export{u as t};

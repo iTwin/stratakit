@@ -1,0 +1,1 @@
+import{t as e}from"./Banner.D-R0qDUd.js";import{_r as t}from"./_utils.C0b01geo.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Update complete`,message:`Your settings have been saved successfully.`});export{r as default};

@@ -1,0 +1,1 @@
+import{t as e}from"./Chip.D3G_sp_n.js";import{_r as t}from"./_utils.C0b01geo.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Clickable Chip`,onClick:()=>{console.log(`Clicked`)}});export{r as default};

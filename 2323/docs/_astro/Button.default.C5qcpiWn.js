@@ -1,0 +1,1 @@
+import{t as e}from"./Button.CaMyByB4.js";import{_r as t}from"./_utils.C0b01geo.js";var n=t(),r=()=>(0,n.jsx)(e,{children:`Create new`});export{r as default};

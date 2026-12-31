@@ -1,1 +1,0 @@
-import{t as e}from"./Link.hZoMPfg4.js";import{_r as t}from"./_utils.B7UY1NjA.js";var n=t(),r=()=>(0,n.jsx)(e,{href:`/`,children:`Home`});export{r as default};

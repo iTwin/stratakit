@@ -1,0 +1,1 @@
+import{t as e}from"./Button.DqbnHD_e.js";import{_r as t}from"./_utils.C0b01geo.js";var n=t(),r=()=>(0,n.jsx)(e,{onClick:()=>{},children:`Create new`});export{r as default};

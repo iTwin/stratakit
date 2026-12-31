@@ -1,0 +1,1 @@
+import{t as e}from"./Button.CaMyByB4.js";import{t}from"./Tooltip.BdGTB6wp.js";import{_r as n}from"./_utils.C0b01geo.js";var r=n(),i=()=>(0,r.jsx)(t,{title:`Save is disabled until you finish reading the documentation`,children:(0,r.jsx)(e,{disabled:!0,children:`Save`})});export{i as default};

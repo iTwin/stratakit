@@ -1,0 +1,1 @@
+import{t as e}from"./Spinner.Bh3h84-p.js";import{_r as t}from"./_utils.C0b01geo.js";var n=t(),r=()=>(0,n.jsx)(e,{});export{r as default};

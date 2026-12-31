@@ -1,0 +1,1 @@
+import{a as e,i as t,t as n}from"./Field.ClAbCnaN.js";import{t as r}from"./TextBox.DNwRHikW.js";import{_r as i}from"./_utils.C0b01geo.js";var a=i(),o=()=>(0,a.jsxs)(e,{children:[(0,a.jsx)(t,{children:`Name`}),(0,a.jsx)(n,{render:(0,a.jsx)(r,{})})]});export{o as default};

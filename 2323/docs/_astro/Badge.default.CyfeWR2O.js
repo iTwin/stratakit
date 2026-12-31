@@ -1,0 +1,1 @@
+import{t as e}from"./Badge.DAL7TTXo.js";import{_r as t}from"./_utils.C0b01geo.js";var n=t(),r=()=>(0,n.jsx)(e,{label:`Pending`});export{r as default};

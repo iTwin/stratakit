@@ -1,0 +1,1 @@
+import{t as e}from"./Checkbox.CEQQC6dk.js";import{a as t,i as n,t as r}from"./Field.ClAbCnaN.js";import{_r as i}from"./_utils.C0b01geo.js";var a=i(),o=()=>(0,a.jsxs)(t,{children:[(0,a.jsx)(r,{render:(0,a.jsx)(e,{})}),(0,a.jsx)(n,{children:`Enable experimental features`})]});export{o as default};

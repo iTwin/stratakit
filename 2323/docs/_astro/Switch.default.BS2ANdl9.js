@@ -1,0 +1,1 @@
+import{t as e}from"./FormControlLabel.CbbWdx83.js";import{t}from"./Switch.Dkg_impt.js";import{_r as n}from"./_utils.C0b01geo.js";var r=n(),i=()=>(0,r.jsx)(e,{control:(0,r.jsx)(t,{}),label:`Dark mode`});export{i as default};

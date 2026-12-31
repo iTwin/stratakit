@@ -1,0 +1,18 @@
+/*---------------------------------------------------------------------------------------------
+ * Copyright (c) Bentley Systems, Incorporated. All rights reserved.
+ * See LICENSE.md in the project root for license terms and full copyright notice.
+ *--------------------------------------------------------------------------------------------*/
+.toolbar {
+	display: flex;
+	justify-content: flex-end;
+}
+
+.controls {
+	margin-top: var(--stratakit-space-400);
+}
+
+.highPriorityLabel {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--stratakit-space-100);
+}

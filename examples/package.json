@@ -18,6 +18,7 @@
 		"@stratakit/icons": "workspace:*",
 		"@stratakit/mui": "workspace:*",
 		"@stratakit/structures": "workspace:*",
+		"@stratakit/internal-utils": "workspace:*",
 		"date-fns": "^4.4.0"
 	},
 	"devDependencies": {

@@ -1,0 +1,143 @@
+/*---------------------------------------------------------------------------------------------
+ * Copyright (c) Bentley Systems, Incorporated. All rights reserved.
+ * See LICENSE.md in the project root for license terms and full copyright notice.
+ *--------------------------------------------------------------------------------------------*/
+import Typography from "@mui/material/Typography";
+import { BooleanPicker, isBooleanPickerProps } from "./BooleanPicker.tsx";
+import { operatorForProperty } from "./core.ts";
+import {
+	isLongListSingleProps,
+	LongListSinglePicker,
+} from "./LongListPicker.tsx";
+import { isRangePickerProps, RangePicker } from "./RangePicker.tsx";
+import {
+	isShortListMultipleProps,
+	isShortListSingleProps,
+	ShortListMultiplePicker,
+	ShortListSinglePicker,
+} from "./ShortListPicker.tsx";
+import { isTextPickerProps, TextPicker } from "./TextPicker.tsx";
+
+import type {
+	FilterArrayForProperties,
+	Properties,
+	Property,
+	PropertyFilterValue,
+	PropertyName,
+	PropertyValuePickerProps,
+} from "./core.ts";
+
+type ValuePickerProps<
+	P extends Properties<P>,
+	Name extends PropertyName<P>,
+> = PropertyValuePickerProps<PropertyFilterValue<P[Name]>> & {
+	property: P[Name];
+};
+
+function ValuePicker<P extends Properties<P>, Name extends PropertyName<P>>(
+	props: ValuePickerProps<P, Name>,
+) {
+	const property = props.property as Property<unknown>;
+	if (property.pickerComponent) {
+		const Picker = property.pickerComponent as React.ComponentType<
+			PropertyValuePickerProps<PropertyFilterValue<P[Name]>>
+		>;
+		return <Picker {...props} />;
+	}
+
+	if (isShortListMultipleProps(props)) {
+		return <ShortListMultiplePicker {...props} />;
+	}
+
+	if (isShortListSingleProps(props)) {
+		return <ShortListSinglePicker {...props} />;
+	}
+
+	if (isLongListSingleProps(props)) {
+		return <LongListSinglePicker {...props} />;
+	}
+
+	if (isTextPickerProps(props)) {
+		return <TextPicker {...props} />;
+	}
+
+	if (isBooleanPickerProps(props)) {
+		return <BooleanPicker {...props} />;
+	}
+
+	if (isRangePickerProps(props)) {
+		return <RangePicker {...props} />;
+	}
+
+	throw new Error(`Unknown filter value picker , property=${property.label}`);
+}
+
+export function FilterPanel<P extends Properties<P>>(props: {
+	properties: Properties<P>;
+	filters: FilterArrayForProperties<P>;
+	onFiltersChange: (filters: FilterArrayForProperties<P>) => void;
+}) {
+	const { properties, filters, onFiltersChange } = props;
+	const propertyNames = Object.keys(properties) as Array<keyof P & string>;
+	return (
+		<div style={{ minWidth: "240px" }}>
+			{propertyNames.map((name) => {
+				const property = properties[name];
+				const operator = operatorForProperty(property);
+				const { label } = property as Property<unknown>;
+				const appliedFilterIndex = filters.findIndex(
+					(filter) => filter.property === name && filter.operator === operator,
+				);
+				const untypedFilter =
+					appliedFilterIndex === -1 ? undefined : filters[appliedFilterIndex];
+				const appliedFilter = untypedFilter as
+					| undefined
+					| (FilterArrayForProperties<P>[number] & {
+							value: PropertyFilterValue<typeof property>;
+					  });
+				return (
+					<div key={name}>
+						<Typography variant="body-md" color="textSecondary">
+							{label}
+						</Typography>
+						<ValuePicker
+							label={label}
+							property={property}
+							value={appliedFilter?.value}
+							onValueChange={(newValue) => {
+								if (newValue === undefined) {
+									if (appliedFilterIndex !== -1) {
+										onFiltersChange(filters.toSpliced(appliedFilterIndex, 1));
+									}
+									return;
+								}
+
+								if (appliedFilter) {
+									const updateFilter = {
+										...appliedFilter,
+										value: newValue,
+									};
+									const newFilters = filters.toSpliced(
+										appliedFilterIndex,
+										1,
+										updateFilter,
+									);
+									onFiltersChange(newFilters);
+									return;
+								}
+
+								const newFilter = {
+									id: crypto.randomUUID(),
+									property: name,
+									operator: operatorForProperty(property),
+									value: newValue,
+								} as FilterArrayForProperties<P>[number];
+								onFiltersChange([...filters, newFilter]);
+							}}
+						/>
+					</div>
+				);
+			})}
+		</div>
+	);
+}

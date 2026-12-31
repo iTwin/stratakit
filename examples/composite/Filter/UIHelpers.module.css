@@ -1,0 +1,10 @@
+/*---------------------------------------------------------------------------------------------
+ * Copyright (c) Bentley Systems, Incorporated. All rights reserved.
+ * See LICENSE.md in the project root for license terms and full copyright notice.
+ *--------------------------------------------------------------------------------------------*/
+.person {
+	display: flex;
+	align-items: center;
+	line-height: 1;
+	gap: var(--stratakit-space-100);
+}

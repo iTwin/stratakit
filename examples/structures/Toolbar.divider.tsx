@@ -18,29 +18,29 @@ export default () => {
 			<Toolbar.Item
 				render={
 					<IconButton label="Add">
-						<Icon href={svgAddLarge} size="large" />
+						<Icon href={svgAddLarge} />
 					</IconButton>
 				}
 			/>
 			<Toolbar.Item
 				render={
 					<IconButton label="Edit">
-						<Icon href={svgEditLarge} size="large" />
+						<Icon href={svgEditLarge} />
 					</IconButton>
 				}
 			/>
-			<Divider orientation="vertical" flexItem margin variant="middle" />
+			<Divider flexItem margin variant="middle" />
 			<Toolbar.Item
 				render={
 					<IconButton label="Save">
-						<Icon href={svgSaveLarge} size="large" />
+						<Icon href={svgSaveLarge} />
 					</IconButton>
 				}
 			/>
 			<Toolbar.Item
 				render={
 					<IconButton label="Delete">
-						<Icon href={svgDeleteLarge} size="large" />
+						<Icon href={svgDeleteLarge} />
 					</IconButton>
 				}
 			/>

@@ -30,14 +30,14 @@ export default () => {
 			<Toolbar.Item
 				render={
 					<IconButton label="Copy">
-						<Icon href={svgCopyLarge} size="large" />
+						<Icon href={svgCopyLarge} />
 					</IconButton>
 				}
 			/>
 			<Toolbar.Item
 				render={
 					<IconButton label="Paste">
-						<Icon href={svgClipboardLarge} size="large" />
+						<Icon href={svgClipboardLarge} />
 					</IconButton>
 				}
 			/>

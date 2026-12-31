@@ -6,6 +6,12 @@
 import * as React from "react";
 import { useIsClient } from "@stratakit/internal-utils/hooks";
 
+import type { Root } from "./Root.js";
+
+// ----------------------------------------------------------------------------
+
+type RootProps = React.ComponentProps<typeof Root>;
+
 // ----------------------------------------------------------------------------
 
 /** @private */
@@ -29,6 +35,9 @@ interface RootContextValue {
 
 	/** Element to customize the portal provider. */
 	portalProvider?: React.ReactElement | undefined;
+
+	/** Elements to customize the default props providers. */
+	defaultPropsProviders?: RootProps["unstable_defaultPropsProviders"];
 }
 
 // ----------------------------------------------------------------------------

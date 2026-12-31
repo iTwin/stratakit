@@ -4,8 +4,10 @@
  *--------------------------------------------------------------------------------------------*/
 
 import * as Toolbar from "@ariakit/react/toolbar";
+import { IconButtonContext } from "@stratakit/foundations/secret-internals";
 import { forwardRef } from "@stratakit/internal-utils/react";
 import cx from "classnames";
+import { DividerProvider, TooltipProvider } from "./~DefaultPropsProviders.js";
 import { useInit } from "./~utils.useInit.js";
 
 import type { BaseProps } from "@stratakit/internal-utils/props";
@@ -37,11 +39,12 @@ interface ToolbarGroupProps extends BaseProps {
  * ```
  *
  * A divider can be displayed between items by rendering the [`Divider`](https://stratakit.bentley.com/docs/components/divider/) component.
+ * The divider is perpendicular to the toolbar by default.
  *
  * ```jsx
  * <Toolbar.Group variant="solid">
  *   <Toolbar.Item render={…} />
- *   <Divider orientation="vertical" />
+ *   <Divider />
  *   <Toolbar.Item render={…} />
  *   <Toolbar.Item render={…} />
  * </Toolbar.Group>
@@ -51,14 +54,27 @@ const ToolbarGroup = forwardRef<"div", ToolbarGroupProps>(
 	(props, forwardedRef) => {
 		useInit();
 
-		const { variant: _, ...rest } = props;
+		const { variant: _, orientation = "horizontal", children, ...rest } = props;
 
 		return (
-			<Toolbar.Toolbar
-				{...rest}
-				className={cx("🥝Toolbar", props.className)}
-				ref={forwardedRef}
-			/>
+			<IconButtonContext.Provider value={{ iconSize: "large" }}>
+				<DividerProvider
+					orientation={orientation === "horizontal" ? "vertical" : "horizontal"}
+				>
+					<TooltipProvider
+						placement={orientation === "vertical" ? "right" : "top"}
+					>
+						<Toolbar.Toolbar
+							orientation={orientation}
+							{...rest}
+							className={cx("🥝Toolbar", props.className)}
+							ref={forwardedRef}
+						>
+							{children}
+						</Toolbar.Toolbar>
+					</TooltipProvider>
+				</DividerProvider>
+			</IconButtonContext.Provider>
 		);
 	},
 );

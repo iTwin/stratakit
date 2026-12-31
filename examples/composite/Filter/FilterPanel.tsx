@@ -3,6 +3,7 @@
  * See LICENSE.md in the project root for license terms and full copyright notice.
  *--------------------------------------------------------------------------------------------*/
 import Typography from "@mui/material/Typography";
+import { BooleanPicker, isBooleanPickerProps } from "./BooleanPicker.tsx";
 import { operatorForProperty } from "./core.ts";
 import {
 	isLongListSingleProps,
@@ -18,7 +19,6 @@ import {
 import { isTextPickerProps, TextPicker } from "./TextPicker.tsx";
 
 import type {
-	CustomProperty,
 	FilterArrayForProperties,
 	Properties,
 	Property,
@@ -26,16 +26,6 @@ import type {
 	PropertyName,
 	PropertyValuePickerProps,
 } from "./core.ts";
-
-function isCustomPickerProps<T>(props: {
-	property: unknown;
-}): props is PropertyValuePickerProps<T> & {
-	property: CustomProperty<T>;
-} {
-	const property = props.property as CustomProperty<T>;
-
-	return property.type === "custom";
-}
 
 type ValuePickerProps<
 	P extends Properties<P>,
@@ -47,8 +37,9 @@ type ValuePickerProps<
 function ValuePicker<P extends Properties<P>, Name extends PropertyName<P>>(
 	props: ValuePickerProps<P, Name>,
 ) {
-	if (isCustomPickerProps(props)) {
-		const Picker = props.property.pickerComponent as React.ComponentType<
+	const property = props.property as Property<unknown>;
+	if (property.pickerComponent) {
+		const Picker = property.pickerComponent as React.ComponentType<
 			PropertyValuePickerProps<PropertyFilterValue<P[Name]>>
 		>;
 		return <Picker {...props} />;
@@ -70,11 +61,14 @@ function ValuePicker<P extends Properties<P>, Name extends PropertyName<P>>(
 		return <TextPicker {...props} />;
 	}
 
+	if (isBooleanPickerProps(props)) {
+		return <BooleanPicker {...props} />;
+	}
+
 	if (isRangePickerProps(props)) {
 		return <RangePicker {...props} />;
 	}
 
-	const property = props.property as Property<unknown>;
 	throw new Error(`Unknown filter value picker , property=${property.label}`);
 }
 

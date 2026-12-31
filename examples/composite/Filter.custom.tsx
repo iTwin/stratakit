@@ -4,6 +4,10 @@
  *--------------------------------------------------------------------------------------------*/
 import * as React from "react";
 import Button from "@mui/material/Button";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import Switch from "@mui/material/Switch";
+import { Icon } from "@stratakit/foundations";
+import { svgFlag } from "@stratakit/icons/flag";
 import { issues, searchPeople } from "./Filter/Data.ts";
 import { FilterBar } from "./Filter/FilterBar.tsx";
 import { FilterButtonAndPanel } from "./Filter/FilterButtonAndPanel.tsx";
@@ -18,9 +22,11 @@ import {
 } from "./Filter/UIHelpers.tsx";
 
 import type {
+	BooleanProperty,
 	FilterArrayForProperties,
 	LongListProperty,
 	NumberProperty,
+	PropertyValuePickerProps,
 	ShortListProperty,
 	TextProperty,
 } from "./Filter/core.ts";
@@ -31,19 +37,18 @@ import styles from "./Filter.default.module.css";
 const properties = {
 	status: {
 		label: "Status",
-		type: "short-list" as const,
-
-		values: ["new", "in-progress", "complete", "rejected"] as Status[],
+		type: "list",
+		values: ["new", "in-progress", "complete", "rejected"],
 		valueLabelComponent: ({ value }: { value: Status }) =>
 			labelForStatus(value),
 	} satisfies ShortListProperty<Status>,
 	title: {
 		label: "Title",
-		type: "text" as const,
+		type: "text",
 	} satisfies TextProperty,
 	assignedTo: {
 		label: "Assigned to",
-		type: "long-list" as const,
+		type: "list",
 		keyFunction: (value: Person) => value.email,
 		toString: (value: Person) => value.name,
 		values: searchPeople,
@@ -71,6 +76,32 @@ const properties = {
 			0,
 		),
 	} satisfies NumberProperty,
+	highPriority: {
+		type: "boolean",
+		label: "High priority",
+		pickerComponent: ({
+			label,
+			value,
+			onValueChange,
+		}: PropertyValuePickerProps<boolean>) => (
+			<FormControlLabel
+				control={
+					<Switch
+						checked={!!value}
+						onChange={(event) => {
+							onValueChange(event.target.checked ? true : undefined);
+						}}
+					/>
+				}
+				label={label}
+			/>
+		),
+		filterLabelComponent: () => (
+			<span className={styles.highPriorityLabel}>
+				<Icon href={svgFlag} /> High Priority
+			</span>
+		),
+	} satisfies BooleanProperty,
 };
 
 const startingFilters: FilterArrayForProperties<typeof properties> = [];

@@ -4,10 +4,6 @@
  *--------------------------------------------------------------------------------------------*/
 import * as React from "react";
 import Button from "@mui/material/Button";
-import FormControlLabel from "@mui/material/FormControlLabel";
-import Switch from "@mui/material/Switch";
-import { Icon } from "@stratakit/foundations";
-import { svgFlag } from "@stratakit/icons/flag";
 import { issues, searchPeople, staticPeople } from "./Filter/Data.ts";
 import { FilterBar } from "./Filter/FilterBar.tsx";
 import { FilterButtonAndPanel } from "./Filter/FilterButtonAndPanel.tsx";
@@ -21,12 +17,11 @@ import {
 } from "./Filter/UIHelpers.tsx";
 
 import type {
-	CustomProperty,
+	BooleanProperty,
 	DateProperty,
 	FilterArrayForProperties,
-	LongListProperty,
+	ListProperty,
 	NumberProperty,
-	PropertyValuePickerProps,
 	ShortListProperty,
 	TextProperty,
 } from "./Filter/core.ts";
@@ -37,8 +32,8 @@ import styles from "./Filter.default.module.css";
 const properties = {
 	status: {
 		label: "Status",
-		type: "short-list" as const,
-		operator: "any-of" as const,
+		type: "list",
+		operator: "any-of",
 		values: ["new", "in-progress", "complete", "rejected"] as Status[],
 		valueLabelComponent: ({ value }: { value: Status }) =>
 			labelForStatus(value),
@@ -49,7 +44,7 @@ const properties = {
 	} satisfies TextProperty,
 	assignedTo: {
 		label: "Assigned to",
-		type: "long-list" as const,
+		type: "list",
 		keyFunction: (value: Person) => value.email,
 		toString: (value: Person) => value.name,
 		values: searchPeople,
@@ -59,38 +54,16 @@ const properties = {
 		multipleValueLabelComponent: ({ values }: { values: Person[] }) => (
 			<AvatarsAndNames people={values} />
 		),
-	} satisfies LongListProperty<Person>,
-	openDate: { type: "date" as const, label: "Opened" } satisfies DateProperty,
+	} satisfies ListProperty<Person>,
+	openDate: { type: "date", label: "Opened" } satisfies DateProperty,
 	usersAffected: {
-		type: "number" as const,
+		type: "number",
 		label: "Users affected",
 	} satisfies NumberProperty,
 	highPriority: {
-		type: "custom" as const,
+		type: "boolean",
 		label: "High priority",
-		pickerComponent: ({
-			label,
-			value,
-			onValueChange,
-		}: PropertyValuePickerProps<boolean>) => (
-			<FormControlLabel
-				control={
-					<Switch
-						checked={!!value}
-						onChange={(event) => {
-							onValueChange(event.target.checked ? true : undefined);
-						}}
-					/>
-				}
-				label={label}
-			/>
-		),
-		filterLabelComponent: () => (
-			<span className={styles.highPriorityLabel}>
-				<Icon href={svgFlag} /> High Priority
-			</span>
-		),
-	} satisfies CustomProperty<boolean>,
+	} satisfies BooleanProperty,
 };
 
 const startingFilters: FilterArrayForProperties<typeof properties> = [
@@ -137,6 +110,7 @@ export default function FilterExample() {
 			<div className={styles.controls}>
 				<Button onClick={() => setFilters(startingFilters)}> reset</Button>
 			</div>
+			<pre>{JSON.stringify(filters, undefined, 2)}</pre>
 		</div>
 	);
 }

@@ -10,51 +10,59 @@ import Slider from "@mui/material/Slider";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import { visuallyHidden } from "@mui/utils";
-import { DefaultValueLabel } from "./DefaultValueLabel.tsx";
-
-import type {
-	DateProperty,
-	NumberProperty,
-	OrderedProperty,
-	PropertyValuePickerProps,
-	RangeValue,
+import {
+	type DateProperty,
+	isProperty,
+	type NumberProperty,
+	operatorForProperty,
+	type Property,
+	type PropertyValuePickerProps,
+	type RangeValue,
 } from "./core.ts";
+import { DefaultValueLabel } from "./DefaultValueLabel.tsx";
 
 interface RangeMinimumMaximum<T> {
 	minimum?: T;
 	maximum?: T;
 }
 
-export interface RangeValuePickerProps<T>
+type PropertyWithRangeMinMax<T> = Property<T> & RangeMinimumMaximum<T>;
+
+export interface EndpointValuePickerProps<T>
 	extends PropertyValuePickerProps<T>,
 		RangeMinimumMaximum<T> {
 	label: string;
 }
 
-interface RangeProps<T, P extends OrderedProperty<T>>
+interface RangeProps<T>
 	extends PropertyValuePickerProps<RangeValue<T>>,
-		RangeMinimumMaximum<T> {
+		RangeMinimumMaximum<T> {}
+
+interface RangePropsWithProperty<T, P extends PropertyWithRangeMinMax<T>>
+	extends RangeProps<T> {
 	property: P;
 }
 
-type CustomRangeProperty<T> = OrderedProperty<T> & {
+type CustomRangeProperty<T> = PropertyWithRangeMinMax<T> & {
 	type: "custom";
 	operator: "range";
 	pickerComponent: React.ComponentType<PropertyValuePickerProps<RangeValue<T>>>;
 };
 
-type NumberRangePickerProps = RangeProps<number, NumberProperty>;
-type DateRangePickerProps = RangeProps<Date, DateProperty>;
+type NumberRangePickerProps = RangePropsWithProperty<number, NumberProperty>;
+type DateRangePickerProps = RangePropsWithProperty<Date, DateProperty>;
 
-export type RangePickerProps<T> =
-	| (T extends number ? NumberRangePickerProps : never)
-	| (T extends Date ? DateRangePickerProps : never)
-	| RangeProps<T, CustomRangeProperty<T>>;
+type RangePickerProps<T> =
+	| NumberRangePickerProps
+	| DateRangePickerProps
+	| RangePropsWithProperty<T, CustomRangeProperty<T>>;
 
 export function RangePicker<T>(props: RangePickerProps<T>) {
 	if (isNumberRangeProps(props)) {
-		const Picker = props.property.pickerComponent;
-		if (Picker) {
+		if (props.property.pickerComponent) {
+			const Picker = props.property.pickerComponent as React.ComponentType<
+				RangeProps<number>
+			>;
 			return <Picker {...props} />;
 		}
 
@@ -62,7 +70,9 @@ export function RangePicker<T>(props: RangePickerProps<T>) {
 	}
 
 	if (isDateRangeProps(props)) {
-		const Picker = props.property.pickerComponent;
+		const Picker = props.property.pickerComponent as React.ComponentType<
+			RangeProps<Date>
+		>;
 		if (Picker) {
 			return <Picker {...props} />;
 		}
@@ -70,7 +80,9 @@ export function RangePicker<T>(props: RangePickerProps<T>) {
 		return <RangeInputs {...props} valuePicker={DatePicker} />;
 	}
 
-	const Picker = props.property.pickerComponent;
+	const Picker = props.property.pickerComponent as React.ComponentType<
+		RangeProps<T>
+	>;
 	return <Picker {...props} />;
 }
 
@@ -79,34 +91,23 @@ export function isRangePickerProps<T>(props: {
 	value: unknown;
 	onValueChange: unknown;
 }): props is RangePickerProps<T> {
-	const property = props.property;
-	if (
-		typeof property === "object" &&
-		property !== null &&
-		"type" in property &&
-		(property.type === "number" || property.type === "date") &&
-		typeof props.onValueChange === "function"
-	) {
-		if (props.value === undefined) return true;
-		if (!Array.isArray(props.value) || props.value.length !== 2) return false;
-		return props.value.every((value) =>
-			property.type === "number"
-				? value === undefined || typeof value === "number"
-				: value === undefined || value instanceof Date,
-		);
-	}
-	return false;
+	const { property, onValueChange } = props;
+	return (
+		isProperty(property) &&
+		operatorForProperty(property) === "range" &&
+		typeof onValueChange === "function"
+	);
 }
 
 function isNumberRangeProps<T>(
 	props: RangePickerProps<T>,
-): props is RangePickerProps<T> & NumberRangePickerProps {
+): props is NumberRangePickerProps {
 	return props.property.type === "number";
 }
 
 function isDateRangeProps<T>(
 	props: RangePickerProps<T>,
-): props is RangePickerProps<T> & DateRangePickerProps {
+): props is DateRangePickerProps {
 	return props.property.type === "date";
 }
 
@@ -115,8 +116,8 @@ function RangeInputs<T>({
 	value,
 	onValueChange,
 	valuePicker: ValuePicker,
-}: RangeProps<T, OrderedProperty<T>> & {
-	valuePicker: React.ComponentType<RangeValuePickerProps<T>>;
+}: RangePropsWithProperty<T, PropertyWithRangeMinMax<T>> & {
+	valuePicker: React.ComponentType<EndpointValuePickerProps<T>>;
 }) {
 	const startValue = value ? value[0] : undefined;
 	const endValue = value ? value[1] : undefined;
@@ -151,7 +152,7 @@ function rangeValue<T>(start: T | undefined, end: T | undefined) {
 	return [start, end] as [T | undefined, T | undefined];
 }
 
-function NumberPicker(props: RangeValuePickerProps<number>) {
+function NumberPicker(props: EndpointValuePickerProps<number>) {
 	const { value, onValueChange, ...rest } = props;
 	return (
 		<TextField
@@ -169,7 +170,7 @@ function NumberPicker(props: RangeValuePickerProps<number>) {
 	);
 }
 
-function DatePicker(props: RangeValuePickerProps<Date>) {
+function DatePicker(props: EndpointValuePickerProps<Date>) {
 	const { value, onValueChange, ...rest } = props;
 	return (
 		<TextField

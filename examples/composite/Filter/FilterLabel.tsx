@@ -7,7 +7,7 @@ import Stack from "@mui/material/Stack";
 import {
 	defaultKeyFunction,
 	type FilterArrayForProperties,
-	isMultipleValue,
+	isMultipleListFilter,
 	isRangeFilter,
 	type Properties,
 	type Property,
@@ -111,19 +111,24 @@ function FilterValue<P extends Properties<P>>({
 		return <RangeLabel value={filter.value} labelComponent={ValueLabel} />;
 	}
 
-	if (!isMultipleValue(property)) {
+	if (!isMultipleListFilter<unknown>(filter)) {
 		return <ValueLabel value={filter.value} />;
 	}
 
-	if (!Array.isArray(filter.value)) {
-		throw new Error("A multiple-value filter must contain an array");
+	const keyFunction = (property.keyFunction ?? defaultKeyFunction) as (
+		value: unknown,
+	) => string;
+	const MultipleValueLabel = property.multipleValueLabelComponent;
+
+	if (MultipleValueLabel) {
+		const Label = MultipleValueLabel as React.ComponentType<{
+			values: unknown[];
+		}>;
+		return <Label values={filter.value} />;
 	}
 
-	const Labels =
-		property.multipleValueLabelComponent ?? DefaultMultipleValueList;
-	const keyFunction = property.keyFunction ?? defaultKeyFunction;
 	return (
-		<Labels
+		<DefaultMultipleValueList<unknown>
 			values={filter.value}
 			keyFunction={keyFunction}
 			valueLabelComponent={ValueLabel}

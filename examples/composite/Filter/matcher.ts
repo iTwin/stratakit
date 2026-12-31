@@ -5,7 +5,6 @@
 
 import {
 	type BaseFilterPropertyOperatorTypeMap,
-	type ComparableValue,
 	defaultKeyFunction,
 	type Filter,
 	type FilterArrayForProperties,
@@ -80,16 +79,6 @@ type CompileFilterArgs<Item, T> = {
 	converter: (value: T) => string | number | undefined;
 	filter: { property: string; operator: string; value: unknown };
 };
-
-function isComparableValue(value: unknown): value is ComparableValue {
-	return (
-		typeof value === "string" ||
-		typeof value === "number" ||
-		typeof value === "boolean" ||
-		typeof value === "undefined" ||
-		value instanceof Date
-	);
-}
 
 function defaultConverter(value: unknown) {
 	if (value instanceof Date) {
@@ -170,13 +159,7 @@ function compileRange<Item, T>({
 
 function buildDefaultAccessor<Item>(name: string & keyof Item) {
 	return (item: Item) => {
-		const value = item[name];
-		if (isComparableValue(value)) {
-			return value;
-		}
-		throw new Error(
-			`Expected property "${name}" to be number|string|boolean|Date`,
-		);
+		return item[name];
 	};
 }
 
